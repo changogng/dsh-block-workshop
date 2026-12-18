@@ -506,3 +506,32 @@ test('update check results persist for 24 hours, survive a service restart, and 
   const cachePayload = JSON.parse(await readFile(join(dataDir, 'update-check.json'), 'utf8'));
   assert.equal(cachePayload.result, null);
 });
+
+test('stable-only channel never offers a newer installed beta as a downgrade update', async (t) => {
+  const setup = modSetup();
+  const { service } = await makeService(t, {
+    modrinth: new FakeModrinth(setup),
+    fetchImpl: makeFakeFetch(setup.bodies).fetchImpl,
+  });
+  await service.setSettings({ allowBetaVersions: true });
+  const installed = await service.waitForJob((await service.install({ projectId: 'depmod' })).id);
+  assert.equal(installed.status, 'done', installed.error?.message);
+  const before = (await service.getBootstrap()).installed.find((entry) => entry.projectId === 'depmod');
+  assert.equal(before.versionId, 'dep-beta');
+  await service.setSettings({ allowBetaVersions: false });
+  const check = await service.checkUpdates();
+  assert.equal(check.updates.some((update) => update.projectId === 'depmod'), false);
+
+  // A genuinely newer stable release is still offered.
+  const jar = makeJar('dep-stable-v3');
+  const url = 'https://cdn.modrinth.com/data/depmod/versions/dep-stable-v3/dep-3.jar';
+  setup.bodies[url] = { bytes: jar };
+  setup.versions.push(makeVersion(setup.projects[1], 'dep-stable-v3', {
+    versionNumber: '3.0.0', date: '2025-04-01T00:00:00.000Z',
+    file: { filename: 'dep-3.0.0.jar', url, bytes: jar },
+  }));
+  const fresh = await service.checkUpdates();
+  const update = fresh.updates.find((item) => item.projectId === 'depmod');
+  assert.ok(update);
+  assert.equal(update.newVersionId, 'dep-stable-v3');
+});
