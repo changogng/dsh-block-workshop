@@ -248,10 +248,13 @@ test('AI search, Chinese query expansion, cached Chinese intro, and optional/add
   assert.ok(plan.nodes.find((node) => node.role === 'recommended').reasonZh.includes('扩展'));
   assert.equal(JSON.stringify(plan).includes('cdn.modrinth.com'), false);
 
-  const started = await service.install({ projectId: 'rootmod', withRecommendations: true });
+  assert.ok(plan.planId);
+  const aiCallsBeforeInstall = aiCalls.length;
+  const started = await service.install({ projectId: 'rootmod', versionId: plan.version.id, withRecommendations: true, planId: plan.planId });
   const job = await service.waitForJob(started.id);
   assert.equal(job.status, 'done', job.error?.message);
   assert.equal(job.result.installed.length, 4);
+  assert.equal(aiCalls.length, aiCallsBeforeInstall);
   assert.ok(existsSync(join(gameDir, 'versions/1.21.1-fabric/mods/extra-addon-1.0.0.jar')));
   assert.ok(existsSync(join(gameDir, 'versions/1.21.1-fabric/mods/optional-1.0.0.jar')));
   assert.ok((await readFile(join(gameDir, 'versions/1.21.1-fabric/mods/root-1.0.0.jar'))).includes(Buffer.from('payload-root')));

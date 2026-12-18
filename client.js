@@ -3332,7 +3332,13 @@ function WorkshopApp({ t, lang }) {
     try {
       const started = await api("/install", {
         method: "POST",
-        body: { projectId: chosen.project.id, kind: chosen.kind, versionId: chosen.version.id }
+        body: {
+          projectId: chosen.project.id,
+          kind: chosen.kind,
+          versionId: chosen.version.id,
+          withRecommendations: Boolean(chosen.withRecommendations),
+          planId: chosen.planId ?? void 0
+        }
       });
       setPlan(null);
       acceptJob(started);
