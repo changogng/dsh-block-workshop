@@ -10,7 +10,16 @@
 
 ## 安装
 
-在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.5.1 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.5.1) 下载预构建包 `dsh-block-workshop-1.5.1.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.6.0 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.6.0) 下载预构建包 `dsh-block-workshop-1.6.0.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+
+## 1.6 更新前兼容性预检
+
+- **先验证，后落盘**：模组安装或更新会先下载并校验所有候选 jar，再检查应用这批更新后的最终模组集合；预检失败时整个批次中止，不修改任何文件或安装记录，并清理临时文件。
+- **依赖与冲突检查**：读取 Forge/NeoForge `META-INF/mods.toml` 的必需/可选依赖版本范围，以及 `NOT-COMPATIBLE` 冲突；Fabric `fabric.mod.json` 的模组 ID 和版本也参与匹配（例如 ChunksFadeIn 与 Chloride 的冲突）。
+- **发布包 ID 检查**：扫描候选 jar 的 `@Mod` 注解，与 `mods.toml` 的模组 ID 不一致时阻止更新（例如 Lost Cities Filter 1.2.1 的 `logfilter` 与 `lclogfilter`）。
+- **只拦新问题**：更新前集合与模拟更新后集合对比，只阻断新出现的依赖或重复 ID 问题；错误提示列出具体需求、范围和实际版本。此类失败不会清除更新检查缓存。
+- **边界**：读取 jar 元数据及常见 Forge 数字版本区间；缺失依赖仍由原依赖解析器处理，不逐项判断 Fabric 语义化版本范围，也不能发现没有元数据声明的纯运行时 bug。
+- **测试**：当前 39 项测试通过；新增预检成功/阻断、依赖区间、`NOT-COMPATIBLE`、重复 ID、`@Mod` 不一致及兼容依赖补齐后批次通过等用例。
 
 ## 1.5.1 修复
 
@@ -157,7 +166,7 @@ node --check client.js
 
 本次交付中执行过的验证：
 
-- `node --test tests/*.test.mjs`：33 项通过，覆盖 ZIP 安全与解压、版本/加载器识别、搜索过滤、安装计划、依赖解析、哈希校验、冲突备份、更新、卸载、已有资源识别、地图导入、整合包安装/更新、HTTP 路由、跨站写入拒绝、Agent 工具，以及 CurseForge 映射/指纹、多源合并、AI 搜索与缓存翻译、可选/推荐计划、文件夹选择桥、整合包内模组哈希更新与备份、本地中文别名零 Token 搜索、自定义 Forge 实例版本推断、版本通道与任务历史清理、更新检查结果持久缓存。
+- `node --test tests/*.test.mjs`：39 项通过，覆盖 ZIP 安全与解压、版本/加载器识别、搜索过滤、安装计划、依赖解析、哈希校验、冲突备份、更新、卸载、已有资源识别、地图导入、整合包安装/更新、HTTP 路由、跨站写入拒绝、Agent 工具，以及 CurseForge 映射/指纹、多源合并、AI 搜索与缓存翻译、可选/推荐计划、文件夹选择桥、整合包内模组哈希更新与备份、本地中文别名零 Token 搜索、自定义 Forge 实例版本推断、版本通道与任务历史清理、更新检查结果持久缓存、更新前模组兼容性预检。
 - 真实 Modrinth 生产接口冒烟：搜索模组/光影/材质包/整合包、获取 Sodium 详情、安装 Sodium、在没有新版本时检查更新。
 - 真实 Modrinth 生产接口整合包冒烟：安装 Fabulously Optimized 6.5.0（52 个下载步骤、48 个模组），成功创建独立版本目录并复制 Fabric 配置。
 - 在现有 DSH 窗口内通过 Web UI：连接测试实例、搜索 Sodium、查看项目详情、查看安装计划、通过工具完成安装、检查更新、导入地图 ZIP、移除地图、识别已有资源，并在「插件」页核对中文标题、图标与详情预览图。测试使用的假实例、安装的资源与插件状态已在交付前清理，插件保持连接为空、等待用户选择真实 `.minecraft` 目录。

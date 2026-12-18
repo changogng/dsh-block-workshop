@@ -535,3 +535,72 @@ test('stable-only channel never offers a newer installed beta as a downgrade upd
   assert.ok(update);
   assert.equal(update.newVersionId, 'dep-stable-v3');
 });
+
+function forgeTestJar(modId, version, dependencies = []) {
+  const lines = [
+    'modLoader="javafml"', 'loaderVersion="[47,)"', 'license="MIT"',
+    '[[mods]]', `modId="${modId}"`, `version="${version}"`, `displayName="${modId}"`,
+  ];
+  for (const dependency of dependencies) {
+    lines.push(`[[dependencies.${modId}]]`, `modId="${dependency.id}"`, 'mandatory=true', `versionRange="${dependency.range}"`);
+  }
+  return makeZip({ 'META-INF/mods.toml': `${lines.join('\n')}\n` });
+}
+
+test('update preflight blocks new dependency conflicts without writing files, then allows a safe batch', async (t) => {
+  const setup = modSetup();
+  const { service, gameDir, dataDir } = await makeService(t, {
+    modrinth: new FakeModrinth(setup),
+    fetchImpl: makeFakeFetch(setup.bodies).fetchImpl,
+  });
+  const alpha = makeProject({ id: 'alphaproj', title: 'Alpha' });
+  const beta = makeProject({ id: 'betaproj', title: 'Beta' });
+  setup.projects.push(alpha, beta);
+  const alpha1Url = 'https://cdn.modrinth.com/data/alphaproj/versions/alpha-1/Alpha-1.0.0.jar';
+  const beta1Url = 'https://cdn.modrinth.com/data/betaproj/versions/beta-1/Beta-1.0.0.jar';
+  const alpha2Url = 'https://cdn.modrinth.com/data/alphaproj/versions/alpha-2/Alpha-2.0.0.jar';
+  const beta2Url = 'https://cdn.modrinth.com/data/betaproj/versions/beta-2/Beta-2.0.0.jar';
+  setup.bodies[alpha1Url] = { bytes: forgeTestJar('alpha', '1.0.0', [{ id: 'beta', range: '[1.0.0,)' }]) };
+  setup.bodies[beta1Url] = { bytes: forgeTestJar('beta', '1.0.0') };
+  setup.versions.push(
+    makeVersion(beta, 'beta-1', { versionNumber: '1.0.0', file: { filename: 'Beta-1.0.0.jar', url: beta1Url, bytes: setup.bodies[beta1Url].bytes } }),
+    makeVersion(alpha, 'alpha-1', {
+      versionNumber: '1.0.0', file: { filename: 'Alpha-1.0.0.jar', url: alpha1Url, bytes: setup.bodies[alpha1Url].bytes },
+      dependencies: [{ project_id: 'betaproj', dependency_type: 'required', version_id: null }],
+    }),
+  );
+  const initial = await service.waitForJob((await service.install({ projectId: 'alphaproj' })).id);
+  assert.equal(initial.status, 'done', initial.error?.message);
+  assert.equal(initial.result.installed.length, 2);
+
+  setup.bodies[alpha2Url] = { bytes: forgeTestJar('alpha', '2.0.0', [{ id: 'beta', range: '[2.0.0,)' }]) };
+  setup.versions.push(makeVersion(alpha, 'alpha-2', {
+    versionNumber: '2.0.0', date: '2025-06-01T00:00:00.000Z',
+    file: { filename: 'Alpha-2.0.0.jar', url: alpha2Url, bytes: setup.bodies[alpha2Url].bytes },
+    dependencies: [{ project_id: 'betaproj', dependency_type: 'required', version_id: null }],
+  }));
+  assert.equal((await service.checkUpdates()).updates.some((item) => item.projectId === 'alphaproj'), true);
+  const blocked = await service.waitForJob((await service.update({ all: true })).id);
+  assert.equal(blocked.status, 'error');
+  assert.equal(blocked.error.code, 'UPDATE_BLOCKED');
+  assert.match(blocked.error.message, /alpha.*beta|beta.*alpha/);
+  const modsDir = join(gameDir, 'versions/1.21.1-fabric/mods');
+  assert.equal(existsSync(join(modsDir, 'Alpha-2.0.0.jar')), false);
+  assert.equal(existsSync(join(modsDir, 'Alpha-1.0.0.jar')), true);
+  const stillOld = (await service.getBootstrap()).installed.find((entry) => entry.projectId === 'alphaproj');
+  assert.equal(stillOld.versionId, 'alpha-1');
+  assert.equal((await readdir(join(dataDir, 'tmp'))).filter((name) => name.endsWith('.part')).length, 0);
+
+  // Once a compatible Beta 2.0.0 is part of the same selected batch, the update is safe.
+  setup.bodies[beta2Url] = { bytes: forgeTestJar('beta', '2.0.0') };
+  setup.versions.push(makeVersion(beta, 'beta-2', {
+    versionNumber: '2.0.0', date: '2025-06-02T00:00:00.000Z',
+    file: { filename: 'Beta-2.0.0.jar', url: beta2Url, bytes: setup.bodies[beta2Url].bytes },
+  }));
+  assert.equal((await service.checkUpdates()).updates.length, 2);
+  const safe = await service.waitForJob((await service.update({ all: true })).id);
+  assert.equal(safe.status, 'done', safe.error?.message);
+  assert.equal(safe.result.updated.length, 2);
+  assert.equal(existsSync(join(modsDir, 'Alpha-2.0.0.jar')), true);
+  assert.equal(existsSync(join(modsDir, 'Beta-2.0.0.jar')), true);
+});
