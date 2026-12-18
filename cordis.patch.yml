@@ -1,0 +1,4 @@
+- insert:
+    - id: blockworkshop
+      name: dsh-block-workshop
+      config: {}

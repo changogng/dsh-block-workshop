@@ -1,0 +1,3684 @@
+window.__ModuleLoader__.load({
+  id: "@local/dsh-pclbox",
+  factory(require) {
+    var module = { exports: {} };
+    var exports = module.exports;
+"use strict";
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// src/entry.jsx
+var entry_exports = {};
+__export(entry_exports, {
+  default: () => entry_default
+});
+module.exports = __toCommonJS(entry_exports);
+
+// src/client.jsx
+var import_react5 = __toESM(require("react"), 1);
+
+// src/client.css
+var client_default = ':where(.pcl-root, .pcl-overlay) {\n  --pcl-bg: var(--dsw-alias-bg-base);\n  --pcl-surface: var(--dsw-alias-bg-layer-1);\n  --pcl-surface-2: var(--dsw-alias-bg-layer-2);\n  --pcl-popover: var(--dsw-alias-bg-overlay);\n  --pcl-line: var(--dsw-alias-border-l1);\n  --pcl-line-strong: var(--dsw-alias-border-l2);\n  --pcl-text: var(--dsw-alias-label-primary);\n  --pcl-muted: var(--dsw-alias-label-secondary);\n  --pcl-accent: var(--dsw-alias-brand-primary);\n  --pcl-success: var(--dsw-alias-state-success-primary);\n  --pcl-warn: var(--dsw-alias-state-warn-primary);\n  --pcl-danger: var(--dsw-alias-state-error-primary);\n  --pcl-idle: var(--dsw-alias-state-idle-primary);\n  --pcl-shadow: 0 24px 54px -38px color-mix(in srgb, var(--pcl-text) 55%, transparent);\n  --pcl-mono: "Cascadia Code", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;\n  --pcl-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif SC", "Songti SC", "SimSun", serif;\n}\n\n.pcl-root,\n.pcl-overlay,\n.pcl-toast {\n  box-sizing: border-box;\n}\n.pcl-root *,\n.pcl-root *::before,\n.pcl-root *::after,\n.pcl-overlay *,\n.pcl-overlay *::before,\n.pcl-overlay *::after {\n  box-sizing: border-box;\n}\n\n.pcl-root {\n  position: relative;\n  height: 100%;\n  min-height: 0;\n  overflow-y: auto;\n  color: var(--pcl-text);\n  background: var(--pcl-bg);\n  font-family: inherit;\n  font-size: 14px;\n  line-height: 1.55;\n  -webkit-font-smoothing: antialiased;\n  text-rendering: optimizeLegibility;\n  scrollbar-width: thin;\n  scrollbar-color: var(--pcl-line-strong) transparent;\n}\n\n.pcl-texture {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  background-image:\n    radial-gradient(900px 450px at 88% -6%, color-mix(in srgb, var(--pcl-accent) 18%, transparent), transparent 68%),\n    radial-gradient(520px 380px at -5% 28%, color-mix(in srgb, var(--pcl-warn) 10%, transparent), transparent 72%),\n    linear-gradient(var(--pcl-line) 1px, transparent 1px),\n    linear-gradient(90deg, var(--pcl-line) 1px, transparent 1px);\n  background-size: auto, auto, 64px 64px, 64px 64px;\n  opacity: 0.62;\n  -webkit-mask-image: linear-gradient(to bottom, black 0, black 310px, transparent 760px);\n  mask-image: linear-gradient(to bottom, black 0, black 310px, transparent 760px);\n}\n\n.pcl-shell {\n  position: relative;\n  z-index: 1;\n  max-width: 1340px;\n  margin: 0 auto;\n  padding: 12px clamp(18px, 3.15vw, 44px) 34px;\n}\n\n.pcl-srOnly {\n  position: absolute !important;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.pcl-icon { flex-shrink: 0; vertical-align: middle; }\n.pcl-spin { animation: pcl-spin 1s linear infinite; }\n.pcl-dotSeparator { color: var(--pcl-muted); }\n\n:where(.pcl-root, .pcl-overlay) button,\n:where(.pcl-root, .pcl-overlay) input,\n:where(.pcl-root, .pcl-overlay) select,\n:where(.pcl-root, .pcl-overlay) textarea {\n  font-family: inherit;\n}\n:where(.pcl-root, .pcl-overlay) button { -webkit-tap-highlight-color: transparent; }\n:where(.pcl-root, .pcl-overlay) :focus-visible {\n  outline: 2px solid var(--pcl-accent);\n  outline-offset: 2px;\n}\n\n/* Loading shell ---------------------------------------------------------------------------- */\n.pcl-boot {\n  min-height: 100%;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 13px;\n  padding: 40px;\n  color: var(--pcl-muted);\n  text-align: center;\n}\n.pcl-bootBrand {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--pcl-text);\n  font-family: var(--pcl-mono);\n  font-size: 12px;\n  letter-spacing: 0.16em;\n}\n.pcl-bootError { color: var(--pcl-danger); max-width: 480px; }\n\n/* Top bar ---------------------------------------------------------------------------------- */\n.pcl-topline {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 14px;\n  padding: 4px 0 15px;\n  border-bottom: 1px solid var(--pcl-line);\n}\n.pcl-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }\n.pcl-brandName {\n  font-family: var(--pcl-mono);\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.13em;\n  color: var(--pcl-text);\n  white-space: nowrap;\n}\n.pcl-vol {\n  margin-left: 4px;\n  padding: 2px 7px;\n  border: 1px solid var(--pcl-line-strong);\n  border-radius: 999px;\n  color: var(--pcl-muted);\n  font-family: var(--pcl-mono);\n  font-size: 9px;\n  letter-spacing: 0.08em;\n  white-space: nowrap;\n}\n.pcl-topActions { display: flex; align-items: center; gap: 7px; }\n.pcl-topLink {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 32px;\n  padding: 5px 9px;\n  border: 0;\n  border-radius: 9px;\n  background: transparent;\n  color: var(--pcl-muted);\n  font-size: 12px;\n  font-weight: 550;\n  cursor: pointer;\n}\n.pcl-topLink:hover:not(:disabled) { background: var(--pcl-surface-2); color: var(--pcl-text); }\n.pcl-topLink:disabled { opacity: 0.55; cursor: progress; }\n\n/* Buttons & tiny controls ----------------------------------------------------------------- */\n.pcl-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 7px;\n  min-height: 36px;\n  padding: 8px 14px;\n  border: 1px solid transparent;\n  border-radius: 11px;\n  background: transparent;\n  color: var(--pcl-text);\n  font-size: 13px;\n  font-weight: 650;\n  line-height: 1.2;\n  white-space: nowrap;\n  cursor: pointer;\n  transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;\n}\n.pcl-button:hover:not(:disabled) { transform: translateY(-1px); }\n.pcl-button:active:not(:disabled) { transform: translateY(0); }\n.pcl-button:disabled { opacity: 0.46; cursor: not-allowed; }\n.pcl-button--ink { background: var(--pcl-text); color: var(--pcl-bg); }\n.pcl-button--ink:hover:not(:disabled) { background: color-mix(in srgb, var(--pcl-text) 88%, var(--pcl-accent)); }\n.pcl-button--outline { border-color: var(--pcl-line-strong); background: transparent; color: var(--pcl-text); }\n.pcl-button--outline:hover:not(:disabled) { background: var(--pcl-surface-2); border-color: var(--pcl-text); }\n.pcl-button--quiet { color: var(--pcl-muted); }\n.pcl-button--quiet:hover:not(:disabled) { background: var(--pcl-surface-2); color: var(--pcl-text); }\n.pcl-button--sm { min-height: 32px; padding: 6px 11px; border-radius: 10px; font-size: 12px; }\n.pcl-button--danger { background: var(--pcl-danger); color: var(--pcl-bg); }\n.pcl-button--dangerQuiet { border-color: color-mix(in srgb, var(--pcl-danger) 26%, var(--pcl-line)); background: transparent; color: var(--pcl-danger); }\n.pcl-button--dangerQuiet:hover:not(:disabled) { background: color-mix(in srgb, var(--pcl-danger) 11%, transparent); }\n.pcl-textButton {\n  align-self: flex-start;\n  margin-top: 5px;\n  padding: 4px 0;\n  border: 0;\n  background: transparent;\n  color: var(--pcl-accent);\n  font: inherit;\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n}\n.pcl-textButton:hover { text-decoration: underline; text-underline-offset: 3px; }\n.pcl-textLink {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--pcl-muted);\n  font-size: 12px;\n  text-decoration: none;\n}\n.pcl-textLink:hover { color: var(--pcl-text); text-decoration: underline; text-underline-offset: 3px; }\n.pcl-iconButton {\n  display: grid;\n  place-items: center;\n  flex-shrink: 0;\n  width: 30px;\n  height: 30px;\n  padding: 0;\n  border: 1px solid var(--pcl-line);\n  border-radius: 9px;\n  background: transparent;\n  color: var(--pcl-muted);\n  cursor: pointer;\n}\n.pcl-iconButton:hover:not(:disabled) { color: var(--pcl-text); background: var(--pcl-surface-2); }\n.pcl-iconButton:disabled { opacity: 0.45; cursor: not-allowed; }\n.pcl-iconButton--danger:hover:not(:disabled) { color: var(--pcl-danger); border-color: color-mix(in srgb, var(--pcl-danger) 35%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-danger) 8%, transparent); }\n\n.pcl-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  width: fit-content;\n  padding: 3px 8px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 999px;\n  background: var(--pcl-surface-2);\n  color: var(--pcl-muted);\n  font-size: 10.5px;\n  font-weight: 650;\n  line-height: 1.35;\n  white-space: nowrap;\n}\n.pcl-pill--success { border-color: color-mix(in srgb, var(--pcl-success) 30%, var(--pcl-line)); color: var(--pcl-success); background: color-mix(in srgb, var(--pcl-success) 9%, transparent); }\n.pcl-pill--warn { border-color: color-mix(in srgb, var(--pcl-warn) 30%, var(--pcl-line)); color: var(--pcl-warn); background: color-mix(in srgb, var(--pcl-warn) 10%, transparent); }\n.pcl-pill--danger { border-color: color-mix(in srgb, var(--pcl-danger) 30%, var(--pcl-line)); color: var(--pcl-danger); background: color-mix(in srgb, var(--pcl-danger) 9%, transparent); }\n\n.pcl-spinnerWrap { display: inline-flex; align-items: center; justify-content: center; }\n.pcl-spinner {\n  display: inline-block;\n  width: 16px;\n  height: 16px;\n  border: 2px solid color-mix(in srgb, currentColor 24%, transparent);\n  border-top-color: currentColor;\n  border-radius: 50%;\n  animation: pcl-spin 0.8s linear infinite;\n}\n\n/* Hero ------------------------------------------------------------------------------------ */\n.pcl-hero {\n  display: grid;\n  grid-template-columns: minmax(0, 1.25fr) minmax(310px, 0.82fr);\n  gap: clamp(22px, 3.4vw, 52px);\n  align-items: center;\n  padding: clamp(30px, 4.1vw, 54px) 0 clamp(25px, 3.2vw, 40px);\n}\n.pcl-kicker {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0 0 17px;\n  color: var(--pcl-muted);\n  font-family: var(--pcl-mono);\n  font-size: 10.5px;\n  font-weight: 600;\n  letter-spacing: 0.14em;\n}\n.pcl-kickerDash { display: inline-block; width: 26px; height: 1px; background: var(--pcl-muted); opacity: 0.7; }\n.pcl-heroTitle {\n  margin: 0;\n  color: var(--pcl-text);\n  font-family: var(--pcl-serif);\n  font-size: clamp(39px, 4.55vw, 64px);\n  font-weight: 600;\n  line-height: 1.12;\n  letter-spacing: -0.035em;\n}\n.pcl-heroTitle span, .pcl-heroTitle em { display: block; text-wrap: balance; }\n.pcl-heroTitle em {\n  margin-top: 3px;\n  color: var(--pcl-accent);\n  font-weight: 500;\n  font-style: italic;\n  text-decoration: underline;\n  text-decoration-color: color-mix(in srgb, var(--pcl-accent) 28%, transparent);\n  text-decoration-thickness: 1px;\n  text-underline-offset: 9px;\n}\n:lang(zh) .pcl-heroTitle em { font-style: normal; letter-spacing: -0.045em; }\n.pcl-heroSub {\n  max-width: 530px;\n  margin: 25px 0 16px;\n  color: var(--pcl-muted);\n  font-size: 15px;\n  line-height: 1.75;\n  text-wrap: pretty;\n}\n.pcl-proofRow { display: flex; flex-wrap: wrap; gap: 7px; }\n.pcl-proofRow span {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 4px 8px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 7px;\n  background: color-mix(in srgb, var(--pcl-surface) 66%, transparent);\n  color: var(--pcl-muted);\n  font-size: 10.5px;\n  line-height: 1.4;\n}\n.pcl-onboardCard {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  width: min(100%, 590px);\n  margin-top: 21px;\n  padding: 12px 14px;\n  border: 1px solid var(--pcl-line-strong);\n  border-radius: 15px;\n  background: var(--pcl-surface);\n  color: var(--pcl-text);\n  text-align: left;\n  cursor: pointer;\n  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;\n}\n.pcl-onboardCard:hover { transform: translateY(-2px); border-color: var(--pcl-accent); box-shadow: var(--pcl-shadow); }\n.pcl-onboardGlyph {\n  display: grid;\n  place-items: center;\n  width: 37px;\n  height: 37px;\n  flex-shrink: 0;\n  border: 1px solid color-mix(in srgb, var(--pcl-warn) 30%, var(--pcl-line));\n  border-radius: 11px;\n  color: var(--pcl-warn);\n  background: color-mix(in srgb, var(--pcl-warn) 10%, transparent);\n}\n.pcl-onboardCopy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }\n.pcl-onboardCopy strong { font-size: 12.5px; font-weight: 650; }\n.pcl-onboardCopy small { color: var(--pcl-muted); font-size: 11px; line-height: 1.45; }\n.pcl-onboardCta {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  flex-shrink: 0;\n  color: var(--pcl-accent);\n  font-size: 12px;\n  font-weight: 650;\n}\n\n/* Target card ----------------------------------------------------------------------------- */\n.pcl-targetCard {\n  position: relative;\n  overflow: hidden;\n  padding: 18px 20px 18px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 24px;\n  background:\n    radial-gradient(240px 200px at 104% 2%, color-mix(in srgb, var(--pcl-accent) 13%, transparent), transparent 70%),\n    linear-gradient(138deg, color-mix(in srgb, var(--pcl-accent) 6%, var(--pcl-surface)), var(--pcl-surface) 62%);\n  box-shadow: var(--pcl-shadow);\n}\n.pcl-targetCard::before {\n  content: "";\n  position: absolute;\n  top: 11px;\n  right: 18px;\n  width: 52px;\n  height: 52px;\n  border-top: 1px solid color-mix(in srgb, var(--pcl-line-strong) 75%, transparent);\n  border-right: 1px solid color-mix(in srgb, var(--pcl-line-strong) 75%, transparent);\n  border-radius: 0 10px 0 0;\n  pointer-events: none;\n  opacity: 0.8;\n}\n.pcl-targetTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }\n.pcl-microEyebrow {\n  margin: 0;\n  color: var(--pcl-muted);\n  font-family: var(--pcl-mono);\n  font-size: 10px;\n  font-weight: 600;\n  letter-spacing: 0.13em;\n  text-transform: uppercase;\n}\n.pcl-targetMain { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 144px; }\n.pcl-targetCopy { min-width: 0; position: relative; z-index: 1; }\n.pcl-targetKicker {\n  display: block;\n  margin-top: 7px;\n  color: var(--pcl-muted);\n  font-family: var(--pcl-mono);\n  font-size: 9.5px;\n  font-weight: 600;\n  letter-spacing: 0.13em;\n}\n.pcl-targetVersion {\n  margin: 2px 0 7px;\n  color: var(--pcl-text);\n  font-family: var(--pcl-serif);\n  font-size: clamp(38px, 3.5vw, 50px);\n  font-weight: 600;\n  line-height: 1;\n  letter-spacing: -0.045em;\n  white-space: nowrap;\n}\n.pcl-targetLoader { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--pcl-muted); font-size: 12px; }\n.pcl-targetLoader span:first-child { color: var(--pcl-text); font-weight: 650; }\n.pcl-blockScene {\n  width: clamp(140px, 15.5vw, 186px);\n  height: auto;\n  flex-shrink: 0;\n  margin: -4px -24px -22px 0;\n  pointer-events: none;\n}\n.pcl-targetEmptyTitle {\n  margin: 8px 0 7px;\n  color: var(--pcl-text);\n  font-family: var(--pcl-serif);\n  font-size: clamp(22px, 2vw, 27px);\n  font-weight: 600;\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  white-space: nowrap;\n}\n.pcl-targetEmptyBody { margin: 0; color: var(--pcl-muted); font-size: 12px; line-height: 1.65; max-width: 235px; }\n.pcl-targetFacts { display: grid; gap: 7px; margin: 2px 0 14px; position: relative; z-index: 1; }\n.pcl-targetFacts div { display: grid; gap: 1px; min-width: 0; }\n.pcl-targetFacts dt { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; }\n.pcl-targetFacts dd { margin: 0; overflow: hidden; color: var(--pcl-text); font-family: var(--pcl-mono); font-size: 11.5px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }\n.pcl-targetButton { width: 100%; min-height: 35px; padding: 7px 12px; font-size: 12px; }\n.pcl-liveDot { display: inline-block; width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--pcl-idle); }\n.pcl-liveDot.is-on { background: var(--pcl-success); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pcl-success) 17%, transparent); }\n\n.pcl-compactBar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-top: 14px;\n  padding: 11px 13px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--pcl-surface) 78%, transparent);\n}\n.pcl-compactTarget { display: flex; align-items: center; gap: 10px; min-width: 0; }\n.pcl-compactTargetCopy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }\n.pcl-compactTargetCopy strong { color: var(--pcl-text); font-size: 12px; font-weight: 650; line-height: 1.4; }\n.pcl-compactTargetCopy small { overflow: hidden; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10.5px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }\n\n/* Navigation ------------------------------------------------------------------------------ */\n.pcl-navRow {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  border-bottom: 1px solid var(--pcl-line);\n}\n.pcl-tabs { display: flex; gap: 3px; min-width: 0; }\n.pcl-tab {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  margin-bottom: -1px;\n  padding: 11px 15px 12px;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  border-radius: 11px 11px 0 0;\n  background: transparent;\n  color: var(--pcl-muted);\n  font-size: 13.5px;\n  font-weight: 650;\n  white-space: nowrap;\n  cursor: pointer;\n  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;\n}\n.pcl-tab:hover { color: var(--pcl-text); background: var(--pcl-surface-2); }\n.pcl-tab.is-active { border-bottom-color: var(--pcl-text); color: var(--pcl-text); }\n.pcl-tabPanel { display: block; }\n.pcl-tabCount, .pcl-countBubble {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 19px;\n  height: 18px;\n  padding: 0 6px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 999px;\n  background: var(--pcl-surface-2);\n  color: var(--pcl-muted);\n  font-family: var(--pcl-mono);\n  font-size: 10px;\n  font-weight: 600;\n  line-height: 1;\n}\n.pcl-tab.is-active .pcl-tabCount { border-color: transparent; background: var(--pcl-text); color: var(--pcl-bg); }\n.pcl-checkBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  flex-shrink: 0;\n  padding: 7px 12px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 999px;\n  background: var(--pcl-surface);\n  color: var(--pcl-text);\n  font: inherit;\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: border-color 0.15s ease, background-color 0.15s ease;\n}\n.pcl-checkBtn:hover:not(:disabled) { border-color: var(--pcl-line-strong); background: var(--pcl-surface-2); }\n.pcl-checkBtn:disabled { opacity: 0.48; cursor: not-allowed; }\n.pcl-checkBtn.has-badge { border-color: color-mix(in srgb, var(--pcl-warn) 45%, var(--pcl-line)); }\n.pcl-checkBtn .pcl-countBubble { border-color: transparent; background: var(--pcl-warn); color: var(--pcl-bg); }\n\n/* Discover section ------------------------------------------------------------------------ */\n.pcl-section { display: flex; flex-direction: column; gap: 17px; padding-top: 21px; }\n.pcl-kindGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }\n.pcl-kindPanel { display: flex; flex-direction: column; gap: 17px; }\n.pcl-kindCard {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-width: 0;\n  padding: 10px 11px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 15px;\n  background: var(--pcl-surface);\n  color: var(--pcl-text);\n  text-align: left;\n  cursor: pointer;\n  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;\n}\n.pcl-kindCard:hover { transform: translateY(-1px); border-color: var(--pcl-line-strong); }\n.pcl-kindCard.is-active {\n  border-color: var(--pcl-text);\n  background: var(--pcl-surface-2);\n  box-shadow: inset 0 0 0 1px var(--pcl-text), 0 14px 24px -24px var(--pcl-text);\n}\n.pcl-kindGlyph {\n  display: grid;\n  place-items: center;\n  width: 35px;\n  height: 35px;\n  flex-shrink: 0;\n  border: 1px solid color-mix(in srgb, var(--pcl-kind-color) 26%, transparent);\n  border-radius: 11px;\n  background: color-mix(in srgb, var(--pcl-kind-color) 15%, var(--pcl-surface));\n  color: var(--pcl-kind-color);\n}\n.pcl-kindCopy { display: flex; flex-direction: column; gap: 1px; min-width: 0; overflow: hidden; }\n.pcl-kindName { color: var(--pcl-text); font-size: 13px; font-weight: 650; white-space: nowrap; }\n.pcl-kindHint { overflow: hidden; color: var(--pcl-muted); font-size: 10.5px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }\n.pcl-kind-mod { --pcl-kind-color: #72a763; }\n.pcl-kind-shader { --pcl-kind-color: #d3984d; }\n.pcl-kind-resourcepack { --pcl-kind-color: #5c9ebf; }\n.pcl-kind-modpack { --pcl-kind-color: #b67958; }\n.pcl-kind-world { --pcl-kind-color: #8794cc; }\n\n.pcl-searchBar { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }\n.pcl-searchField {\n  display: flex;\n  align-items: center;\n  flex: 1 1 320px;\n  gap: 9px;\n  height: 46px;\n  padding: 0 13px;\n  border: 1px solid var(--pcl-line-strong);\n  border-radius: 14px;\n  background: var(--pcl-surface);\n  color: var(--pcl-muted);\n  transition: border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;\n}\n.pcl-searchField:focus-within {\n  border-color: var(--pcl-accent);\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pcl-accent) 18%, transparent);\n  color: var(--pcl-text);\n}\n.pcl-searchField input {\n  flex: 1;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  border: 0;\n  outline: 0;\n  background: transparent;\n  color: var(--pcl-text);\n  font-size: 13.5px;\n}\n.pcl-searchField input::placeholder { color: color-mix(in srgb, var(--pcl-muted) 78%, transparent); }\n.pcl-searchClear {\n  display: grid;\n  place-items: center;\n  width: 24px;\n  height: 24px;\n  flex-shrink: 0;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: var(--pcl-surface-2);\n  color: var(--pcl-muted);\n  cursor: pointer;\n}\n.pcl-searchClear:hover { color: var(--pcl-text); }\n.pcl-searchSubmit { height: 46px; padding: 0 20px; border-radius: 14px; }\n.pcl-sortSelect {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  height: 46px;\n  padding: 0 12px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 14px;\n  background: var(--pcl-surface);\n  color: var(--pcl-muted);\n  font-size: 11px;\n  white-space: nowrap;\n}\n.pcl-sortSelect select {\n  max-width: 130px;\n  padding: 0 19px 0 0;\n  border: 0;\n  outline: 0;\n  appearance: none;\n  background: transparent;\n  color: var(--pcl-text);\n  font-size: 12.5px;\n  font-weight: 600;\n  cursor: pointer;\n}\n.pcl-sortSelect > svg { position: absolute; right: 10px; pointer-events: none; color: var(--pcl-muted); }\n.pcl-sortSelect option { background: var(--pcl-surface); color: var(--pcl-text); }\n.pcl-resultsMeta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-top: -4px; }\n.pcl-filterLine { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--pcl-muted); font-size: 11.5px; }\n.pcl-resultCount { margin: 0; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10.5px; letter-spacing: 0.02em; }\n\n/* Cards ----------------------------------------------------------------------------------- */\n.pcl-cardGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 13px; }\n.pcl-card {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-height: 213px;\n  overflow: hidden;\n  padding: 17px 16px 13px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 18px;\n  background: var(--pcl-surface);\n  color: var(--pcl-text);\n  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;\n}\n.pcl-card::before {\n  content: "";\n  position: absolute;\n  inset: 0 auto auto 0;\n  width: 100%;\n  height: 2px;\n  background: linear-gradient(90deg, var(--pcl-kind-color), transparent 68%);\n  opacity: 0.82;\n}\n.pcl-card:hover { transform: translateY(-3px); border-color: var(--pcl-line-strong); box-shadow: var(--pcl-shadow); }\n.pcl-cardTop { display: flex; align-items: flex-start; gap: 10px; }\n.pcl-cardHeading { display: flex; flex-direction: column; gap: 2px; min-width: 0; }\n.pcl-cardTitle {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--pcl-text);\n  font: inherit;\n  font-size: 14.5px;\n  font-weight: 650;\n  line-height: 1.35;\n  letter-spacing: -0.01em;\n  text-align: left;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}\n.pcl-cardTitle:hover { text-decoration: underline; text-underline-offset: 3px; }\n.pcl-cardAuthor { overflow: hidden; color: var(--pcl-muted); font-size: 11.5px; text-overflow: ellipsis; white-space: nowrap; }\n.pcl-cardDesc {\n  display: -webkit-box;\n  margin: 0;\n  overflow: hidden;\n  color: var(--pcl-muted);\n  font-size: 12.5px;\n  line-height: 1.62;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n  min-height: 3.05em;\n}\n.pcl-tagRow { display: flex; flex-wrap: wrap; gap: 5px; min-height: 20px; }\n.pcl-tag {\n  display: inline-block;\n  padding: 2px 6px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--pcl-surface-2) 70%, transparent);\n  color: var(--pcl-muted);\n  font-family: var(--pcl-mono);\n  font-size: 10.5px;\n  line-height: 1.45;\n  white-space: nowrap;\n}\n.pcl-cardFooter { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 3px; }\n.pcl-cardStats { display: flex; align-items: center; gap: 10px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 11px; }\n.pcl-installedTag {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  max-width: 100%;\n  overflow: hidden;\n  padding: 2px 7px;\n  border: 1px solid color-mix(in srgb, var(--pcl-success) 32%, var(--pcl-line));\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--pcl-success) 9%, transparent);\n  color: var(--pcl-success);\n  font-size: 10.5px;\n  font-weight: 650;\n  line-height: 1.45;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pcl-cardStats span { display: inline-flex; align-items: center; gap: 4px; }\n.pcl-cardAction {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 4px 0 4px 4px;\n  border: 0;\n  background: transparent;\n  color: var(--pcl-text);\n  font: inherit;\n  font-size: 11.5px;\n  font-weight: 650;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.pcl-cardAction:hover { color: var(--pcl-accent); }\n.pcl-cardAction .pcl-icon { transition: transform 0.15s ease; }\n.pcl-cardAction:hover .pcl-icon { transform: translateX(2px); }\n\n.pcl-projectIcon {\n  display: grid;\n  place-items: center;\n  flex-shrink: 0;\n  width: 43px;\n  height: 43px;\n  overflow: hidden;\n  border: 1px solid color-mix(in srgb, var(--pcl-kind-color) 26%, var(--pcl-line));\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--pcl-kind-color) 15%, var(--pcl-surface-2));\n  color: var(--pcl-kind-color);\n  font-family: var(--pcl-mono);\n}\n.pcl-projectIcon img { display: block; width: 100%; height: 100%; object-fit: cover; }\n.pcl-projectIcon--lg { width: 60px; height: 60px; border-radius: 16px; }\n.pcl-monogram { color: var(--pcl-text); font-size: 11px; font-weight: 700; letter-spacing: -0.02em; }\n.pcl-projectIcon--lg .pcl-monogram { font-size: 17px; }\n\n.pcl-loadMoreRow { display: flex; align-items: center; justify-content: center; padding: 7px 0 0; }\n.pcl-endMark { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; letter-spacing: 0.05em; opacity: 0.7; }\n\n/* Empty, error, skeleton ----------------------------------------------------------------- */\n.pcl-empty {\n  display: flex;\n  align-items: center;\n  gap: 20px;\n  padding: 25px 27px;\n  border: 1px dashed var(--pcl-line-strong);\n  border-radius: 20px;\n  background: color-mix(in srgb, var(--pcl-surface) 66%, transparent);\n  color: var(--pcl-muted);\n}\n.pcl-emptyBlocks { width: 126px; height: auto; flex-shrink: 0; color: var(--pcl-muted); }\n.pcl-emptyTitle { margin: 0 0 5px; color: var(--pcl-text); font-family: var(--pcl-serif); font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }\n.pcl-emptyBody { max-width: 490px; margin: 0; color: var(--pcl-muted); font-size: 12.5px; line-height: 1.7; }\n.pcl-emptyActions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }\n.pcl-errorPanel {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 13px 15px;\n  border: 1px solid color-mix(in srgb, var(--pcl-danger) 28%, var(--pcl-line));\n  border-radius: 13px;\n  background: color-mix(in srgb, var(--pcl-danger) 7%, var(--pcl-surface));\n  color: var(--pcl-text);\n  font-size: 12.5px;\n}\n.pcl-errorPanel > div { flex: 1; min-width: 0; }\n.pcl-errorPanel strong { font-weight: 650; }\n.pcl-errorPanel p { margin: 3px 0 0; color: var(--pcl-muted); overflow-wrap: anywhere; }\n.pcl-errorIcon { display: inline-flex; color: var(--pcl-danger); margin-top: 1px; }\n.pcl-errorPanel .pcl-button { flex-shrink: 0; }\n.pcl-inlineError { margin: 0; padding: 9px 11px; border: 1px solid color-mix(in srgb, var(--pcl-danger) 30%, var(--pcl-line)); border-radius: 10px; background: color-mix(in srgb, var(--pcl-danger) 8%, transparent); color: var(--pcl-danger); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }\n.pcl-inlineHint { margin: 0; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.55; }\n.pcl-callout { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--pcl-line); border-radius: 13px; background: var(--pcl-surface-2); color: var(--pcl-text); font-size: 12.5px; line-height: 1.6; }\n.pcl-callout > .pcl-icon, .pcl-callout > svg { flex-shrink: 0; color: var(--pcl-warn); margin-top: 2px; }\n.pcl-callout--warn { border-color: color-mix(in srgb, var(--pcl-warn) 28%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-warn) 8%, var(--pcl-surface)); }\n.pcl-callout--pack { border-color: color-mix(in srgb, var(--pcl-accent) 28%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-accent) 7%, var(--pcl-surface)); }\n.pcl-callout--pack > div { min-width: 0; }\n.pcl-callout--pack p { margin: 3px 0 0; color: var(--pcl-muted); font-size: 12px; overflow-wrap: anywhere; }\n.pcl-calloutGlyph { display: inline-flex; color: var(--pcl-accent); flex-shrink: 0; margin-top: 1px; }\n.pcl-note { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--pcl-line); border-radius: 14px; background: var(--pcl-surface); }\n.pcl-note--safe { border-color: color-mix(in srgb, var(--pcl-success) 22%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-success) 6%, var(--pcl-surface)); max-width: 580px; }\n.pcl-noteIcon { display: inline-flex; flex-shrink: 0; margin-top: 1px; color: var(--pcl-success); }\n.pcl-note strong { display: block; font-size: 12.5px; font-weight: 650; }\n.pcl-note p { margin: 2px 0 0; color: var(--pcl-muted); font-size: 12px; line-height: 1.65; }\n.pcl-warningList { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; color: var(--pcl-warn); font-size: 12px; }\n.pcl-warningList li { display: flex; align-items: flex-start; gap: 6px; overflow-wrap: anywhere; }\n.pcl-warningList--tight { margin-top: -3px; }\n.pcl-quietText { margin: 0; color: var(--pcl-muted); font-size: 12.5px; line-height: 1.7; }\n.pcl-quietText--center { text-align: center; padding: 25px 0; }\n\n.pcl-skeletonCard { pointer-events: none; }\n.pcl-skeletonRow { display: flex; align-items: center; gap: 10px; }\n.pcl-skeletonCol { display: flex; flex-direction: column; gap: 7px; flex: 1; }\n.pcl-skeleton { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--pcl-surface-2) 20%, color-mix(in srgb, var(--pcl-surface-2) 45%, var(--pcl-surface)) 48%, var(--pcl-surface-2) 78%); background-size: 220% 100%; animation: pcl-shimmer 1.45s linear infinite; }\n.pcl-skeletonIcon { width: 43px; height: 43px; border-radius: 12px; flex-shrink: 0; }\n.pcl-skeletonTitle { width: 62%; height: 14px; }\n.pcl-skeletonShort { width: 34%; height: 9px; }\n.pcl-skeletonLine { width: 96%; height: 11px; margin-top: 3px; }\n.pcl-skeletonLine--short { width: 70%; }\n\n/* World import ---------------------------------------------------------------------------- */\n.pcl-worldLayout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(305px, 0.8fr); gap: clamp(22px, 4.3vw, 56px); align-items: start; }\n.pcl-worldIntro { padding-top: 4px; }\n.pcl-panelTitle { margin: 4px 0 11px; color: var(--pcl-text); font-family: var(--pcl-serif); font-size: clamp(28px, 3.05vw, 42px); font-weight: 600; line-height: 1.13; letter-spacing: -0.03em; text-wrap: balance; }\n.pcl-panelLead { max-width: 640px; margin: 0; color: var(--pcl-muted); font-size: 13px; line-height: 1.75; text-wrap: pretty; }\n.pcl-ruleList { display: grid; gap: 9px; margin: 20px 0; padding: 0; list-style: none; }\n.pcl-ruleList li { display: flex; align-items: center; gap: 9px; color: var(--pcl-text); font-size: 12.5px; }\n.pcl-ruleList li > span { display: grid; place-items: center; width: 21px; height: 21px; flex-shrink: 0; border: 1px solid color-mix(in srgb, var(--pcl-success) 32%, var(--pcl-line)); border-radius: 50%; color: var(--pcl-success); background: color-mix(in srgb, var(--pcl-success) 8%, transparent); }\n.pcl-worldSide { display: flex; flex-direction: column; gap: 14px; min-width: 0; }\n.pcl-formCard { display: flex; flex-direction: column; gap: 13px; padding: 17px; border: 1px solid var(--pcl-line); border-radius: 20px; background: var(--pcl-surface); box-shadow: var(--pcl-shadow); }\n.pcl-segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--pcl-line); border-radius: 12px; background: var(--pcl-surface-2); }\n.pcl-segmented button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 6px; border: 0; border-radius: 8px; background: transparent; color: var(--pcl-muted); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }\n.pcl-segmented button.is-active { background: var(--pcl-surface); color: var(--pcl-text); box-shadow: 0 3px 8px -5px color-mix(in srgb, var(--pcl-text) 50%, transparent); }\n.pcl-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; margin: 0; padding: 0; border: 0; }\n.pcl-fieldLabel, .pcl-subLabel { display: block; margin: 0; color: var(--pcl-text); font-size: 11.5px; font-weight: 650; letter-spacing: 0.01em; }\n.pcl-field > input, .pcl-inputWithButton input {\n  width: 100%;\n  min-width: 0;\n  padding: 9px 11px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 10px;\n  outline: 0;\n  background: var(--pcl-bg);\n  color: var(--pcl-text);\n  font: inherit;\n  font-size: 12.5px;\n  line-height: 1.5;\n  transition: border-color 0.15s ease, box-shadow 0.15s ease;\n}\n.pcl-field > input::placeholder, .pcl-inputWithButton input::placeholder { color: color-mix(in srgb, var(--pcl-muted) 72%, transparent); }\n.pcl-field > input:focus, .pcl-inputWithButton input:focus { border-color: var(--pcl-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pcl-accent) 15%, transparent); }\n.pcl-fieldHint { margin: 1px 0 0; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.55; }\n.pcl-submitWide { width: 100%; min-height: 41px; }\n.pcl-formFootnote { margin: 0; color: var(--pcl-muted); font-size: 11px; line-height: 1.55; }\n.pcl-worldInstalled { padding: 4px 3px 0; }\n.pcl-subhead { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }\n.pcl-subhead h3 { margin: 0; color: var(--pcl-text); font-size: 12px; font-weight: 650; }\n.pcl-countBadge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 17px; padding: 0 5px; border: 1px solid var(--pcl-line); border-radius: 999px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; }\n.pcl-compactList { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }\n.pcl-compactList li { display: flex; align-items: center; gap: 9px; padding: 7px 0; }\n.pcl-compactGlyph { display: grid; place-items: center; width: 29px; height: 29px; flex-shrink: 0; border-radius: 8px; background: color-mix(in srgb, var(--pcl-kind-color) 14%, var(--pcl-surface)); color: var(--pcl-kind-color); }\n.pcl-compactCopy { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }\n.pcl-compactCopy strong { overflow: hidden; color: var(--pcl-text); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }\n.pcl-compactCopy small { overflow: hidden; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; text-overflow: ellipsis; white-space: nowrap; }\n\n/* Installed view -------------------------------------------------------------------------- */\n.pcl-panelHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }\n.pcl-panelHead > div { min-width: 0; }\n.pcl-panelHeadActions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }\n.pcl-panelHead .pcl-panelTitle { margin-bottom: 8px; }\n.pcl-inventory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }\n.pcl-inventoryCell { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 10px 11px; border: 1px solid var(--pcl-line); border-radius: 14px; background: var(--pcl-surface); }\n.pcl-inventoryGlyph { display: grid; place-items: center; width: 31px; height: 31px; flex-shrink: 0; border: 1px solid color-mix(in srgb, var(--pcl-kind-color) 24%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--pcl-kind-color) 14%, var(--pcl-surface)); color: var(--pcl-kind-color); }\n.pcl-inventoryCopy { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }\n.pcl-inventoryCopy strong { color: var(--pcl-text); font-size: 11.5px; font-weight: 650; white-space: nowrap; }\n.pcl-inventoryCopy small { overflow: hidden; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }\n.pcl-inventoryNum { color: var(--pcl-text); font-family: var(--pcl-serif); font-size: 23px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }\n.pcl-inventoryNum em { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; font-style: normal; font-weight: 500; letter-spacing: 0; }\n.pcl-filterPills { display: flex; flex-wrap: wrap; gap: 6px; }\n.pcl-filterPills button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--pcl-line); border-radius: 999px; background: transparent; color: var(--pcl-muted); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }\n.pcl-filterPills button span { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; }\n.pcl-filterPills button:hover { color: var(--pcl-text); border-color: var(--pcl-line-strong); }\n.pcl-filterPills button.is-active { border-color: var(--pcl-text); background: var(--pcl-text); color: var(--pcl-bg); }\n.pcl-filterPills button.is-active span { color: inherit; opacity: 0.68; }\n.pcl-installList { display: flex; flex-direction: column; gap: 8px; }\n.pcl-installRow { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 13px 15px; border: 1px solid var(--pcl-line); border-radius: 16px; background: var(--pcl-surface); transition: border-color 0.15s ease, transform 0.15s ease; }\n.pcl-installRow:hover { border-color: var(--pcl-line-strong); }\n.pcl-installRow.is-missing { opacity: 0.76; }\n.pcl-installGlyph { display: grid; place-items: center; width: 37px; height: 37px; flex-shrink: 0; border: 1px solid color-mix(in srgb, var(--pcl-kind-color) 25%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--pcl-kind-color) 14%, var(--pcl-surface-2)); color: var(--pcl-kind-color); }\n.pcl-installMain { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1; min-width: 0; }\n.pcl-installTitleLine { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; max-width: 100%; }\n.pcl-installTitle { color: var(--pcl-text); font-size: 13.5px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }\n.pcl-installMeta { display: flex; flex-wrap: wrap; gap: 3px 12px; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.5; }\n.pcl-pathCode { display: block; max-width: 100%; padding: 2px 5px; border-radius: 4px; background: var(--pcl-surface-2); color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10.5px; line-height: 1.55; overflow-wrap: anywhere; }\n.pcl-inventoryNote { display: flex; align-items: flex-start; gap: 7px; margin: 0; color: var(--pcl-muted); font-size: 11px; line-height: 1.6; }\n.pcl-inventoryNote > svg { flex-shrink: 0; margin-top: 2px; }\n\n/* Updates view ---------------------------------------------------------------------------- */\n.pcl-checking { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 190px; color: var(--pcl-muted); font-size: 12px; }\n.pcl-updatesHeadline { display: flex; align-items: center; gap: 14px; padding: 20px 21px; border: 1px solid color-mix(in srgb, var(--pcl-success) 25%, var(--pcl-line)); border-radius: 18px; background: color-mix(in srgb, var(--pcl-success) 6%, var(--pcl-surface)); }\n.pcl-bigTick { display: grid; place-items: center; width: 45px; height: 45px; flex-shrink: 0; border: 1px solid color-mix(in srgb, var(--pcl-success) 30%, var(--pcl-line)); border-radius: 50%; color: var(--pcl-success); background: color-mix(in srgb, var(--pcl-success) 10%, transparent); }\n.pcl-updatesHeadline h3 { margin: 0 0 2px; font-family: var(--pcl-serif); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }\n.pcl-updatesHeadline p { margin: 0 0 4px; color: var(--pcl-muted); font-size: 12px; line-height: 1.6; }\n.pcl-updatesHeadline small { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; }\n.pcl-packScans { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border: 1px solid var(--pcl-line); border-radius: 11px; background: color-mix(in srgb, var(--pcl-surface) 55%, transparent); }\n.pcl-packScansLabel { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; letter-spacing: 0.04em; margin-right: 2px; }\n.pcl-packScanChip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border: 1px solid var(--pcl-line); border-radius: 7px; color: var(--pcl-muted); font-size: 10.5px; line-height: 1.55; }\n.pcl-packScanChip strong { color: var(--pcl-text); font-weight: 600; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.pcl-downloadStats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }\n.pcl-downloadStat { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; padding: 11px 13px; border: 1px solid var(--pcl-line); border-radius: 12px; background: var(--pcl-surface); }\n.pcl-downloadStat span { color: var(--pcl-muted); font-size: 11px; }\n.pcl-downloadStat strong { font-family: var(--pcl-serif); font-size: 24px; line-height: 1; font-weight: 500; }\n.pcl-downloadStat.is-active strong { color: var(--pcl-accent); }\n.pcl-downloadStat.is-error strong { color: var(--pcl-danger); }\n.pcl-downloadList { display: flex; flex-direction: column; gap: 9px; }\n.pcl-downloadCard { display: flex; flex-direction: column; gap: 10px; padding: 13px 14px; border: 1px solid var(--pcl-line); border-left: 3px solid var(--pcl-line-strong); border-radius: 14px; background: var(--pcl-surface); }\n.pcl-downloadCard.is-running { border-left-color: var(--pcl-accent); }\n.pcl-downloadCard.is-done { border-left-color: var(--pcl-success); }\n.pcl-downloadCard.is-error { border-left-color: var(--pcl-danger); }\n.pcl-downloadHead { display: flex; align-items: flex-start; gap: 9px; }\n.pcl-downloadGlyph { display: grid; place-items: center; width: 29px; height: 29px; flex-shrink: 0; border: 1px solid var(--pcl-line); border-radius: 9px; color: var(--pcl-muted); background: var(--pcl-surface-2); }\n.pcl-downloadGlyph.is-error { color: var(--pcl-danger); }\n.pcl-downloadGlyph.is-done { color: var(--pcl-success); }\n.pcl-downloadTitle { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }\n.pcl-downloadTitle > div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }\n.pcl-downloadTitle strong { font-size: 13px; font-weight: 650; }\n.pcl-downloadTitle small { color: var(--pcl-muted); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }\n.pcl-downloadStatus { display: inline-flex; align-items: center; padding: 1px 6px; border: 1px solid var(--pcl-line); border-radius: 999px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; }\n.pcl-downloadStatus.is-running { color: var(--pcl-accent); border-color: color-mix(in srgb, var(--pcl-accent) 30%, var(--pcl-line)); }\n.pcl-downloadStatus.is-done { color: var(--pcl-success); border-color: color-mix(in srgb, var(--pcl-success) 30%, var(--pcl-line)); }\n.pcl-downloadStatus.is-error { color: var(--pcl-danger); border-color: color-mix(in srgb, var(--pcl-danger) 30%, var(--pcl-line)); }\n.pcl-downloadMeta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; line-height: 1.5; }\n.pcl-downloadError { display: flex; align-items: flex-start; gap: 5px; margin: 0; color: var(--pcl-danger); font-size: 11.5px; line-height: 1.55; overflow-wrap: anywhere; }\n.pcl-downloadResult { margin: 0; color: var(--pcl-muted); font-size: 11.5px; }\n.pcl-downloadBackup { display: block; padding: 4px 6px; border-radius: 5px; background: var(--pcl-surface-2); color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; line-height: 1.5; overflow-wrap: anywhere; }\n.pcl-updatesHeadline.is-uncertain { border-color: color-mix(in srgb, var(--pcl-warn) 28%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-warn) 6%, var(--pcl-surface)); }\n.pcl-updatesHeadline.is-uncertain .pcl-bigTick { color: var(--pcl-warn); border-color: color-mix(in srgb, var(--pcl-warn) 32%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-warn) 9%, transparent); }\n.pcl-skippedBox { padding: 10px 13px; border: 1px dashed var(--pcl-line-strong); border-radius: 13px; background: color-mix(in srgb, var(--pcl-surface) 52%, transparent); }\n.pcl-skippedBox h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--pcl-muted); font-size: 11.5px; font-weight: 650; }\n.pcl-skippedBox ul { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; }\n.pcl-skippedBox li { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 11.5px; line-height: 1.55; }\n.pcl-skippedBox li strong { color: var(--pcl-text); font-weight: 600; }\n.pcl-skippedBox li span { color: var(--pcl-muted); }\n.pcl-updatesBar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }\n.pcl-updatesBar > div { display: flex; flex-direction: column; gap: 2px; }\n.pcl-updatesBar strong { font-size: 12.5px; font-weight: 650; }\n.pcl-updatesBar small { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; }\n.pcl-updateList { display: flex; flex-direction: column; gap: 8px; }\n.pcl-updateRow {\n  position: relative;\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 13px 14px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 15px;\n  background: var(--pcl-surface);\n  cursor: pointer;\n  transition: border-color 0.15s ease, background-color 0.15s ease;\n}\n.pcl-updateRow:hover { border-color: var(--pcl-line-strong); }\n.pcl-updateRow.is-selected { border-color: color-mix(in srgb, var(--pcl-accent) 42%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-accent) 3%, var(--pcl-surface)); }\n.pcl-updateRow input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }\n.pcl-updateRow input:focus-visible + .pcl-checkBox { outline: 2px solid var(--pcl-accent); outline-offset: 2px; }\n.pcl-checkBox { display: grid; place-items: center; width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px; border: 1px solid var(--pcl-line-strong); border-radius: 5px; background: var(--pcl-bg); color: var(--pcl-bg); }\n.pcl-updateRow.is-selected .pcl-checkBox { border-color: var(--pcl-text); background: var(--pcl-text); }\n.pcl-checkBox .pcl-icon { opacity: 0; }\n.pcl-updateRow.is-selected .pcl-checkBox .pcl-icon { opacity: 1; }\n.pcl-updateMain { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }\n.pcl-updateTitleLine { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }\n.pcl-updateTitleLine strong { font-size: 13px; font-weight: 650; }\n.pcl-versionSwap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10.5px; }\n.pcl-versionSwap strong { color: var(--pcl-text); font-weight: 650; }\n.pcl-changelog { margin: 3px 0 0; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }\n.pcl-changelog.is-empty { opacity: 0.72; }\n.pcl-updatesFooter { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }\n.pcl-updatesFooter > span { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; }\n\n/* Footer ---------------------------------------------------------------------------------- */\n.pcl-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px 18px; margin-top: 32px; padding-top: 13px; border-top: 1px solid var(--pcl-line); color: var(--pcl-muted); font-size: 11px; line-height: 1.6; }\n.pcl-footerVersion { font-family: var(--pcl-mono); font-size: 9.5px; white-space: nowrap; }\n\n/* Modal & forms --------------------------------------------------------------------------- */\n.pcl-overlay {\n  position: fixed;\n  inset: 0;\n  z-index: 1400;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 22px;\n  overflow-y: auto;\n  background: color-mix(in srgb, var(--pcl-bg) 60%, transparent);\n  -webkit-backdrop-filter: blur(6px);\n  backdrop-filter: blur(6px);\n  animation: pcl-fade 0.15s ease both;\n}\n.pcl-modal {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  width: min(100%, 720px);\n  max-height: calc(100vh - 44px);\n  overflow: hidden;\n  border: 1px solid var(--pcl-line-strong);\n  border-radius: 22px;\n  outline: none;\n  background: var(--pcl-surface);\n  color: var(--pcl-text);\n  box-shadow: 0 34px 100px -35px rgba(0, 0, 0, 0.72);\n  font-family: inherit;\n  font-size: 14px;\n  line-height: 1.55;\n  animation: pcl-rise 0.2s ease both;\n}\n.pcl-modal--sm { width: min(100%, 440px); }\n.pcl-modal--md { width: min(100%, 700px); }\n.pcl-modal--lg { width: min(100%, 900px); }\n.pcl-modalClose {\n  position: absolute;\n  z-index: 3;\n  top: 13px;\n  right: 13px;\n  display: grid;\n  place-items: center;\n  width: 32px;\n  height: 32px;\n  padding: 0;\n  border: 1px solid var(--pcl-line);\n  border-radius: 50%;\n  background: color-mix(in srgb, var(--pcl-surface) 88%, transparent);\n  color: var(--pcl-muted);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n.pcl-modalClose:hover { background: var(--pcl-surface-2); color: var(--pcl-text); }\n.pcl-modalClose:disabled { opacity: 0.4; cursor: not-allowed; }\n.pcl-modalBody { display: flex; flex-direction: column; gap: 15px; min-height: 0; padding: 25px 28px 20px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--pcl-line-strong) transparent; }\n.pcl-modalHead { padding-right: 28px; }\n.pcl-modalHead h2, .pcl-confirmBody h2 { margin: 5px 0 6px; color: var(--pcl-text); font-family: var(--pcl-serif); font-size: 29px; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }\n.pcl-modalHead > p:last-child { margin: 0; color: var(--pcl-muted); font-size: 12.5px; line-height: 1.7; }\n.pcl-modalFooter { flex-shrink: 0; padding: 12px 28px; border-top: 1px solid var(--pcl-line); background: var(--pcl-surface); }\n.pcl-modalFooter--split { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }\n.pcl-modalActions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 7px; }\n.pcl-modalActions--right { justify-content: flex-end; }\n.pcl-modalFootnote { margin: 0; padding: 0 28px 13px; color: var(--pcl-muted); font-size: 11px; line-height: 1.55; }\n.pcl-modalErrorBar {\n  display: flex;\n  align-items: flex-start;\n  gap: 7px;\n  flex-shrink: 0;\n  padding: 9px 28px;\n  border-top: 1px solid color-mix(in srgb, var(--pcl-danger) 28%, var(--pcl-line));\n  background: color-mix(in srgb, var(--pcl-danger) 9%, var(--pcl-surface));\n  color: var(--pcl-danger);\n  font-size: 12px;\n  line-height: 1.55;\n  overflow-wrap: anywhere;\n}\n.pcl-modalErrorBar > svg { flex-shrink: 0; margin-top: 2px; }\n.pcl-modalLoading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 11px; min-height: 230px; padding: 28px; color: var(--pcl-muted); font-size: 12px; }\n.pcl-modalLoading .pcl-errorPanel { width: min(100%, 540px); }\n\n/* Config dialog --------------------------------------------------------------------------- */\n.pcl-configLayout { display: grid; grid-template-columns: 244px minmax(0, 1fr); gap: 22px; align-items: start; }\n.pcl-configAside { min-width: 0; }\n.pcl-configAside .pcl-subLabel { margin-bottom: 8px; font-size: 10.5px; color: var(--pcl-muted); letter-spacing: 0.06em; text-transform: uppercase; }\n.pcl-discoveredList { display: flex; flex-direction: column; gap: 5px; }\n.pcl-discoveredRow {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-width: 0;\n  padding: 8px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 11px;\n  background: transparent;\n  color: var(--pcl-text);\n  text-align: left;\n  cursor: pointer;\n  transition: border-color 0.15s ease, background-color 0.15s ease;\n}\n.pcl-discoveredRow:hover:not(:disabled) { background: var(--pcl-surface-2); border-color: var(--pcl-line-strong); }\n.pcl-discoveredRow.is-active { border-color: var(--pcl-accent); background: color-mix(in srgb, var(--pcl-accent) 7%, var(--pcl-surface)); }\n.pcl-discoveredRow:disabled { opacity: 0.48; cursor: not-allowed; }\n.pcl-discoveredGlyph { display: inline-flex; flex-shrink: 0; color: var(--pcl-muted); }\n.pcl-discoveredCopy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }\n.pcl-discoveredCopy strong { overflow: hidden; font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }\n.pcl-discoveredCopy small { overflow: hidden; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }\n.pcl-discoveredBadge { flex-shrink: 0; padding: 2px 5px; border: 1px solid var(--pcl-line); border-radius: 6px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; white-space: nowrap; }\n.pcl-asideHint { margin: 11px 0 0; color: var(--pcl-muted); font-size: 10.5px; line-height: 1.65; }\n.pcl-configMain { display: flex; flex-direction: column; gap: 13px; min-width: 0; }\n.pcl-inputWithButton { display: flex; align-items: stretch; gap: 7px; }\n.pcl-inputWithButton input { flex: 1; min-width: 0; }\n.pcl-inputWithButton .pcl-button { flex-shrink: 0; padding: 7px 10px; font-size: 11.5px; }\n.pcl-selectWrap { position: relative; }\n.pcl-selectWrap select {\n  width: 100%;\n  padding: 9px 32px 9px 11px;\n  border: 1px solid var(--pcl-line);\n  border-radius: 10px;\n  outline: 0;\n  appearance: none;\n  background: var(--pcl-bg);\n  color: var(--pcl-text);\n  font: inherit;\n  font-size: 12.5px;\n  line-height: 1.5;\n  cursor: pointer;\n}\n.pcl-selectWrap select:focus { border-color: var(--pcl-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pcl-accent) 15%, transparent); }\n.pcl-selectWrap select:disabled { opacity: 0.55; cursor: not-allowed; }\n.pcl-selectWrap > svg { position: absolute; top: 50%; right: 10px; color: var(--pcl-muted); pointer-events: none; transform: translateY(-50%); }\n.pcl-selectWrap option { background: var(--pcl-surface); color: var(--pcl-text); }\n.pcl-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }\n.pcl-radioCards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 6px; }\n.pcl-radioCards--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n.pcl-radioCard { position: relative; display: flex; align-items: flex-start; gap: 7px; min-width: 0; padding: 9px; border: 1px solid var(--pcl-line); border-radius: 11px; background: transparent; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }\n.pcl-radioCard:hover { border-color: var(--pcl-line-strong); }\n.pcl-radioCard.is-active { border-color: var(--pcl-accent); background: color-mix(in srgb, var(--pcl-accent) 6%, var(--pcl-surface)); }\n.pcl-radioCard input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }\n.pcl-radioDot { display: grid; place-items: center; width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; border: 1px solid var(--pcl-line-strong); border-radius: 50%; background: var(--pcl-bg); }\n.pcl-radioCard.is-active .pcl-radioDot, .pcl-versionRow.is-selected .pcl-radioDot { border-color: var(--pcl-accent); box-shadow: inset 0 0 0 3px var(--pcl-bg); background: var(--pcl-accent); }\n.pcl-radioCard input:focus-visible + .pcl-radioDot, .pcl-versionRow input:focus-visible + .pcl-radioDot { outline: 2px solid var(--pcl-accent); outline-offset: 2px; }\n.pcl-radioCopy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }\n.pcl-radioCopy strong { color: var(--pcl-text); font-size: 11px; font-weight: 650; line-height: 1.4; }\n.pcl-radioCopy small { color: var(--pcl-muted); font-size: 10.5px; line-height: 1.55; }\n.pcl-toggleGroup { display: flex; flex-direction: column; gap: 2px; }\n.pcl-toggleGroup > .pcl-fieldLabel { margin-bottom: 4px; }\n.pcl-switchRow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; }\n.pcl-switchCopy { min-width: 0; }\n.pcl-switchLabel { display: block; color: var(--pcl-text); font-size: 12px; font-weight: 650; line-height: 1.45; cursor: pointer; }\n.pcl-switchDesc { margin: 2px 0 0; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.55; }\n.pcl-switch { position: relative; width: 35px; height: 20px; flex-shrink: 0; padding: 0; border: 1px solid var(--pcl-line-strong); border-radius: 999px; background: var(--pcl-surface-2); cursor: pointer; transition: background-color 0.16s ease, border-color 0.16s ease; }\n.pcl-switchThumb { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--pcl-muted); transition: transform 0.16s ease, background-color 0.16s ease; }\n.pcl-switch.is-on { border-color: var(--pcl-accent); background: var(--pcl-accent); }\n.pcl-switch.is-on .pcl-switchThumb { transform: translateX(15px); background: var(--pcl-bg); }\n\n/* Detail dialog --------------------------------------------------------------------------- */\n.pcl-detailHead { padding-right: 27px; }\n.pcl-detailTitleRow { display: flex; align-items: center; gap: 13px; margin: 7px 0 11px; min-width: 0; }\n.pcl-detailTitleRow > div:last-child { min-width: 0; }\n.pcl-detailTitleRow h2 { margin: 0 0 3px; font-family: var(--pcl-serif); font-size: clamp(26px, 3.2vw, 37px); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; overflow-wrap: anywhere; }\n.pcl-detailByline { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--pcl-muted); font-size: 11.5px; }\n.pcl-detailDesc { margin: 0 0 10px; color: var(--pcl-text); font-size: 14px; line-height: 1.65; }\n.pcl-detailBadges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }\n.pcl-detailStat { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 11px; }\n.pcl-gallery { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; height: 145px; overflow: hidden; border-radius: 14px; }\n.pcl-gallery.is-single { grid-template-columns: 1fr; }\n.pcl-gallery img { display: block; width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--pcl-line); border-radius: 13px; background: var(--pcl-surface-2); }\n.pcl-detailAbout p { margin: 5px 0 0; color: var(--pcl-muted); font-size: 12px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; }\n.pcl-versionSection { display: flex; flex-direction: column; gap: 8px; }\n.pcl-versionHead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px; }\n.pcl-filterChip { display: inline-flex; align-items: center; gap: 7px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; }\n.pcl-versionList { display: flex; flex-direction: column; gap: 3px; }\n.pcl-versionRow {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 9px 10px;\n  border: 1px solid transparent;\n  border-radius: 11px;\n  background: transparent;\n  cursor: pointer;\n  transition: background-color 0.14s ease, border-color 0.14s ease;\n}\n.pcl-versionRow:hover { background: var(--pcl-surface-2); }\n.pcl-versionRow.is-selected { border-color: color-mix(in srgb, var(--pcl-accent) 45%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-accent) 6%, var(--pcl-surface)); }\n.pcl-versionRow.is-disabled { opacity: 0.5; cursor: not-allowed; }\n.pcl-versionRow input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }\n.pcl-versionMain { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }\n.pcl-versionTitleLine { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }\n.pcl-versionTitleLine strong { color: var(--pcl-text); font-size: 12.5px; font-weight: 650; overflow-wrap: anywhere; }\n.pcl-versionMeta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10.5px; line-height: 1.5; }\n.pcl-versionSize { flex-shrink: 0; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10.5px; white-space: nowrap; }\n.pcl-versionSection .pcl-textButton { margin-top: 1px; }\n\n/* Plan dialog ----------------------------------------------------------------------------- */\n.pcl-planSummary { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 13px 14px; border: 1px solid var(--pcl-line); border-radius: 15px; background: var(--pcl-surface-2); }\n.pcl-planProject { display: flex; align-items: center; gap: 9px; min-width: 0; }\n.pcl-planProject > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }\n.pcl-planProject strong { font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }\n.pcl-planProject span { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 11px; }\n.pcl-planNumbers { display: flex; flex-direction: column; gap: 3px; text-align: right; }\n.pcl-planNumbers strong { font-size: 11.5px; font-weight: 650; }\n.pcl-planNumbers span { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10.5px; }\n.pcl-planNodes { display: flex; flex-direction: column; gap: 6px; }\n.pcl-planNode { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border: 1px solid var(--pcl-line); border-left: 3px solid var(--pcl-kind-color); border-radius: 12px; background: var(--pcl-surface); }\n.pcl-planIndex { flex-shrink: 0; padding-top: 2px; color: var(--pcl-kind-color); font-family: var(--pcl-mono); font-size: 10px; font-weight: 650; }\n.pcl-planNodeMain { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }\n.pcl-planTitleLine { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }\n.pcl-planTitleLine strong { font-size: 12.5px; font-weight: 650; overflow-wrap: anywhere; }\n.pcl-planVersion { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 11px; }\n.pcl-planNodeMeta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; color: var(--pcl-muted); font-size: 11.5px; }\n.pcl-planWarn { display: flex; align-items: flex-start; gap: 5px; margin: 1px 0 0; color: var(--pcl-warn); font-size: 11px; line-height: 1.5; }\n.pcl-planSkipped { padding: 10px 12px; border: 1px dashed var(--pcl-line); border-radius: 11px; }\n.pcl-planSkipped .pcl-subLabel { font-size: 10.5px; color: var(--pcl-muted); }\n.pcl-planSkipped ul { margin: 4px 0 0; padding-left: 16px; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.65; }\n.pcl-planNotes { display: flex; flex-direction: column; gap: 5px; }\n.pcl-planNotes p { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--pcl-muted); font-size: 11px; line-height: 1.6; }\n.pcl-planNotes p > svg { flex-shrink: 0; margin-top: 2px; color: var(--pcl-success); }\n\n/* Confirm dialog -------------------------------------------------------------------------- */\n.pcl-confirmBody { align-items: flex-start; padding-top: 25px; gap: 8px; }\n.pcl-confirmGlyph { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 4px; border: 1px solid var(--pcl-line); border-radius: 13px; }\n.pcl-confirmGlyph--danger { color: var(--pcl-danger); background: color-mix(in srgb, var(--pcl-danger) 9%, transparent); border-color: color-mix(in srgb, var(--pcl-danger) 26%, var(--pcl-line)); }\n.pcl-confirmGlyph--accent { color: var(--pcl-accent); background: color-mix(in srgb, var(--pcl-accent) 9%, transparent); border-color: color-mix(in srgb, var(--pcl-accent) 26%, var(--pcl-line)); }\n.pcl-confirmBody h2 { margin: 0; font-size: 25px; }\n.pcl-confirmBody p { margin: 0; color: var(--pcl-muted); font-size: 12.5px; line-height: 1.72; }\n.pcl-confirmList {\n  width: 100%;\n  max-height: 170px;\n  margin: 2px 0 0;\n  padding: 8px 10px 8px 25px;\n  overflow-y: auto;\n  border: 1px solid var(--pcl-line);\n  border-radius: 10px;\n  background: var(--pcl-surface-2);\n  color: var(--pcl-text);\n  font-size: 11.5px;\n  line-height: 1.65;\n}\n.pcl-confirmList li { margin: 2px 0; overflow-wrap: anywhere; }\n\n/* Job dock and toast ---------------------------------------------------------------------- */\n.pcl-jobDock {\n  position: fixed;\n  right: 24px;\n  bottom: 20px;\n  z-index: 1300;\n  width: min(390px, calc(100vw - 32px));\n  padding: 12px 13px 10px;\n  border: 1px solid var(--pcl-line-strong);\n  border-radius: 16px;\n  background: var(--pcl-popover);\n  color: var(--pcl-text);\n  box-shadow: 0 22px 55px -24px rgba(0, 0, 0, 0.65);\n  font-family: inherit;\n  font-size: 13px;\n  animation: pcl-rise 0.22s ease both;\n}\n.pcl-jobTop { display: flex; align-items: center; gap: 9px; }\n.pcl-jobGlyph { display: grid; place-items: center; width: 29px; height: 29px; flex-shrink: 0; border: 1px solid var(--pcl-line); border-radius: 9px; background: var(--pcl-surface-2); color: var(--pcl-accent); }\n.pcl-jobDock.is-done .pcl-jobGlyph { color: var(--pcl-success); }\n.pcl-jobDock.is-error .pcl-jobGlyph { color: var(--pcl-danger); }\n.pcl-jobCopy { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }\n.pcl-jobCopy strong { font-size: 12.5px; font-weight: 650; }\n.pcl-jobCopy span { overflow: hidden; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }\n.pcl-progress { position: relative; height: 5px; margin: 10px 0 7px; overflow: hidden; border-radius: 999px; background: var(--pcl-surface-2); }\n.pcl-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--pcl-accent); transition: width 0.25s ease; }\n.pcl-progress.is-indeterminate > span { width: 36%; animation: pcl-indeterminate 1.35s ease-in-out infinite; }\n.pcl-progress.is-error > span { background: var(--pcl-danger); }\n.pcl-progress.is-warning > span { background: var(--pcl-warn); }\n.pcl-jobDock.is-done .pcl-progress > span { background: var(--pcl-success); }\n.pcl-jobDock.is-warning .pcl-jobGlyph { color: var(--pcl-warn); }\n.pcl-jobDock.is-warning .pcl-progress > span { background: var(--pcl-warn); }\n.pcl-jobBottom { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.5; }\n.pcl-jobBottom span:first-child { min-width: 0; overflow-wrap: anywhere; }\n.pcl-jobBottom span:last-child { flex-shrink: 0; font-family: var(--pcl-mono); font-size: 9.5px; }\n.pcl-jobBackup {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  margin-top: 8px;\n  padding-top: 8px;\n  border-top: 1px solid var(--pcl-line);\n  color: var(--pcl-muted);\n  font-size: 10.5px;\n}\n.pcl-jobBackup > span { flex-shrink: 0; }\n.pcl-jobBackup code { flex: 1; min-width: 0; overflow: hidden; color: var(--pcl-text); font-family: var(--pcl-mono); font-size: 9.5px; text-overflow: ellipsis; white-space: nowrap; }\n.pcl-jobCopy { flex-shrink: 0; padding: 3px 7px; border: 1px solid var(--pcl-line); border-radius: 7px; background: transparent; color: var(--pcl-text); font: inherit; font-size: 10.5px; cursor: pointer; }\n.pcl-jobCopy:hover { background: var(--pcl-surface-2); }\n\n/* Multi-source, AI, and dependency relations ---------------------------------------------- */\n.pcl-pill--ai { border-color: color-mix(in srgb, var(--pcl-accent) 34%, var(--pcl-line)); color: var(--pcl-accent); background: color-mix(in srgb, var(--pcl-accent) 9%, transparent); }\n.pcl-sourceRow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }\n.pcl-sourceRowLabel { margin-right: 2px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }\n.pcl-sourcePill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid var(--pcl-line); border-radius: 999px; background: transparent; color: var(--pcl-muted); font: inherit; font-size: 11px; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease; }\n.pcl-sourcePill:hover { border-color: var(--pcl-line-strong); color: var(--pcl-text); }\n.pcl-sourcePill.is-active { border-color: var(--pcl-text); background: var(--pcl-text); color: var(--pcl-bg); }\n.pcl-sourceVia { font-family: var(--pcl-mono); font-size: 9.5px; opacity: 0.72; }\n.pcl-sourceTag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid var(--pcl-line); border-radius: 6px; background: color-mix(in srgb, var(--pcl-surface-2) 70%, transparent); color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; line-height: 1.45; white-space: nowrap; }\n.pcl-sourceTag i { width: 5px; height: 5px; border-radius: 50%; background: var(--pcl-accent); }\n.pcl-sourceTag--curseforge i { background: var(--pcl-warn); }\n.pcl-aiPanel { display: flex; flex-direction: column; gap: 9px; padding: 12px 14px; border: 1px solid var(--pcl-line); border-radius: 14px; background: linear-gradient(120deg, color-mix(in srgb, var(--pcl-accent) 6%, var(--pcl-surface)), var(--pcl-surface) 65%); }\n.pcl-aiHead { display: flex; align-items: center; gap: 8px; }\n.pcl-aiGlyph { display: grid; place-items: center; width: 27px; height: 27px; flex-shrink: 0; border: 1px solid color-mix(in srgb, var(--pcl-accent) 28%, var(--pcl-line)); border-radius: 8px; color: var(--pcl-accent); background: color-mix(in srgb, var(--pcl-accent) 8%, transparent); }\n.pcl-aiHeadCopy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }\n.pcl-aiHeadCopy strong { font-size: 12.5px; font-weight: 650; }\n.pcl-aiHeadCopy small { color: var(--pcl-muted); font-size: 11px; line-height: 1.45; }\n.pcl-aiStatus { flex-shrink: 0; padding: 2px 7px; border: 1px solid var(--pcl-line); border-radius: 999px; color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; }\n.pcl-aiPanel.is-ready .pcl-aiStatus { border-color: color-mix(in srgb, var(--pcl-success) 30%, var(--pcl-line)); color: var(--pcl-success); }\n.pcl-aiForm { display: flex; align-items: stretch; gap: 7px; flex-wrap: wrap; }\n.pcl-aiField { display: flex; align-items: center; gap: 7px; flex: 1 1 260px; min-width: 0; padding: 0 10px; border: 1px solid var(--pcl-line); border-radius: 10px; background: var(--pcl-bg); color: var(--pcl-muted); }\n.pcl-aiField:focus-within { border-color: var(--pcl-line-strong); }\n.pcl-aiField input { flex: 1; min-width: 0; height: 36px; border: 0; outline: 0; background: transparent; color: var(--pcl-text); font: inherit; font-size: 12px; }\n.pcl-aiField input::placeholder { color: var(--pcl-muted); opacity: 0.8; }\n.pcl-aiField input:disabled { opacity: 0.55; cursor: not-allowed; }\n.pcl-aiNote { margin: 0; color: var(--pcl-muted); font-size: 10.5px; line-height: 1.55; }\n.pcl-aiInterpret { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-left: 3px solid var(--pcl-accent); border-radius: 0 11px 11px 0; background: color-mix(in srgb, var(--pcl-accent) 5%, var(--pcl-surface)); }\n.pcl-aiInterpret.is-heuristic { border-left-color: var(--pcl-warn); background: color-mix(in srgb, var(--pcl-warn) 5%, var(--pcl-surface)); }\n.pcl-aiInterpretHead { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px 9px; }\n.pcl-aiBadge { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; color: var(--pcl-accent); font-family: var(--pcl-mono); font-size: 10px; font-weight: 650; }\n.pcl-aiInterpretHead p { margin: 0; flex: 1; min-width: 200px; color: var(--pcl-text); font-size: 12px; line-height: 1.6; }\n.pcl-aiKeywords { display: flex; flex-wrap: wrap; gap: 5px; }\n.pcl-aiKeywords code { padding: 2px 7px; border: 1px solid var(--pcl-line); border-radius: 6px; background: var(--pcl-bg); color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; }\n.pcl-aiError { margin: 0; color: var(--pcl-warn); font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }\n.pcl-sourceError { align-items: flex-start; }\n.pcl-sourceError p { margin: 3px 0 0; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.55; overflow-wrap: anywhere; }\n.pcl-aiTranslated { display: flex; align-items: flex-start; gap: 5px; margin: 5px 0 0; color: var(--pcl-muted); font-size: 10.5px; line-height: 1.55; }\n.pcl-aiTranslated.is-busy { color: var(--pcl-accent); }\n.pcl-aiTranslated.is-error { color: var(--pcl-warn); }\n.pcl-detailAboutHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.pcl-translatedTag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border: 1px solid color-mix(in srgb, var(--pcl-accent) 26%, var(--pcl-line)); border-radius: 999px; color: var(--pcl-accent); font-size: 10px; font-weight: 600; }\n.pcl-recommendToggle { position: relative; display: flex; align-items: flex-start; gap: 9px; padding: 11px 12px; border: 1px dashed color-mix(in srgb, var(--pcl-accent) 34%, var(--pcl-line)); border-radius: 12px; background: color-mix(in srgb, var(--pcl-accent) 4%, transparent); cursor: pointer; }\n.pcl-recommendToggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }\n.pcl-recommendToggle .pcl-checkBox { margin-top: 1px; }\n.pcl-recommendToggle input:checked + .pcl-checkBox { border-color: var(--pcl-text); background: var(--pcl-text); color: var(--pcl-bg); }\n.pcl-recommendToggle input:checked + .pcl-checkBox .pcl-icon { opacity: 1; }\n.pcl-recommendToggle input:focus-visible + .pcl-checkBox { outline: 2px solid var(--pcl-accent); outline-offset: 2px; }\n.pcl-recommendCopy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }\n.pcl-recommendCopy strong { font-size: 12px; font-weight: 650; }\n.pcl-recommendCopy small { color: var(--pcl-muted); font-size: 11px; line-height: 1.55; }\n.pcl-planRelations { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--pcl-line); border-radius: 12px; background: var(--pcl-surface-2); }\n.pcl-relationRoot { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 160px; }\n.pcl-relationRoot span { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }\n.pcl-relationRoot strong { font-size: 12px; font-weight: 650; overflow-wrap: anywhere; }\n.pcl-relationArrow { flex-shrink: 0; display: inline-flex; color: var(--pcl-muted); }\n.pcl-relationChips { display: flex; flex-wrap: wrap; gap: 5px; }\n.pcl-relationChip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border: 1px solid var(--pcl-line); border-radius: 999px; color: var(--pcl-muted); font-size: 10.5px; white-space: nowrap; }\n.pcl-relationChip b { color: var(--pcl-text); font-family: var(--pcl-mono); font-weight: 650; }\n.pcl-relationChip.is-required { border-color: color-mix(in srgb, var(--pcl-success) 30%, var(--pcl-line)); }\n.pcl-relationChip.is-optional { border-color: color-mix(in srgb, var(--pcl-warn) 30%, var(--pcl-line)); }\n.pcl-relationChip.is-ai { border-color: color-mix(in srgb, var(--pcl-accent) 34%, var(--pcl-line)); color: var(--pcl-accent); }\n.pcl-aiCallout { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--pcl-accent) 24%, var(--pcl-line)); border-radius: 12px; background: color-mix(in srgb, var(--pcl-accent) 4%, var(--pcl-surface)); }\n.pcl-aiCallout.is-heuristic { border-color: color-mix(in srgb, var(--pcl-warn) 24%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-warn) 5%, var(--pcl-surface)); }\n.pcl-aiCalloutGlyph { flex-shrink: 0; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--pcl-line); border-radius: 8px; color: var(--pcl-accent); }\n.pcl-aiCallout strong { display: block; font-size: 12px; font-weight: 650; }\n.pcl-aiCallout p { margin: 3px 0 0; color: var(--pcl-text); font-size: 11.5px; line-height: 1.6; }\n.pcl-aiCallout small { display: block; margin-top: 3px; color: var(--pcl-muted); font-size: 10.5px; line-height: 1.55; }\n.pcl-aiCallout > div { flex: 1; min-width: 0; }\n.pcl-aiDetails { margin-top: 7px; color: var(--pcl-muted); font-size: 11px; line-height: 1.55; }\n.pcl-aiDetails summary { color: var(--pcl-text); font-weight: 600; cursor: pointer; }\n.pcl-aiDetails ul { display: flex; flex-direction: column; gap: 4px; margin: 5px 0 0; padding: 0; list-style: none; }\n.pcl-aiDetails li { display: flex; flex-wrap: wrap; gap: 2px 7px; overflow-wrap: anywhere; }\n.pcl-aiDetails li strong { color: var(--pcl-text); font-weight: 600; }\n.pcl-aiDetails li a { color: var(--pcl-accent); font-size: 10.5px; text-decoration: underline; text-underline-offset: 2px; }\n.pcl-configTools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }\n.pcl-configTools .pcl-inlineHint { flex-basis: 100%; margin-top: 2px; }\n.pcl-planNode.is-ai { border-left-color: var(--pcl-accent); background: color-mix(in srgb, var(--pcl-accent) 3%, var(--pcl-surface)); }\n.pcl-planReason { display: flex; align-items: flex-start; gap: 5px; margin: 1px 0 0; color: var(--pcl-muted); font-size: 11px; line-height: 1.6; }\n.pcl-planReason.is-ai { color: var(--pcl-accent); }\n.pcl-planReason > svg { flex-shrink: 0; margin-top: 2px; }\n\n.pcl-toast {\n  position: fixed;\n  top: 70px;\n  left: 50%;\n  z-index: 1600;\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  width: max-content;\n  max-width: min(560px, calc(100vw - 32px));\n  padding: 10px 11px 10px 12px;\n  border: 1px solid var(--pcl-line-strong);\n  border-radius: 13px;\n  background: var(--pcl-popover);\n  color: var(--pcl-text);\n  box-shadow: 0 20px 48px -24px rgba(0, 0, 0, 0.65);\n  font-family: inherit;\n  font-size: 12px;\n  line-height: 1.55;\n  transform: translateX(-50%);\n  animation: pcl-toastIn 0.22s ease both;\n}\n.pcl-toastIcon { display: inline-flex; flex-shrink: 0; margin-top: 1px; color: var(--pcl-accent); }\n.pcl-toast--success .pcl-toastIcon { color: var(--pcl-success); }\n.pcl-toast--error { border-color: color-mix(in srgb, var(--pcl-danger) 38%, var(--pcl-line)); }\n.pcl-toast--error .pcl-toastIcon { color: var(--pcl-danger); }\n.pcl-toast--warning { border-color: color-mix(in srgb, var(--pcl-warn) 38%, var(--pcl-line)); }\n.pcl-toast--warning .pcl-toastIcon { color: var(--pcl-warn); }\n.pcl-toastText { flex: 1; min-width: 0; overflow-wrap: anywhere; }\n.pcl-toastClose { display: grid; place-items: center; width: 21px; height: 21px; flex-shrink: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--pcl-muted); cursor: pointer; }\n.pcl-toastClose:hover { background: var(--pcl-surface-2); color: var(--pcl-text); }\n\n/* Animation ------------------------------------------------------------------------------- */\n@keyframes pcl-spin { to { transform: rotate(360deg); } }\n@keyframes pcl-shimmer { to { background-position: -220% 0; } }\n@keyframes pcl-fade { from { opacity: 0; } to { opacity: 1; } }\n@keyframes pcl-rise { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes pcl-toastIn { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }\n@keyframes pcl-indeterminate { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }\n\n/* Responsive ------------------------------------------------------------------------------ */\n@media (max-width: 1080px) {\n  .pcl-kindHint { display: none; }\n  .pcl-kindCard { justify-content: center; }\n  .pcl-kindCopy { align-items: flex-start; }\n  .pcl-configLayout { grid-template-columns: 215px minmax(0, 1fr); gap: 17px; }\n  .pcl-inventory { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}\n@media (max-width: 900px) {\n  .pcl-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 30px; }\n  .pcl-targetCard { max-width: 640px; }\n  .pcl-blockScene { width: 200px; }\n  .pcl-worldLayout { grid-template-columns: minmax(0, 1fr); gap: 20px; }\n  .pcl-configLayout { grid-template-columns: minmax(0, 1fr); gap: 16px; }\n  .pcl-configAside .pcl-discoveredList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}\n@media (max-width: 680px) {\n  .pcl-shell { padding: 10px 14px 28px; }\n  .pcl-vol { display: none; }\n  .pcl-topLink span { display: none; }\n  .pcl-topline { padding-bottom: 11px; }\n  .pcl-hero { padding: 25px 0 22px; }\n  .pcl-heroTitle { font-size: clamp(34px, 10.4vw, 43px); }\n  .pcl-heroSub { margin-top: 21px; font-size: 13.5px; }\n  .pcl-onboardCard { align-items: flex-start; flex-wrap: wrap; gap: 9px; }\n  .pcl-onboardCta { width: 100%; padding-left: 48px; }\n  .pcl-targetCard { padding: 16px 16px 16px; border-radius: 20px; }\n  .pcl-targetCard::before { display: none; }\n  .pcl-targetVersion { font-size: 38px; }\n  .pcl-targetMain { gap: 4px; }\n  .pcl-blockScene { width: 132px; margin-right: -22px; margin-bottom: -18px; }\n  .pcl-targetMain--empty .pcl-blockScene { width: 112px; }\n  .pcl-targetEmptyTitle { font-size: 22px; white-space: normal; }\n  .pcl-targetEmptyBody { max-width: 178px; font-size: 11.5px; }\n  .pcl-navRow { flex-wrap: wrap; gap: 4px 8px; padding-bottom: 6px; }\n  .pcl-tabs { overflow-x: auto; max-width: 100%; scrollbar-width: none; }\n  .pcl-tabs::-webkit-scrollbar { display: none; }\n  .pcl-tab { padding: 10px 11px 10px; font-size: 12.5px; }\n  .pcl-checkBtn { margin-left: auto; padding: 6px 10px; font-size: 11px; }\n  .pcl-compactBar { align-items: flex-start; flex-wrap: wrap; }\n  .pcl-compactTarget { flex: 1 1 220px; }\n  .pcl-compactTargetCopy strong { font-size: 11.5px; }\n  .pcl-section { gap: 14px; padding-top: 17px; }\n  .pcl-kindGrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(128px, 1fr); overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }\n  .pcl-kindCard { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 7px; padding: 9px 10px; }\n  .pcl-kindHint { display: block; font-size: 10px; }\n  .pcl-searchBar { align-items: stretch; }\n  .pcl-searchField { flex-basis: 100%; }\n  .pcl-searchSubmit { flex: 0 0 auto; padding: 0 14px; }\n  .pcl-sortSelect { flex: 1; justify-content: space-between; }\n  .pcl-sortSelect select { max-width: none; flex: 1; }\n  .pcl-cardGrid { grid-template-columns: 1fr; }\n  .pcl-card { min-height: 190px; }\n  .pcl-inventory { gap: 7px; }\n  .pcl-inventoryCell { padding: 9px 10px; gap: 7px; }\n  .pcl-inventoryGlyph { width: 27px; height: 27px; }\n  .pcl-inventoryNum { font-size: 20px; }\n  .pcl-installRow { flex-wrap: wrap; align-items: flex-start; gap: 9px; padding: 12px; }\n  .pcl-installMain { flex-basis: calc(100% - 50px); }\n  .pcl-installRow > .pcl-button { margin-left: 49px; min-height: 30px; padding: 5px 9px; font-size: 11px; }\n  .pcl-empty { flex-direction: column; align-items: flex-start; gap: 9px; padding: 19px 17px; }\n  .pcl-emptyBlocks { width: 108px; }\n  .pcl-emptyTitle { font-size: 23px; }\n  .pcl-panelTitle { font-size: 30px; }\n  .pcl-panelNumbers { text-align: left; }\n  .pcl-planNumbers { text-align: left; }\n  .pcl-radioCards { grid-template-columns: 1fr; }\n  .pcl-configAside .pcl-discoveredList { grid-template-columns: 1fr; }\n  .pcl-inputWithButton { flex-direction: column; align-items: stretch; }\n  .pcl-gallery { height: 115px; }\n  .pcl-detailTitleRow { align-items: flex-start; }\n  .pcl-modalHead h2 { font-size: 26px; }\n  .pcl-overlay { padding: 8px; align-items: center; }\n  .pcl-modal { max-height: calc(100vh - 16px); border-radius: 18px; }\n  .pcl-modalBody { padding: 21px 16px 16px; }\n  .pcl-modalFooter { padding: 11px 16px; }\n  .pcl-modalFootnote { padding: 0 16px 11px; }\n  .pcl-modalErrorBar { padding: 8px 16px; font-size: 11.5px; }\n  .pcl-modalHead { padding-right: 24px; }\n  .pcl-detailHead { padding-right: 24px; }\n  .pcl-modalClose { top: 10px; right: 10px; width: 30px; height: 30px; }\n  .pcl-modalActions { flex: 1; justify-content: flex-end; }\n  .pcl-footer { margin-top: 25px; }\n  .pcl-jobDock { left: 10px; right: 10px; bottom: 10px; width: auto; }\n  .pcl-toast { top: 60px; left: 12px; right: 12px; width: auto; max-width: none; transform: none; animation: none; }\n}\n\n@media (max-width: 680px) {\n  .pcl-aiPanel { padding: 11px; }\n  .pcl-aiForm { flex-direction: column; align-items: stretch; }\n  .pcl-aiForm .pcl-button { justify-content: center; }\n  .pcl-aiStatus { display: none; }\n  .pcl-planRelations { align-items: flex-start; flex-direction: column; }\n  .pcl-relationArrow { display: none; }\n  .pcl-recommendToggle { padding: 10px; }\n  .pcl-downloadStats { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n  .pcl-downloadStat strong { font-size: 21px; }\n  .pcl-radioCards--two { grid-template-columns: minmax(0, 1fr); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .pcl-root *, .pcl-root *::before, .pcl-root *::after,\n  .pcl-overlay *, .pcl-overlay *::before, .pcl-overlay *::after {\n    animation-duration: 0.001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.001ms !important;\n    scroll-behavior: auto !important;\n  }\n}\n';
+
+// src/i18n.js
+var NS = "pclbox";
+var zh = {
+  "nav.label": "方块工坊",
+  "hero.eyebrow": "BLOCK WORKSHOP · FOR MINECRAFT",
+  "hero.titleA": "把下一片世界，",
+  "hero.titleB": "装进正确的版本。",
+  "hero.subtitle": "模组、光影、材质、整合包与地图，一处整理。",
+  "hero.badge.modrinth": "Modrinth + CurseForge",
+  "hero.badge.hash": "SHA 校验",
+  "hero.badge.backup": "移动备份",
+  "target.eyebrow": "CURRENT INSTANCE",
+  "target.noneTitle": "还没有连接实例",
+  "target.noneBody": "连接你的 .minecraft，选中一个版本，工坊才知道该把资源放到哪里。",
+  "target.invalidTitle": "需要重新选择实例",
+  "target.configure": "配置实例",
+  "target.switch": "切换实例",
+  "target.mcLabel": "游戏版本",
+  "target.loaderLabel": "加载器",
+  "target.placeLabel": "安装位置",
+  "target.isolated": "版本隔离",
+  "target.shared": "共享目录",
+  "target.pathLabel": "实例目录",
+  "target.validPill": "已连接",
+  "target.na": "未选择",
+  "target.noVersion": "未找到可用版本",
+  "onboarding.connectedDirectory": "已找到 .minecraft，但里面还没有游戏版本",
+  "onboarding.notFound": "还没有找到可用的 Minecraft 实例",
+  "onboarding.bodyDefault": "先用 PCL2、HMCL 或官方启动器准备一个版本，再回到这里连接目录。",
+  "onboarding.cta": "连接游戏目录",
+  "onboarding.searchHint": "现在仍可浏览全部资源；连接实例后才会按版本和加载器筛选。",
+  "tabs.discover": "发现资源",
+  "tabs.installed": "已安装",
+  "tabs.updates": "更新",
+  "tabs.downloads": "下载管理",
+  "downloads.eyebrow": "TRANSFER DESK",
+  "downloads.title": "下载管理",
+  "downloads.body": "查看正在运行、排队、已完成和失败的下载与安装任务。搜索结果和浏览不会被后台任务阻塞。",
+  "downloads.refresh": "刷新列表",
+  "downloads.clear": "清除已结束",
+  "downloads.cleared": "已清除已结束的任务记录。",
+  "downloads.emptyTitle": "还没有下载任务",
+  "downloads.emptyBody": "从「发现资源」安装或更新资源后，任务进度和历史会出现在这里。",
+  "downloads.statActive": "进行中",
+  "downloads.statDone": "已完成",
+  "downloads.statFailed": "失败",
+  "downloads.statTotal": "任务总数",
+  "downloads.status.queued": "排队中",
+  "downloads.status.running": "下载中",
+  "downloads.status.done": "已完成",
+  "downloads.status.error": "失败",
+  "downloads.resultCount": "已处理 {count} 项",
+  "downloads.currentItem": "当前：{item}",
+  "top.refresh": "刷新",
+  "top.settings": "实例配置",
+  "top.check": "检查更新",
+  "kind.mod": "模组",
+  "kind.shader": "光影",
+  "kind.resourcepack": "材质包",
+  "kind.modpack": "整合包",
+  "kind.world": "地图",
+  "kind.mod.hint": "让玩法长出新枝",
+  "kind.shader.hint": "给世界换一束光",
+  "kind.resourcepack.hint": "重写每块像素",
+  "kind.modpack.hint": "整装出发",
+  "kind.world.hint": "走进别人的世界",
+  "search.placeholder": "搜索 Sodium、Iris、整合包…",
+  "search.submit": "搜索",
+  "search.clear": "清除搜索",
+  "search.sortLabel": "排序",
+  "search.results": "约 {total} 个结果",
+  "search.filterActive": "仅显示适配 {mc} · {loader} 的内容",
+  "search.filterNone": "未选择实例 · 正在浏览全部版本",
+  "search.loading": "正在搜索 Modrinth…",
+  "search.emptyTitle": "没有找到相符的资源",
+  "search.emptyBody": "换个关键词，或者试试其他资源类型。",
+  "search.errorTitle": "Modrinth 暂时没有回应",
+  "search.loadMore": "载入更多",
+  "search.loadMoreLoading": "正在加载…",
+  "sort.relevance": "相关度",
+  "sort.downloads": "下载量",
+  "sort.follows": "关注数",
+  "sort.newest": "最新发布",
+  "sort.updated": "最近更新",
+  "card.downloads": "下载",
+  "card.follows": "关注",
+  "card.view": "查看版本",
+  "card.detailFor": "查看 {title} 的版本",
+  "card.noIcon": "无图标",
+  "card.installed": "已安装",
+  "world.eyebrow": "WORLD ARCHIVE",
+  "world.title": "把一张地图，带回你的 saves。",
+  "world.body": "Modrinth 不提供世界存档目录。给工坊一个 ZIP 链接或本地文件，它会检查 level.dat，再把地图安全解压到所选游戏目录。",
+  "world.tabUrl": "在线 ZIP 链接",
+  "world.tabLocal": "本地 ZIP 文件",
+  "world.urlLabel": "地图 ZIP 下载链接",
+  "world.urlPlaceholder": "https://example.com/adventure-map.zip",
+  "world.pathLabel": "本地 ZIP 路径",
+  "world.pathPlaceholder": "D:\\Downloads\\adventure-map.zip",
+  "world.nameLabel": "存档名称（可选）",
+  "world.namePlaceholder": "例如：空岛生存",
+  "world.import": "导入地图",
+  "world.importing": "正在导入…",
+  "world.urlRequired": "请输入地图 ZIP 的下载链接。",
+  "world.pathRequired": "请输入本地地图 ZIP 的路径。",
+  "world.noteTitle": "只解压，不执行",
+  "world.noteBody": "ZIP 内的路径逃逸和符号链接会被拒绝；压缩包中的脚本不会运行。",
+  "world.rule1": "需要包含 level.dat",
+  "world.rule2": "安装到 .minecraft/saves",
+  "world.rule3": "覆盖或移除前自动备份",
+  "world.installedTitle": "已纳管的地图",
+  "world.none": "还没有通过工坊导入地图。",
+  "world.updateNote": "带 ETag / Last-Modified 的在线地图可在「更新」里检查新版本。",
+  "world.imported": "地图已导入。",
+  "installed.eyebrow": "LOADOUT",
+  "installed.title": "已经装好的东西",
+  "installed.summary": "已经纳管 {count} 项资源",
+  "installed.filterAll": "全部",
+  "installed.emptyTitle": "这里还是空的",
+  "installed.emptyBody": "去「发现资源」挑一个模组、光影或整合包吧。",
+  "installed.emptyCta": "去发现资源",
+  "installed.remove": "移除",
+  "installed.adopt": "识别已有资源",
+  "installed.adopting": "正在识别…",
+  "installed.adoptHint": "按文件 SHA-1 在 Modrinth 查找未纳管的模组、光影和材质包；不会移动文件。",
+  "installed.adoptDone": "已识别 {adopted} 项，{unrecognized} 项未匹配。",
+  "installed.adoptTruncated": "本次只检查了前 200 个文件；再次点击可继续识别其余文件。",
+  "installed.inventoryPacks": "另有 {count} 个整合包实例。",
+  "installed.missing": "文件缺失",
+  "installed.sourceUrl": "在线 ZIP",
+  "installed.sourceLocal": "本地 ZIP",
+  "installed.sourceModrinth": "Modrinth",
+  "installed.versionLabel": "版本 {version}",
+  "installed.installedAt": "安装于 {date}",
+  "installed.inventory": "目录里有 {total} 个文件，其中 {tracked} 个由工坊纳管。未纳管文件不会自动更新或删除。",
+  "installed.confirmRemoveTitle": "移除这个资源？",
+  "installed.confirmRemoveBody": "「{title}」会从游戏目录移到插件的备份目录（backups）。不会永久删除。",
+  "installed.confirmRemove": "确认移除",
+  "installed.removed": "已移除 {n} 项，文件在备份目录。",
+  "updates.eyebrow": "REFRESH",
+  "updates.title": "让一切保持新鲜。",
+  "updates.body": "只用当前实例的游戏版本和加载器检查已纳管资源；旧文件在替换前移入备份。",
+  "updates.check": "检查更新",
+  "updates.checking": "正在检查更新…",
+  "updates.lastChecked": "上次检查：{date}",
+  "updates.noneTitle": "没有发现可用更新",
+  "updates.noneBody": "当前实例里的已纳管资源都是最新兼容版本。",
+  "updates.available": "发现 {n} 项更新",
+  "updates.applyAll": "全部更新（{n}）",
+  "updates.selectAll": "全选",
+  "updates.clearAll": "取消全选",
+  "updates.applySelected": "更新所选（{n}）",
+  "updates.noneCheckedTitle": "暂无可确认的更新",
+  "updates.noneCheckedBody": "部分已纳管资源无法完成检查，不能保证它们都是最新版本。",
+  "updates.skippedTitle": "未能检查",
+  "updates.packScansLabel": "整合包内模组检查",
+  "updates.packScanCounts": "已识别 {identified}/{total} 个，可更新 {updates} 个",
+  "updates.inPack": "整合包：{title}",
+  "updates.checkFailed": "检查失败",
+  "updates.packImpact": "整合包会创建新的独立版本目录，旧实例保持不动。",
+  "updateReason.missing-file": "文件已不存在",
+  "updateReason.no-project-link": "不是从 Modrinth 安装或未识别到项目",
+  "updateReason.no-compatible-version": "没有适配当前实例的版本",
+  "updateReason.no-validator": "下载源没有提供 ETag 或 Last-Modified",
+  "updateReason.network": "网络检查失败",
+  "updateReason.unchanged": "没有变化",
+  "updateReason.not-online": "不是在线地图",
+  "updateReason.http": "下载源返回错误",
+  "updates.changelogEmpty": "这个版本没有提供更新说明。",
+  "updates.confirmTitle": "确认更新所选资源？",
+  "updates.confirmBody": "将更新 {n} 项。旧文件会先移到备份；Mod 升级仍可能影响存档或其他 Mod，建议先备份重要存档，并在游戏关闭时更新。",
+  "updates.confirm": "确认更新",
+  "updates.done": "更新完成：{updated} 项成功，{failed} 项失败。",
+  "updates.noneSelected": "请至少选择一项更新。",
+  "updates.skipped": "未纳入检查：{n}",
+  "updates.noTarget": "先连接实例，才能检查更新。",
+  "updates.needCheck": "还没有检查过更新。点击「检查更新」看看。",
+  "detail.eyebrow": "PROJECT DOSSIER",
+  "detail.by": "作者：{author}",
+  "detail.about": "简介",
+  "detail.versions": "选择版本",
+  "detail.compatible": "适配当前实例",
+  "detail.incompatible": "不适配当前实例",
+  "detail.stable": "稳定版",
+  "detail.beta": "测试版",
+  "detail.alpha": "内测版",
+  "detail.noVersions": "当前实例没有找到兼容版本。可以切换实例、允许测试版，或到 Modrinth 页面查看。",
+  "detail.showMoreVersions": "显示更多版本（{n}）",
+  "detail.selected": "已选",
+  "detail.installSelected": "安装所选版本",
+  "detail.planning": "正在生成安装计划…",
+  "detail.requiresTarget": "连接实例并选择兼容版本后才能安装。",
+  "detail.open": "在 Modrinth 打开",
+  "detail.changelog": "更新说明",
+  "detail.published": "发布于 {date}",
+  "detail.size": "文件 {size}",
+  "detail.channel": "{channel} · {mc} · {loader}",
+  "detail.license": "许可证",
+  "detail.installedAs": "已安装 · {version}",
+  "detail.reinstall": "重新安装所选版本",
+  "plan.eyebrow": "INSTALL PLAN",
+  "plan.title": "确认安装",
+  "plan.subtitle": "请检查将要下载和写入的内容。",
+  "plan.summary": "将下载 {count} 个文件 · {size}",
+  "plan.primary": "主体",
+  "plan.dependency": "必需依赖",
+  "plan.skip": "已安装，跳过：{name}",
+  "plan.skippedHeading": "已安装，跳过",
+  "plan.overwrite": "已有文件会在替换前移入备份。",
+  "plan.conflict": "目标处有未纳管的同名文件，会先备份再替换。",
+  "plan.packTitle": "将创建独立整合包实例",
+  "plan.packBody": "版本目录：versions/{packId}。新实例会复制当前实例 {source} 的加载器配置。",
+  "plan.packKeep": "旧实例保留不动；不会自动下载游戏本体或安装新的加载器。",
+  "plan.packFiles": "整合包本体之外，还会下载 {count} 个清单文件（{size}）。",
+  "plan.note": "所有被替换或移除的文件都会移动到插件的 backups 目录。",
+  "plan.target": "目标实例：Minecraft {mc} · {loader}",
+  "plan.confirm": "确认安装",
+  "plan.cancel": "取消",
+  "plan.submitting": "正在提交…",
+  "plan.installHint": "如果游戏正在运行，建议先关闭它。",
+  "plan.fileReplaces": "将替换已纳管版本",
+  "plan.autoDeps": "已按需包含必需依赖",
+  "plan.close": "关闭安装计划",
+  "config.eyebrow": "INSTANCE SETUP",
+  "config.title": "连接你的 Minecraft 实例",
+  "config.subtitle": "选择 .minecraft 目录和版本。工坊会读取版本 JSON，识别加载器与版本隔离。",
+  "config.discovered": "已发现的目录",
+  "config.noDiscovered": "没有发现常用目录，手动输入 .minecraft 路径即可。",
+  "config.pathLabel": "Minecraft 游戏目录",
+  "config.pathPlaceholder": "例如 %APPDATA%\\.minecraft",
+  "config.inspect": "检查目录",
+  "config.inspecting": "检查中…",
+  "config.versionsLabel": "游戏版本",
+  "config.versionsLoading": "正在读取版本…",
+  "config.versionsEmpty": "目录里还没有版本。先启动一次启动器，准备好一个版本。",
+  "config.versionHint": "内置 {mc} · {loader} · {isolation}",
+  "config.writeHint": "实际写入：{base}",
+  "config.isolationLabel": "安装位置",
+  "config.isolationAuto": "自动判断",
+  "config.isolationAutoDesc": "版本目录里已有 mods 等文件夹时自动隔离",
+  "config.isolationIsolated": "版本隔离",
+  "config.isolationIsolatedDesc": "模组、光影和材质写入 versions/<版本>/",
+  "config.isolationShared": "共享目录",
+  "config.isolationSharedDesc": "写入 .minecraft 根目录，所有版本共用",
+  "config.togglesLabel": "安装选项",
+  "config.autoDeps": "自动安装必需依赖",
+  "config.autoDepsDesc": "只解析 required 依赖，已安装的会跳过",
+  "config.allowBeta": "自动包含测试版",
+  "config.allowBetaDesc": "关闭时自动安装与更新只选 release；仍可手动选版本",
+  "config.releaseChannelLabel": "版本通道",
+  "config.channelStable": "仅稳定版",
+  "config.channelStableDesc": "只自动选择正式版；仍可在版本列表手动选择测试版。",
+  "config.channelBeta": "优先测试版",
+  "config.channelBetaDesc": "优先选择兼容的最新 beta/alpha；没有测试版时回退到稳定版。",
+  "config.save": "保存并开始",
+  "config.saving": "正在保存…",
+  "config.saveDisabled": "请先检查目录并选择一个版本。",
+  "config.needInspect": "修改路径后，先点击「检查目录」。",
+  "config.disconnect": "断开目录",
+  "config.disconnected": "已断开游戏目录。",
+  "config.saved": "实例配置已保存。",
+  "config.pathRequired": "请输入 .minecraft 目录。",
+  "config.versionRequired": "请选择一个游戏版本。",
+  "config.versionCount": "{n} 个版本可用",
+  "config.noVersionBadge": "无可用版本",
+  "config.manualHint": "把 PCL2 / HMCL 正在使用的 .minecraft 目录粘贴进来也可以。",
+  "config.checked": "目录检查完成，找到 {n} 个版本。",
+  "job.running": "后台任务",
+  "job.done": "已完成",
+  "job.error": "失败",
+  "job.dismiss": "关闭任务提示",
+  "job.type.install": "安装资源",
+  "job.type.update": "更新资源",
+  "job.type.remove": "移除资源",
+  "job.type.import_map": "导入地图",
+  "job.phase.queued": "等待开始",
+  "job.phase.resolving": "解析版本与依赖",
+  "job.phase.downloading": "下载文件",
+  "job.phase.verifying": "校验文件哈希",
+  "job.phase.installing": "写入实例目录",
+  "job.phase.extracting": "解压归档",
+  "job.phase.removing": "移除资源",
+  "job.phase.finishing": "整理结果",
+  "job.phase.done": "操作完成",
+  "job.phase.error": "操作失败",
+  "job.item": "当前：{item}",
+  "job.progress": "{current} / {total}",
+  "job.installDone": "安装完成，已写入 {count} 项。",
+  "job.updateDone": "更新结束：{updated} 项成功，{failed} 项失败。",
+  "job.importDone": "地图导入完成。",
+  "job.removeDone": "移除完成。",
+  "job.failed": "任务失败：{message}",
+  "job.summary": "已处理 {n} 项。",
+  "job.backupPath": "备份位置",
+  "job.copyPath": "复制",
+  "job.pathCopied": "备份路径已复制。",
+  "common.close": "关闭",
+  "common.cancel": "取消",
+  "common.retry": "重试",
+  "common.refresh": "刷新",
+  "common.unknown": "未知",
+  "common.needTarget": "先连接实例",
+  "common.loading": "正在加载…",
+  "common.imageFallback": "图片不可用",
+  "toast.settingsSaved": "实例配置已保存。",
+  "toast.configError": "保存失败：{message}",
+  "toast.searchError": "搜索失败：{message}",
+  "toast.detailError": "无法加载项目：{message}",
+  "toast.planError": "无法生成安装计划：{message}",
+  "toast.actionError": "操作失败：{message}",
+  "toast.unknown": "发生未知错误",
+  "toast.refreshed": "已刷新。",
+  "toast.disconnected": "已断开当前游戏目录。",
+  "toast.imported": "地图已导入。",
+  "error.TARGET_REQUIRED": "请先连接 Minecraft 实例。",
+  "error.TARGET_INVALID": "当前实例不可用，请重新配置。",
+  "error.NO_COMPATIBLE_VERSION": "没有找到适配当前实例的稳定版本。",
+  "error.VERSION_INCOMPATIBLE": "所选版本不兼容当前实例。",
+  "error.DEPENDENCY_UNRESOLVED": "必需依赖无法适配当前实例。",
+  "error.BUSY": "已有任务正在运行，请稍候。",
+  "error.PATH_REQUIRED": "请输入目录路径。",
+  "error.GAME_DIR_NOT_FOUND": "找不到这个游戏目录。",
+  "error.VERSION_NOT_FOUND": "找不到所选游戏版本。",
+  "error.NOT_FOUND": "请求的内容不存在。",
+  "error.NETWORK_ERROR": "无法连接 Modrinth，请检查网络。",
+  "error.UPSTREAM_ERROR": "Modrinth 返回了错误。",
+  "error.RATE_LIMITED": "Modrinth 请求过于频繁，请稍微再试。",
+  "error.WORLD_SEARCH_UNSUPPORTED": "Modrinth 不提供地图搜索，请用 ZIP 导入。",
+  "error.DOWNLOAD_FAILED": "下载失败，请检查网络后重试。",
+  "error.DOWNLOAD_TIMEOUT": "下载超时，请检查网络后重试。",
+  "error.HASH_MISMATCH": "文件哈希不匹配，已拒绝写入。",
+  "error.FILE_TOO_LARGE": "文件超过下载大小上限。",
+  "error.BAD_ARCHIVE": "压缩包损坏或不是有效的 ZIP。",
+  "error.UNSAFE_ARCHIVE_PATH": "压缩包包含不安全的路径。",
+  "error.NOT_A_WORLD": "ZIP 里没有找到 level.dat。",
+  "error.PACK_GAME_MISMATCH": "整合包要求的 Minecraft 版本与当前实例不一致。",
+  "error.PACK_LOADER_MISMATCH": "整合包声明的加载器与当前实例不一致。",
+  "error.PACK_DIR_EXISTS": "目标整合包目录已存在。",
+  "error.LOCAL_FILE_NOT_FOUND": "找不到本地地图 ZIP。",
+  "error.NO_DOWNLOADABLE_FILE": "这个版本没有可下载的主文件。",
+  "error.BAD_REQUEST": "请求内容无效。",
+  "error.INVALID_REQUEST": "请求参数无效。",
+  "error.NOT_A_FILE": "所选路径不是文件。",
+  "error.BAD_DOWNLOAD_URL": "下载地址无效。",
+  "error.UNTRUSTED_DOWNLOAD_URL": "下载地址不受信任，已拒绝。",
+  "error.MISSING_HASH": "下载源缺少校验哈希，已拒绝。",
+  "error.ENCRYPTED_ARCHIVE": "不支持加密的 ZIP 压缩包。",
+  "error.ZIP_UNSUPPORTED_METHOD": "压缩包使用了不支持的压缩算法。",
+  "error.ZIP64_UNSUPPORTED": "暂不支持过大的 ZIP64 压缩包。",
+  "error.ARCHIVE_TOO_LARGE": "压缩包超过大小或文件数量上限。",
+  "error.BAD_STATE_FILE": "插件状态文件损坏，请检查 pclbox 数据目录。",
+  "error.UNSUPPORTED_PROJECT_TYPE": "暂不支持这种项目类型。",
+  "error.KIND_MISMATCH": "资源类型与项目类型不一致。",
+  "error.VERSION_PROJECT_MISMATCH": "所选版本不属于这个项目。",
+  "error.UNEXPECTED_FILE_TYPE": "主文件类型不符合预期。",
+  "error.BAD_PACK_MANIFEST": "整合包清单无效或缺失必要字段。",
+  "error.JOB_NOT_FOUND": "找不到这个后台任务。",
+  "error.JOB_TIMEOUT": "等待任务超时，请稍后在面板查看任务状态。",
+  "error.INVALID_KIND": "不支持的资源类型。",
+  "warning.SHADER_LOADER_NOT_DETECTED": "未在实例中检测到 Iris 或 OptiFine；光影文件可以安装，但需要对应的光影加载器才能生效。",
+  "warning.PACK_SIZE_PARTIAL": "部分整合包清单文件没有提供大小，下载体积可能被低估。",
+  "sources.label": "来源",
+  "sources.filter": "搜索来源",
+  "sources.all": "全部来源",
+  "sources.partialTitle": "部分来源没有返回结果",
+  "card.sourceVia": "{source}（经由 {via}）",
+  "ai.title": "AI 搜索助手",
+  "ai.ready": "用一句话描述需求，由当前 DSH 模型补全英文关键词。",
+  "ai.offline": "当前 DSH 没有可用的默认模型，中文搜索将使用本地词表。",
+  "ai.online": "已连接 DSH 模型",
+  "ai.localOnly": "本地词表",
+  "ai.placeholder": "例如：给 1.21.1 Fabric 找一个让游戏更流畅的轻量优化模组",
+  "ai.search": "AI 辅助搜索",
+  "ai.searching": "AI 正在理解…",
+  "ai.privacy": "AI 辅助只把搜索词、类型和实例的 MC 版本/加载器发给当前 DSH 默认模型，不发送本地路径或文件。",
+  "ai.offlineNote": "未检测到可用的 DSH 默认模型；仍可使用内置中文词表做有限的英文关键词扩展。",
+  "ai.interpreted": "AI 解读",
+  "ai.interpretedFallback": "已转换为适合当前来源的关键词。",
+  "ai.heuristic": "本地关键词",
+  "ai.localIndex": "本地中文名索引",
+  "ai.fallback": "AI 未成功，已回退本地词表：{message}",
+  "ai.unavailableHint": "当前 DSH 没有可用的默认模型，无法运行 AI 搜索；可以改用普通搜索。",
+  "detail.translating": "AI 正在生成中文简介…",
+  "detail.aiTranslatedNote": "中文简介由当前 DSH 模型机器翻译（原文来自 {source}）；以原文为准。",
+  "detail.translateError": "中文简介暂时不可用，已显示原文：{message}",
+  "detail.aiTranslated": "AI 中文简介",
+  "detail.recommendTitle": "同时解析可选联动与附属推荐",
+  "detail.recommendDesc": "必需前置总会自动加入；另外由 AI 从兼容候选中挑选最多 3 个扩展，并在下一步让你确认。",
+  "detail.recommendDescLocal": "当前没有 DSH 模型：仍会加入作者标注的可选联动和热门同类扩展，在下一步让你确认。",
+  "detail.planWithRecs": "生成 AI 增强安装计划",
+  "config.sourceLabel": "CurseForge 来源",
+  "config.sourceAuto": "自动（有 CURSEFORGE_API_KEY 时用官方 API）",
+  "config.sourceOff": "仅 Modrinth",
+  "config.sourceOfficial": "CurseForge 官方 API（需要环境变量 Key）",
+  "config.sourceMcim": "CurseForge · MCIM 镜像（无需 Key）",
+  "config.sourceHint": "CurseForge 官方 API 的 Key 需由你自行申请，通过 DSH 环境变量 CURSEFORGE_API_KEY 提供；Key 不会写入插件设置。",
+  "config.sourceOfficialHint": "仅当你已为 DSH 配置 CURSEFORGE_API_KEY 时有效；否则 CurseForge 会保持未启用。",
+  "config.sourceMcimHint": "MCIM 是第三方公益镜像，不走官方 API。启用前请按 MCIM 接入规则登记 User-Agent，并接受镜像可能缓存或短暂不可用。",
+  "config.sourceActive": "当前已启用 CurseForge{via}。",
+  "config.sourceInactive": "当前未启用 CurseForge；只搜索 Modrinth。",
+  "config.pickFolder": "浏览选择目录…",
+  "config.picking": "正在选择…",
+  "config.scanDisk": "自动搜索磁盘",
+  "config.scanning": "正在搜索…",
+  "config.scanFound": "找到 {count} 个可用目录，已按版本数量排序。",
+  "config.scanNone": "没有在常见位置发现更多目录；可以用文件资源管理器选择。",
+  "plan.relationsLabel": "模组关系概览",
+  "plan.relationRoot": "根模组",
+  "plan.role.optional": "可选联动",
+  "plan.role.recommended": "AI 推荐",
+  "plan.aiTitle": "AI 辅助与推荐",
+  "plan.aiSummary": "已加入作者标注的可选联动 {optional} 个；采纳 AI 推荐 {recommended} 个。",
+  "plan.aiLlm": "推荐来自当前 DSH 模型，只能从检索到的兼容候选里选择。",
+  "plan.aiHeuristic": "没有可用的模型排序；扩展来自作者标注和同类搜索，按热度挑选。",
+  "plan.aiEmpty": "这次没有找到明确的兼容附属候选；必需前置仍会按作者声明解析。",
+  "plan.aiOffline": "AI 推荐没有完成；作者声明的必需和可选关系仍会被解析。",
+  "plan.excludedTitle": "AI 兼容性排除 {n} 项",
+  "plan.evidenceLink": "来源",
+  "plan.webEvidenceTitle": "AI 参考的网络搜索结果 {n} 条",
+  "plan.webEvidenceNote": "以上为 DSH 网络搜索返回的公开线索，可能过期或只适用于其他版本；不构成兼容性保证。",
+  "plan.requiredFor": "为 {title} 安装",
+  "error.CF_FORBIDDEN": "CurseForge 拒绝了请求，请检查 API Key 或镜像访问规则。",
+  "error.SOURCE_UNAVAILABLE": "这个资源来自未启用的下载源。",
+  "error.NO_SOURCE": "当前资源类型没有启用的下载源。",
+  "error.AI_FAILED": "AI 辅助请求失败，已尝试本地回退。",
+  "error.AI_UNAVAILABLE": "当前 DSH 没有可用的默认模型。",
+  "error.BAD_UPSTREAM_RESPONSE": "数据源返回了无法解析的数据。",
+  "footer.note": "内容来自 Modrinth 与 CurseForge；中文简介与推荐由 AI 辅助生成，以原文和作者声明为准。工坊不运行整合包或地图里的脚本。",
+  "footer.version": "Block Workshop v{version}"
+};
+var en = {
+  "nav.label": "Block Workshop",
+  "hero.eyebrow": "BLOCK WORKSHOP · FOR MINECRAFT",
+  "hero.titleA": "Pack the next world",
+  "hero.titleB": "for the right version.",
+  "hero.subtitle": "Mods, shaders, resource packs, modpacks, and worlds — one tidy bench.",
+  "hero.badge.modrinth": "Modrinth + CurseForge",
+  "hero.badge.hash": "SHA verified",
+  "hero.badge.backup": "Reversible backups",
+  "target.eyebrow": "CURRENT INSTANCE",
+  "target.noneTitle": "No instance connected",
+  "target.noneBody": "Connect your .minecraft folder and choose a version so the workshop knows where files belong.",
+  "target.invalidTitle": "Choose the instance again",
+  "target.configure": "Configure instance",
+  "target.switch": "Switch instance",
+  "target.mcLabel": "Game version",
+  "target.loaderLabel": "Loader",
+  "target.placeLabel": "Install location",
+  "target.isolated": "Version isolated",
+  "target.shared": "Shared folder",
+  "target.pathLabel": "Instance folder",
+  "target.validPill": "Connected",
+  "target.na": "Not set",
+  "target.noVersion": "No usable version",
+  "onboarding.connectedDirectory": "Found .minecraft, but it has no game versions yet",
+  "onboarding.notFound": "No usable Minecraft instance found yet",
+  "onboarding.bodyDefault": "Prepare a version with PCL2, HMCL, or the official launcher, then connect the folder here.",
+  "onboarding.cta": "Connect game folder",
+  "onboarding.searchHint": "You can still browse every project; connect an instance to filter by version and loader.",
+  "tabs.discover": "Discover",
+  "tabs.installed": "Installed",
+  "tabs.updates": "Updates",
+  "tabs.downloads": "Download manager",
+  "downloads.eyebrow": "TRANSFER DESK",
+  "downloads.title": "Download manager",
+  "downloads.body": "Review running, queued, completed and failed download or install tasks. Browsing and searching stay available while a job runs.",
+  "downloads.refresh": "Refresh list",
+  "downloads.clear": "Clear finished",
+  "downloads.cleared": "Finished job records were cleared.",
+  "downloads.emptyTitle": "No download tasks yet",
+  "downloads.emptyBody": "Install or update a resource from Discover, and its progress and history will appear here.",
+  "downloads.statActive": "Active",
+  "downloads.statDone": "Completed",
+  "downloads.statFailed": "Failed",
+  "downloads.statTotal": "Total tasks",
+  "downloads.status.queued": "Queued",
+  "downloads.status.running": "Downloading",
+  "downloads.status.done": "Completed",
+  "downloads.status.error": "Failed",
+  "downloads.resultCount": "{count} item(s) processed",
+  "downloads.currentItem": "Current: {item}",
+  "top.refresh": "Refresh",
+  "top.settings": "Instance setup",
+  "top.check": "Check updates",
+  "kind.mod": "Mods",
+  "kind.shader": "Shaders",
+  "kind.resourcepack": "Resource packs",
+  "kind.modpack": "Modpacks",
+  "kind.world": "Worlds",
+  "kind.mod.hint": "Grow new branches of play",
+  "kind.shader.hint": "Change the light of a world",
+  "kind.resourcepack.hint": "Rewrite every pixel",
+  "kind.modpack.hint": "Leave fully packed",
+  "kind.world.hint": "Step into someone else’s world",
+  "search.placeholder": "Search Sodium, Iris, modpacks…",
+  "search.submit": "Search",
+  "search.clear": "Clear search",
+  "search.sortLabel": "Sort",
+  "search.results": "About {total} results",
+  "search.filterActive": "Showing matches for {mc} · {loader}",
+  "search.filterNone": "No instance selected · browsing all versions",
+  "search.loading": "Searching Modrinth…",
+  "search.emptyTitle": "No matching projects",
+  "search.emptyBody": "Try another keyword or a different resource type.",
+  "search.errorTitle": "Modrinth did not answer",
+  "search.loadMore": "Load more",
+  "search.loadMoreLoading": "Loading…",
+  "sort.relevance": "Relevance",
+  "sort.downloads": "Downloads",
+  "sort.follows": "Followers",
+  "sort.newest": "Newest",
+  "sort.updated": "Recently updated",
+  "card.downloads": "downloads",
+  "card.follows": "followers",
+  "card.view": "View versions",
+  "card.detailFor": "View versions of {title}",
+  "card.noIcon": "No icon",
+  "card.installed": "Installed",
+  "world.eyebrow": "WORLD ARCHIVE",
+  "world.title": "Bring a map home to your saves.",
+  "world.body": "Modrinth has no world-save catalog. Give the workshop a ZIP link or local file; it checks for level.dat and safely extracts the world into the selected game folder.",
+  "world.tabUrl": "ZIP link",
+  "world.tabLocal": "Local ZIP file",
+  "world.urlLabel": "World ZIP download link",
+  "world.urlPlaceholder": "https://example.com/adventure-map.zip",
+  "world.pathLabel": "Local ZIP path",
+  "world.pathPlaceholder": "D:\\Downloads\\adventure-map.zip",
+  "world.nameLabel": "Save folder name (optional)",
+  "world.namePlaceholder": "For example: Skyblock",
+  "world.import": "Import world",
+  "world.importing": "Importing…",
+  "world.urlRequired": "Enter a download link for the world ZIP.",
+  "world.pathRequired": "Enter the path to a local world ZIP.",
+  "world.noteTitle": "Extract only, never execute",
+  "world.noteBody": "Path traversal and symlinks inside the ZIP are rejected; scripts in the archive are never run.",
+  "world.rule1": "Must contain level.dat",
+  "world.rule2": "Installed under .minecraft/saves",
+  "world.rule3": "Back up before replacing or removing",
+  "world.installedTitle": "Managed worlds",
+  "world.none": "No worlds imported through the workshop yet.",
+  "world.updateNote": "Online worlds with ETag / Last-Modified can be checked for changes under Updates.",
+  "world.imported": "World imported.",
+  "installed.eyebrow": "LOADOUT",
+  "installed.title": "What is already packed in",
+  "installed.summary": "{count} managed resources",
+  "installed.filterAll": "All",
+  "installed.emptyTitle": "Nothing here yet",
+  "installed.emptyBody": "Pick a mod, shader, or modpack under Discover.",
+  "installed.emptyCta": "Discover resources",
+  "installed.remove": "Remove",
+  "installed.adopt": "Identify existing files",
+  "installed.adopting": "Identifying…",
+  "installed.adoptHint": "Looks up unmanaged mods, shaders, and resource packs on Modrinth by file SHA-1; files are not moved.",
+  "installed.adoptDone": "Identified {adopted} resources; {unrecognized} did not match.",
+  "installed.adoptTruncated": "Only the first 200 files were checked; click again to continue.",
+  "installed.inventoryPacks": "Plus {count} modpack instances.",
+  "installed.missing": "File missing",
+  "installed.sourceUrl": "Online ZIP",
+  "installed.sourceLocal": "Local ZIP",
+  "installed.sourceModrinth": "Modrinth",
+  "installed.versionLabel": "Version {version}",
+  "installed.installedAt": "Installed {date}",
+  "installed.inventory": "{total} files in the folder, {tracked} managed here. Unmanaged files are never updated or deleted automatically.",
+  "installed.confirmRemoveTitle": "Remove this resource?",
+  "installed.confirmRemoveBody": "“{title}” will move from the game folder into the plugin backups folder. Nothing is permanently deleted.",
+  "installed.confirmRemove": "Remove resource",
+  "installed.removed": "Removed {n} resources; files are in backups.",
+  "updates.eyebrow": "REFRESH",
+  "updates.title": "Keep everything fresh.",
+  "updates.body": "Checks managed resources against this instance’s game version and loader. Old files move into backups before replacement.",
+  "updates.check": "Check updates",
+  "updates.checking": "Checking for updates…",
+  "updates.lastChecked": "Last checked: {date}",
+  "updates.noneTitle": "No updates found",
+  "updates.noneBody": "Every managed resource is on its latest compatible version.",
+  "updates.available": "{n} updates available",
+  "updates.applyAll": "Update all ({n})",
+  "updates.selectAll": "Select all",
+  "updates.clearAll": "Clear selection",
+  "updates.applySelected": "Update selected ({n})",
+  "updates.noneCheckedTitle": "No confirmed updates",
+  "updates.noneCheckedBody": "Some managed resources could not be checked, so they may not be current.",
+  "updates.skippedTitle": "Could not be checked",
+  "updates.packScansLabel": "Mods inside installed packs",
+  "updates.packScanCounts": "{identified}/{total} identified, {updates} updatable",
+  "updates.inPack": "Pack: {title}",
+  "updates.checkFailed": "Check failed",
+  "updates.packImpact": "A modpack update creates a new isolated version folder; the old instance stays untouched.",
+  "updateReason.missing-file": "The file is missing",
+  "updateReason.no-project-link": "No Modrinth project is linked or recognized",
+  "updateReason.no-compatible-version": "No version matches this instance",
+  "updateReason.no-validator": "The source provides no ETag or Last-Modified",
+  "updateReason.network": "The network check failed",
+  "updateReason.unchanged": "Unchanged",
+  "updateReason.not-online": "Not an online world",
+  "updateReason.http": "The source returned an error",
+  "updates.changelogEmpty": "This version has no changelog.",
+  "updates.confirmTitle": "Update selected resources?",
+  "updates.confirmBody": "This updates {n} resources. Old files move to backups first; mod upgrades can still affect saves or other mods, so back up important worlds and close the game before updating.",
+  "updates.confirm": "Update now",
+  "updates.done": "Updated: {updated} succeeded, {failed} failed.",
+  "updates.noneSelected": "Select at least one update.",
+  "updates.skipped": "Not checked: {n}",
+  "updates.noTarget": "Connect an instance before checking updates.",
+  "updates.needCheck": "No update check yet. Use “Check updates” to look for new versions.",
+  "detail.eyebrow": "PROJECT DOSSIER",
+  "detail.by": "by {author}",
+  "detail.about": "About",
+  "detail.versions": "Choose a version",
+  "detail.compatible": "Matches this instance",
+  "detail.incompatible": "Does not match this instance",
+  "detail.stable": "Stable",
+  "detail.beta": "Beta",
+  "detail.alpha": "Alpha",
+  "detail.noVersions": "No compatible version was found for this instance. Switch instances, allow beta versions, or open Modrinth for the full list.",
+  "detail.showMoreVersions": "Show more versions ({n})",
+  "detail.selected": "Selected",
+  "detail.installSelected": "Install selected version",
+  "detail.planning": "Building install plan…",
+  "detail.requiresTarget": "Connect an instance and choose a compatible version to install.",
+  "detail.open": "Open on Modrinth",
+  "detail.changelog": "Changelog",
+  "detail.published": "Published {date}",
+  "detail.size": "File {size}",
+  "detail.channel": "{channel} · {mc} · {loader}",
+  "detail.license": "License",
+  "detail.installedAs": "Installed · {version}",
+  "detail.reinstall": "Reinstall selected version",
+  "plan.eyebrow": "INSTALL PLAN",
+  "plan.title": "Confirm install",
+  "plan.subtitle": "Review what will be downloaded and written.",
+  "plan.summary": "Downloading {count} files · {size}",
+  "plan.primary": "Main file",
+  "plan.dependency": "Required dependency",
+  "plan.skip": "Already installed, skipping: {name}",
+  "plan.skippedHeading": "Already installed, skipped",
+  "plan.overwrite": "Existing files move into backups before replacement.",
+  "plan.conflict": "An unmanaged file already uses this name. It will be backed up before replacement.",
+  "plan.packTitle": "A separate modpack instance will be created",
+  "plan.packBody": "Version folder: versions/{packId}. The new instance copies the loader profile from {source}.",
+  "plan.packKeep": "The old instance stays untouched; the game itself and new loaders are not downloaded automatically.",
+  "plan.packFiles": "In addition to the pack archive, {count} manifest files ({size}) will be downloaded.",
+  "plan.note": "Everything replaced or removed moves into the plugin backups folder.",
+  "plan.target": "Target: Minecraft {mc} · {loader}",
+  "plan.confirm": "Install now",
+  "plan.cancel": "Cancel",
+  "plan.submitting": "Submitting…",
+  "plan.installHint": "Close Minecraft first if it is running.",
+  "plan.fileReplaces": "Replaces a managed version",
+  "plan.autoDeps": "Required dependencies are included",
+  "plan.close": "Close install plan",
+  "config.eyebrow": "INSTANCE SETUP",
+  "config.title": "Connect your Minecraft instance",
+  "config.subtitle": "Choose a .minecraft folder and version. The workshop reads version JSON to detect the loader and version isolation.",
+  "config.discovered": "Discovered folders",
+  "config.noDiscovered": "No common folders found. Enter a .minecraft path manually.",
+  "config.pathLabel": "Minecraft game folder",
+  "config.pathPlaceholder": "For example %APPDATA%\\.minecraft",
+  "config.inspect": "Inspect folder",
+  "config.inspecting": "Inspecting…",
+  "config.versionsLabel": "Game version",
+  "config.versionsLoading": "Reading versions…",
+  "config.versionsEmpty": "This folder has no versions yet. Open your launcher once and prepare a version first.",
+  "config.versionHint": "{mc} · {loader} · {isolation}",
+  "config.writeHint": "Writes to: {base}",
+  "config.isolationLabel": "Install location",
+  "config.isolationAuto": "Detect automatically",
+  "config.isolationAutoDesc": "Use version isolation when the version folder already has mods or similar folders",
+  "config.isolationIsolated": "Version isolated",
+  "config.isolationIsolatedDesc": "Write mods, shaders, and packs under versions/<version>/",
+  "config.isolationShared": "Shared folder",
+  "config.isolationSharedDesc": "Write to the .minecraft root shared by all versions",
+  "config.togglesLabel": "Install options",
+  "config.autoDeps": "Install required dependencies",
+  "config.autoDepsDesc": "Follow required dependencies only; skip anything already installed",
+  "config.allowBeta": "Include beta versions automatically",
+  "config.allowBetaDesc": "When off, automatic installs and updates choose release versions only; you can still pick a version manually",
+  "config.releaseChannelLabel": "Release channel",
+  "config.channelStable": "Stable only",
+  "config.channelStableDesc": "Automatically choose release versions only; beta versions remain selectable manually.",
+  "config.channelBeta": "Prefer beta",
+  "config.channelBetaDesc": "Prefer the newest compatible beta/alpha; fall back to stable when none exists.",
+  "config.save": "Save and start",
+  "config.saving": "Saving…",
+  "config.saveDisabled": "Inspect a folder and choose a version first.",
+  "config.needInspect": "After changing the path, click “Inspect folder” first.",
+  "config.disconnect": "Disconnect folder",
+  "config.disconnected": "Game folder disconnected.",
+  "config.saved": "Instance settings saved.",
+  "config.pathRequired": "Enter a .minecraft folder.",
+  "config.versionRequired": "Choose a game version.",
+  "config.versionCount": "{n} versions available",
+  "config.noVersionBadge": "No usable versions",
+  "config.manualHint": "Paste the .minecraft folder that PCL2 or HMCL is using here too.",
+  "config.checked": "Folder inspected: {n} versions found.",
+  "job.running": "Background task",
+  "job.done": "Finished",
+  "job.error": "Failed",
+  "job.dismiss": "Dismiss task notice",
+  "job.type.install": "Installing resources",
+  "job.type.update": "Updating resources",
+  "job.type.remove": "Removing resources",
+  "job.type.import_map": "Importing world",
+  "job.phase.queued": "Waiting to start",
+  "job.phase.resolving": "Resolving versions and dependencies",
+  "job.phase.downloading": "Downloading files",
+  "job.phase.verifying": "Verifying file hashes",
+  "job.phase.installing": "Writing into the instance",
+  "job.phase.extracting": "Extracting archive",
+  "job.phase.removing": "Removing resources",
+  "job.phase.finishing": "Finishing up",
+  "job.phase.done": "Done",
+  "job.phase.error": "Failed",
+  "job.item": "Now: {item}",
+  "job.progress": "{current} / {total}",
+  "job.installDone": "Install finished: {count} items written.",
+  "job.updateDone": "Update finished: {updated} succeeded, {failed} failed.",
+  "job.importDone": "World import finished.",
+  "job.removeDone": "Removal finished.",
+  "job.failed": "Task failed: {message}",
+  "job.summary": "Processed {n} items.",
+  "job.backupPath": "Backup folder",
+  "job.copyPath": "Copy",
+  "job.pathCopied": "Backup path copied.",
+  "common.close": "Close",
+  "common.cancel": "Cancel",
+  "common.retry": "Retry",
+  "common.refresh": "Refresh",
+  "common.unknown": "Unknown",
+  "common.needTarget": "Connect an instance first",
+  "common.loading": "Loading…",
+  "common.imageFallback": "Image unavailable",
+  "toast.settingsSaved": "Instance settings saved.",
+  "toast.configError": "Could not save: {message}",
+  "toast.searchError": "Search failed: {message}",
+  "toast.detailError": "Could not load project: {message}",
+  "toast.planError": "Could not build install plan: {message}",
+  "toast.actionError": "Action failed: {message}",
+  "toast.unknown": "Something went wrong.",
+  "toast.refreshed": "Refreshed.",
+  "toast.disconnected": "Disconnected the current game folder.",
+  "toast.imported": "World imported.",
+  "error.TARGET_REQUIRED": "Connect a Minecraft instance first.",
+  "error.TARGET_INVALID": "The current instance is unavailable; configure it again.",
+  "error.NO_COMPATIBLE_VERSION": "No stable version matches this instance.",
+  "error.VERSION_INCOMPATIBLE": "The selected version is not compatible with this instance.",
+  "error.DEPENDENCY_UNRESOLVED": "A required dependency cannot match this instance.",
+  "error.BUSY": "Another task is running; wait for it to finish.",
+  "error.PATH_REQUIRED": "Enter a folder path.",
+  "error.GAME_DIR_NOT_FOUND": "That game folder could not be found.",
+  "error.VERSION_NOT_FOUND": "The selected game version was not found.",
+  "error.NOT_FOUND": "The requested item does not exist.",
+  "error.NETWORK_ERROR": "Modrinth cannot be reached; check the network connection.",
+  "error.UPSTREAM_ERROR": "Modrinth returned an error.",
+  "error.RATE_LIMITED": "Modrinth is receiving too many requests; try again shortly.",
+  "error.WORLD_SEARCH_UNSUPPORTED": "Modrinth has no world search; import a ZIP instead.",
+  "error.DOWNLOAD_FAILED": "Download failed; check the network and try again.",
+  "error.DOWNLOAD_TIMEOUT": "Download timed out; check the network and try again.",
+  "error.HASH_MISMATCH": "The file hash does not match; nothing was written.",
+  "error.FILE_TOO_LARGE": "The file exceeds the download size limit.",
+  "error.BAD_ARCHIVE": "The archive is corrupt or not a valid ZIP.",
+  "error.UNSAFE_ARCHIVE_PATH": "The archive contains an unsafe path.",
+  "error.NOT_A_WORLD": "No level.dat was found in the ZIP.",
+  "error.PACK_GAME_MISMATCH": "The modpack requires a different Minecraft version.",
+  "error.PACK_LOADER_MISMATCH": "The modpack declares a different loader.",
+  "error.PACK_DIR_EXISTS": "The destination modpack folder already exists.",
+  "error.LOCAL_FILE_NOT_FOUND": "The local world ZIP was not found.",
+  "error.NO_DOWNLOADABLE_FILE": "This version has no downloadable main file.",
+  "error.BAD_REQUEST": "The request content is invalid.",
+  "error.INVALID_REQUEST": "The request arguments are invalid.",
+  "error.NOT_A_FILE": "That path is not a file.",
+  "error.BAD_DOWNLOAD_URL": "The download URL is invalid.",
+  "error.UNTRUSTED_DOWNLOAD_URL": "The download URL is not trusted and was rejected.",
+  "error.MISSING_HASH": "The source provides no verification hash; the file was rejected.",
+  "error.ENCRYPTED_ARCHIVE": "Encrypted ZIP archives are not supported.",
+  "error.ZIP_UNSUPPORTED_METHOD": "The archive uses an unsupported compression method.",
+  "error.ZIP64_UNSUPPORTED": "Very large ZIP64 archives are not supported yet.",
+  "error.ARCHIVE_TOO_LARGE": "The archive exceeds the size or entry limit.",
+  "error.BAD_STATE_FILE": "The plugin state file is corrupt; inspect the pclbox data folder.",
+  "error.UNSUPPORTED_PROJECT_TYPE": "This project type is not supported.",
+  "error.KIND_MISMATCH": "The resource type does not match the project type.",
+  "error.VERSION_PROJECT_MISMATCH": "The selected version does not belong to this project.",
+  "error.UNEXPECTED_FILE_TYPE": "The main file has an unexpected type.",
+  "error.BAD_PACK_MANIFEST": "The modpack manifest is invalid or missing required fields.",
+  "error.JOB_NOT_FOUND": "That background task was not found.",
+  "error.JOB_TIMEOUT": "Waiting for the task timed out; check the job panel shortly.",
+  "error.INVALID_KIND": "Unsupported resource type.",
+  "warning.SHADER_LOADER_NOT_DETECTED": "No Iris or OptiFine was detected in this instance. The shader file can be installed, but a shader loader is required for it to take effect.",
+  "warning.PACK_SIZE_PARTIAL": "Some files in the modpack manifest have no size, so the download estimate may be low.",
+  "sources.label": "Source",
+  "sources.filter": "Search source",
+  "sources.all": "All sources",
+  "sources.partialTitle": "Some sources did not return results",
+  "card.sourceVia": "{source} (via {via})",
+  "ai.title": "AI search assistant",
+  "ai.ready": "Describe what you need in one sentence; the current DSH model expands it into English keywords.",
+  "ai.offline": "No usable DSH default model is available right now; Chinese search uses the local glossary.",
+  "ai.online": "DSH model connected",
+  "ai.localOnly": "Local glossary",
+  "ai.placeholder": "Example: a lightweight optimization mod for a smoother 1.21.1 Fabric game",
+  "ai.search": "AI-assisted search",
+  "ai.searching": "AI is reading…",
+  "ai.privacy": "Only your search text, resource type, and the instance MC version/loader are sent to the current DSH default model. Local paths and files are never sent.",
+  "ai.offlineNote": "No usable DSH default model was detected. A limited local glossary still expands common Chinese terms.",
+  "ai.interpreted": "AI interpretation",
+  "ai.interpretedFallback": "Converted into keywords suitable for the enabled sources.",
+  "ai.heuristic": "Local keywords",
+  "ai.localIndex": "Local Chinese name index",
+  "ai.fallback": "AI did not complete; fell back to the local glossary: {message}",
+  "ai.unavailableHint": "No usable DSH default model is available, so AI search cannot run. Try regular search instead.",
+  "detail.translating": "AI is generating a Chinese introduction…",
+  "detail.aiTranslatedNote": "Chinese introduction machine-translated by the current DSH model from {source}; the original remains authoritative.",
+  "detail.translateError": "The Chinese introduction is unavailable; showing the original: {message}",
+  "detail.aiTranslated": "AI Chinese intro",
+  "detail.recommendTitle": "Resolve optional integrations and add-on recommendations too",
+  "detail.recommendDesc": "Required dependencies are always added; AI also picks up to 3 compatible add-ons from candidates for you to confirm in the next step.",
+  "detail.recommendDescLocal": "No DSH model is available: author-marked optional dependencies and popular related candidates are still offered for confirmation in the next step.",
+  "detail.planWithRecs": "Build AI-enhanced install plan",
+  "config.sourceLabel": "CurseForge source",
+  "config.sourceAuto": "Automatic (official API when CURSEFORGE_API_KEY is set)",
+  "config.sourceOff": "Modrinth only",
+  "config.sourceOfficial": "CurseForge official API (needs environment key)",
+  "config.sourceMcim": "CurseForge via MCIM mirror (no key)",
+  "config.sourceHint": "Apply for your own CurseForge API key and provide it through the DSH environment variable CURSEFORGE_API_KEY. The key is never written to plugin settings.",
+  "config.sourceOfficialHint": "Only works when CURSEFORGE_API_KEY is configured for DSH; otherwise CurseForge stays disabled.",
+  "config.sourceMcimHint": "MCIM is a third-party community mirror, not the official API. Register a User-Agent under MCIM rules before enabling, and expect cached or occasionally unavailable data.",
+  "config.sourceActive": "CurseForge is currently enabled{via}.",
+  "config.sourceInactive": "CurseForge is currently disabled; searches use Modrinth only.",
+  "config.pickFolder": "Browse for folder…",
+  "config.picking": "Choosing…",
+  "config.scanDisk": "Auto-search disks",
+  "config.scanning": "Scanning…",
+  "config.scanFound": "Found {count} usable folder(s), sorted by version count.",
+  "config.scanNone": "No more folders were found in common locations; use the file explorer picker instead.",
+  "plan.relationsLabel": "Mod relationship overview",
+  "plan.relationRoot": "Root mod",
+  "plan.role.optional": "Optional integration",
+  "plan.role.recommended": "AI recommended",
+  "plan.aiTitle": "AI assistance and recommendations",
+  "plan.aiSummary": "{optional} author-marked optional integration(s) added; {recommended} AI recommendation(s) accepted.",
+  "plan.aiLlm": "The current DSH model ranked the retrieved compatible candidates and could only choose from them.",
+  "plan.aiHeuristic": "No model ranking was available; add-ons come from author metadata and a popularity-ranked related search.",
+  "plan.aiEmpty": "No clearly compatible add-on candidate was found this time. Required dependencies still follow the authors' declarations.",
+  "plan.aiOffline": "AI recommendations did not complete; author-declared required and optional relationships are still resolved.",
+  "plan.excludedTitle": "AI compatibility exclusions: {n}",
+  "plan.evidenceLink": "Source",
+  "plan.webEvidenceTitle": "Public web search leads consulted by AI: {n}",
+  "plan.webEvidenceNote": "These are public leads returned by DSH web search. They may be stale or apply to other versions and are not a guarantee of compatibility.",
+  "plan.requiredFor": "Installed for {title}",
+  "error.CF_FORBIDDEN": "CurseForge rejected the request. Check the API key or the mirror access rules.",
+  "error.SOURCE_UNAVAILABLE": "This resource belongs to a download source that is not enabled.",
+  "error.NO_SOURCE": "No enabled download source supports this resource type.",
+  "error.AI_FAILED": "The AI-assistance request failed; a local fallback was attempted.",
+  "error.AI_UNAVAILABLE": "No DSH default model is available right now.",
+  "error.BAD_UPSTREAM_RESPONSE": "A download source returned unreadable data.",
+  "footer.note": "Content comes from Modrinth and CurseForge; Chinese introductions and recommendations are AI-assisted, so the original text and author declarations remain authoritative. The workshop never runs scripts from packs or worlds.",
+  "footer.version": "Block Workshop v{version}"
+};
+function fill(template, params) {
+  if (!params) return template;
+  return String(template).replace(/\{(\w+)\}/g, (match, key) => key in params ? String(params[key]) : match);
+}
+function errorText(t, error) {
+  if (!error) return t("toast.unknown");
+  const key = `error.${error.code}`;
+  const translated = t(key);
+  return translated !== key ? translated : error.message || t("toast.unknown");
+}
+
+// src/api.js
+var BASE = "/api/pclbox";
+var ApiError = class extends Error {
+  constructor(code, message, status, details) {
+    super(message);
+    this.name = "ApiError";
+    this.code = code;
+    this.status = status;
+    this.details = details ?? {};
+  }
+};
+async function api(path, { method = "GET", body, signal } = {}) {
+  let response;
+  try {
+    response = await fetch(`${BASE}${path}`, {
+      method,
+      credentials: "same-origin",
+      signal,
+      headers: {
+        Accept: "application/json",
+        ...body === void 0 ? {} : { "Content-Type": "application/json" }
+      },
+      ...body === void 0 ? {} : { body: JSON.stringify(body) }
+    });
+  } catch (error) {
+    if (error?.name === "AbortError") throw error;
+    throw new ApiError("NETWORK_ERROR", error instanceof Error ? error.message : String(error), 0, {});
+  }
+  let payload = null;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new ApiError("BAD_RESPONSE", `HTTP ${response.status}`, response.status, {});
+  }
+  if (!response.ok || !payload?.ok) {
+    const info = payload?.error ?? {};
+    throw new ApiError(info.code ?? "HTTP_ERROR", info.message ?? `HTTP ${response.status}`, response.status, info.details ?? {});
+  }
+  return payload.data;
+}
+function proxyImage(rawUrl) {
+  return rawUrl ? `${BASE}/image?src=${encodeURIComponent(rawUrl)}` : null;
+}
+function kindLabel(t, kind) {
+  return t(`kind.${kind}`);
+}
+var LOADER_NAMES = {
+  fabric: "Fabric",
+  forge: "Forge",
+  neoforge: "NeoForge",
+  quilt: "Quilt",
+  vanilla: "Vanilla",
+  iris: "Iris",
+  optifine: "OptiFine",
+  minecraft: "Minecraft"
+};
+function loaderLabel(loader) {
+  return LOADER_NAMES[loader] ?? String(loader ?? "").replace(/^./, (char) => char.toUpperCase());
+}
+function channelLabel(t, channel) {
+  if (channel === "beta") return t("detail.beta");
+  if (channel === "alpha") return t("detail.alpha");
+  return t("detail.stable");
+}
+function formatNumber(value) {
+  const number = Number(value) || 0;
+  if (number >= 1e9) return `${(number / 1e9).toFixed(1)}B`;
+  if (number >= 1e6) return `${(number / 1e6).toFixed(1)}M`;
+  if (number >= 1e3) return `${(number / 1e3).toFixed(number >= 1e4 ? 0 : 1)}K`;
+  return String(number);
+}
+function formatBytes(value) {
+  const number = Number(value) || 0;
+  if (number >= 1024 * 1024 * 1024) return `${(number / 1024 / 1024 / 1024).toFixed(1)} GB`;
+  if (number >= 1024 * 1024) return `${(number / 1024 / 1024).toFixed(1)} MB`;
+  if (number >= 1024) return `${(number / 1024).toFixed(1)} KB`;
+  return `${number} B`;
+}
+function formatDate(value, locale) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  try {
+    return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en", { year: "numeric", month: "short", day: "numeric" }).format(date);
+  } catch {
+    return date.toISOString().slice(0, 10);
+  }
+}
+
+// src/icons.jsx
+var import_react = __toESM(require("react"), 1);
+var import_jsx_runtime = require("react/jsx-runtime");
+var paths = {
+  cube: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 2.8 21 7.8 12 12.8 3 7.8Z" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3 7.8v8.4l9 5v-8.4Z" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m21 7.8-9 5v8.4l9-5Z" })
+  ] }),
+  shader: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "3.7" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3 19c3.5-2.4 6.8 1.4 10.2-.4 2.8-1.5 4.5-2 7.8-1.1" })
+  ] }),
+  resourcepack: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M4 5.5c2.8-.8 5.4-.7 8 .8 2.6-1.5 5.2-1.6 8-.8v12c-2.8-.8-5.4-.7-8 .8-2.6-1.5-5.2-1.6-8-.8Z" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 6.3v12M7 9.2c1-.1 1.8 0 2.6.3M7 12.5c1-.1 1.8 0 2.6.3M14.4 9.5c.8-.3 1.6-.4 2.6-.3M14.4 12.8c.8-.3 1.6-.4 2.6-.3" })
+  ] }),
+  modpack: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m3 7 9-4 9 4v10l-9 4-9-4Z" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m3 7 9 4 9-4M12 11v10M7.5 5 16.5 9M7 13.8l2.5 1.1v2.8" })
+  ] }),
+  world: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "9" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m15.3 8.7-2.1 4.5-4.5 2.1 2.1-4.5Z" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M5.5 5.5 7 7M17 17l1.5 1.5" })
+  ] }),
+  search: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "10.8", cy: "10.8", r: "6.8" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m16 16 5 5" })
+  ] }),
+  close: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m5 5 14 14M19 5 5 19" }),
+  arrow: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M4 12h15M13 6l6 6-6 6" }),
+  chevron: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m7 9 5 5 5-5" }),
+  refresh: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M20 7v5h-5" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M18.3 16.3A8 8 0 1 1 20 12" })
+  ] }),
+  sliders: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M4 7h6M14 7h6M4 17h10M18 17h2M4 12h2M10 12h10" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "7", r: "2" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "8", cy: "12", r: "2" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "16", cy: "17", r: "2" })
+  ] }),
+  download: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 3v12M7 10l5 5 5-5M4 19h16" }) }),
+  upload: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 16V4M7 9l5-5 5 5M4 20h16" }) }),
+  check: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m4.5 12.5 5 5 10-11" }),
+  trash: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5" }) }),
+  spark: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7Z" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m18.5 16 .7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7Z" })
+  ] }),
+  folder: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3.5 6.5h6l2 2h9v10h-17Z" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3.5 10h17" })
+  ] }),
+  external: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M14 4h6v6M20 4l-9 9" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M18 14v5H4V5h6" })
+  ] }),
+  info: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "9" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 10.5V17M12 7.2v.3" })
+  ] }),
+  warning: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 3.5 22 20H2Z" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 9.5v5M12 17.2v.3" })
+  ] }),
+  clock: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "9" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 7v5l3.5 2" })
+  ] }),
+  shield: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 3 20 6v5.6c0 4.7-3.2 7.8-8 9.4-4.8-1.6-8-4.7-8-9.4V6Z" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m8.5 12 2.4 2.4 4.6-5" })
+  ] }),
+  map: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2Z" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M9 4v14M15 6v14" })
+  ] }),
+  archive: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "4", y: "4", width: "16", height: "5", rx: "1" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M6 9v10h12V9M10 13h4" })
+  ] })
+};
+function Icon({ name, size = 20, strokeWidth = 1.65, className = "" }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+    "svg",
+    {
+      className: `pcl-icon ${className}`,
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": "true",
+      focusable: "false",
+      children: paths[name] ?? paths.cube
+    }
+  );
+}
+function KindIcon({ kind, size = 20 }) {
+  const name = kind === "mod" ? "cube" : kind === "shader" ? "shader" : kind === "resourcepack" ? "resourcepack" : kind === "modpack" ? "modpack" : "world";
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { name, size });
+}
+function BrandMark({ size = 22 }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { width: size, height: size, viewBox: "0 0 36 36", "aria-hidden": "true", focusable: "false", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M18 5.6 30 11.6 18 17.6 6 11.6Z", fill: "#78aa62" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M6.8 12.8 17.2 18v13.2L6.8 26.3Z", fill: "#a6754c" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M29.2 12.8 18.8 18v13.2l10.4-4.9Z", fill: "#805439" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M18 17.6 30 11.6l-1.4-.7-10.8 5.3L7.3 11.1l-1.1.4Z", fill: "#527b48", opacity: ".55" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M9.3 10.8 17 7l1.6.8-7.7 3.9Z", fill: "#b8d59f", opacity: ".8" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m11.3 19.3 3 1.4v2.5l-3-1.5Zm4 3.4 1.1.5v2.2l-1.1-.5Z", fill: "#7f5838", opacity: ".65" })
+  ] });
+}
+function BlockScene() {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { className: "pcl-blockScene", viewBox: "0 0 220 180", "aria-hidden": "true", focusable: "false", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: "pclSceneSky", x1: "0", y1: "0", x2: "1", y2: "1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "0", stopColor: "#f1c780", stopOpacity: "0.24" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "1", stopColor: "#5e9e72", stopOpacity: "0.04" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: "pclGrass", x1: "0", y1: "0", x2: "0.8", y2: "1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "0", stopColor: "#8fbd70" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "1", stopColor: "#5c8e52" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "154", cy: "80", r: "76", fill: "url(#pclSceneSky)" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M28 146c26-16 47-10 69-20 22-10 40-23 69-19 11 2 21 8 27 16l-4 29H24Z", fill: "#497553", opacity: "0.2" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { stroke: "#253b2c", strokeOpacity: "0.18", strokeWidth: "1.2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M20 121h180M32 137h162M66 105h115", strokeDasharray: "2 7" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M47 95v60M92 88v70M139 82v80M176 96v62", strokeDasharray: "2 8" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(78 33)", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M52 0 104 24 52 48 0 24Z", fill: "url(#pclGrass)" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0 24 52 48v62L0 84Z", fill: "#a5764c" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M104 24 52 48v62l52-26Z", fill: "#805339" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0 24 52 48 104 24l6 10-58 28L6 35Z", fill: "#4f7d47" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0 24 52 48l-4 12-48-23Z", fill: "#6d9d5b" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M52 48 104 24l4 13-56 27Z", fill: "#5b884f" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M16 14 48 29l5-2L20 12Z", fill: "#c5dfaa", opacity: ".75" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M14 14 23 18l2 19-9-4Z", fill: "#86b66b" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M40 25 47 29l2 14-9-4Z", fill: "#6d9e5a" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m14 58 14 7v9l-14-7Zm20 10 9 4v9l-9-5Z", fill: "#8c603f", opacity: ".72" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m73 48 18-9v10l-18 9Z", fill: "#68442e", opacity: ".7" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(29 86)", fill: "#dbe6d2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0 15 17 5l2 5L2 20Z", opacity: ".42" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m27 0 10 7-7 3-7-5Z", opacity: ".32" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(161 39)", fill: "none", stroke: "#e9c680", strokeWidth: "1.4", opacity: ".55", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "0", cy: "0", r: "8" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0-13V-9M0 9v4M-13 0h4M9 0h4M-9-9l3 3M6 6l3 3M9-9 6-6M-6 6-9 9" })
+    ] })
+  ] });
+}
+function EmptyBlocks({ label = "" }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { className: "pcl-emptyBlocks", viewBox: "0 0 160 110", role: "img", "aria-label": label, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M18 83 68 56l54 27-50 29Z", fill: "currentColor", opacity: ".06" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { fill: "none", stroke: "currentColor", strokeWidth: "1.2", opacity: ".38", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m25 58 27-14 27 14-27 14Z" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M25 58v22l27 14V72M79 58v22L52 94V72" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m88 36 22-11 24 12-24 12Z" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M88 36v16l22 13V49M134 37v16l-24 12V49" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { fill: "#6f9b60", opacity: ".6", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m29 57 23-12 22 11-23 12Z" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m93 36 17-9 20 10-20 10Z" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { fill: "currentColor", opacity: ".18", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M25 70 48 57v17L25 88Z" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m55 73 19-10v14L55 88Z" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M92 49l18-10v11L92 61Z" })
+    ] })
+  ] });
+}
+
+// src/components.jsx
+var import_react2 = __toESM(require("react"), 1);
+var import_react_dom = require("react-dom");
+var import_jsx_runtime2 = require("react/jsx-runtime");
+function Spinner({ label }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pcl-spinnerWrap", role: "status", "aria-live": "polite", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-spinner", "aria-hidden": "true" }),
+    label ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-srOnly", children: label }) : null
+  ] });
+}
+function Pill({ tone = "neutral", children, className = "" }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: `pcl-pill pcl-pill--${tone} ${className}`, children });
+}
+function Modal({ titleId, onClose, size = "md", children, closeLabel, closeDisabled = false }) {
+  const ref = import_react2.default.useRef(null);
+  const previousFocus = import_react2.default.useRef(null);
+  const onCloseRef = import_react2.default.useRef(onClose);
+  onCloseRef.current = onClose;
+  const closeDisabledRef = import_react2.default.useRef(closeDisabled);
+  closeDisabledRef.current = closeDisabled;
+  const requestClose = () => {
+    if (!closeDisabledRef.current) onCloseRef.current?.();
+  };
+  import_react2.default.useEffect(() => {
+    previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = ref.current;
+    const selector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+    const focusFirst = () => {
+      const nodes = dialog ? [...dialog.querySelectorAll(selector)].filter((node) => node.offsetParent !== null) : [];
+      (nodes[0] ?? dialog)?.focus?.();
+    };
+    const timer = window.setTimeout(focusFirst, 0);
+    const onKey = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!closeDisabledRef.current) onCloseRef.current?.();
+        return;
+      }
+      if (event.key !== "Tab" || !dialog) return;
+      const nodes = [...dialog.querySelectorAll(selector)].filter((node) => node.offsetParent !== null);
+      if (nodes.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !dialog.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey, true);
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("keydown", onKey, true);
+      document.body.style.overflow = oldOverflow;
+      if (previousFocus.current && document.contains(previousFocus.current)) previousFocus.current.focus?.();
+    };
+  }, []);
+  return (0, import_react_dom.createPortal)(
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      "div",
+      {
+        className: "pcl-overlay",
+        onMouseDown: (event) => {
+          if (event.target === event.currentTarget) requestClose();
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+          "div",
+          {
+            ref,
+            className: `pcl-modal pcl-modal--${size}`,
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-labelledby": titleId,
+            tabIndex: -1,
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "pcl-modalClose", onClick: requestClose, disabled: closeDisabled, "aria-label": closeLabel, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Icon, { name: "close", size: 18 }) }),
+              children
+            ]
+          }
+        )
+      }
+    ),
+    document.body
+  );
+}
+function handleTabArrowKeys(event, values, current, onSelect) {
+  const index = values.indexOf(current);
+  if (index < 0) return;
+  let nextIndex = -1;
+  if (event.key === "ArrowRight") nextIndex = (index + 1) % values.length;
+  else if (event.key === "ArrowLeft") nextIndex = (index - 1 + values.length) % values.length;
+  else if (event.key === "Home") nextIndex = 0;
+  else if (event.key === "End") nextIndex = values.length - 1;
+  if (nextIndex < 0) return;
+  event.preventDefault();
+  const tabs = [...event.currentTarget.querySelectorAll('[role="tab"]')];
+  onSelect(values[nextIndex]);
+  tabs[nextIndex]?.focus();
+}
+function Switch({ checked, onChange, label, description, disabled = false }) {
+  const id = import_react2.default.useId();
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pcl-switchRow", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pcl-switchCopy", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("label", { htmlFor: id, className: "pcl-switchLabel", children: label }),
+      description ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { id: `${id}-desc`, className: "pcl-switchDesc", children: description }) : null
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      "button",
+      {
+        id,
+        type: "button",
+        role: "switch",
+        "aria-checked": checked,
+        "aria-describedby": description ? `${id}-desc` : void 0,
+        disabled,
+        className: `pcl-switch ${checked ? "is-on" : ""}`,
+        onClick: () => onChange(!checked),
+        children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-switchThumb", "aria-hidden": "true" })
+      }
+    )
+  ] });
+}
+function ProjectIcon({ title, iconUrl, kind = "mod", size = "md" }) {
+  const [failed, setFailed] = import_react2.default.useState(false);
+  import_react2.default.useEffect(() => setFailed(false), [iconUrl]);
+  const monogram = String(title ?? "?").replace(/[\s\-_:]/g, "").slice(0, 2).toUpperCase() || "?";
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: `pcl-projectIcon pcl-projectIcon--${size} pcl-kind-${kind}`, "aria-hidden": "true", children: iconUrl && !failed ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { src: proxyImage(iconUrl), alt: "", loading: "lazy", onError: () => setFailed(true) }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-monogram", children: monogram }) });
+}
+function Toast({ toast, onDismiss, t }) {
+  import_react2.default.useEffect(() => {
+    if (!toast) return void 0;
+    const timer = window.setTimeout(() => onDismiss(toast.id), toast.kind === "error" ? 8e3 : 5e3);
+    return () => window.clearTimeout(timer);
+  }, [toast, onDismiss]);
+  if (!toast) return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: `pcl-toast pcl-toast--${toast.kind ?? "info"}`, role: toast.kind === "error" ? "alert" : "status", "aria-live": "polite", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-toastIcon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Icon, { name: toast.kind === "error" ? "warning" : toast.kind === "success" ? "check" : "info", size: 16 }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-toastText", children: toast.message }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "pcl-toastClose", onClick: () => onDismiss(toast.id), "aria-label": t("common.close"), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Icon, { name: "close", size: 14 }) })
+  ] });
+}
+function EmptyState({ title, body, children, label }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pcl-empty", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(EmptyBlocks, { label: label ?? "" }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { className: "pcl-emptyTitle", children: title }),
+      body ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "pcl-emptyBody", children: body }) : null,
+      children ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pcl-emptyActions", children }) : null
+    ] })
+  ] });
+}
+function SkeletonCards({ count = 6 }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pcl-cardGrid", "aria-hidden": "true", children: Array.from({ length: count }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pcl-card pcl-skeletonCard", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pcl-skeletonRow", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-skeleton pcl-skeletonIcon" }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pcl-skeletonCol", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-skeleton pcl-skeletonTitle" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-skeleton pcl-skeletonShort" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-skeleton pcl-skeletonLine" }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-skeleton pcl-skeletonLine pcl-skeletonLine--short" }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-skeleton pcl-skeletonLine" })
+  ] }, index)) });
+}
+function ErrorPanel({ title, message, retryLabel, onRetry }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pcl-errorPanel", role: "alert", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pcl-errorIcon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Icon, { name: "warning", size: 20 }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: title }),
+      message ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: message }) : null
+    ] }),
+    onRetry ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: onRetry, children: retryLabel }) : null
+  ] });
+}
+
+// src/panels.jsx
+var import_react3 = __toESM(require("react"), 1);
+var import_jsx_runtime3 = require("react/jsx-runtime");
+var KINDS = ["mod", "shader", "resourcepack", "modpack", "world"];
+var SORTS = ["relevance", "downloads", "follows", "newest", "updated"];
+function CategoryTabs({ t, value, onChange }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+    "div",
+    {
+      className: "pcl-kindGrid",
+      role: "tablist",
+      "aria-label": t("tabs.discover"),
+      onKeyDown: (event) => handleTabArrowKeys(event, KINDS, value, onChange),
+      children: KINDS.map((kind) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+        "button",
+        {
+          type: "button",
+          role: "tab",
+          id: `pcl-kind-tab-${kind}`,
+          "aria-controls": "pcl-kind-panel",
+          "aria-selected": value === kind,
+          tabIndex: value === kind ? 0 : -1,
+          className: `pcl-kindCard pcl-kind-${kind} ${value === kind ? "is-active" : ""}`,
+          onClick: () => onChange(kind),
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-kindGlyph", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(KindIcon, { kind, size: 22 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-kindCopy", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-kindName", children: t(`kind.${kind}`) }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-kindHint", children: t(`kind.${kind}.hint`) })
+            ] })
+          ]
+        },
+        kind
+      ))
+    }
+  );
+}
+function ResultCard({ t, hit, installedEntry = null, onOpen }) {
+  const categories = hit.categories?.slice(0, 3) ?? [];
+  const hitSources = hit.sources?.length ? hit.sources : [{ id: hit.source ?? "modrinth", label: hit.sourceLabel ?? "Modrinth", via: hit.sourceVia ?? null }];
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { className: `pcl-card pcl-kind-${hit.projectType ?? "mod"}`, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-cardTop", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ProjectIcon, { title: hit.title, iconUrl: hit.iconUrl, kind: hit.projectType ?? "mod" }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-cardHeading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-cardTitle", onClick: () => onOpen(hit), "aria-label": fill(t("card.detailFor"), { title: hit.title }), children: hit.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-cardAuthor", children: fill(t("detail.by"), { author: hit.author || "—" }) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-cardDesc", children: hit.description }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-tagRow", children: [
+      installedEntry ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-installedTag", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "check", size: 12 }),
+        t("card.installed"),
+        installedEntry.versionNumber ? ` · ${installedEntry.versionNumber}` : ""
+      ] }) : null,
+      hitSources.map((source) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+        "span",
+        {
+          className: `pcl-sourceTag pcl-sourceTag--${source.id}`,
+          title: source.via ? fill(t("card.sourceVia"), { source: source.label, via: source.via }) : source.label,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("i", { "aria-hidden": "true" }),
+            source.label,
+            source.via ? ` · ${source.via}` : ""
+          ]
+        },
+        source.id
+      )),
+      categories.map((category) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-tag", children: category }, category))
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-cardFooter", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-cardStats", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { title: t("card.downloads"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "download", size: 14 }),
+          formatNumber(hit.downloads)
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { title: t("card.follows"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 14 }),
+          formatNumber(hit.follows)
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-cardAction", onClick: () => onOpen(hit), children: [
+        t("card.view"),
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "arrow", size: 15 })
+      ] })
+    ] })
+  ] });
+}
+function SearchForm({ t, draft, onDraft, submitted, onSubmitted, sort, onSort, onClear }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+    "form",
+    {
+      className: "pcl-searchBar",
+      role: "search",
+      onSubmit: (event) => {
+        event.preventDefault();
+        onSubmitted(draft.trim());
+      },
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pcl-searchField", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-srOnly", children: t("search.placeholder") }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "search", size: 19 }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            "input",
+            {
+              value: draft,
+              onChange: (event) => onDraft(event.target.value),
+              placeholder: t("search.placeholder"),
+              autoComplete: "off",
+              spellCheck: "false",
+              enterKeyHint: "search"
+            }
+          ),
+          draft ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-searchClear", onClick: () => {
+            onDraft("");
+            onClear();
+          }, "aria-label": t("search.clear"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "close", size: 14 }) }) : null
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "submit", className: "pcl-button pcl-button--ink pcl-searchSubmit", children: t("search.submit") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pcl-sortSelect", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: t("search.sortLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("select", { value: sort, onChange: (event) => onSort(event.target.value), "aria-label": t("search.sortLabel"), children: SORTS.map((sortKey) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: sortKey, children: t(`sort.${sortKey}`) }, sortKey)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "chevron", size: 14 })
+        ] })
+      ]
+    }
+  );
+}
+function DiscoverView({
+  t,
+  lang,
+  target,
+  kind,
+  onKindChange,
+  query,
+  onQueryChange,
+  sort,
+  onSortChange,
+  search,
+  onRetry,
+  onLoadMore,
+  onOpenProject,
+  installed,
+  sources = [],
+  sourceFilter = "all",
+  onSourceFilterChange,
+  aiAvailable = false,
+  aiBusy = false,
+  onAiSearch,
+  appVersion = "1.1.0",
+  onImportMap,
+  onRequestRemove,
+  jobBusy
+}) {
+  const [draft, setDraft] = import_react3.default.useState(query);
+  const [aiDraft, setAiDraft] = import_react3.default.useState("");
+  import_react3.default.useEffect(() => setDraft(query), [query]);
+  const installedByProject = import_react3.default.useMemo(
+    () => new Map(installed.filter((entry) => entry.projectId).map((entry) => [entry.projectId, entry])),
+    [installed]
+  );
+  const matchingSources = sources.filter((source) => source.enabled !== false && (!source.kinds?.length || source.kinds.includes(kind)));
+  const showSourceRow = matchingSources.length > 1;
+  function submitAi(event) {
+    event.preventDefault();
+    const value = aiDraft.trim();
+    if (!value) return;
+    onAiSearch?.(value);
+  }
+  if (kind === "world") {
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "pcl-section", "aria-labelledby": "pcl-world-heading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(CategoryTabs, { t, value: kind, onChange: onKindChange }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { id: "pcl-kind-panel", role: "tabpanel", "aria-labelledby": `pcl-kind-tab-${kind}`, className: "pcl-kindPanel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        WorldImportPanel,
+        {
+          t,
+          target,
+          installed: installed.filter((entry) => entry.kind === "world"),
+          onImport: onImportMap,
+          onRequestRemove,
+          jobBusy
+        }
+      ) })
+    ] });
+  }
+  const loading = search.loading && search.hits.length === 0;
+  const filterLine = target.valid ? fill(t("search.filterActive"), { mc: target.minecraftVersion, loader: loaderLabel(target.loader) }) : t("search.filterNone");
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "pcl-section", "aria-label": t("tabs.discover"), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(CategoryTabs, { t, value: kind, onChange: onKindChange }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { id: "pcl-kind-panel", role: "tabpanel", "aria-labelledby": `pcl-kind-tab-${kind}`, className: "pcl-kindPanel", children: [
+      showSourceRow ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-sourceRow", role: "group", "aria-label": t("sources.filter"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-sourceRowLabel", children: t("sources.label") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: `pcl-sourcePill ${sourceFilter === "all" ? "is-active" : ""}`, "aria-pressed": sourceFilter === "all", onClick: () => onSourceFilterChange?.("all"), children: t("sources.all") }),
+        matchingSources.map((source) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: `pcl-sourcePill pcl-sourcePill--${source.id} ${sourceFilter === source.id ? "is-active" : ""}`,
+            "aria-pressed": sourceFilter === source.id,
+            onClick: () => onSourceFilterChange?.(source.id),
+            title: source.via ? `${source.label} · ${source.via}` : source.label,
+            children: [
+              source.label,
+              source.via ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-sourceVia", children: source.via }) : null
+            ]
+          },
+          source.id
+        ))
+      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        SearchForm,
+        {
+          t,
+          draft,
+          onDraft: setDraft,
+          submitted: query,
+          onSubmitted: onQueryChange,
+          sort,
+          onSort: onSortChange,
+          onClear: () => onQueryChange("")
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pcl-aiPanel ${aiAvailable ? "is-ready" : "is-local"}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiHead", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-aiGlyph", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 16 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiHeadCopy", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("ai.title") }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: aiAvailable ? t("ai.ready") : t("ai.offline") })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-aiStatus", children: aiAvailable ? t("ai.online") : t("ai.localOnly") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("form", { className: "pcl-aiForm", onSubmit: submitAi, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pcl-aiField", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-srOnly", children: t("ai.placeholder") }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 15 }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              "input",
+              {
+                value: aiDraft,
+                onChange: (event) => setAiDraft(event.target.value),
+                placeholder: t("ai.placeholder"),
+                disabled: !aiAvailable || aiBusy,
+                maxLength: 500,
+                autoComplete: "off"
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "submit", className: "pcl-button pcl-button--ink pcl-button--sm", disabled: !aiAvailable || aiBusy || !aiDraft.trim(), children: [
+            aiBusy ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 15 }),
+            aiBusy ? t("ai.searching") : t("ai.search")
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiNote", children: aiAvailable ? t("ai.privacy") : t("ai.offlineNote") })
+      ] }),
+      search.queryPlan && (search.queryPlan.aiMode !== "off" || search.queryPlan.summaryZh || search.queryPlan.summaryEn) ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pcl-aiInterpret is-${search.queryPlan.aiMode ?? "off"}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiInterpretHead", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-aiBadge", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 12 }),
+            search.queryPlan.aiMode === "llm" ? t("ai.interpreted") : search.queryPlan.aiMode === "local-alias" ? t("ai.localIndex") : t("ai.heuristic")
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: lang === "zh" ? search.queryPlan.summaryZh || t("ai.interpretedFallback") : search.queryPlan.summaryEn || t("ai.interpretedFallback") })
+        ] }),
+        search.queryPlan.keywords?.length ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-aiKeywords", children: search.queryPlan.keywords.map((keyword, index) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("code", { children: keyword || "—" }, `${keyword}-${index}`)) }) : null,
+        search.queryPlan.aiError ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiError", children: fill(t("ai.fallback"), { message: search.queryPlan.aiError }) }) : null
+      ] }) : null,
+      search.sourceErrors?.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-callout pcl-callout--warn pcl-sourceError", role: "status", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "warning", size: 17 }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("sources.partialTitle") }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: search.sourceErrors.map((item) => `${sources.find((source) => source.id === item.source)?.label ?? item.source}: ${item.message}`).join("；") })
+        ] })
+      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-resultsMeta", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "pcl-filterLine", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `pcl-liveDot ${target.valid ? "is-on" : ""}`, "aria-hidden": "true" }),
+          filterLine
+        ] }),
+        !search.loading && !search.error && search.total > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-resultCount", children: fill(t("search.results"), { total: search.total }) }) : null
+      ] }),
+      loading ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { "aria-label": t("search.loading"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SkeletonCards, { count: 6 }) }) : search.error ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ErrorPanel, { title: t("search.errorTitle"), message: search.error, retryLabel: t("common.retry"), onRetry }) : search.hits.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(EmptyState, { title: t("search.emptyTitle"), body: t("search.emptyBody"), label: t("search.emptyTitle") }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-cardGrid", "aria-busy": search.loading, children: search.hits.map((hit) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          ResultCard,
+          {
+            t,
+            hit,
+            installedEntry: installedByProject.get(hit.id) ?? null,
+            onOpen: (item) => onOpenProject({ projectId: item.id, kind: item.projectType ?? kind, seed: item })
+          },
+          hit.id
+        )) }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-loadMoreRow", children: search.hasMore ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline", onClick: onLoadMore, disabled: search.loading, children: [
+          search.loading ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, { label: t("search.loadMoreLoading") }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "chevron", size: 16 }),
+          search.loading ? t("search.loadMoreLoading") : t("search.loadMore")
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-endMark", children: t("footer.version", { version: appVersion }) }) })
+      ] })
+    ] })
+  ] });
+}
+function WorldImportPanel({ t, target, installed, onImport, onRequestRemove, jobBusy }) {
+  const [mode, setMode] = import_react3.default.useState("url");
+  const [url, setUrl] = import_react3.default.useState("");
+  const [path, setPath] = import_react3.default.useState("");
+  const [name, setName] = import_react3.default.useState("");
+  const [busy, setBusy] = import_react3.default.useState(false);
+  const [error, setError] = import_react3.default.useState(null);
+  async function submit(event) {
+    event.preventDefault();
+    setError(null);
+    const payload = { name: name.trim() || void 0 };
+    if (mode === "url") {
+      if (!url.trim()) {
+        setError(t("world.urlRequired"));
+        return;
+      }
+      payload.url = url.trim();
+    } else {
+      if (!path.trim()) {
+        setError(t("world.pathRequired"));
+        return;
+      }
+      payload.localPath = path.trim();
+    }
+    setBusy(true);
+    try {
+      const started = await onImport(payload);
+      if (started) {
+        setUrl("");
+        setPath("");
+        setName("");
+      }
+    } catch (cause) {
+      setError(errorText(t, cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+  const disabled = busy || jobBusy || !target.configured;
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-worldLayout", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-worldIntro", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-microEyebrow", children: t("world.eyebrow") }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { className: "pcl-panelTitle", id: "pcl-world-heading", children: t("world.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-panelLead", children: t("world.body") }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("ul", { className: "pcl-ruleList", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "check", size: 14 }) }),
+          t("world.rule1")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "check", size: 14 }) }),
+          t("world.rule2")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "check", size: 14 }) }),
+          t("world.rule3")
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-note pcl-note--safe", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-noteIcon", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "shield", size: 18 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("world.noteTitle") }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: t("world.noteBody") })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-worldSide", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("form", { className: "pcl-formCard", onSubmit: submit, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-segmented", role: "tablist", "aria-label": t("world.import"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", role: "tab", "aria-selected": mode === "url", className: mode === "url" ? "is-active" : "", onClick: () => setMode("url"), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "download", size: 16 }),
+            t("world.tabUrl")
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", role: "tab", "aria-selected": mode === "local", className: mode === "local" ? "is-active" : "", onClick: () => setMode("local"), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "folder", size: 16 }),
+            t("world.tabLocal")
+          ] })
+        ] }),
+        mode === "url" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pcl-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-fieldLabel", children: t("world.urlLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { type: "url", value: url, onChange: (event) => setUrl(event.target.value), placeholder: t("world.urlPlaceholder"), autoComplete: "off", spellCheck: "false" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pcl-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-fieldLabel", children: t("world.pathLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { type: "text", value: path, onChange: (event) => setPath(event.target.value), placeholder: t("world.pathPlaceholder"), autoComplete: "off", spellCheck: "false" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pcl-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-fieldLabel", children: t("world.nameLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { type: "text", value: name, onChange: (event) => setName(event.target.value), placeholder: t("world.namePlaceholder"), maxLength: 80, autoComplete: "off" })
+        ] }),
+        error ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-inlineError", role: "alert", children: error }) : null,
+        !target.configured ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-inlineHint", children: t("common.needTarget") }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "submit", className: "pcl-button pcl-button--ink pcl-submitWide", disabled, children: [
+          busy || jobBusy && false ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "upload", size: 17 }),
+          busy ? t("world.importing") : t("world.import")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-formFootnote", children: t("world.updateNote") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-worldInstalled", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-subhead", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: t("world.installedTitle") }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-countBadge", children: installed.length })
+        ] }),
+        installed.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-quietText", children: t("world.none") }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ul", { className: "pcl-compactList", children: installed.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-compactGlyph pcl-kind-world", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "map", size: 16 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-compactCopy", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: entry.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: entry.relativePath })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-iconButton pcl-iconButton--danger", onClick: () => onRequestRemove(entry), "aria-label": t("installed.remove"), disabled: jobBusy, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "trash", size: 15 }) })
+        ] }, entry.id)) })
+      ] })
+    ] })
+  ] });
+}
+var INVENTORY_KEYS = [
+  ["mods", "mod", "mods"],
+  ["shaders", "shader", "shaderpacks"],
+  ["resourcepacks", "resourcepack", "resourcepacks"],
+  ["worlds", "world", "worlds"]
+];
+function InstalledView({ t, lang, installed, inventory, target, onRemove, onGoDiscover, busy, adopting, onAdopt }) {
+  const [filter, setFilter] = import_react3.default.useState("all");
+  const filtered = filter === "all" ? installed : installed.filter((entry) => entry.kind === filter);
+  const kindsPresent = KINDS.filter((kind) => kind !== "world" || installed.some((entry) => entry.kind === "world") || target.valid);
+  const totalFiles = INVENTORY_KEYS.reduce((sum, [key]) => sum + (inventory?.[key]?.total ?? 0), 0);
+  const trackedFiles = INVENTORY_KEYS.reduce((sum, [key]) => sum + (inventory?.[key]?.tracked ?? 0), 0);
+  const packCount = installed.filter((entry) => entry.kind === "modpack").length;
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "pcl-section", "aria-labelledby": "pcl-installed-heading", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-panelHead", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-microEyebrow", children: t("installed.eyebrow") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { className: "pcl-panelTitle", id: "pcl-installed-heading", children: t("installed.title") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-panelLead", children: fill(t("installed.summary"), { count: installed.length }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-panelHeadActions", children: [
+        target.valid ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline", onClick: onAdopt, disabled: busy || adopting, title: t("installed.adoptHint"), children: [
+          adopting ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "search", size: 16 }),
+          adopting ? t("installed.adopting") : t("installed.adopt")
+        ] }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline", onClick: onGoDiscover, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "cube", size: 16 }),
+          t("installed.emptyCta")
+        ] })
+      ] })
+    ] }),
+    target.valid ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-inventory", children: INVENTORY_KEYS.map(([key, kind, dir]) => {
+      const counts = inventory?.[key] ?? { total: 0, tracked: 0 };
+      return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-inventoryCell", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `pcl-inventoryGlyph pcl-kind-${kind}`, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(KindIcon, { kind, size: 18 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-inventoryCopy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t(`kind.${kind}`) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { children: [
+            dir,
+            "/"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-inventoryNum", children: [
+          counts.tracked,
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("em", { children: [
+            "/",
+            counts.total
+          ] })
+        ] })
+      ] }, key);
+    }) }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-filterPills", role: "group", "aria-label": t("tabs.installed"), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: filter === "all" ? "is-active" : "", onClick: () => setFilter("all"), children: [
+        t("installed.filterAll"),
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: installed.length })
+      ] }),
+      kindsPresent.map((kind) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: filter === kind ? "is-active" : "", onClick: () => setFilter(kind), children: [
+        t(`kind.${kind}`),
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: installed.filter((entry) => entry.kind === kind).length })
+      ] }, kind))
+    ] }),
+    installed.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(EmptyState, { title: t("installed.emptyTitle"), body: t("installed.emptyBody"), label: t("installed.emptyTitle"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: onGoDiscover, children: t("installed.emptyCta") }) }) : filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-quietText pcl-quietText--center", children: t("installed.emptyBody") }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-installList", children: filtered.map((entry) => {
+      const version = entry.versionNumber ?? entry.versionName;
+      const source = entry.source === "url" ? t("installed.sourceUrl") : entry.source === "local" ? t("installed.sourceLocal") : t("installed.sourceModrinth");
+      return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { className: `pcl-installRow pcl-kind-${entry.kind} ${!entry.exists ? "is-missing" : ""}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-installGlyph", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(KindIcon, { kind: entry.kind, size: 20 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-installMain", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-installTitleLine", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-installTitle", children: entry.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Pill, { tone: "neutral", children: kindLabel(t, entry.kind) }),
+            !entry.exists ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Pill, { tone: "danger", children: t("installed.missing") }) : null
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-installMeta", children: [
+            version ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: fill(t("installed.versionLabel"), { version }) }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: source }),
+            entry.updatedAt ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: fill(t("installed.installedAt"), { date: formatDate(entry.updatedAt, lang) }) }) : null,
+            entry.fileSize ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: formatBytes(entry.fileSize) }) : null
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("code", { className: "pcl-pathCode", children: entry.relativePath })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--dangerQuiet", onClick: () => onRemove(entry), disabled: busy, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "trash", size: 15 }),
+          t("installed.remove")
+        ] })
+      ] }, entry.id);
+    }) }),
+    target.valid && inventory ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "pcl-inventoryNote", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "info", size: 15 }),
+      fill(t("installed.inventory"), { total: totalFiles, tracked: trackedFiles }),
+      packCount > 0 ? ` ${fill(t("installed.inventoryPacks"), { count: packCount })}` : ""
+    ] }) : null
+  ] });
+}
+function updateReasonText(t, reason) {
+  const value = String(reason ?? "");
+  if (value.startsWith("http-")) return `${t("updateReason.http")} (${value.slice(5)})`;
+  const key = `updateReason.${value}`;
+  const translated = t(key);
+  return translated !== key ? translated : value || "—";
+}
+function updateWarningText(t, warning) {
+  const key = `warning.${warning.code}`;
+  const translated = t(key);
+  return translated !== key ? translated : warning.message ?? warning.code ?? "";
+}
+function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onRequestApply, busy }) {
+  const [selected, setSelected] = import_react3.default.useState(() => new Set(updatesData?.updates?.map((item) => item.entryId) ?? []));
+  import_react3.default.useEffect(() => {
+    setSelected(new Set(updatesData?.updates?.map((item) => item.entryId) ?? []));
+  }, [updatesData?.checkedAt]);
+  const updates = updatesData?.updates ?? [];
+  const allSelected = updates.length > 0 && updates.every((item) => selected.has(item.entryId));
+  function toggle(id) {
+    setSelected((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+  function toggleAll() {
+    setSelected(allSelected ? /* @__PURE__ */ new Set() : new Set(updates.map((item) => item.entryId)));
+  }
+  const pendingCount = updates.filter((item) => selected.has(item.entryId)).length;
+  const skipped = updatesData?.skipped ?? [];
+  const warnings = updatesData?.warnings ?? [];
+  const unresolvedChecks = skipped.length + warnings.length;
+  const uncertain = unresolvedChecks > 0;
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "pcl-section", "aria-labelledby": "pcl-updates-heading", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-panelHead", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-microEyebrow", children: t("updates.eyebrow") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { className: "pcl-panelTitle", id: "pcl-updates-heading", children: t("updates.title") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-panelLead", children: t("updates.body") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: onCheck, disabled: checking || busy || !target.valid, children: [
+        checking ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "refresh", size: 16 }),
+        checking ? t("updates.checking") : t("updates.check")
+      ] })
+    ] }),
+    updatesData?.packScans?.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-packScans", "aria-label": t("updates.packScansLabel"), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-packScansLabel", children: t("updates.packScansLabel") }),
+      updatesData.packScans.map((scan) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-packScanChip", title: scan.title, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: scan.title }),
+        fill(t("updates.packScanCounts"), { identified: scan.identified, total: scan.scanned, updates: scan.updates })
+      ] }, scan.entryId))
+    ] }) : null,
+    !target.valid ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-callout pcl-callout--warn", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "info", size: 18 }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: t("updates.noTarget") })
+    ] }) : null,
+    checking && !updatesData ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-checking", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, { label: t("updates.checking") }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: t("updates.checking") })
+    ] }) : !updatesData ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(EmptyState, { title: t("updates.needCheck"), label: t("updates.check") }) : updates.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pcl-updatesHeadline ${uncertain ? "is-uncertain" : ""}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-bigTick", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: uncertain ? "info" : "check", size: 24 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: uncertain ? t("updates.noneCheckedTitle") : t("updates.noneTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: uncertain ? t("updates.noneCheckedBody") : t("updates.noneBody") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: fill(t("updates.lastChecked"), { date: formatDate(updatesData.checkedAt, lang) }) })
+      ] })
+    ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-updatesBar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: fill(t("updates.available"), { n: updates.length }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: fill(t("updates.lastChecked"), { date: formatDate(updatesData.checkedAt, lang) }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: toggleAll, disabled: busy, children: allSelected ? t("updates.clearAll") : t("updates.selectAll") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-updateList", children: updates.map((item) => {
+        const checked = selected.has(item.entryId);
+        return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: `pcl-updateRow pcl-kind-${item.kind} ${checked ? "is-selected" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { type: "checkbox", checked, onChange: () => toggle(item.entryId) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-checkBox", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "check", size: 13 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-updateMain", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-updateTitleLine", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: item.title }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Pill, { tone: "neutral", children: kindLabel(t, item.kind) }),
+              item.packTitle ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Pill, { tone: "neutral", children: fill(t("updates.inPack"), { title: item.packTitle }) }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Pill, { tone: item.versionType === "release" ? "success" : "warn", children: channelLabel(t, item.versionType) })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-versionSwap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: item.currentVersionNumber ?? "—" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "arrow", size: 15 }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: item.newVersionNumber ?? item.newVersionName })
+            ] }),
+            item.changelog ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-changelog", children: item.changelog }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-changelog is-empty", children: t("updates.changelogEmpty") })
+          ] })
+        ] }, item.entryId);
+      }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-updatesFooter", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+          pendingCount,
+          "/",
+          updates.length
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: "pcl-button pcl-button--ink",
+            disabled: pendingCount === 0 || busy,
+            onClick: () => onRequestApply([...selected]),
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "download", size: 16 }),
+              fill(t("updates.applySelected"), { n: pendingCount })
+            ]
+          }
+        )
+      ] })
+    ] }),
+    updatesData && unresolvedChecks > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "pcl-skippedBox", "aria-label": t("updates.skippedTitle"), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h3", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "info", size: 15 }),
+        t("updates.skippedTitle")
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("ul", { children: [
+        skipped.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: item.title ?? item.entryId ?? "—" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: updateReasonText(t, item.reason) })
+        ] }, `${item.entryId ?? index}-skip`)),
+        warnings.map((warning, index) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: warning.title ?? t("updates.checkFailed") }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: updateWarningText(t, warning) })
+        ] }, `${warning.entryId ?? index}-warning`))
+      ] })
+    ] }) : null
+  ] });
+}
+function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, onRefresh, onClear }) {
+  const activeCount = jobs.filter((job) => job.status === "running" || job.status === "queued").length;
+  const doneCount = jobs.filter((job) => job.status === "done").length;
+  const errorCount = jobs.filter((job) => job.status === "error").length;
+  const hasFinished = doneCount + errorCount > 0;
+  const stats = [
+    ["active", activeCount, t("downloads.statActive")],
+    ["done", doneCount, t("downloads.statDone")],
+    ["error", errorCount, t("downloads.statFailed")],
+    ["total", jobs.length, t("downloads.statTotal")]
+  ];
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "pcl-section", "aria-labelledby": "pcl-downloads-heading", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-panelHead", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-microEyebrow", children: t("downloads.eyebrow") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { className: "pcl-panelTitle", id: "pcl-downloads-heading", children: t("downloads.title") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-panelLead", children: t("downloads.body") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-panelHeadActions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline", onClick: onRefresh, disabled: loading, children: [
+          loading ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "refresh", size: 16 }),
+          t("downloads.refresh")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: onClear, disabled: clearing || !hasFinished, children: t("downloads.clear") })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-downloadStats", children: stats.map(([keyName, value, label]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pcl-downloadStat is-${keyName}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: label }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: value })
+    ] }, keyName)) }),
+    jobs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(EmptyState, { title: t("downloads.emptyTitle"), body: t("downloads.emptyBody"), label: t("downloads.emptyTitle"), children: loading ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, { label: t("common.loading") }) : null }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-downloadList", children: jobs.map((job) => {
+      const progress = job.progress ?? {};
+      const total = Number(progress.total) || 0;
+      const current = Number(progress.current) || 0;
+      const isDone = job.status === "done";
+      const isError = job.status === "error";
+      const isRunning = job.status === "running" || job.status === "queued";
+      const percent = isDone ? 100 : total > 0 ? Math.max(0, Math.min(100, Math.round(current / total * 100))) : null;
+      const phaseKey = progress.phaseKey ?? job.status;
+      const phase = t(`job.phase.${phaseKey}`);
+      const typeLabel = t(`job.type.${job.type}`);
+      const processed = job.result?.installed?.length ?? job.result?.updated?.length ?? job.result?.removed?.length ?? null;
+      const backupDir = job.result?.backupDir ?? progress.backupDir ?? null;
+      return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { className: `pcl-downloadCard is-${job.status}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-downloadHead", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `pcl-downloadGlyph is-${job.status}`, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: isError ? "warning" : isDone ? "check" : "download", size: 17 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-downloadTitle", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: typeLabel }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `pcl-downloadStatus is-${job.status}`, children: t(`downloads.status.${job.status}`) })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { children: [
+              fill(t("downloads.currentItem"), { item: progress.item ?? job.message ?? job.label }),
+              " · ",
+              formatDate(job.createdAt, lang)
+            ] })
+          ] }),
+          isRunning ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : null
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          "div",
+          {
+            className: `pcl-progress ${percent === null && job.status === "running" ? "is-indeterminate" : ""} ${isError ? "is-error" : ""}`,
+            role: "progressbar",
+            "aria-label": phase,
+            "aria-valuemin": 0,
+            "aria-valuemax": 100,
+            "aria-valuenow": percent ?? void 0,
+            children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { style: percent === null ? void 0 : { width: `${percent}%` } })
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-downloadMeta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: phase }),
+          total > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: fill(t("job.progress"), { current: Math.min(current + (isRunning ? 1 : 0), total), total }) }) : null,
+          Number(progress.bytes) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: formatBytes(Number(progress.bytes)) }) : null,
+          percent !== null ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+            percent,
+            "%"
+          ] }) : null
+        ] }),
+        isError ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "pcl-downloadError", role: "alert", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "warning", size: 14 }),
+          job.error?.message ?? job.message
+        ] }) : null,
+        !isError && processed !== null ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-downloadResult", children: fill(t("downloads.resultCount"), { count: processed }) }) : null,
+        backupDir ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("code", { className: "pcl-downloadBackup", title: backupDir, children: backupDir }) : null
+      ] }, job.id);
+    }) })
+  ] });
+}
+
+// src/dialogs.jsx
+var import_react4 = __toESM(require("react"), 1);
+var import_jsx_runtime4 = require("react/jsx-runtime");
+var ISOLATION_OPTIONS = [
+  ["auto", "config.isolationAuto", "config.isolationAutoDesc"],
+  ["isolated", "config.isolationIsolated", "config.isolationIsolatedDesc"],
+  ["shared", "config.isolationShared", "config.isolationSharedDesc"]
+];
+function ConfigDialog({ t, settings, installations, sources = [], onClose, onSaved }) {
+  const initialPath = settings.gameDir || installations.find((item) => item.exists && item.versionCount > 0)?.path || installations.find((item) => item.exists)?.path || installations[0]?.path || "";
+  const [path, setPath] = import_react4.default.useState(initialPath);
+  const [inspection, setInspection] = import_react4.default.useState(null);
+  const [inspectedFor, setInspectedFor] = import_react4.default.useState("");
+  const [inspecting, setInspecting] = import_react4.default.useState(false);
+  const [inspectError, setInspectError] = import_react4.default.useState(null);
+  const [foundInstallations, setFoundInstallations] = import_react4.default.useState(installations);
+  const [scanning, setScanning] = import_react4.default.useState(false);
+  const [picking, setPicking] = import_react4.default.useState(false);
+  const [scanMessage, setScanMessage] = import_react4.default.useState(null);
+  const [versionId, setVersionId] = import_react4.default.useState(settings.versionId ?? "");
+  const [isolationMode, setIsolationMode] = import_react4.default.useState(settings.isolationMode);
+  const [autoDependencies, setAutoDependencies] = import_react4.default.useState(settings.autoDependencies);
+  const [allowBetaVersions, setAllowBetaVersions] = import_react4.default.useState(settings.allowBetaVersions);
+  const [curseForgeMode, setCurseForgeMode] = import_react4.default.useState(settings.curseForgeMode ?? "auto");
+  const [saving, setSaving] = import_react4.default.useState(false);
+  const [saveError, setSaveError] = import_react4.default.useState(null);
+  const titleId = import_react4.default.useId();
+  async function runInspect(rawPath, preferVersion) {
+    const value = String(rawPath ?? "").trim();
+    if (!value) {
+      setInspectError(t("config.pathRequired"));
+      return;
+    }
+    setInspecting(true);
+    setInspectError(null);
+    try {
+      const result = await api("/inspect", { method: "POST", body: { path: value } });
+      setInspection(result);
+      setInspectedFor(value);
+      if (!result.valid) {
+        setVersionId("");
+        setInspectError(t("error.GAME_DIR_NOT_FOUND"));
+        return;
+      }
+      if (result.valid && result.versions.length > 0) {
+        const canKeep = preferVersion && result.versions.some((version) => version.id === preferVersion);
+        setVersionId(canKeep ? preferVersion : result.versions[0].id);
+      } else {
+        setVersionId("");
+      }
+    } catch (error) {
+      setInspection(null);
+      setInspectedFor("");
+      setInspectError(errorText(t, error));
+    } finally {
+      setInspecting(false);
+    }
+  }
+  import_react4.default.useEffect(() => {
+    if (initialPath) void runInspect(initialPath, settings.versionId);
+  }, []);
+  import_react4.default.useEffect(() => setFoundInstallations(installations), [installations]);
+  async function pickFolder() {
+    setPicking(true);
+    setInspectError(null);
+    try {
+      const result = await api("/choose-directory", { method: "POST", body: {} });
+      if (!result?.path) return;
+      if (result.inspection) {
+        setFoundInstallations((previous) => previous.some((item) => item.path === result.path) ? previous : [{ ...result.inspection, versionCount: result.inspection.versions?.length ?? 0 }, ...previous]);
+      }
+      setPath(result.path);
+      await runInspect(result.path, settings.versionId);
+    } catch (error) {
+      setInspectError(errorText(t, error));
+    } finally {
+      setPicking(false);
+    }
+  }
+  async function scanDisk() {
+    setScanning(true);
+    setInspectError(null);
+    setScanMessage(null);
+    try {
+      const result = await api("/scan", { method: "POST", body: {} });
+      const list = result.installations ?? [];
+      if (list.length > 0) setFoundInstallations(list);
+      setScanMessage(list.length > 0 ? fill(t("config.scanFound"), { count: list.length }) : t("config.scanNone"));
+    } catch (error) {
+      setInspectError(errorText(t, error));
+    } finally {
+      setScanning(false);
+    }
+  }
+  const selectedVersion = inspection?.versions?.find((version) => version.id === versionId) ?? null;
+  const curseForgeSource = sources.find((source) => source.id === "curseforge");
+  const effectiveIsolation = selectedVersion ? isolationMode === "auto" ? selectedVersion.isolated : isolationMode === "isolated" : false;
+  const dirtyPath = path.trim() !== inspectedFor;
+  const canSave = Boolean(inspection?.valid && inspection.versions.length > 0 && selectedVersion && !dirtyPath && !inspecting && !saving);
+  async function save() {
+    if (!canSave) return;
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const next = await api("/config", {
+        method: "POST",
+        body: {
+          gameDir: path.trim(),
+          versionId,
+          isolationMode,
+          autoDependencies,
+          allowBetaVersions,
+          curseForgeMode
+        }
+      });
+      onSaved(next, "config.saved");
+    } catch (error) {
+      setSaveError(errorText(t, error));
+    } finally {
+      setSaving(false);
+    }
+  }
+  async function disconnect() {
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const next = await api("/config", { method: "POST", body: { gameDir: null } });
+      onSaved(next, "config.disconnected");
+    } catch (error) {
+      setSaveError(errorText(t, error));
+      setSaving(false);
+    }
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(Modal, { titleId, onClose, size: "lg", closeLabel: t("common.close"), closeDisabled: saving, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalBody", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("header", { className: "pcl-modalHead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-microEyebrow", children: t("config.eyebrow") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { id: titleId, children: t("config.title") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: t("config.subtitle") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-configLayout", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-configAside", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { className: "pcl-subLabel", children: t("config.discovered") }),
+          foundInstallations.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-quietText", children: t("config.noDiscovered") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-discoveredList", children: foundInstallations.slice(0, 8).map((item) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: `pcl-discoveredRow ${path.trim() === item.path ? "is-active" : ""}`,
+              disabled: !item.exists || inspecting || saving,
+              onClick: () => {
+                setPath(item.path);
+                void runInspect(item.path, settings.versionId);
+              },
+              title: item.path,
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-discoveredGlyph", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "folder", size: 17 }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-discoveredCopy", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: item.path.split(/[\\/]/).filter(Boolean).slice(-2).join(" / ") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: item.path })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-discoveredBadge", children: item.exists ? fill(t("config.versionCount"), { n: item.versionCount }) : "—" })
+              ]
+            },
+            item.path
+          )) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-configTools", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline pcl-button--sm", onClick: () => void pickFolder(), disabled: picking || scanning || saving, children: [
+              picking ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "folder", size: 15 }),
+              picking ? t("config.picking") : t("config.pickFolder")
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline pcl-button--sm", onClick: () => void scanDisk(), disabled: picking || scanning || saving, children: [
+              scanning ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "search", size: 15 }),
+              scanning ? t("config.scanning") : t("config.scanDisk")
+            ] }),
+            scanMessage ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-inlineHint", children: scanMessage }) : null
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-asideHint", children: t("config.manualHint") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-configMain", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: "pcl-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-fieldLabel", children: t("config.pathLabel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-inputWithButton", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                "input",
+                {
+                  type: "text",
+                  value: path,
+                  onChange: (event) => setPath(event.target.value),
+                  placeholder: t("config.pathPlaceholder"),
+                  spellCheck: "false",
+                  autoComplete: "off"
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline", onClick: () => void runInspect(path, versionId || settings.versionId), disabled: inspecting || saving, children: [
+                inspecting ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "search", size: 16 }),
+                inspecting ? t("config.inspecting") : t("config.inspect")
+              ] })
+            ] })
+          ] }),
+          inspectError ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-inlineError", role: "alert", children: inspectError }) : null,
+          inspection?.valid && inspection.versions.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-callout pcl-callout--warn", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "info", size: 17 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("config.versionsEmpty") })
+          ] }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("label", { className: "pcl-fieldLabel", htmlFor: "pcl-config-version", children: t("config.versionsLabel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-selectWrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                "select",
+                {
+                  id: "pcl-config-version",
+                  value: versionId,
+                  onChange: (event) => setVersionId(event.target.value),
+                  disabled: inspecting || !inspection?.valid || inspection.versions.length === 0,
+                  children: [
+                    !inspection?.valid || inspection.versions.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "", children: t("config.noVersionBadge") }) : null,
+                    (inspection?.versions ?? []).map((version) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("option", { value: version.id, children: [
+                      version.id,
+                      " · MC ",
+                      version.minecraftVersion,
+                      " · ",
+                      loaderLabel(version.loader)
+                    ] }, `${version.dirName}-${version.id}`))
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "chevron", size: 16 })
+            ] }),
+            selectedVersion ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "pcl-fieldHint", children: [
+              fill(t("config.versionHint"), {
+                mc: selectedVersion.minecraftVersion,
+                loader: loaderLabel(selectedVersion.loader),
+                isolation: effectiveIsolation ? t("target.isolated") : t("target.shared")
+              }),
+              " · ",
+              fill(t("config.writeHint"), { base: effectiveIsolation ? `versions/${selectedVersion.dirName}/` : ".minecraft/" })
+            ] }) : null
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("fieldset", { className: "pcl-fieldset", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("legend", { className: "pcl-fieldLabel", children: t("config.isolationLabel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-radioCards", children: ISOLATION_OPTIONS.map(([value, labelKey, descKey]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: `pcl-radioCard ${isolationMode === value ? "is-active" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "radio", name: "pcl-isolation", value, checked: isolationMode === value, onChange: () => setIsolationMode(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-radioDot", "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-radioCopy", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: t(labelKey) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: t(descKey) })
+              ] })
+            ] }, value)) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-toggleGroup", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { className: "pcl-fieldLabel", children: t("config.togglesLabel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Switch, { t, checked: autoDependencies, onChange: setAutoDependencies, label: t("config.autoDeps"), description: t("config.autoDepsDesc") })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("fieldset", { className: "pcl-fieldset", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("legend", { className: "pcl-fieldLabel", children: t("config.releaseChannelLabel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-radioCards pcl-radioCards--two", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: `pcl-radioCard ${!allowBetaVersions ? "is-active" : ""}`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "radio", name: "pcl-release-channel", value: "stable", checked: !allowBetaVersions, onChange: () => setAllowBetaVersions(false) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-radioDot", "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-radioCopy", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: t("config.channelStable") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: t("config.channelStableDesc") })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: `pcl-radioCard ${allowBetaVersions ? "is-active" : ""}`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "radio", name: "pcl-release-channel", value: "prefer-beta", checked: allowBetaVersions, onChange: () => setAllowBetaVersions(true) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-radioDot", "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-radioCopy", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: t("config.channelBeta") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: t("config.channelBetaDesc") })
+                ] })
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("label", { className: "pcl-fieldLabel", htmlFor: "pcl-config-source", children: t("config.sourceLabel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-selectWrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                "select",
+                {
+                  id: "pcl-config-source",
+                  value: curseForgeMode,
+                  onChange: (event) => setCurseForgeMode(event.target.value),
+                  disabled: saving,
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "auto", children: t("config.sourceAuto") }),
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "off", children: t("config.sourceOff") }),
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "official", children: t("config.sourceOfficial") }),
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "mcim", children: t("config.sourceMcim") })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "chevron", size: 16 })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-fieldHint", children: t("config.sourceHint") }),
+            curseForgeMode === "official" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-fieldHint", children: t("config.sourceOfficialHint") }) : null,
+            curseForgeMode === "mcim" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-fieldHint", children: t("config.sourceMcimHint") }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: curseForgeSource?.enabled ? "pcl-fieldHint" : "pcl-inlineHint", children: curseForgeSource?.enabled ? fill(t("config.sourceActive"), { via: curseForgeSource.via ? ` · ${curseForgeSource.via}` : "" }) : t("config.sourceInactive") })
+          ] }),
+          !canSave && !saving && !inspecting ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-inlineHint", children: dirtyPath ? t("config.needInspect") : inspection?.valid && inspection.versions.length === 0 ? t("config.versionsEmpty") : !selectedVersion ? t("config.versionRequired") : t("config.saveDisabled") }) : null,
+          saveError ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-inlineError", role: "alert", children: saveError }) : null
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("footer", { className: "pcl-modalFooter pcl-modalFooter--split", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: settings.gameDir ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "pcl-button pcl-button--dangerQuiet", onClick: () => void disconnect(), disabled: saving, children: t("config.disconnect") }) : null }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalActions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: onClose, disabled: saving, children: t("common.cancel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: () => void save(), disabled: !canSave, children: [
+          saving ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "check", size: 16 }),
+          saving ? t("config.saving") : t("config.save")
+        ] })
+      ] })
+    ] })
+  ] });
+}
+function GalleryStrip({ urls }) {
+  const [failed, setFailed] = import_react4.default.useState(() => /* @__PURE__ */ new Set());
+  const visible = urls.filter((url) => !failed.has(url)).slice(0, 2);
+  if (visible.length === 0) return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `pcl-gallery ${visible.length === 1 ? "is-single" : ""}`, children: visible.map((url) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: proxyImage(url), alt: "", loading: "lazy", onError: () => setFailed((previous) => new Set(previous).add(url)) }, url)) });
+}
+function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry = null, aiAvailable = false, onClose, onPlan }) {
+  const [detail, setDetail] = import_react4.default.useState(null);
+  const [loading, setLoading] = import_react4.default.useState(true);
+  const [error, setError] = import_react4.default.useState(null);
+  const [selectedVersionId, setSelectedVersionId] = import_react4.default.useState(null);
+  const [versionLimit, setVersionLimit] = import_react4.default.useState(6);
+  const [planning, setPlanning] = import_react4.default.useState(false);
+  const [planError, setPlanError] = import_react4.default.useState(null);
+  const [withRecommendations, setWithRecommendations] = import_react4.default.useState(true);
+  const [translation, setTranslation] = import_react4.default.useState(null);
+  const [translationBusy, setTranslationBusy] = import_react4.default.useState(false);
+  const [translationError, setTranslationError] = import_react4.default.useState(null);
+  const translationEpoch = import_react4.default.useRef(0);
+  const titleId = import_react4.default.useId();
+  const versionGroup = import_react4.default.useId();
+  const load = import_react4.default.useCallback(async () => {
+    const requestEpoch = ++translationEpoch.current;
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await api("/project", { method: "POST", body: { projectId } });
+      if (requestEpoch !== translationEpoch.current) return;
+      setDetail(result);
+      setVersionLimit(6);
+      setSelectedVersionId(result.target.valid ? result.suggestedVersionId : null);
+      setPlanError(null);
+      setTranslation(null);
+      setTranslationError(null);
+      if (lang === "zh" && aiAvailable) {
+        setTranslationBusy(true);
+        api("/translate", { method: "POST", body: { projectId } }).then((translated) => {
+          if (requestEpoch !== translationEpoch.current) return;
+          if (translated?.translated) setTranslation(translated);
+        }).catch((cause) => {
+          if (requestEpoch === translationEpoch.current) setTranslationError(cause?.message || String(cause));
+        }).finally(() => {
+          if (requestEpoch === translationEpoch.current) setTranslationBusy(false);
+        });
+      } else {
+        setTranslationBusy(false);
+      }
+    } catch (cause) {
+      if (requestEpoch !== translationEpoch.current) return;
+      setError(errorText(t, cause));
+    } finally {
+      if (requestEpoch === translationEpoch.current) setLoading(false);
+    }
+  }, [projectId, lang, aiAvailable]);
+  import_react4.default.useEffect(() => {
+    void load();
+  }, [load]);
+  async function planSelected() {
+    if (!detail || !selectedVersionId) return;
+    setPlanning(true);
+    setPlanError(null);
+    try {
+      const plan = await api("/plan", {
+        method: "POST",
+        body: {
+          projectId: detail.project.id,
+          kind: detail.kind,
+          versionId: selectedVersionId,
+          withRecommendations: detail.kind === "mod" ? withRecommendations : false
+        }
+      });
+      onPlan(plan);
+    } catch (cause) {
+      setPlanError(errorText(t, cause));
+    } finally {
+      setPlanning(false);
+    }
+  }
+  const project = detail?.project;
+  const versions = detail?.versions ?? [];
+  const selectedVersion = versions.find((version) => version.id === selectedVersionId) ?? null;
+  const canInstall = Boolean(detail?.target?.valid && selectedVersion && selectedVersion.compatible);
+  const translatedActive = Boolean(translation?.translated);
+  const shownDescription = translatedActive && translation.descriptionZh ? translation.descriptionZh : project?.description ?? "";
+  const shownBody = translatedActive && translation.bodyZh ? translation.bodyZh : project?.body ?? "";
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Modal, { titleId, onClose, size: "lg", closeLabel: t("common.close"), closeDisabled: planning, children: loading ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalLoading", role: "status", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { id: titleId, className: "pcl-srOnly", children: seed?.title ?? t("detail.eyebrow") }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Spinner, { label: t("common.loading") }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: t("common.loading") })
+  ] }) : error || !detail ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalLoading", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { id: titleId, className: "pcl-srOnly", children: seed?.title ?? t("detail.eyebrow") }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ErrorPanel, { title: t("search.errorTitle"), message: error, retryLabel: t("common.retry"), onRetry: () => void load() }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: onClose, children: t("common.close") })
+  ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalBody", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("header", { className: "pcl-detailHead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-microEyebrow", children: t("detail.eyebrow") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-detailTitleRow", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ProjectIcon, { title: project.title, iconUrl: project.iconUrl, kind: detail.kind, size: "lg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { id: titleId, children: project.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "pcl-detailByline", children: [
+              seed?.author ? fill(t("detail.by"), { author: seed.author }) : project.slug,
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-dotSeparator", "aria-hidden": "true", children: "·" }),
+              t(`kind.${detail.kind}`)
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-detailDesc", children: shownDescription }),
+        lang === "zh" && (translationBusy || translatedActive) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: `pcl-aiTranslated ${translationBusy ? "is-busy" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "spark", size: 12 }),
+          translationBusy ? t("detail.translating") : fill(t("detail.aiTranslatedNote"), { source: project.sourceLabel })
+        ] }) : null,
+        lang === "zh" && translationError ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-aiTranslated is-error", children: fill(t("detail.translateError"), { message: translationError }) }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-detailBadges", children: [
+          installedEntry ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(Pill, { tone: "success", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "check", size: 12 }),
+            fill(t("detail.installedAs"), { version: installedEntry.versionNumber ?? installedEntry.versionName ?? "—" })
+          ] }) : null,
+          project.categories.slice(0, 6).map((category) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-tag", children: category }, category)),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-detailStat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "download", size: 14 }),
+            formatNumber(project.downloads)
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-detailStat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "spark", size: 14 }),
+            formatNumber(project.followers)
+          ] })
+        ] })
+      ] }),
+      project.gallery?.length ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(GalleryStrip, { urls: project.gallery }) : null,
+      shownBody ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "pcl-detailAbout", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-detailAboutHead", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { className: "pcl-subLabel", children: t("detail.about") }),
+          translatedActive ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-translatedTag", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "spark", size: 12 }),
+            t("detail.aiTranslated")
+          ] }) : null
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: shownBody })
+      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "pcl-versionSection", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-versionHead", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { className: "pcl-subLabel", children: t("detail.versions") }),
+          detail.target.valid ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-filterChip", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-liveDot is-on", "aria-hidden": "true" }),
+            detail.target.minecraftVersion,
+            " · ",
+            loaderLabel(detail.target.loader)
+          ] }) : null
+        ] }),
+        versions.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-callout pcl-callout--warn", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "info", size: 17 }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("detail.noVersions") })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-versionList", role: "radiogroup", "aria-labelledby": `${versionGroup}-label`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { id: `${versionGroup}-label`, className: "pcl-srOnly", children: t("detail.versions") }),
+          versions.slice(0, versionLimit).map((version) => {
+            const disabled = Boolean(detail.target.valid && !version.compatible);
+            const checked = selectedVersionId === version.id;
+            const primaryFile = version.files.find((file) => file.primary) ?? version.files[0];
+            return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: `pcl-versionRow ${checked ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                "input",
+                {
+                  type: "radio",
+                  name: `pcl-version-${versionGroup}`,
+                  value: version.id,
+                  checked,
+                  disabled,
+                  onChange: () => setSelectedVersionId(version.id)
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-radioDot", "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-versionMain", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-versionTitleLine", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: version.versionNumber ?? version.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: version.versionType === "release" ? "success" : "warn", children: channelLabel(t, version.versionType) }),
+                  detail.target.valid && version.compatible ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: "neutral", children: t("detail.compatible") }) : null
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-versionMeta", children: [
+                  version.gameVersions.slice(0, 3).join(", "),
+                  version.gameVersions.length > 3 ? ` +${version.gameVersions.length - 3}` : "",
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "·" }),
+                  version.loaders.map(loaderLabel).join(", "),
+                  version.datePublished ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "·" }),
+                    formatDate(version.datePublished, lang)
+                  ] }) : null
+                ] })
+              ] }),
+              primaryFile ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-versionSize", children: formatBytes(primaryFile.size) }) : null
+            ] }, version.id);
+          })
+        ] }),
+        versions.length > versionLimit ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "pcl-textButton", onClick: () => setVersionLimit((limit) => limit + 12), children: fill(t("detail.showMoreVersions"), { n: versions.length - versionLimit }) }) : null
+      ] }),
+      detail.kind === "mod" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: "pcl-recommendToggle", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          "input",
+          {
+            type: "checkbox",
+            checked: withRecommendations,
+            onChange: (event) => setWithRecommendations(event.target.checked),
+            disabled: planning
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-checkBox", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "check", size: 13 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-recommendCopy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: t("detail.recommendTitle") }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: aiAvailable ? t("detail.recommendDesc") : t("detail.recommendDescLocal") })
+        ] })
+      ] }) : null
+    ] }),
+    planError ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalErrorBar", role: "alert", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "warning", size: 15 }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: planError })
+    ] }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("footer", { className: "pcl-modalFooter pcl-modalFooter--split", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: "pcl-textLink", href: project.webpageUrl, target: "_blank", rel: "noreferrer noopener", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "external", size: 14 }),
+        t("detail.open")
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalActions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: onClose, children: t("common.cancel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: () => void planSelected(), disabled: !canInstall || planning, children: [
+          planning ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "download", size: 16 }),
+          planning ? t("detail.planning") : installedEntry && selectedVersionId === installedEntry.versionId ? t("detail.reinstall") : detail.kind === "mod" && withRecommendations ? t("detail.planWithRecs") : t("detail.installSelected")
+        ] })
+      ] })
+    ] }),
+    !canInstall && !planning ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-modalFootnote", children: t("detail.requiresTarget") }) : null
+  ] }) });
+}
+function PlanDialog({ t, lang = "zh", plan, onClose, onConfirm, submitting }) {
+  const titleId = import_react4.default.useId();
+  const nodeCount = plan.downloadCount ?? plan.nodes.length;
+  const packNode = plan.isPack ? plan.nodes[0] : null;
+  const dependencyCount = plan.nodes.filter((node) => node.role === "dependency").length;
+  const optionalCount = plan.nodes.filter((node) => node.role === "optional").length;
+  const recommendedCount = plan.nodes.filter((node) => node.role === "recommended").length;
+  const nodeTitles = new Map(plan.nodes.map((node) => [node.projectId, node.projectTitle]));
+  const recommendations = plan.recommendations ?? null;
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(Modal, { titleId, onClose, size: "lg", closeLabel: t("plan.close"), closeDisabled: submitting, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalBody", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("header", { className: "pcl-modalHead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-microEyebrow", children: t("plan.eyebrow") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { id: titleId, children: t("plan.title") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: t("plan.subtitle") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-planSummary", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-planProject", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ProjectIcon, { title: plan.project.title, iconUrl: plan.project.iconUrl, kind: plan.kind, size: "md" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: plan.project.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: plan.version.versionNumber ?? plan.version.name })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-planNumbers", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: fill(t("plan.summary"), { count: nodeCount, size: formatBytes(plan.totalBytes) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: fill(t("plan.target"), { mc: plan.target.minecraftVersion, loader: loaderLabel(plan.target.loader) }) })
+        ] })
+      ] }),
+      packNode ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-callout pcl-callout--pack", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-calloutGlyph", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "archive", size: 19 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: t("plan.packTitle") }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: fill(t("plan.packBody"), { packId: packNode.packId, source: packNode.packProfileFrom }) }),
+          plan.packFileCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: fill(t("plan.packFiles"), { count: plan.packFileCount, size: formatBytes(plan.packTotalBytes ?? 0) }) }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: t("plan.packKeep") })
+        ] })
+      ] }) : null,
+      !plan.isPack ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-planRelations", "aria-label": t("plan.relationsLabel"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-relationRoot", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("plan.relationRoot") }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: plan.project.title })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-relationArrow", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "arrow", size: 15 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-relationChips", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-relationChip is-required", children: [
+            t("plan.dependency"),
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: dependencyCount })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-relationChip is-optional", children: [
+            t("plan.role.optional"),
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: optionalCount })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-relationChip is-ai", children: [
+            t("plan.role.recommended"),
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: recommendedCount })
+          ] })
+        ] })
+      ] }) : null,
+      recommendations ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `pcl-aiCallout is-${recommendations.aiMode ?? "off"}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-aiCalloutGlyph", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "spark", size: 16 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: t("plan.aiTitle") }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: fill(t("plan.aiSummary"), { optional: recommendations.optionalCount ?? optionalCount, recommended: recommendations.pickedCount ?? recommendedCount }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: recommendations.aiMode === "llm" ? t("plan.aiLlm") : recommendations.aiError || recommendations.aiUnavailable ? t("plan.aiOffline") : t("plan.aiEmpty") }),
+          recommendations.aiError ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-aiError", children: fill(t("ai.fallback"), { message: recommendations.aiError }) }) : null,
+          recommendations.exclusions?.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("details", { className: "pcl-aiDetails", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("summary", { children: fill(t("plan.excludedTitle"), { n: recommendations.exclusions.length }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { children: recommendations.exclusions.map((item) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("li", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: item.title }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: lang === "zh" ? item.reasonZh : item.reasonEn }),
+              (item.evidenceUrls ?? []).map((url, index) => {
+                let host = url;
+                try {
+                  host = new URL(url).hostname;
+                } catch {
+                }
+                return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: url, target: "_blank", rel: "noreferrer noopener", children: host || t("plan.evidenceLink") }, url);
+              })
+            ] }, item.id)) })
+          ] }) : null,
+          recommendations.webEvidence?.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("details", { className: "pcl-aiDetails", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("summary", { children: fill(t("plan.webEvidenceTitle"), { n: recommendations.webEvidence.length }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { children: recommendations.webEvidence.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("li", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: item.url, target: "_blank", rel: "noreferrer noopener", children: item.title || item.url }),
+              item.snippet ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: item.snippet }) : null
+            ] }, `${item.url}-${index}`)) }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pcl-aiNote", children: t("plan.webEvidenceNote") })
+          ] }) : null
+        ] })
+      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-planNodes", children: plan.nodes.map((node, index) => {
+        const role = node.role ?? "root";
+        const roleLabel = role === "root" ? t("plan.primary") : role === "dependency" ? t("plan.dependency") : t(`plan.role.${role}`);
+        const roleTone = role === "root" ? "success" : role === "recommended" ? "ai" : "neutral";
+        const parentTitle = node.dependencyFor ? nodeTitles.get(node.dependencyFor) : null;
+        const reason = lang === "zh" ? node.reasonZh || node.reasonEn : node.reasonEn || node.reasonZh;
+        return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("article", { className: `pcl-planNode pcl-kind-${node.kind} ${role === "recommended" ? "is-ai" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-planIndex", children: String(index + 1).padStart(2, "0") }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-planNodeMain", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-planTitleLine", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: roleTone, children: roleLabel }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: node.projectTitle }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pcl-planVersion", children: node.versionNumber ?? node.versionName })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { className: "pcl-pathCode", children: node.relativePath }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-planNodeMeta", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: node.fileName }),
+              node.fileSize ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: formatBytes(node.fileSize) }) : null,
+              role === "dependency" && parentTitle ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: fill(t("plan.requiredFor"), { title: parentTitle }) }) : null,
+              node.replacesInstalled ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: "neutral", children: t("plan.fileReplaces") }) : null
+            ] }),
+            reason ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: `pcl-planReason ${role === "recommended" ? "is-ai" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: role === "recommended" ? "spark" : "info", size: 13 }),
+              reason
+            ] }) : null,
+            node.conflict ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "pcl-planWarn", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "warning", size: 14 }),
+              t("plan.conflict")
+            ] }) : null
+          ] })
+        ] }, `${node.versionId}-${node.relativePath}`);
+      }) }),
+      plan.skipped?.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-planSkipped", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { className: "pcl-subLabel", children: t("plan.skippedHeading") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { children: plan.skipped.map((item) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("li", { children: fill(t("plan.skip"), { name: item.title ?? item.projectId }) }, `${item.projectId}-${item.reason}`)) })
+      ] }) : null,
+      plan.warnings?.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { className: "pcl-warningList pcl-warningList--tight", children: plan.warnings.map((warning, index) => {
+        const key = `warning.${warning.code}`;
+        const translated = t(key);
+        return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "warning", size: 15 }),
+          translated !== key ? translated : warning.message
+        ] }, index);
+      }) }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-planNotes", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "shield", size: 15 }),
+          t("plan.note")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "info", size: 15 }),
+          t("plan.installHint")
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("footer", { className: "pcl-modalFooter", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalActions pcl-modalActions--right", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: onClose, disabled: submitting, children: t("plan.cancel") }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: () => onConfirm(plan), disabled: submitting, children: [
+        submitting ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "download", size: 16 }),
+        submitting ? t("plan.submitting") : t("plan.confirm")
+      ] })
+    ] }) })
+  ] });
+}
+function ConfirmDialog({ t, title, body, confirmLabel, onCancel, onConfirm, busy = false, tone = "danger", lines = [] }) {
+  const titleId = import_react4.default.useId();
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(Modal, { titleId, onClose: onCancel, size: "sm", closeLabel: t("common.close"), closeDisabled: busy, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalBody pcl-confirmBody", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: `pcl-confirmGlyph pcl-confirmGlyph--${tone}`, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: tone === "danger" ? "warning" : "download", size: 22 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { id: titleId, children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: body }),
+      lines.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { className: "pcl-confirmList", children: lines.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("li", { children: line }, index)) }) : null
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("footer", { className: "pcl-modalFooter", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-modalActions pcl-modalActions--right", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: onCancel, disabled: busy, children: t("common.cancel") }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: `pcl-button ${tone === "danger" ? "pcl-button--danger" : "pcl-button--ink"}`, onClick: onConfirm, disabled: busy, children: [
+        busy ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Spinner, {}) : null,
+        confirmLabel
+      ] })
+    ] }) })
+  ] });
+}
+
+// src/client.jsx
+var import_jsx_runtime5 = require("react/jsx-runtime");
+var STYLE_ID = "dsh-pclbox-style";
+var EMPTY_SEARCH = {
+  loading: false,
+  error: null,
+  hits: [],
+  total: 0,
+  offset: 0,
+  limit: 18,
+  hasMore: false,
+  queryPlan: null,
+  normalizedQuery: "",
+  sourcesUsed: [],
+  sourceErrors: []
+};
+function JobDock({ job, t, onDismiss, onCopyPath }) {
+  if (!job) return null;
+  const running = job.status === "queued" || job.status === "running";
+  const isError = job.status === "error";
+  const failed = job.result?.failures?.length ?? 0;
+  const isPartial = job.status === "done" && failed > 0;
+  const toneClass = running ? "is-running" : isError ? "is-error" : isPartial ? "is-warning" : "is-done";
+  const progress = job.progress ?? {};
+  const total = Number(progress.total) || 0;
+  const current = Number(progress.current) || 0;
+  const phaseKey = progress.phaseKey ?? (job.status === "done" ? "done" : isError ? "error" : "queued");
+  const phase = t(`job.phase.${phaseKey}`);
+  const typeLabel = t(`job.type.${job.type}`);
+  const percent = job.status === "done" ? 100 : total > 0 ? Math.max(0, Math.min(100, Math.round(current / total * 100))) : null;
+  const item = progress.item ?? null;
+  const backupDir = job.result?.backupDir ?? progress.backupDir ?? null;
+  const bottomText = isError ? errorText(t, job.error) : isPartial ? fill(t("updates.done"), { updated: job.result?.updated?.length ?? 0, failed }) : item ? fill(t("job.item"), { item }) : phase;
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: `pcl-jobDock ${toneClass}`, role: "status", "aria-live": "polite", "aria-label": t("job.running"), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-jobTop", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-jobGlyph", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: isError || isPartial ? "warning" : job.status === "done" ? "check" : "download", size: 17 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-jobCopy", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: typeLabel }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+          phase,
+          item ? ` · ${fill(t("job.item"), { item })}` : ""
+        ] })
+      ] }),
+      running ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-iconButton", onClick: () => onDismiss(job.id), "aria-label": t("job.dismiss"), children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "close", size: 15 }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      "div",
+      {
+        className: `pcl-progress ${percent === null && running ? "is-indeterminate" : ""} ${isError ? "is-error" : isPartial ? "is-warning" : ""}`,
+        role: "progressbar",
+        "aria-label": phase,
+        "aria-valuemin": 0,
+        "aria-valuemax": 100,
+        "aria-valuenow": percent ?? void 0,
+        children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: percent === null ? void 0 : { width: `${percent}%` } })
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-jobBottom", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: bottomText }),
+      total > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: fill(t("job.progress"), { current: Math.min(current + (running ? 1 : 0), total), total }) }) : null
+    ] }),
+    !running && backupDir ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-jobBackup", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("job.backupPath") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("code", { title: backupDir, children: backupDir }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-jobCopy", onClick: () => onCopyPath?.(backupDir), children: t("job.copyPath") })
+    ] }) : null
+  ] });
+}
+function TopLine({ t, refreshing, onRefresh, onConfig }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { className: "pcl-topline", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-brand", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(BrandMark, { size: 21 }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-brandName", children: "BLOCK WORKSHOP" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-vol", children: "VOL. 01" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-topActions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-topLink", onClick: onRefresh, disabled: refreshing, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "refresh", size: 15, className: refreshing ? "pcl-spin" : "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("top.refresh") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline pcl-button--sm", onClick: onConfig, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "sliders", size: 15 }),
+        t("top.settings")
+      ] })
+    ] })
+  ] });
+}
+function TargetCard({ t, target, onConfig }) {
+  const valid = target.valid;
+  const invalidTitle = target.configured ? t("target.invalidTitle") : t("target.noneTitle");
+  const invalidBody = target.error === "NO_VERSIONS" ? t("onboarding.connectedDirectory") : t("target.noneBody");
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("aside", { className: `pcl-targetCard ${valid ? "is-valid" : "is-empty"}`, "aria-label": t("target.eyebrow"), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-targetTop", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-microEyebrow", children: t("target.eyebrow") }),
+      valid ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Pill, { tone: "success", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-liveDot is-on", "aria-hidden": "true" }),
+        t("target.validPill")
+      ] }) : null
+    ] }),
+    valid ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-targetMain", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-targetCopy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-targetKicker", children: "MINECRAFT" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-targetVersion", children: target.minecraftVersion }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-targetLoader", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: loaderLabel(target.loader) }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-dotSeparator", "aria-hidden": "true", children: "·" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: target.isolated ? t("target.isolated") : t("target.shared") })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(BlockScene, {})
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("dl", { className: "pcl-targetFacts", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("dt", { children: t("target.pathLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("dd", { title: target.installRoot, children: target.installRoot })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("dt", { children: t("target.mcLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("dd", { title: target.versionId, children: target.versionId })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline pcl-targetButton", onClick: onConfig, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "sliders", size: 15 }),
+        t("target.switch")
+      ] })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-targetMain pcl-targetMain--empty", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-targetCopy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "pcl-targetEmptyTitle", children: invalidTitle }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pcl-targetEmptyBody", children: invalidBody })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(BlockScene, {})
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink pcl-targetButton", onClick: onConfig, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "folder", size: 15 }),
+        t("target.configure")
+      ] })
+    ] })
+  ] });
+}
+function CompactTargetBar({ t, target, onConfig }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-compactBar", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-compactTarget", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `pcl-liveDot ${target.valid ? "is-on" : ""}`, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-compactTargetCopy", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: target.valid ? `Minecraft ${target.minecraftVersion} · ${loaderLabel(target.loader)} · ${target.isolated ? t("target.isolated") : t("target.shared")}` : target.configured ? t("target.invalidTitle") : t("target.noneTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { title: target.installRoot ?? "", children: target.valid ? target.installRoot : t("onboarding.bodyDefault") })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline pcl-button--sm", onClick: onConfig, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "sliders", size: 15 }),
+      target.valid ? t("target.switch") : t("target.configure")
+    ] })
+  ] });
+}
+function BootShell({ children }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-root", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-boot", children }) });
+}
+function WorkshopApp({ t, lang }) {
+  const tRef = import_react5.default.useRef(t);
+  tRef.current = t;
+  const toastSeq = import_react5.default.useRef(0);
+  const [data, setData] = import_react5.default.useState(null);
+  const [bootLoading, setBootLoading] = import_react5.default.useState(true);
+  const [bootError, setBootError] = import_react5.default.useState(null);
+  const [refreshing, setRefreshing] = import_react5.default.useState(false);
+  const [tab, setTab] = import_react5.default.useState("discover");
+  const [kind, setKind] = import_react5.default.useState("mod");
+  const [query, setQuery] = import_react5.default.useState("");
+  const [sort, setSort] = import_react5.default.useState("relevance");
+  const [searchNonce, setSearchNonce] = import_react5.default.useState(0);
+  const [search, setSearch] = import_react5.default.useState(EMPTY_SEARCH);
+  const [sourceFilter, setSourceFilter] = import_react5.default.useState("all");
+  const [aiBusy, setAiBusy] = import_react5.default.useState(false);
+  const searchEpochRef = import_react5.default.useRef(0);
+  const aiAbortRef = import_react5.default.useRef(null);
+  const [detailTarget, setDetailTarget] = import_react5.default.useState(null);
+  const [configOpen, setConfigOpen] = import_react5.default.useState(false);
+  const [plan, setPlan] = import_react5.default.useState(null);
+  const [planSubmitting, setPlanSubmitting] = import_react5.default.useState(false);
+  const [confirm, setConfirm] = import_react5.default.useState(null);
+  const [confirmBusy, setConfirmBusy] = import_react5.default.useState(false);
+  const [job, setJob] = import_react5.default.useState(null);
+  const [toast, setToast] = import_react5.default.useState(null);
+  const [updatesData, setUpdatesData] = import_react5.default.useState(null);
+  const [checking, setChecking] = import_react5.default.useState(false);
+  const [adopting, setAdopting] = import_react5.default.useState(false);
+  const [jobsList, setJobsList] = import_react5.default.useState([]);
+  const [jobsLoading, setJobsLoading] = import_react5.default.useState(false);
+  const [jobsClearing, setJobsClearing] = import_react5.default.useState(false);
+  const rootRef = import_react5.default.useRef(null);
+  const showToast = import_react5.default.useCallback((kindName, message) => {
+    toastSeq.current += 1;
+    setToast({ id: toastSeq.current, kind: kindName, message });
+  }, []);
+  const dismissToast = import_react5.default.useCallback((id) => setToast((current) => current?.id === id ? null : current), []);
+  const loadBootstrap = import_react5.default.useCallback(async ({ initial = false, resetUpdates = false } = {}) => {
+    if (initial) {
+      setBootLoading(true);
+      setBootError(null);
+    }
+    try {
+      const bootstrap = await api("/bootstrap");
+      setData(bootstrap);
+      if (resetUpdates) setUpdatesData(null);
+      else setUpdatesData(bootstrap.updates ?? null);
+      setBootError(null);
+      setJob((previous) => {
+        const active = bootstrap.jobs?.find((item) => item.status === "running" || item.status === "queued");
+        if (active && (!previous || previous.id !== active.id || previous.status !== "running" && previous.status !== "queued")) return active;
+        return previous;
+      });
+      return bootstrap;
+    } catch (error) {
+      if (initial) setBootError({ code: error.code, message: error.message || String(error) });
+      else showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+      return null;
+    } finally {
+      if (initial) setBootLoading(false);
+    }
+  }, [showToast]);
+  import_react5.default.useEffect(() => {
+    void loadBootstrap({ initial: true });
+  }, [loadBootstrap]);
+  const acceptJob = import_react5.default.useCallback((started) => setJob(started), []);
+  const jobBusy = Boolean(job && (job.status === "queued" || job.status === "running"));
+  const handleJobFinished = import_react5.default.useCallback(async (finished) => {
+    if (finished.status === "error") {
+      await loadBootstrap({ resetUpdates: true });
+      showToast("error", fill(tRef.current("job.failed"), { message: errorText(tRef.current, finished.error) }));
+      return;
+    }
+    await loadBootstrap({ resetUpdates: true });
+    if (finished.type === "install") {
+      showToast("success", fill(tRef.current("job.installDone"), { count: finished.result?.installed?.length ?? 0 }));
+    } else if (finished.type === "update") {
+      const failed = finished.result?.failures?.length ?? 0;
+      const updated = finished.result?.updated?.length ?? 0;
+      showToast(failed > 0 ? "warning" : "success", fill(tRef.current("job.updateDone"), { updated, failed }));
+    } else if (finished.type === "import_map") {
+      showToast("success", tRef.current("job.importDone"));
+    } else if (finished.type === "remove") {
+      showToast("success", tRef.current("job.removeDone"));
+    }
+  }, [loadBootstrap, showToast]);
+  import_react5.default.useEffect(() => {
+    if (!job || job.status !== "queued" && job.status !== "running") return void 0;
+    let cancelled = false;
+    let timer = null;
+    const poll = async () => {
+      try {
+        const next = await api(`/job?id=${encodeURIComponent(job.id)}`);
+        if (cancelled) return;
+        setJob(next);
+        if (next.status === "done" || next.status === "error") {
+          void handleJobFinished(next);
+        } else {
+          timer = window.setTimeout(poll, 700);
+        }
+      } catch (error) {
+        if (cancelled) return;
+        const message = errorText(tRef.current, error);
+        setJob({ ...job, status: "error", error: { code: error.code, message }, message });
+        showToast("error", fill(tRef.current("job.failed"), { message }));
+      }
+    };
+    timer = window.setTimeout(poll, 480);
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [job?.id, job?.status, handleJobFinished, showToast]);
+  import_react5.default.useEffect(() => {
+    if (tab !== "downloads") return void 0;
+    let cancelled = false;
+    let timer = null;
+    const load = async (initial = false) => {
+      if (initial) setJobsLoading(true);
+      try {
+        const list = await api("/jobs");
+        if (!cancelled) setJobsList(list);
+      } catch (error) {
+        if (!cancelled && initial) showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+      } finally {
+        if (initial && !cancelled) setJobsLoading(false);
+      }
+    };
+    void load(true);
+    const schedule = () => {
+      timer = window.setTimeout(async () => {
+        await load(false);
+        if (!cancelled) schedule();
+      }, jobBusy ? 700 : 1800);
+    };
+    schedule();
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [tab, jobBusy, showToast]);
+  async function refreshJobsList() {
+    setJobsLoading(true);
+    try {
+      setJobsList(await api("/jobs"));
+    } catch (error) {
+      showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+    } finally {
+      setJobsLoading(false);
+    }
+  }
+  async function clearFinishedJobs() {
+    if (jobsClearing) return;
+    setJobsClearing(true);
+    try {
+      const result = await api("/jobs/clear", { method: "POST", body: {} });
+      setJobsList(result.jobs ?? []);
+      showToast("success", tRef.current("downloads.cleared"));
+      await loadBootstrap({ resetUpdates: false });
+    } catch (error) {
+      showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+    } finally {
+      setJobsClearing(false);
+    }
+  }
+  const searchFilterKey = data?.target?.valid ? [data.target.gameDir, data.target.versionId, data.target.version?.dirName, data.target.minecraftVersion, data.target.loader, data.target.installRoot].join("|") : "any";
+  import_react5.default.useEffect(() => {
+    aiAbortRef.current?.abort();
+    aiAbortRef.current = null;
+    setAiBusy(false);
+    if (kind === "world") {
+      setSearch(EMPTY_SEARCH);
+      return void 0;
+    }
+    const controller = new AbortController();
+    const epoch = ++searchEpochRef.current;
+    setSearch((previous) => ({ ...previous, loading: true, error: null }));
+    api("/search", {
+      method: "POST",
+      body: { kind, query, offset: 0, limit: 18, sort, sources: sourceFilter === "all" ? void 0 : [sourceFilter] },
+      signal: controller.signal
+    }).then((result) => {
+      if (controller.signal.aborted || epoch !== searchEpochRef.current) return;
+      setSearch({
+        loading: false,
+        error: null,
+        hits: result.hits,
+        total: result.total,
+        offset: result.offset,
+        limit: result.limit,
+        hasMore: result.hits.length >= result.limit,
+        queryPlan: result.queryPlan ?? null,
+        normalizedQuery: result.normalizedQuery ?? "",
+        sourcesUsed: result.sourcesUsed ?? [],
+        sourceErrors: result.sourceErrors ?? []
+      });
+    }).catch((error) => {
+      if (error?.name === "AbortError" || controller.signal.aborted || epoch !== searchEpochRef.current) return;
+      setSearch({ ...EMPTY_SEARCH, error: errorText(tRef.current, error) });
+    });
+    return () => controller.abort();
+  }, [kind, query, sort, searchFilterKey, searchNonce, sourceFilter]);
+  import_react5.default.useEffect(() => {
+    if (sourceFilter === "all" || !data?.sources) return;
+    const selected = data.sources.find((item) => item.id === sourceFilter);
+    if (!selected?.enabled || !selected.kinds?.includes(kind)) setSourceFilter("all");
+  }, [data, kind, sourceFilter]);
+  async function loadMore() {
+    if (search.loading) return;
+    const nextOffset = search.offset + search.limit;
+    const epoch = searchEpochRef.current;
+    setSearch((previous) => ({ ...previous, loading: true, error: null }));
+    try {
+      const result = await api("/search", {
+        method: "POST",
+        body: { kind, query, offset: nextOffset, limit: 18, sort, sources: sourceFilter === "all" ? void 0 : [sourceFilter] }
+      });
+      if (epoch !== searchEpochRef.current) return;
+      setSearch((previous) => {
+        const seen = new Set(previous.hits.map((hit) => hit.id));
+        return {
+          loading: false,
+          error: null,
+          hits: [...previous.hits, ...result.hits.filter((hit) => !seen.has(hit.id))],
+          total: result.total,
+          offset: result.offset,
+          limit: result.limit,
+          hasMore: result.hits.length >= result.limit,
+          queryPlan: result.queryPlan ?? previous.queryPlan,
+          normalizedQuery: result.normalizedQuery ?? previous.normalizedQuery,
+          sourcesUsed: result.sourcesUsed ?? previous.sourcesUsed,
+          sourceErrors: result.sourceErrors ?? previous.sourceErrors
+        };
+      });
+    } catch (error) {
+      if (epoch !== searchEpochRef.current) return;
+      setSearch((previous) => ({ ...previous, loading: false, error: errorText(tRef.current, error) }));
+    }
+  }
+  function submitQuery(nextQuery) {
+    setQuery(nextQuery);
+    setSearchNonce((value) => value + 1);
+  }
+  async function runAiSearch(text) {
+    const clean = String(text ?? "").trim();
+    if (!clean || aiBusy) return;
+    if (!data?.ai?.available) {
+      showToast("info", tRef.current("ai.unavailableHint"));
+      return;
+    }
+    aiAbortRef.current?.abort();
+    const controller = new AbortController();
+    aiAbortRef.current = controller;
+    const epoch = ++searchEpochRef.current;
+    setAiBusy(true);
+    setSearch((previous) => ({ ...previous, loading: true, error: null }));
+    try {
+      const result = await api("/ai/search", {
+        method: "POST",
+        body: { kind, query: clean, limit: 24, sources: sourceFilter === "all" ? void 0 : [sourceFilter] },
+        signal: controller.signal
+      });
+      if (controller.signal.aborted || epoch !== searchEpochRef.current) return;
+      setSearch({
+        loading: false,
+        error: null,
+        hits: result.hits,
+        total: result.total,
+        offset: 0,
+        limit: result.limit ?? 24,
+        hasMore: false,
+        queryPlan: result.queryPlan ?? null,
+        normalizedQuery: result.normalizedQuery ?? "",
+        sourcesUsed: result.sourcesUsed ?? [],
+        sourceErrors: result.sourceErrors ?? []
+      });
+    } catch (error) {
+      if (error?.name === "AbortError" || controller.signal.aborted || epoch !== searchEpochRef.current) return;
+      setSearch({ ...EMPTY_SEARCH, error: errorText(tRef.current, error) });
+      showToast("error", errorText(tRef.current, error));
+    } finally {
+      if (aiAbortRef.current === controller) {
+        aiAbortRef.current = null;
+        setAiBusy(false);
+      }
+    }
+  }
+  function switchTab(nextTab) {
+    setTab(nextTab);
+    rootRef.current?.scrollTo({ top: 0 });
+  }
+  async function checkUpdates(switchTab2 = false) {
+    if (switchTab2) setTab("updates");
+    if (checking) return;
+    if (!data?.target?.valid) return;
+    setChecking(true);
+    try {
+      const result = await api("/updates/check", { method: "POST", body: {} });
+      setUpdatesData(result);
+    } catch (error) {
+      showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+    } finally {
+      setChecking(false);
+    }
+  }
+  async function refreshAll() {
+    if (refreshing) return;
+    setRefreshing(true);
+    await loadBootstrap({ resetUpdates: false });
+    setRefreshing(false);
+  }
+  function onConfigSaved(bootstrap, toastKey) {
+    setData(bootstrap);
+    setUpdatesData(null);
+    setConfigOpen(false);
+    switchTab("discover");
+    setBootError(null);
+    showToast("success", tRef.current(toastKey));
+  }
+  async function confirmPlan(chosen) {
+    setPlanSubmitting(true);
+    try {
+      const started = await api("/install", {
+        method: "POST",
+        body: { projectId: chosen.project.id, kind: chosen.kind, versionId: chosen.version.id }
+      });
+      setPlan(null);
+      acceptJob(started);
+    } catch (error) {
+      showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+    } finally {
+      setPlanSubmitting(false);
+    }
+  }
+  async function submitConfirm() {
+    if (!confirm) return;
+    setConfirmBusy(true);
+    try {
+      const started = confirm.type === "remove" ? await api("/uninstall", { method: "POST", body: { entryIds: confirm.ids } }) : await api("/updates/apply", { method: "POST", body: { entryIds: confirm.ids } });
+      setConfirm(null);
+      acceptJob(started);
+    } catch (error) {
+      setConfirm(null);
+      showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+    } finally {
+      setConfirmBusy(false);
+    }
+  }
+  async function importMap(payload) {
+    const started = await api("/maps/import", { method: "POST", body: payload });
+    acceptJob(started);
+    return true;
+  }
+  async function adoptExisting() {
+    if (adopting || jobBusy) return;
+    setAdopting(true);
+    try {
+      const result = await api("/adopt", { method: "POST", body: {} });
+      await loadBootstrap({ resetUpdates: true });
+      const message = fill(tRef.current("installed.adoptDone"), {
+        adopted: result.adopted.length,
+        unrecognized: result.unrecognized.length
+      });
+      showToast(result.adopted.length > 0 ? "success" : "info", result.truncated ? `${message} ${tRef.current("installed.adoptTruncated")}` : message);
+    } catch (error) {
+      showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+    } finally {
+      setAdopting(false);
+    }
+  }
+  async function copyBackupPath(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      showToast("success", tRef.current("job.pathCopied"));
+    } catch (error) {
+      showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+    }
+  }
+  function requestRemove(entry) {
+    setConfirm({
+      type: "remove",
+      ids: [entry.id],
+      title: tRef.current("installed.confirmRemoveTitle"),
+      body: fill(tRef.current("installed.confirmRemoveBody"), { title: entry.title }),
+      confirmLabel: tRef.current("installed.confirmRemove"),
+      tone: "danger"
+    });
+  }
+  function requestUpdate(ids) {
+    const selected = ids.length > 0 ? ids : updatesData?.updates?.map((item) => item.entryId) ?? [];
+    if (selected.length === 0) {
+      showToast("info", tRef.current("updates.noneSelected"));
+      return;
+    }
+    const selectedSet = new Set(selected);
+    const lines = (updatesData?.updates ?? []).filter((item) => selectedSet.has(item.entryId)).map((item) => {
+      const transition = `${item.packTitle ? `${item.packTitle} / ` : ""}${item.title}: ${item.currentVersionNumber ?? "—"} → ${item.newVersionNumber ?? item.newVersionName ?? ""}`;
+      return item.kind === "modpack" ? `${transition} — ${tRef.current("updates.packImpact")}` : transition;
+    });
+    setConfirm({
+      type: "update",
+      ids: selected,
+      title: tRef.current("updates.confirmTitle"),
+      body: fill(tRef.current("updates.confirmBody"), { n: selected.length }),
+      confirmLabel: tRef.current("updates.confirm"),
+      tone: "accent",
+      lines
+    });
+  }
+  if (bootLoading && !data) {
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(BootShell, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-bootBrand", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(BrandMark, { size: 28 }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "BLOCK WORKSHOP" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, { label: t("common.loading") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: t("common.loading") })
+    ] });
+  }
+  if (bootError && !data) {
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(BootShell, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-bootBrand", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(BrandMark, { size: 28 }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "BLOCK WORKSHOP" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pcl-bootError", children: errorText(t, bootError) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: () => void loadBootstrap({ initial: true }), children: t("common.retry") })
+    ] });
+  }
+  if (!data) return null;
+  const target = data.target;
+  const installed = data.installed ?? [];
+  const hasUpdateBadge = (updatesData?.updates?.length ?? 0) > 0;
+  const updateCount = updatesData?.updates?.length ?? 0;
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-root", ref: rootRef, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-texture", "aria-hidden": "true" }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(TopLine, { t, refreshing, onRefresh: () => void refreshAll(), onConfig: () => setConfigOpen(true) }),
+      tab === "discover" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pcl-hero", "aria-labelledby": "pcl-hero-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-heroCopy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "pcl-kicker", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-kickerDash", "aria-hidden": "true" }),
+            t("hero.eyebrow")
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h1", { className: "pcl-heroTitle", id: "pcl-hero-title", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("hero.titleA") }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("em", { children: t("hero.titleB") })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pcl-heroSub", children: t("hero.subtitle") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-proofRow", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "shield", size: 14 }),
+              t("hero.badge.modrinth")
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "shield", size: 14 }),
+              t("hero.badge.hash")
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "shield", size: 14 }),
+              t("hero.badge.backup")
+            ] })
+          ] }),
+          !target.valid ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-onboardCard", onClick: () => setConfigOpen(true), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-onboardGlyph", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "folder", size: 20 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-onboardCopy", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: target.configured ? t("onboarding.connectedDirectory") : t("onboarding.notFound") }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: t("onboarding.searchHint") })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-onboardCta", children: [
+              t("onboarding.cta"),
+              " ",
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "arrow", size: 16 })
+            ] })
+          ] }) : null
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(TargetCard, { t, target, onConfig: () => setConfigOpen(true) })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(CompactTargetBar, { t, target, onConfig: () => setConfigOpen(true) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-navRow", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          "div",
+          {
+            className: "pcl-tabs",
+            role: "tablist",
+            "aria-label": t("nav.label"),
+            onKeyDown: (event) => handleTabArrowKeys(event, ["discover", "installed", "updates", "downloads"], tab, switchTab),
+            children: [
+              ["discover", "tabs.discover", null],
+              ["installed", "tabs.installed", installed.length],
+              ["updates", "tabs.updates", hasUpdateBadge ? updateCount : null],
+              ["downloads", "tabs.downloads", jobBusy ? 1 : null]
+            ].map(([id, labelKey, count]) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+              "button",
+              {
+                type: "button",
+                role: "tab",
+                id: `pcl-tab-${id}`,
+                "aria-controls": `pcl-panel-${id}`,
+                "aria-selected": tab === id,
+                tabIndex: tab === id ? 0 : -1,
+                className: `pcl-tab ${tab === id ? "is-active" : ""}`,
+                onClick: () => switchTab(id),
+                children: [
+                  t(labelKey),
+                  count !== null && count !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-tabCount", children: count }) : null
+                ]
+              },
+              id
+            ))
+          }
+        ),
+        tab !== "updates" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: `pcl-checkBtn ${hasUpdateBadge ? "has-badge" : ""}`,
+            disabled: !target.valid || checking || jobBusy,
+            onClick: () => void checkUpdates(true),
+            children: [
+              checking ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "refresh", size: 16 }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: checking ? t("updates.checking") : t("top.check") }),
+              hasUpdateBadge ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-countBubble", children: updateCount }) : null
+            ]
+          }
+        ) : null
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-tabPanel", id: `pcl-panel-${tab}`, role: "tabpanel", "aria-labelledby": `pcl-tab-${tab}`, children: [
+        tab === "discover" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          DiscoverView,
+          {
+            t,
+            lang,
+            target,
+            kind,
+            onKindChange: setKind,
+            query,
+            onQueryChange: submitQuery,
+            sort,
+            onSortChange: setSort,
+            search,
+            onRetry: () => setSearchNonce((value) => value + 1),
+            onLoadMore: () => void loadMore(),
+            onOpenProject: setDetailTarget,
+            installed,
+            sources: data.sources ?? [],
+            sourceFilter,
+            onSourceFilterChange: setSourceFilter,
+            aiAvailable: Boolean(data.ai?.available),
+            aiBusy,
+            onAiSearch: (text) => void runAiSearch(text),
+            appVersion: data.app.version,
+            onImportMap: importMap,
+            onRequestRemove: requestRemove,
+            jobBusy
+          }
+        ) : null,
+        tab === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          InstalledView,
+          {
+            t,
+            lang,
+            installed,
+            inventory: data.inventory,
+            target,
+            onRemove: requestRemove,
+            onGoDiscover: () => {
+              switchTab("discover");
+              setKind("mod");
+            },
+            busy: jobBusy || adopting,
+            adopting,
+            onAdopt: () => void adoptExisting()
+          }
+        ) : null,
+        tab === "updates" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          UpdatesView,
+          {
+            t,
+            lang,
+            target,
+            updatesData,
+            checking,
+            onCheck: () => void checkUpdates(false),
+            onRequestApply: requestUpdate,
+            busy: jobBusy
+          }
+        ) : null,
+        tab === "downloads" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          DownloadsView,
+          {
+            t,
+            lang,
+            jobs: jobsList,
+            loading: jobsLoading,
+            clearing: jobsClearing,
+            onRefresh: () => void refreshJobsList(),
+            onClear: () => void clearFinishedJobs()
+          }
+        ) : null
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("footer", { className: "pcl-footer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("footer.note") }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-footerVersion", children: fill(t("footer.version"), { version: data.app.version }) })
+      ] })
+    ] }),
+    configOpen ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ConfigDialog, { t, settings: data.settings, installations: data.installations ?? [], sources: data.sources ?? [], onClose: () => setConfigOpen(false), onSaved: onConfigSaved }) : null,
+    detailTarget ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      DetailDialog,
+      {
+        t,
+        lang,
+        target,
+        projectId: detailTarget.projectId,
+        kind: detailTarget.kind,
+        seed: detailTarget.seed,
+        installedEntry: installed.find((entry) => entry.projectId === detailTarget.projectId) ?? null,
+        aiAvailable: Boolean(data.ai?.available),
+        onClose: () => setDetailTarget(null),
+        onPlan: (chosen) => {
+          setPlan(chosen);
+          setDetailTarget(null);
+        }
+      }
+    ) : null,
+    plan ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(PlanDialog, { t, lang, plan, onClose: () => setPlan(null), onConfirm: (chosen) => void confirmPlan(chosen), submitting: planSubmitting }) : null,
+    confirm ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      ConfirmDialog,
+      {
+        t,
+        title: confirm.title,
+        body: confirm.body,
+        confirmLabel: confirm.confirmLabel,
+        tone: confirm.tone,
+        lines: confirm.lines ?? [],
+        onCancel: () => setConfirm(null),
+        onConfirm: () => void submitConfirm(),
+        busy: confirmBusy
+      }
+    ) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(JobDock, { job, t, onDismiss: () => setJob(null), onCopyPath: (value) => void copyBackupPath(value) }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Toast, { toast, t, onDismiss: dismissToast })
+  ] });
+}
+function SidebarGlyph({ size = 18 }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("svg", { width: size, height: size, viewBox: "0 0 36 36", "aria-hidden": "true", focusable: "false", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M18 6.4 29.1 12 18 17.6 6.9 12Z", fill: "currentColor", opacity: ".92" }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M7.5 13.5 17.2 18v12.6L7.5 26.1Z", fill: "currentColor", opacity: ".62" }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M28.5 13.5 18.8 18v12.6l9.7-4.5Z", fill: "currentColor", opacity: ".42" })
+  ] });
+}
+function createPlugin() {
+  return {
+    name: "dsh-pclbox",
+    inject: ["slots", "locale"],
+    apply(ctx) {
+      ctx.effect(() => ctx.locale.register(NS, "zh", zh), "dsh-pclbox: zh dictionary");
+      ctx.effect(() => ctx.locale.register(NS, "en", en), "dsh-pclbox: en dictionary");
+      ctx.effect(() => {
+        let style = document.getElementById(STYLE_ID);
+        if (!style) {
+          style = document.createElement("style");
+          style.id = STYLE_ID;
+          document.head.appendChild(style);
+        }
+        style.textContent = client_default;
+        return () => style?.remove();
+      }, "dsh-pclbox: stylesheet");
+      function Panel() {
+        const [, setRevision] = import_react5.default.useState(0);
+        import_react5.default.useEffect(() => ctx.locale.subscribe(() => setRevision((value) => value + 1)), []);
+        const active = ctx.locale.getLocale().active ?? "en";
+        const t = ctx.locale.bind(NS);
+        const lang = String(active).toLowerCase().startsWith("zh") ? "zh" : "en";
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(WorkshopApp, { t, lang });
+      }
+      ctx.slots.inject("main", () => ctx.slots.register({ name: "main", key: "pclbox" }, Panel));
+      ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
+        name: "sidebar.panellist",
+        id: "pclbox",
+        order: 12,
+        label: () => ctx.locale.bind(NS)("nav.label")
+      }, SidebarGlyph));
+    }
+  };
+}
+
+// src/entry.jsx
+var entry_default = createPlugin();
+
+    return module.exports.default ?? module.exports;
+  },
+});

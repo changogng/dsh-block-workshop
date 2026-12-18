@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Block Workshop · Multi-source Minecraft manager",
+    "detail": "docs/DETAIL.md",
+    "description": "An independent Minecraft resource manager for DSH. Search Modrinth and CurseForge for a selected instance; install, update, and remove mods, shaders, resource packs, and modpacks; import world ZIP archives. DSH-model-assisted Chinese search, Chinese introductions, required dependencies, optional integrations and add-on recommendations are included, with public web search used to help rank candidates and exclude known incompatibilities. Open Block Workshop in the left sidebar to scan disks, pick a .minecraft folder with the file explorer, and choose a version. Modpacks create an isolated version directory that copies the selected instance's loader profile; the plugin does not download the game itself or install a new loader. Agents can do the same work through the minecraft_manager tool."
+  }
+}

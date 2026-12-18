@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "方块工坊 · Minecraft 多源模组管理",
+    "detail": "docs/DETAIL.zh.md",
+    "description": "一个独立的 Minecraft 资源管理插件：在 DSH 中按实例搜索 Modrinth 与 CurseForge，安装、更新和移除模组、光影、材质包与整合包，并导入地图 ZIP。支持 DSH 模型辅助的中文搜索、中文简介、前置依赖、可选联动与附属推荐，并用公开网络搜索结果辅助兼容性排除与排序。左侧栏打开「方块工坊」，可自动扫描磁盘、通过文件资源管理器选择 .minecraft 并选择版本。整合包会新建独立版本目录并复制当前实例的加载器配置；不会自动下载游戏本体或安装新的加载器。也可以让 Agent 调用 minecraft_manager 工具完成同样的操作。"
+  }
+}

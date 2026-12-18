@@ -1,0 +1,803 @@
+import React from 'react';
+import { Icon } from './icons.jsx';
+import { Modal, Pill, ProjectIcon, Spinner, Switch, ErrorPanel } from './components.jsx';
+import { api, channelLabel, formatBytes, formatDate, formatNumber, loaderLabel, proxyImage } from './api.js';
+import { errorText, fill } from './i18n.js';
+
+const ISOLATION_OPTIONS = [
+  ['auto', 'config.isolationAuto', 'config.isolationAutoDesc'],
+  ['isolated', 'config.isolationIsolated', 'config.isolationIsolatedDesc'],
+  ['shared', 'config.isolationShared', 'config.isolationSharedDesc'],
+];
+
+export function ConfigDialog({ t, settings, installations, sources = [], onClose, onSaved }) {
+  const initialPath = settings.gameDir
+    || installations.find((item) => item.exists && item.versionCount > 0)?.path
+    || installations.find((item) => item.exists)?.path
+    || installations[0]?.path
+    || '';
+  const [path, setPath] = React.useState(initialPath);
+  const [inspection, setInspection] = React.useState(null);
+  const [inspectedFor, setInspectedFor] = React.useState('');
+  const [inspecting, setInspecting] = React.useState(false);
+  const [inspectError, setInspectError] = React.useState(null);
+  const [foundInstallations, setFoundInstallations] = React.useState(installations);
+  const [scanning, setScanning] = React.useState(false);
+  const [picking, setPicking] = React.useState(false);
+  const [scanMessage, setScanMessage] = React.useState(null);
+  const [versionId, setVersionId] = React.useState(settings.versionId ?? '');
+  const [isolationMode, setIsolationMode] = React.useState(settings.isolationMode);
+  const [autoDependencies, setAutoDependencies] = React.useState(settings.autoDependencies);
+  const [allowBetaVersions, setAllowBetaVersions] = React.useState(settings.allowBetaVersions);
+  const [curseForgeMode, setCurseForgeMode] = React.useState(settings.curseForgeMode ?? 'auto');
+  const [saving, setSaving] = React.useState(false);
+  const [saveError, setSaveError] = React.useState(null);
+  const titleId = React.useId();
+
+  async function runInspect(rawPath, preferVersion) {
+    const value = String(rawPath ?? '').trim();
+    if (!value) {
+      setInspectError(t('config.pathRequired'));
+      return;
+    }
+    setInspecting(true);
+    setInspectError(null);
+    try {
+      const result = await api('/inspect', { method: 'POST', body: { path: value } });
+      setInspection(result);
+      setInspectedFor(value);
+      if (!result.valid) {
+        setVersionId('');
+        setInspectError(t('error.GAME_DIR_NOT_FOUND'));
+        return;
+      }
+      if (result.valid && result.versions.length > 0) {
+        const canKeep = preferVersion && result.versions.some((version) => version.id === preferVersion);
+        setVersionId(canKeep ? preferVersion : result.versions[0].id);
+      } else {
+        setVersionId('');
+      }
+    } catch (error) {
+      setInspection(null);
+      setInspectedFor('');
+      setInspectError(errorText(t, error));
+    } finally {
+      setInspecting(false);
+    }
+  }
+
+  React.useEffect(() => {
+    if (initialPath) void runInspect(initialPath, settings.versionId);
+    // The dialog mounts fresh each time it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  React.useEffect(() => setFoundInstallations(installations), [installations]);
+
+  async function pickFolder() {
+    setPicking(true);
+    setInspectError(null);
+    try {
+      const result = await api('/choose-directory', { method: 'POST', body: {} });
+      if (!result?.path) return;
+      if (result.inspection) {
+        setFoundInstallations((previous) => (
+          previous.some((item) => item.path === result.path)
+            ? previous
+            : [{ ...result.inspection, versionCount: result.inspection.versions?.length ?? 0 }, ...previous]
+        ));
+      }
+      setPath(result.path);
+      await runInspect(result.path, settings.versionId);
+    } catch (error) {
+      setInspectError(errorText(t, error));
+    } finally {
+      setPicking(false);
+    }
+  }
+
+  async function scanDisk() {
+    setScanning(true);
+    setInspectError(null);
+    setScanMessage(null);
+    try {
+      const result = await api('/scan', { method: 'POST', body: {} });
+      const list = result.installations ?? [];
+      if (list.length > 0) setFoundInstallations(list);
+      setScanMessage(list.length > 0 ? fill(t('config.scanFound'), { count: list.length }) : t('config.scanNone'));
+    } catch (error) {
+      setInspectError(errorText(t, error));
+    } finally {
+      setScanning(false);
+    }
+  }
+
+  const selectedVersion = inspection?.versions?.find((version) => version.id === versionId) ?? null;
+  const curseForgeSource = sources.find((source) => source.id === 'curseforge');
+  const effectiveIsolation = selectedVersion
+    ? (isolationMode === 'auto' ? selectedVersion.isolated : isolationMode === 'isolated')
+    : false;
+  const dirtyPath = path.trim() !== inspectedFor;
+  const canSave = Boolean(inspection?.valid && inspection.versions.length > 0 && selectedVersion && !dirtyPath && !inspecting && !saving);
+
+  async function save() {
+    if (!canSave) return;
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const next = await api('/config', {
+        method: 'POST',
+        body: {
+          gameDir: path.trim(),
+          versionId,
+          isolationMode,
+          autoDependencies,
+          allowBetaVersions,
+          curseForgeMode,
+        },
+      });
+      onSaved(next, 'config.saved');
+    } catch (error) {
+      setSaveError(errorText(t, error));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function disconnect() {
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const next = await api('/config', { method: 'POST', body: { gameDir: null } });
+      onSaved(next, 'config.disconnected');
+    } catch (error) {
+      setSaveError(errorText(t, error));
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Modal titleId={titleId} onClose={onClose} size="lg" closeLabel={t('common.close')} closeDisabled={saving}>
+      <div className="pcl-modalBody">
+        <header className="pcl-modalHead">
+          <p className="pcl-microEyebrow">{t('config.eyebrow')}</p>
+          <h2 id={titleId}>{t('config.title')}</h2>
+          <p>{t('config.subtitle')}</p>
+        </header>
+        <div className="pcl-configLayout">
+          <div className="pcl-configAside">
+            <h3 className="pcl-subLabel">{t('config.discovered')}</h3>
+            {foundInstallations.length === 0 ? <p className="pcl-quietText">{t('config.noDiscovered')}</p> : (
+              <div className="pcl-discoveredList">
+                {foundInstallations.slice(0, 8).map((item) => (
+                  <button
+                    type="button"
+                    key={item.path}
+                    className={`pcl-discoveredRow ${path.trim() === item.path ? 'is-active' : ''}`}
+                    disabled={!item.exists || inspecting || saving}
+                    onClick={() => { setPath(item.path); void runInspect(item.path, settings.versionId); }}
+                    title={item.path}
+                  >
+                    <span className="pcl-discoveredGlyph"><Icon name="folder" size={17} /></span>
+                    <span className="pcl-discoveredCopy">
+                      <strong>{item.path.split(/[\\/]/).filter(Boolean).slice(-2).join(' / ')}</strong>
+                      <small>{item.path}</small>
+                    </span>
+                    <span className="pcl-discoveredBadge">
+                      {item.exists ? fill(t('config.versionCount'), { n: item.versionCount }) : '—'}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="pcl-configTools">
+              <button type="button" className="pcl-button pcl-button--outline pcl-button--sm" onClick={() => void pickFolder()} disabled={picking || scanning || saving}>
+                {picking ? <Spinner /> : <Icon name="folder" size={15} />}
+                {picking ? t('config.picking') : t('config.pickFolder')}
+              </button>
+              <button type="button" className="pcl-button pcl-button--outline pcl-button--sm" onClick={() => void scanDisk()} disabled={picking || scanning || saving}>
+                {scanning ? <Spinner /> : <Icon name="search" size={15} />}
+                {scanning ? t('config.scanning') : t('config.scanDisk')}
+              </button>
+              {scanMessage ? <p className="pcl-inlineHint">{scanMessage}</p> : null}
+            </div>
+            <p className="pcl-asideHint">{t('config.manualHint')}</p>
+          </div>
+          <div className="pcl-configMain">
+            <label className="pcl-field">
+              <span className="pcl-fieldLabel">{t('config.pathLabel')}</span>
+              <div className="pcl-inputWithButton">
+                <input
+                  type="text"
+                  value={path}
+                  onChange={(event) => setPath(event.target.value)}
+                  placeholder={t('config.pathPlaceholder')}
+                  spellCheck="false"
+                  autoComplete="off"
+                />
+                <button type="button" className="pcl-button pcl-button--outline" onClick={() => void runInspect(path, versionId || settings.versionId)} disabled={inspecting || saving}>
+                  {inspecting ? <Spinner /> : <Icon name="search" size={16} />}
+                  {inspecting ? t('config.inspecting') : t('config.inspect')}
+                </button>
+              </div>
+            </label>
+            {inspectError ? <p className="pcl-inlineError" role="alert">{inspectError}</p> : null}
+            {inspection?.valid && inspection.versions.length === 0 ? (
+              <div className="pcl-callout pcl-callout--warn"><Icon name="info" size={17} /><span>{t('config.versionsEmpty')}</span></div>
+            ) : null}
+            <div className="pcl-field">
+              <label className="pcl-fieldLabel" htmlFor="pcl-config-version">{t('config.versionsLabel')}</label>
+              <div className="pcl-selectWrap">
+                <select
+                  id="pcl-config-version"
+                  value={versionId}
+                  onChange={(event) => setVersionId(event.target.value)}
+                  disabled={inspecting || !inspection?.valid || inspection.versions.length === 0}
+                >
+                  {!inspection?.valid || inspection.versions.length === 0 ? <option value="">{t('config.noVersionBadge')}</option> : null}
+                  {(inspection?.versions ?? []).map((version) => (
+                    <option key={`${version.dirName}-${version.id}`} value={version.id}>
+                      {version.id} · MC {version.minecraftVersion} · {loaderLabel(version.loader)}
+                    </option>
+                  ))}
+                </select>
+                <Icon name="chevron" size={16} />
+              </div>
+              {selectedVersion ? (
+                <p className="pcl-fieldHint">
+                  {fill(t('config.versionHint'), {
+                    mc: selectedVersion.minecraftVersion,
+                    loader: loaderLabel(selectedVersion.loader),
+                    isolation: effectiveIsolation ? t('target.isolated') : t('target.shared'),
+                  })}
+                  {' · '}
+                  {fill(t('config.writeHint'), { base: effectiveIsolation ? `versions/${selectedVersion.dirName}/` : '.minecraft/' })}
+                </p>
+              ) : null}
+            </div>
+            <fieldset className="pcl-fieldset">
+              <legend className="pcl-fieldLabel">{t('config.isolationLabel')}</legend>
+              <div className="pcl-radioCards">
+                {ISOLATION_OPTIONS.map(([value, labelKey, descKey]) => (
+                  <label className={`pcl-radioCard ${isolationMode === value ? 'is-active' : ''}`} key={value}>
+                    <input type="radio" name="pcl-isolation" value={value} checked={isolationMode === value} onChange={() => setIsolationMode(value)} />
+                    <span className="pcl-radioDot" aria-hidden="true" />
+                    <span className="pcl-radioCopy">
+                      <strong>{t(labelKey)}</strong>
+                      <small>{t(descKey)}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="pcl-toggleGroup">
+              <h3 className="pcl-fieldLabel">{t('config.togglesLabel')}</h3>
+              <Switch t={t} checked={autoDependencies} onChange={setAutoDependencies} label={t('config.autoDeps')} description={t('config.autoDepsDesc')} />
+            </div>
+            <fieldset className="pcl-fieldset">
+              <legend className="pcl-fieldLabel">{t('config.releaseChannelLabel')}</legend>
+              <div className="pcl-radioCards pcl-radioCards--two">
+                <label className={`pcl-radioCard ${!allowBetaVersions ? 'is-active' : ''}`}>
+                  <input type="radio" name="pcl-release-channel" value="stable" checked={!allowBetaVersions} onChange={() => setAllowBetaVersions(false)} />
+                  <span className="pcl-radioDot" aria-hidden="true" />
+                  <span className="pcl-radioCopy">
+                    <strong>{t('config.channelStable')}</strong>
+                    <small>{t('config.channelStableDesc')}</small>
+                  </span>
+                </label>
+                <label className={`pcl-radioCard ${allowBetaVersions ? 'is-active' : ''}`}>
+                  <input type="radio" name="pcl-release-channel" value="prefer-beta" checked={allowBetaVersions} onChange={() => setAllowBetaVersions(true)} />
+                  <span className="pcl-radioDot" aria-hidden="true" />
+                  <span className="pcl-radioCopy">
+                    <strong>{t('config.channelBeta')}</strong>
+                    <small>{t('config.channelBetaDesc')}</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <div className="pcl-field">
+              <label className="pcl-fieldLabel" htmlFor="pcl-config-source">{t('config.sourceLabel')}</label>
+              <div className="pcl-selectWrap">
+                <select
+                  id="pcl-config-source"
+                  value={curseForgeMode}
+                  onChange={(event) => setCurseForgeMode(event.target.value)}
+                  disabled={saving}
+                >
+                  <option value="auto">{t('config.sourceAuto')}</option>
+                  <option value="off">{t('config.sourceOff')}</option>
+                  <option value="official">{t('config.sourceOfficial')}</option>
+                  <option value="mcim">{t('config.sourceMcim')}</option>
+                </select>
+                <Icon name="chevron" size={16} />
+              </div>
+              <p className="pcl-fieldHint">{t('config.sourceHint')}</p>
+              {curseForgeMode === 'official' ? <p className="pcl-fieldHint">{t('config.sourceOfficialHint')}</p> : null}
+              {curseForgeMode === 'mcim' ? <p className="pcl-fieldHint">{t('config.sourceMcimHint')}</p> : null}
+              <p className={curseForgeSource?.enabled ? 'pcl-fieldHint' : 'pcl-inlineHint'}>
+                {curseForgeSource?.enabled
+                  ? fill(t('config.sourceActive'), { via: curseForgeSource.via ? ` · ${curseForgeSource.via}` : '' })
+                  : t('config.sourceInactive')}
+              </p>
+            </div>
+            {!canSave && !saving && !inspecting ? (
+              <p className="pcl-inlineHint">
+                {dirtyPath ? t('config.needInspect') : inspection?.valid && inspection.versions.length === 0 ? t('config.versionsEmpty') : !selectedVersion ? t('config.versionRequired') : t('config.saveDisabled')}
+              </p>
+            ) : null}
+            {saveError ? <p className="pcl-inlineError" role="alert">{saveError}</p> : null}
+          </div>
+        </div>
+      </div>
+      <footer className="pcl-modalFooter pcl-modalFooter--split">
+        <div>
+          {settings.gameDir ? (
+            <button type="button" className="pcl-button pcl-button--dangerQuiet" onClick={() => void disconnect()} disabled={saving}>
+              {t('config.disconnect')}
+            </button>
+          ) : null}
+        </div>
+        <div className="pcl-modalActions">
+          <button type="button" className="pcl-button pcl-button--quiet" onClick={onClose} disabled={saving}>{t('common.cancel')}</button>
+          <button type="button" className="pcl-button pcl-button--ink" onClick={() => void save()} disabled={!canSave}>
+            {saving ? <Spinner /> : <Icon name="check" size={16} />}
+            {saving ? t('config.saving') : t('config.save')}
+          </button>
+        </div>
+      </footer>
+    </Modal>
+  );
+}
+
+function GalleryStrip({ urls }) {
+  const [failed, setFailed] = React.useState(() => new Set());
+  const visible = urls.filter((url) => !failed.has(url)).slice(0, 2);
+  if (visible.length === 0) return null;
+  return (
+    <div className={`pcl-gallery ${visible.length === 1 ? 'is-single' : ''}`}>
+      {visible.map((url) => (
+        <img key={url} src={proxyImage(url)} alt="" loading="lazy" onError={() => setFailed((previous) => new Set(previous).add(url))} />
+      ))}
+    </div>
+  );
+}
+
+export function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry = null, aiAvailable = false, onClose, onPlan }) {
+  const [detail, setDetail] = React.useState(null);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState(null);
+  const [selectedVersionId, setSelectedVersionId] = React.useState(null);
+  const [versionLimit, setVersionLimit] = React.useState(6);
+  const [planning, setPlanning] = React.useState(false);
+  const [planError, setPlanError] = React.useState(null);
+  const [withRecommendations, setWithRecommendations] = React.useState(true);
+  const [translation, setTranslation] = React.useState(null);
+  const [translationBusy, setTranslationBusy] = React.useState(false);
+  const [translationError, setTranslationError] = React.useState(null);
+  const translationEpoch = React.useRef(0);
+  const titleId = React.useId();
+  const versionGroup = React.useId();
+
+  const load = React.useCallback(async () => {
+    const requestEpoch = ++translationEpoch.current;
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await api('/project', { method: 'POST', body: { projectId } });
+      if (requestEpoch !== translationEpoch.current) return;
+      setDetail(result);
+      setVersionLimit(6);
+      setSelectedVersionId(result.target.valid ? result.suggestedVersionId : null);
+      setPlanError(null);
+      setTranslation(null);
+      setTranslationError(null);
+      if (lang === 'zh' && aiAvailable) {
+        setTranslationBusy(true);
+        api('/translate', { method: 'POST', body: { projectId } })
+          .then((translated) => {
+            if (requestEpoch !== translationEpoch.current) return;
+            if (translated?.translated) setTranslation(translated);
+          })
+          .catch((cause) => {
+            if (requestEpoch === translationEpoch.current) setTranslationError(cause?.message || String(cause));
+          })
+          .finally(() => {
+            if (requestEpoch === translationEpoch.current) setTranslationBusy(false);
+          });
+      } else {
+        setTranslationBusy(false);
+      }
+    } catch (cause) {
+      if (requestEpoch !== translationEpoch.current) return;
+      setError(errorText(t, cause));
+    } finally {
+      if (requestEpoch === translationEpoch.current) setLoading(false);
+    }
+  }, [projectId, lang, aiAvailable]);
+
+  React.useEffect(() => { void load(); }, [load]);
+
+  async function planSelected() {
+    if (!detail || !selectedVersionId) return;
+    setPlanning(true);
+    setPlanError(null);
+    try {
+      const plan = await api('/plan', {
+        method: 'POST',
+        body: {
+          projectId: detail.project.id,
+          kind: detail.kind,
+          versionId: selectedVersionId,
+          withRecommendations: detail.kind === 'mod' ? withRecommendations : false,
+        },
+      });
+      onPlan(plan);
+    } catch (cause) {
+      setPlanError(errorText(t, cause));
+    } finally {
+      setPlanning(false);
+    }
+  }
+
+  const project = detail?.project;
+  const versions = detail?.versions ?? [];
+  const selectedVersion = versions.find((version) => version.id === selectedVersionId) ?? null;
+  const canInstall = Boolean(detail?.target?.valid && selectedVersion && selectedVersion.compatible);
+  const translatedActive = Boolean(translation?.translated);
+  const shownDescription = translatedActive && translation.descriptionZh ? translation.descriptionZh : project?.description ?? '';
+  const shownBody = translatedActive && translation.bodyZh ? translation.bodyZh : project?.body ?? '';
+
+  return (
+    <Modal titleId={titleId} onClose={onClose} size="lg" closeLabel={t('common.close')} closeDisabled={planning}>
+      {loading ? (
+        <div className="pcl-modalLoading" role="status">
+          <h2 id={titleId} className="pcl-srOnly">{seed?.title ?? t('detail.eyebrow')}</h2>
+          <Spinner label={t('common.loading')} />
+          <p>{t('common.loading')}</p>
+        </div>
+      ) : error || !detail ? (
+        <div className="pcl-modalLoading">
+          <h2 id={titleId} className="pcl-srOnly">{seed?.title ?? t('detail.eyebrow')}</h2>
+          <ErrorPanel title={t('search.errorTitle')} message={error} retryLabel={t('common.retry')} onRetry={() => void load()} />
+          <button type="button" className="pcl-button pcl-button--quiet" onClick={onClose}>{t('common.close')}</button>
+        </div>
+      ) : (
+        <>
+          <div className="pcl-modalBody">
+            <header className="pcl-detailHead">
+              <p className="pcl-microEyebrow">{t('detail.eyebrow')}</p>
+              <div className="pcl-detailTitleRow">
+                <ProjectIcon title={project.title} iconUrl={project.iconUrl} kind={detail.kind} size="lg" />
+                <div>
+                  <h2 id={titleId}>{project.title}</h2>
+                  <p className="pcl-detailByline">
+                    {seed?.author ? fill(t('detail.by'), { author: seed.author }) : project.slug}
+                    <span className="pcl-dotSeparator" aria-hidden="true">·</span>
+                    {t(`kind.${detail.kind}`)}
+                  </p>
+                </div>
+              </div>
+              <p className="pcl-detailDesc">{shownDescription}</p>
+              {lang === 'zh' && (translationBusy || translatedActive) ? (
+                <p className={`pcl-aiTranslated ${translationBusy ? 'is-busy' : ''}`}>
+                  <Icon name="spark" size={12} />
+                  {translationBusy ? t('detail.translating') : fill(t('detail.aiTranslatedNote'), { source: project.sourceLabel })}
+                </p>
+              ) : null}
+              {lang === 'zh' && translationError ? (
+                <p className="pcl-aiTranslated is-error">{fill(t('detail.translateError'), { message: translationError })}</p>
+              ) : null}
+              <div className="pcl-detailBadges">
+                {installedEntry ? (
+                  <Pill tone="success">
+                    <Icon name="check" size={12} />
+                    {fill(t('detail.installedAs'), { version: installedEntry.versionNumber ?? installedEntry.versionName ?? '—' })}
+                  </Pill>
+                ) : null}
+                {project.categories.slice(0, 6).map((category) => <span className="pcl-tag" key={category}>{category}</span>)}
+                <span className="pcl-detailStat"><Icon name="download" size={14} />{formatNumber(project.downloads)}</span>
+                <span className="pcl-detailStat"><Icon name="spark" size={14} />{formatNumber(project.followers)}</span>
+              </div>
+            </header>
+            {project.gallery?.length ? <GalleryStrip urls={project.gallery} /> : null}
+            {shownBody ? (
+              <section className="pcl-detailAbout">
+                <div className="pcl-detailAboutHead">
+                  <h3 className="pcl-subLabel">{t('detail.about')}</h3>
+                  {translatedActive ? <span className="pcl-translatedTag"><Icon name="spark" size={12} />{t('detail.aiTranslated')}</span> : null}
+                </div>
+                <p>{shownBody}</p>
+              </section>
+            ) : null}
+            <section className="pcl-versionSection">
+              <div className="pcl-versionHead">
+                <h3 className="pcl-subLabel">{t('detail.versions')}</h3>
+                {detail.target.valid ? (
+                  <span className="pcl-filterChip"><span className="pcl-liveDot is-on" aria-hidden="true" />{detail.target.minecraftVersion} · {loaderLabel(detail.target.loader)}</span>
+                ) : null}
+              </div>
+              {versions.length === 0 ? (
+                <div className="pcl-callout pcl-callout--warn"><Icon name="info" size={17} /><span>{t('detail.noVersions')}</span></div>
+              ) : (
+                <div className="pcl-versionList" role="radiogroup" aria-labelledby={`${versionGroup}-label`}>
+                  <span id={`${versionGroup}-label`} className="pcl-srOnly">{t('detail.versions')}</span>
+                  {versions.slice(0, versionLimit).map((version) => {
+                    const disabled = Boolean(detail.target.valid && !version.compatible);
+                    const checked = selectedVersionId === version.id;
+                    const primaryFile = version.files.find((file) => file.primary) ?? version.files[0];
+                    return (
+                      <label className={`pcl-versionRow ${checked ? 'is-selected' : ''} ${disabled ? 'is-disabled' : ''}`} key={version.id}>
+                        <input
+                          type="radio"
+                          name={`pcl-version-${versionGroup}`}
+                          value={version.id}
+                          checked={checked}
+                          disabled={disabled}
+                          onChange={() => setSelectedVersionId(version.id)}
+                        />
+                        <span className="pcl-radioDot" aria-hidden="true" />
+                        <span className="pcl-versionMain">
+                          <span className="pcl-versionTitleLine">
+                            <strong>{version.versionNumber ?? version.name}</strong>
+                            <Pill tone={version.versionType === 'release' ? 'success' : 'warn'}>{channelLabel(t, version.versionType)}</Pill>
+                            {detail.target.valid && version.compatible ? <Pill tone="neutral">{t('detail.compatible')}</Pill> : null}
+                          </span>
+                          <span className="pcl-versionMeta">
+                            {version.gameVersions.slice(0, 3).join(', ')}{version.gameVersions.length > 3 ? ` +${version.gameVersions.length - 3}` : ''}
+                            <span>·</span>
+                            {version.loaders.map(loaderLabel).join(', ')}
+                            {version.datePublished ? <><span>·</span>{formatDate(version.datePublished, lang)}</> : null}
+                          </span>
+                        </span>
+                        {primaryFile ? <span className="pcl-versionSize">{formatBytes(primaryFile.size)}</span> : null}
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+              {versions.length > versionLimit ? (
+                <button type="button" className="pcl-textButton" onClick={() => setVersionLimit((limit) => limit + 12)}>
+                  {fill(t('detail.showMoreVersions'), { n: versions.length - versionLimit })}
+                </button>
+              ) : null}
+            </section>
+            {detail.kind === 'mod' ? (
+              <label className="pcl-recommendToggle">
+                <input
+                  type="checkbox"
+                  checked={withRecommendations}
+                  onChange={(event) => setWithRecommendations(event.target.checked)}
+                  disabled={planning}
+                />
+                <span className="pcl-checkBox" aria-hidden="true"><Icon name="check" size={13} /></span>
+                <span className="pcl-recommendCopy">
+                  <strong>{t('detail.recommendTitle')}</strong>
+                  <small>{aiAvailable ? t('detail.recommendDesc') : t('detail.recommendDescLocal')}</small>
+                </span>
+              </label>
+            ) : null}
+          </div>
+          {planError ? (
+            <div className="pcl-modalErrorBar" role="alert">
+              <Icon name="warning" size={15} /><span>{planError}</span>
+            </div>
+          ) : null}
+          <footer className="pcl-modalFooter pcl-modalFooter--split">
+            <a className="pcl-textLink" href={project.webpageUrl} target="_blank" rel="noreferrer noopener">
+              <Icon name="external" size={14} />{t('detail.open')}
+            </a>
+            <div className="pcl-modalActions">
+              <button type="button" className="pcl-button pcl-button--quiet" onClick={onClose}>{t('common.cancel')}</button>
+              <button type="button" className="pcl-button pcl-button--ink" onClick={() => void planSelected()} disabled={!canInstall || planning}>
+                {planning ? <Spinner /> : <Icon name="download" size={16} />}
+                {planning
+                  ? t('detail.planning')
+                  : installedEntry && selectedVersionId === installedEntry.versionId
+                    ? t('detail.reinstall')
+                    : detail.kind === 'mod' && withRecommendations
+                      ? t('detail.planWithRecs')
+                      : t('detail.installSelected')}
+              </button>
+            </div>
+          </footer>
+          {!canInstall && !planning ? <p className="pcl-modalFootnote">{t('detail.requiresTarget')}</p> : null}
+        </>
+      )}
+    </Modal>
+  );
+}
+
+export function PlanDialog({ t, lang = 'zh', plan, onClose, onConfirm, submitting }) {
+  const titleId = React.useId();
+  const nodeCount = plan.downloadCount ?? plan.nodes.length;
+  const packNode = plan.isPack ? plan.nodes[0] : null;
+  const dependencyCount = plan.nodes.filter((node) => node.role === 'dependency').length;
+  const optionalCount = plan.nodes.filter((node) => node.role === 'optional').length;
+  const recommendedCount = plan.nodes.filter((node) => node.role === 'recommended').length;
+  const nodeTitles = new Map(plan.nodes.map((node) => [node.projectId, node.projectTitle]));
+  const recommendations = plan.recommendations ?? null;
+  return (
+    <Modal titleId={titleId} onClose={onClose} size="lg" closeLabel={t('plan.close')} closeDisabled={submitting}>
+      <div className="pcl-modalBody">
+        <header className="pcl-modalHead">
+          <p className="pcl-microEyebrow">{t('plan.eyebrow')}</p>
+          <h2 id={titleId}>{t('plan.title')}</h2>
+          <p>{t('plan.subtitle')}</p>
+        </header>
+        <div className="pcl-planSummary">
+          <div className="pcl-planProject">
+            <ProjectIcon title={plan.project.title} iconUrl={plan.project.iconUrl} kind={plan.kind} size="md" />
+            <div>
+              <strong>{plan.project.title}</strong>
+              <span>{plan.version.versionNumber ?? plan.version.name}</span>
+            </div>
+          </div>
+          <div className="pcl-planNumbers">
+            <strong>{fill(t('plan.summary'), { count: nodeCount, size: formatBytes(plan.totalBytes) })}</strong>
+            <span>{fill(t('plan.target'), { mc: plan.target.minecraftVersion, loader: loaderLabel(plan.target.loader) })}</span>
+          </div>
+        </div>
+        {packNode ? (
+          <div className="pcl-callout pcl-callout--pack">
+            <span className="pcl-calloutGlyph"><Icon name="archive" size={19} /></span>
+            <div>
+              <strong>{t('plan.packTitle')}</strong>
+              <p>{fill(t('plan.packBody'), { packId: packNode.packId, source: packNode.packProfileFrom })}</p>
+              {plan.packFileCount > 0 ? (
+                <p>{fill(t('plan.packFiles'), { count: plan.packFileCount, size: formatBytes(plan.packTotalBytes ?? 0) })}</p>
+              ) : null}
+              <p>{t('plan.packKeep')}</p>
+            </div>
+          </div>
+        ) : null}
+        {!plan.isPack ? (
+          <div className="pcl-planRelations" aria-label={t('plan.relationsLabel')}>
+            <div className="pcl-relationRoot">
+              <span>{t('plan.relationRoot')}</span>
+              <strong>{plan.project.title}</strong>
+            </div>
+            <span className="pcl-relationArrow" aria-hidden="true"><Icon name="arrow" size={15} /></span>
+            <div className="pcl-relationChips">
+              <span className="pcl-relationChip is-required">{t('plan.dependency')} <b>{dependencyCount}</b></span>
+              <span className="pcl-relationChip is-optional">{t('plan.role.optional')} <b>{optionalCount}</b></span>
+              <span className="pcl-relationChip is-ai">{t('plan.role.recommended')} <b>{recommendedCount}</b></span>
+            </div>
+          </div>
+        ) : null}
+        {recommendations ? (
+          <div className={`pcl-aiCallout is-${recommendations.aiMode ?? 'off'}`}>
+            <span className="pcl-aiCalloutGlyph"><Icon name="spark" size={16} /></span>
+            <div>
+              <strong>{t('plan.aiTitle')}</strong>
+              <p>{fill(t('plan.aiSummary'), { optional: recommendations.optionalCount ?? optionalCount, recommended: recommendations.pickedCount ?? recommendedCount })}</p>
+              <small>{recommendations.aiMode === 'llm' ? t('plan.aiLlm') : (recommendations.aiError || recommendations.aiUnavailable) ? t('plan.aiOffline') : t('plan.aiEmpty')}</small>
+              {recommendations.aiError ? <p className="pcl-aiError">{fill(t('ai.fallback'), { message: recommendations.aiError })}</p> : null}
+              {recommendations.exclusions?.length > 0 ? (
+                <details className="pcl-aiDetails">
+                  <summary>{fill(t('plan.excludedTitle'), { n: recommendations.exclusions.length })}</summary>
+                  <ul>
+                    {recommendations.exclusions.map((item) => (
+                      <li key={item.id}>
+                        <strong>{item.title}</strong>
+                        <span>{lang === 'zh' ? item.reasonZh : item.reasonEn}</span>
+                        {(item.evidenceUrls ?? []).map((url, index) => {
+                          let host = url;
+                          try { host = new URL(url).hostname; } catch { /* Keep the raw URL as the link label. */ }
+                          return <a key={url} href={url} target="_blank" rel="noreferrer noopener">{host || t('plan.evidenceLink')}</a>;
+                        })}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
+              {recommendations.webEvidence?.length > 0 ? (
+                <details className="pcl-aiDetails">
+                  <summary>{fill(t('plan.webEvidenceTitle'), { n: recommendations.webEvidence.length })}</summary>
+                  <ul>
+                    {recommendations.webEvidence.map((item, index) => (
+                      <li key={`${item.url}-${index}`}>
+                        <a href={item.url} target="_blank" rel="noreferrer noopener">{item.title || item.url}</a>
+                        {item.snippet ? <span>{item.snippet}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="pcl-aiNote">{t('plan.webEvidenceNote')}</p>
+                </details>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+        <div className="pcl-planNodes">
+          {plan.nodes.map((node, index) => {
+            const role = node.role ?? 'root';
+            const roleLabel = role === 'root' ? t('plan.primary') : role === 'dependency' ? t('plan.dependency') : t(`plan.role.${role}`);
+            const roleTone = role === 'root' ? 'success' : role === 'recommended' ? 'ai' : 'neutral';
+            const parentTitle = node.dependencyFor ? nodeTitles.get(node.dependencyFor) : null;
+            const reason = lang === 'zh' ? (node.reasonZh || node.reasonEn) : (node.reasonEn || node.reasonZh);
+            return (
+              <article className={`pcl-planNode pcl-kind-${node.kind} ${role === 'recommended' ? 'is-ai' : ''}`} key={`${node.versionId}-${node.relativePath}`}>
+                <span className="pcl-planIndex">{String(index + 1).padStart(2, '0')}</span>
+                <div className="pcl-planNodeMain">
+                  <div className="pcl-planTitleLine">
+                    <Pill tone={roleTone}>{roleLabel}</Pill>
+                    <strong>{node.projectTitle}</strong>
+                    <span className="pcl-planVersion">{node.versionNumber ?? node.versionName}</span>
+                  </div>
+                  <code className="pcl-pathCode">{node.relativePath}</code>
+                  <div className="pcl-planNodeMeta">
+                    <span>{node.fileName}</span>
+                    {node.fileSize ? <span>{formatBytes(node.fileSize)}</span> : null}
+                    {role === 'dependency' && parentTitle ? <span>{fill(t('plan.requiredFor'), { title: parentTitle })}</span> : null}
+                    {node.replacesInstalled ? <Pill tone="neutral">{t('plan.fileReplaces')}</Pill> : null}
+                  </div>
+                  {reason ? (
+                    <p className={`pcl-planReason ${role === 'recommended' ? 'is-ai' : ''}`}>
+                      <Icon name={role === 'recommended' ? 'spark' : 'info'} size={13} />{reason}
+                    </p>
+                  ) : null}
+                  {node.conflict ? <p className="pcl-planWarn"><Icon name="warning" size={14} />{t('plan.conflict')}</p> : null}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        {plan.skipped?.length > 0 ? (
+          <div className="pcl-planSkipped">
+            <h3 className="pcl-subLabel">{t('plan.skippedHeading')}</h3>
+            <ul>
+              {plan.skipped.map((item) => <li key={`${item.projectId}-${item.reason}`}>{fill(t('plan.skip'), { name: item.title ?? item.projectId })}</li>)}
+            </ul>
+          </div>
+        ) : null}
+        {plan.warnings?.length > 0 ? (
+          <ul className="pcl-warningList pcl-warningList--tight">
+            {plan.warnings.map((warning, index) => {
+              const key = `warning.${warning.code}`;
+              const translated = t(key);
+              return <li key={index}><Icon name="warning" size={15} />{translated !== key ? translated : warning.message}</li>;
+            })}
+          </ul>
+        ) : null}
+        <div className="pcl-planNotes">
+          <p><Icon name="shield" size={15} />{t('plan.note')}</p>
+          <p><Icon name="info" size={15} />{t('plan.installHint')}</p>
+        </div>
+      </div>
+      <footer className="pcl-modalFooter">
+        <div className="pcl-modalActions pcl-modalActions--right">
+          <button type="button" className="pcl-button pcl-button--quiet" onClick={onClose} disabled={submitting}>{t('plan.cancel')}</button>
+          <button type="button" className="pcl-button pcl-button--ink" onClick={() => onConfirm(plan)} disabled={submitting}>
+            {submitting ? <Spinner /> : <Icon name="download" size={16} />}
+            {submitting ? t('plan.submitting') : t('plan.confirm')}
+          </button>
+        </div>
+      </footer>
+    </Modal>
+  );
+}
+
+export function ConfirmDialog({ t, title, body, confirmLabel, onCancel, onConfirm, busy = false, tone = 'danger', lines = [] }) {
+  const titleId = React.useId();
+  return (
+    <Modal titleId={titleId} onClose={onCancel} size="sm" closeLabel={t('common.close')} closeDisabled={busy}>
+      <div className="pcl-modalBody pcl-confirmBody">
+        <span className={`pcl-confirmGlyph pcl-confirmGlyph--${tone}`} aria-hidden="true"><Icon name={tone === 'danger' ? 'warning' : 'download'} size={22} /></span>
+        <h2 id={titleId}>{title}</h2>
+        <p>{body}</p>
+        {lines.length > 0 ? (
+          <ul className="pcl-confirmList">
+            {lines.map((line, index) => <li key={index}>{line}</li>)}
+          </ul>
+        ) : null}
+      </div>
+      <footer className="pcl-modalFooter">
+        <div className="pcl-modalActions pcl-modalActions--right">
+          <button type="button" className="pcl-button pcl-button--quiet" onClick={onCancel} disabled={busy}>{t('common.cancel')}</button>
+          <button type="button" className={`pcl-button ${tone === 'danger' ? 'pcl-button--danger' : 'pcl-button--ink'}`} onClick={onConfirm} disabled={busy}>
+            {busy ? <Spinner /> : null}{confirmLabel}
+          </button>
+        </div>
+      </footer>
+    </Modal>
+  );
+}
