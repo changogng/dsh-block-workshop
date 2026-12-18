@@ -552,7 +552,7 @@ function forgeTestJar(modId, version, dependencies = []) {
   return makeZip({ 'META-INF/mods.toml': `${lines.join('\n')}\n` });
 }
 
-test('update preflight blocks new dependency conflicts without writing files, then allows a safe batch', async (t) => {
+test('batch update defers only an incompatible latest version, then applies the safe batch when its dependency catches up', async (t) => {
   const setup = modSetup();
   const { service, gameDir, dataDir } = await makeService(t, {
     modrinth: new FakeModrinth(setup),
@@ -586,9 +586,12 @@ test('update preflight blocks new dependency conflicts without writing files, th
   }));
   assert.equal((await service.checkUpdates()).updates.some((item) => item.projectId === 'alphaproj'), true);
   const blocked = await service.waitForJob((await service.update({ all: true })).id);
-  assert.equal(blocked.status, 'error');
-  assert.equal(blocked.error.code, 'UPDATE_BLOCKED');
-  assert.match(blocked.error.message, /alpha.*beta|beta.*alpha/);
+  assert.equal(blocked.status, 'done', blocked.error?.message);
+  assert.equal(blocked.result.updated.length, 0);
+  assert.equal(blocked.result.deferred.length, 1);
+  assert.equal(blocked.result.deferred[0].title, 'Alpha');
+  assert.match(blocked.result.deferred[0].message, /alpha.*beta|beta.*alpha/);
+  assert.ok(blocked.result.snapshot?.id);
   const modsDir = join(gameDir, 'versions/1.21.1-fabric/mods');
   assert.equal(existsSync(join(modsDir, 'Alpha-2.0.0.jar')), false);
   assert.equal(existsSync(join(modsDir, 'Alpha-1.0.0.jar')), true);
@@ -606,6 +609,135 @@ test('update preflight blocks new dependency conflicts without writing files, th
   const safe = await service.waitForJob((await service.update({ all: true })).id);
   assert.equal(safe.status, 'done', safe.error?.message);
   assert.equal(safe.result.updated.length, 2);
+  assert.equal(safe.result.deferred.length, 0);
   assert.equal(existsSync(join(modsDir, 'Alpha-2.0.0.jar')), true);
   assert.equal(existsSync(join(modsDir, 'Beta-2.0.0.jar')), true);
+});
+
+test('batch update applies the maximal compatible set and snapshot rollback restores files, config and inventory', async (t) => {
+  const setup = modSetup();
+  const { service, gameDir } = await makeService(t, {
+    modrinth: new FakeModrinth(setup),
+    fetchImpl: makeFakeFetch(setup.bodies).fetchImpl,
+  });
+  const installRoot = join(gameDir, 'versions/1.21.1-fabric');
+  const modsDir = join(installRoot, 'mods');
+  const configDir = join(installRoot, 'config');
+  const alpha = makeProject({ id: 'alpha', title: 'Alpha' });
+  const beta = makeProject({ id: 'beta', title: 'Beta' });
+  const gamma = makeProject({ id: 'gamma', title: 'Gamma' });
+  setup.projects.push(alpha, beta, gamma);
+  const publish = (project, versionId, versionNumber, date, dependencies = [], jar = forgeTestJar(project.id, versionNumber)) => {
+    const url = `https://cdn.modrinth.com/data/${project.id}/versions/${versionId}/${project.id}-${versionNumber}.jar`;
+    const filename = `${project.id}-${versionNumber}.jar`;
+    setup.bodies[url] = { bytes: jar };
+    setup.versions.push(makeVersion(project, versionId, {
+      versionNumber,
+      date,
+      file: { filename, url, bytes: jar },
+      dependencies,
+    }));
+    return filename;
+  };
+  publish(alpha, 'alpha-1', '1.0.0', '2025-01-01T00:00:00.000Z');
+  publish(beta, 'beta-1', '1.0.0', '2025-01-01T00:00:00.000Z');
+  publish(gamma, 'gamma-1', '1.0.0', '2025-01-01T00:00:00.000Z');
+  for (const project of [alpha, beta, gamma]) {
+    const job = await service.waitForJob((await service.install({ projectId: project.id, versionId: `${project.id}-1` })).id);
+    assert.equal(job.status, 'done', job.error?.message);
+  }
+  await mkdir(configDir, { recursive: true });
+  await writeFile(join(configDir, 'example.toml'), 'old-config\n', 'utf8');
+  await writeFile(join(installRoot, 'options.txt'), 'lang:zh_cn\n', 'utf8');
+
+  publish(alpha, 'alpha-2', '2.0.0', '2025-06-01T00:00:00.000Z', [], forgeTestJar('alpha', '2.0.0', [
+    { id: 'beta', mandatory: false, range: '[0.0.0-NOT-COMPATIBLE]' },
+  ]));
+  publish(beta, 'beta-2', '2.0.0', '2025-06-01T00:00:00.000Z');
+  publish(gamma, 'gamma-2', '2.0.0', '2025-06-01T00:00:00.000Z');
+  assert.equal((await service.checkUpdates()).updates.length, 3);
+  const job = await service.waitForJob((await service.update({ all: true })).id);
+  assert.equal(job.status, 'done', job.error?.message);
+  assert.equal(job.result.updated.length, 2);
+  assert.equal(job.result.deferred.length, 1);
+  assert.equal(job.result.deferred[0].title, 'Alpha');
+  assert.equal(existsSync(join(modsDir, 'alpha-1.0.0.jar')), true);
+  assert.equal(existsSync(join(modsDir, 'beta-2.0.0.jar')), true);
+  assert.equal(existsSync(join(modsDir, 'gamma-2.0.0.jar')), true);
+  assert.equal(existsSync(join(modsDir, 'alpha-2.0.0.jar')), false);
+  const snapshot = job.result.snapshot;
+  assert.ok(snapshot?.id);
+
+  await writeFile(join(configDir, 'example.toml'), 'new-config\n', 'utf8');
+  await writeFile(join(installRoot, 'options.txt'), 'lang:en_us\n', 'utf8');
+  await writeFile(join(modsDir, 'leftover-after-update.jar'), 'junk');
+  const rollback = await service.waitForJob((await service.restoreSnapshot(snapshot.id)).id);
+  assert.equal(rollback.status, 'done', rollback.error?.message);
+  assert.equal(existsSync(join(modsDir, 'alpha-1.0.0.jar')), true);
+  assert.equal(existsSync(join(modsDir, 'beta-1.0.0.jar')), true);
+  assert.equal(existsSync(join(modsDir, 'gamma-1.0.0.jar')), true);
+  assert.equal(existsSync(join(modsDir, 'beta-2.0.0.jar')), false);
+  assert.equal(existsSync(join(modsDir, 'gamma-2.0.0.jar')), false);
+  assert.equal(existsSync(join(modsDir, 'leftover-after-update.jar')), false);
+  assert.equal(await readFile(join(configDir, 'example.toml'), 'utf8'), 'old-config\n');
+  assert.equal(await readFile(join(installRoot, 'options.txt'), 'utf8'), 'lang:zh_cn\n');
+  const bootstrap = await service.getBootstrap();
+  assert.equal(bootstrap.snapshots.length, 2);
+  assert.equal(bootstrap.snapshots.some((item) => item.id === snapshot.id), true);
+  assert.equal(bootstrap.snapshots[0].reason, 'pre-rollback');
+  for (const project of [alpha, beta, gamma]) {
+    const entry = bootstrap.installed.find((item) => item.projectId === project.id);
+    assert.equal(entry.versionId, `${project.id}-1`);
+  }
+});
+
+test('update solver retries a deferred item after another update resolves its constraint', async (t) => {
+  const setup = modSetup();
+  const { service, gameDir } = await makeService(t, {
+    modrinth: new FakeModrinth(setup),
+    fetchImpl: makeFakeFetch(setup.bodies).fetchImpl,
+  });
+  const modsDir = join(gameDir, 'versions/1.21.1-fabric/mods');
+  const alpha = makeProject({ id: 'alpha-retry', title: 'Alpha Retry' });
+  const beta = makeProject({ id: 'beta-retry', title: 'Beta Retry' });
+  const blocker = makeProject({ id: 'blocker-retry', title: 'Blocker Retry' });
+  setup.projects.push(alpha, beta, blocker);
+  const publish = (project, versionId, versionNumber, date, dependencies, jar) => {
+    const url = `https://cdn.modrinth.com/data/${project.id}/versions/${versionId}/${project.id}-${versionNumber}.jar`;
+    const filename = `${project.id}-${versionNumber}.jar`;
+    setup.bodies[url] = { bytes: jar };
+    setup.versions.push(makeVersion(project, versionId, {
+      versionNumber,
+      date,
+      file: { filename, url, bytes: jar },
+      dependencies,
+    }));
+    return filename;
+  };
+  publish(alpha, 'alpha-r1', '1.0.0', '2025-01-01T00:00:00.000Z', [{
+    project_id: beta.id, version_id: null, dependency_type: 'required',
+  }], forgeTestJar('alpha', '1.0.0', [{ id: 'beta', range: '[1.0.0,)' }]));
+  publish(beta, 'beta-r1', '1.0.0', '2025-01-01T00:00:00.000Z', [], forgeTestJar('beta', '1.0.0'));
+  publish(blocker, 'blocker-r1', '1.0.0', '2025-01-01T00:00:00.000Z', [], forgeTestJar('blocker', '1.0.0'));
+  for (const [project, versionId] of [[alpha, 'alpha-r1'], [blocker, 'blocker-r1']]) {
+    const job = await service.waitForJob((await service.install({ projectId: project.id, versionId })).id);
+    assert.equal(job.status, 'done', job.error?.message);
+  }
+  publish(alpha, 'alpha-r2', '2.0.0', '2025-06-01T00:00:00.000Z', [{
+    project_id: beta.id, version_id: null, dependency_type: 'required',
+  }], forgeTestJar('alpha', '2.0.0', [{ id: 'beta', range: '[2.0.0,)' }]));
+  publish(beta, 'beta-r2', '2.0.0', '2025-06-01T00:00:00.000Z', [], forgeTestJar('beta', '2.0.0'));
+  publish(blocker, 'blocker-r2', '2.0.0', '2025-06-01T00:00:00.000Z', [], forgeTestJar('blocker', '2.0.0', [
+    { id: 'beta', mandatory: false, range: '[0.0.0-NOT-COMPATIBLE]' },
+  ]));
+  assert.equal((await service.checkUpdates()).updates.length, 3);
+  const job = await service.waitForJob((await service.update({ all: true })).id);
+  assert.equal(job.status, 'done', job.error?.message);
+  assert.equal(job.result.updated.length, 2);
+  assert.equal(job.result.deferred.length, 1);
+  assert.equal(job.result.deferred[0].title, 'Blocker Retry');
+  assert.equal(existsSync(join(modsDir, 'alpha-retry-2.0.0.jar')), true);
+  assert.equal(existsSync(join(modsDir, 'beta-retry-2.0.0.jar')), true);
+  assert.equal(existsSync(join(modsDir, 'blocker-retry-1.0.0.jar')), true);
+  assert.equal(existsSync(join(modsDir, 'blocker-retry-2.0.0.jar')), false);
 });

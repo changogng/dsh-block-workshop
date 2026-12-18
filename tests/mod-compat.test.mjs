@@ -88,6 +88,54 @@ test('Forge version range evaluation covers open ranges and explicit conflicts',
   assert.equal(evaluateVersionRange('[1.2.3,4.5.6]', 'not-a-numeric-version'), 'unknown');
 });
 
+test('Forge version ranges accept MC-prefixed builds, hotfix qualifiers, unions and plain exact versions', () => {
+  assert.equal(evaluateVersionRange('[1.1.8-hotfix,1.1.9-alpha),[1.2.0,1.3.0-alpha)', '1.2.0-hotfix2'), 'ok');
+  assert.equal(evaluateVersionRange('[1.20.1-1.4.10,)', '1.20.1-1.4.12'), 'ok');
+  assert.equal(evaluateVersionRange('[1.20.1-1.4.10,)', '1.20.1-1.4.7'), 'incompatible');
+  assert.equal(evaluateVersionRange('[1.3.0,)', '1.20.1-1.4.7'), 'ok');
+  assert.equal(evaluateVersionRange('[1.2.107.+,)', '1.2.107.1240'), 'ok');
+  assert.equal(evaluateVersionRange('[1.0.0-beta.18,)', '1.0.0-beta.47+1.20.1'), 'ok');
+  assert.equal(evaluateVersionRange('[11.,)', '11.1.136'), 'ok');
+  assert.equal(evaluateVersionRange('2.11.5', '2.12.32'), 'incompatible');
+  assert.equal(evaluateVersionRange('2.11.5', '2.11.5'), 'ok');
+  assert.equal(evaluateVersionRange('[1.0.0,2.0.0)', '2.0.0-beta'), 'ok');
+});
+
+test('a new missing mandatory dependency is reported', () => {
+  const old = readModJarInfo(jarFor({ modId: 'alpha', version: '1.0.0' }), 'Alpha-1.jar');
+  const next = readModJarInfo(jarFor({
+    modId: 'alpha', version: '2.0.0',
+    dependencies: [{ id: 'gamma', range: '[1.0.0,)' }],
+  }), 'Alpha-2.jar');
+  const issues = newModCompatibilityIssues([old], [next]);
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].kind, 'missing-dependency');
+  assert.equal(issues[0].requester, 'alpha');
+  assert.equal(issues[0].dependency, 'gamma');
+});
+
+test('Fabric depends and breaks are evaluated when their mod ids exist', () => {
+  const fabricJar = makeZip({
+    'fabric.mod.json': JSON.stringify({
+      schemaVersion: 1,
+      id: 'fabric-example',
+      version: '1.0.0',
+      depends: { 'cloth-config': '>=11.0.0', fabricloader: '>=0.15.0', minecraft: '1.20.1' },
+      breaks: { iris: '<1.7.0' },
+    }),
+  });
+  const fabricInfo = readModJarInfo(fabricJar, 'FabricExample.jar');
+  assert.equal(fabricInfo.mods[0].id, 'fabric-example');
+  assert.equal(fabricInfo.dependencies.some((dependency) => dependency.modId === 'cloth-config' && dependency.ecosystem === 'fabric'), true);
+  assert.equal(fabricInfo.dependencies.some((dependency) => dependency.modId === 'iris' && dependency.conflict), true);
+  const clothOld = readModJarInfo(jarFor({ modId: 'cloth-config', version: '10.0.0' }), 'ClothConfig.jar');
+  const irisOld = readModJarInfo(jarFor({ modId: 'iris', version: '1.6.0' }), 'Iris.jar');
+  const issues = newModCompatibilityIssues([], [fabricInfo, clothOld, irisOld]);
+  assert.equal(issues.some((issue) => issue.kind === 'dependency' && issue.dependency === 'cloth-config'), true);
+  assert.equal(issues.some((issue) => issue.kind === 'conflict' && issue.dependency === 'iris'), true);
+  assert.equal(issues.some((issue) => issue.kind === 'missing-dependency'), false);
+});
+
 test('a new dependency violation is reported while pre-existing issues are not', () => {
   const beta = readModJarInfo(jarFor({ modId: 'beta', version: '1.0.0', annotationId: 'beta' }), 'Beta.jar');
   const alphaOld = readModJarInfo(jarFor({

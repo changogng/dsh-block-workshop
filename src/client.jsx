@@ -27,7 +27,8 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
   const running = job.status === 'queued' || job.status === 'running';
   const isError = job.status === 'error';
   const failed = job.result?.failures?.length ?? 0;
-  const isPartial = job.status === 'done' && failed > 0;
+  const deferred = job.result?.deferred?.length ?? 0;
+  const isPartial = job.status === 'done' && (failed > 0 || deferred > 0);
   const toneClass = running ? 'is-running' : isError ? 'is-error' : isPartial ? 'is-warning' : 'is-done';
   const progress = job.progress ?? {};
   const total = Number(progress.total) || 0;
@@ -48,7 +49,9 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
   const backupDir = job.result?.backupDir ?? progress.backupDir ?? null;
   const bottomText = isError
     ? errorText(t, job.error)
-    : isPartial
+      : deferred > 0
+      ? fill(t('job.updateDeferred'), { updated: job.result?.updated?.length ?? 0, deferred })
+      : failed > 0
       ? fill(t('updates.done'), { updated: job.result?.updated?.length ?? 0, failed })
       : item ? fill(t('job.item'), { item }) : phase;
   return (
@@ -279,7 +282,11 @@ function WorkshopApp({ t, lang }) {
     } else if (finished.type === 'update') {
       const failed = finished.result?.failures?.length ?? 0;
       const updated = finished.result?.updated?.length ?? 0;
-      showToast(failed > 0 ? 'warning' : 'success', fill(tRef.current('job.updateDone'), { updated, failed }));
+      const deferred = finished.result?.deferred?.length ?? 0;
+      if (deferred > 0) showToast('warning', fill(tRef.current('job.updateDeferred'), { updated, deferred }));
+      else showToast(failed > 0 ? 'warning' : 'success', fill(tRef.current('job.updateDone'), { updated, failed }));
+    } else if (finished.type === 'rollback') {
+      showToast('success', tRef.current('job.rollbackDone'));
     } else if (finished.type === 'import_map') {
       showToast('success', tRef.current('job.importDone'));
     } else if (finished.type === 'remove') {
@@ -564,9 +571,10 @@ function WorkshopApp({ t, lang }) {
     if (!confirm) return;
     setConfirmBusy(true);
     try {
-      const started = confirm.type === 'remove'
-        ? await api('/uninstall', { method: 'POST', body: { entryIds: confirm.ids } })
-        : await api('/updates/apply', { method: 'POST', body: { entryIds: confirm.ids } });
+      let started;
+      if (confirm.type === 'remove') started = await api('/uninstall', { method: 'POST', body: { entryIds: confirm.ids } });
+      else if (confirm.type === 'rollback') started = await api('/snapshots/restore', { method: 'POST', body: { snapshotId: confirm.snapshotId } });
+      else started = await api('/updates/apply', { method: 'POST', body: { entryIds: confirm.ids } });
       setConfirm(null);
       acceptJob(started);
     } catch (error) {
@@ -619,6 +627,18 @@ function WorkshopApp({ t, lang }) {
       title: tRef.current('installed.confirmRemoveTitle'),
       body: fill(tRef.current('installed.confirmRemoveBody'), { title: entry.title }),
       confirmLabel: tRef.current('installed.confirmRemove'),
+      tone: 'danger',
+    });
+  }
+
+  function requestRollback(snapshot) {
+    setConfirm({
+      type: 'rollback',
+      ids: [],
+      snapshotId: snapshot.id,
+      title: tRef.current('snapshots.confirmTitle'),
+      body: fill(tRef.current('snapshots.confirmBody'), { label: snapshot.label || tRef.current('snapshots.fallbackLabel') }),
+      confirmLabel: tRef.current('snapshots.confirm'),
       tone: 'danger',
     });
   }
@@ -804,6 +824,8 @@ function WorkshopApp({ t, lang }) {
             checking={checking}
             onCheck={() => void checkUpdates(false)}
             onRequestApply={requestUpdate}
+            onRestoreSnapshot={requestRollback}
+            snapshots={data.snapshots ?? []}
             busy={jobBusy}
           />
         ) : null}

@@ -578,7 +578,7 @@ function updateWarningText(t, warning) {
   return translated !== key ? translated : (warning.message ?? warning.code ?? '');
 }
 
-function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onRequestApply, busy }) {
+function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onRequestApply, onRestoreSnapshot, snapshots = [], busy }) {
   const [selected, setSelected] = React.useState(() => new Set(updatesData?.updates?.map((item) => item.entryId) ?? []));
   React.useEffect(() => {
     setSelected(new Set(updatesData?.updates?.map((item) => item.entryId) ?? []));
@@ -710,6 +710,32 @@ function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onReques
           </ul>
         </section>
       ) : null}
+      <section className="pcl-snapshotsBox" aria-labelledby="pcl-snapshots-heading">
+        <div className="pcl-snapshotsHead">
+          <div>
+            <h3 id="pcl-snapshots-heading"><Icon name="shield" size={15} />{t('snapshots.title')}</h3>
+            <p>{t('snapshots.body')}</p>
+          </div>
+          <small>{t('updates.snapshotNote')}</small>
+        </div>
+        {snapshots.length === 0 ? (
+          <p className="pcl-quietText">{t('snapshots.none')}</p>
+        ) : (
+          <ul className="pcl-snapshotList">
+            {snapshots.map((snapshot) => (
+              <li key={snapshot.id}>
+                <span className="pcl-snapshotCopy">
+                  <strong>{snapshot.label || t('snapshots.fallbackLabel')}</strong>
+                  <small>{formatDate(snapshot.createdAt, lang)} · {fill(t('snapshots.meta'), { entries: snapshot.entryCount, files: snapshot.fileCount, size: formatBytes(snapshot.bytes) })}</small>
+                </span>
+                <button type="button" className="pcl-button pcl-button--outline" disabled={busy} onClick={() => onRestoreSnapshot(snapshot)}>
+                  <Icon name="refresh" size={15} />{t('snapshots.rollback')}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </section>
   );
 }

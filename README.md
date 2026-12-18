@@ -10,7 +10,17 @@
 
 ## 安装
 
-在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.6.1 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.6.1) 下载预构建包 `dsh-block-workshop-1.6.1.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.6.5 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.6.5) 下载预构建包 `dsh-block-workshop-1.6.5.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+
+## 1.6.5 智能批量更新、版本求解与更新前快照
+
+- **不再因一项冲突卡住整批**：一次更新多个选中项时，先下载候选 jar 并读取真实元数据，再求解整批可共存的版本。先尝试全部最新版；若版本约束冲突，就保留已兼容的项目并继续尝试其余项目，直到没有更多项目能通过；只有确实无法共存的条目会暂缓，其余最新版继续安装。暂缓的条目标题和原因在任务的 `deferred` 中返回。
+- **版本范围判定补全**：Forge 版本比较改为数字、单词分段比较，支持 Minecraft 前缀版本（如 `1.20.1-1.4.12`）、`hotfix`/`post` 后缀、多段区间并集、空端点和普通 exact 版本。本机更新前 109 条 Forge 依赖约束原本有 25 条被判为 `unknown` 后跳过，现在全部能判定。Fabric `depends`/`breaks` 在模组 ID 对得上时参与检查，缺失的 Fabric 环境依赖不会误报。
+- **缺失必需前置**：`mandatory=true` 的依赖即使不在实例中也会报 `missing-dependency`，不再因为找不到模组就跳过检查。
+- **更新前快照**：资源更新前自动保存 `mods`、`resourcepacks`、`shaderpacks`、`config`、`defaultconfigs`、`options.txt` 和资源台账相关条目到 `$DSH_HOME/pclbox/snapshots/`，保留最近 5 个。更新页可一键回退；回退前会另存安全快照。不改存档与整合包版本目录。Agent 工具新增 `restore_snapshot`。
+- **边界**：未在 `mods.toml`/`fabric.mod.json` 声明的 Mixin 或业务代码冲突，静态求解无法预知；插件不会把“无法判断”当成“不兼容”来阻止更新，这类故障可用更新前快照一键恢复。
+- **调查记录**：[1.3 批量更新事故复盘与修复矩阵](docs/INCIDENT-1.3-UPDATE.md)。
+- **测试**：当前 45 项测试通过，新增整批兼容求解（只暂缓冲突项）、补上依赖后的多轮重试、自动快照与回退（模组/配置/台账）、缺失必需依赖、复杂版本范围与 Fabric `depends`/`breaks` 用例。
 
 ## 1.6.1 本地模组纳管与嵌套元数据
 
@@ -18,7 +28,7 @@
 - **读取真实模组元数据**：本地纳管读取 Forge `mods.toml` 或 Fabric `fabric.mod.json` 的显示名和版本（如 Arcana 显示为 TACZExpands 1.4.2）；读取不到时退回文件名。
 - **loader-hybrid 与 JarJar**：兼容性预检拆开 `META-INF/mod.jar` 外层，并递归读取 `META-INF/jarjar/*.jar`、`META-INF/jars/*.jar` 中的嵌套元数据；嵌套库参与依赖版本匹配，同 ID 的 JarJar 副本不会与独立安装副本误报重复。
 - **版本范围**：支持数字版本后接常见限定词（如 `1.2.0-hotfix2`）；预发布版按低于同号正式版处理，可判断新版 Arcana 的 `tacz >= 1.2.0` 约束。
-- **测试**：当前 40 项测试通过，新增本地未匹配文件纳管、重复识别不重复入账、loader-hybrid 内层依赖与嵌套 JarJar、带后缀版本区间等用例。
+- **测试**：该版本新增本地未匹配文件纳管、重复识别不重复入账、loader-hybrid 内层依赖与嵌套 JarJar、带后缀版本区间等用例。
 
 ## 1.6 更新前兼容性预检
 
@@ -174,7 +184,7 @@ node --check client.js
 
 本次交付中执行过的验证：
 
-- `node --test tests/*.test.mjs`：40 项通过，覆盖 ZIP 安全与解压、版本/加载器识别、搜索过滤、安装计划、依赖解析、哈希校验、冲突备份、更新、卸载、已有资源识别、地图导入、整合包安装/更新、HTTP 路由、跨站写入拒绝、Agent 工具，以及 CurseForge 映射/指纹、多源合并、AI 搜索与缓存翻译、可选/推荐计划、文件夹选择桥、整合包内模组哈希更新与备份、本地中文别名零 Token 搜索、自定义 Forge 实例版本推断、版本通道与任务历史清理、更新检查结果持久缓存、更新前模组兼容性预检、本地模组纳管与嵌套元数据。
+- `node --test tests/*.test.mjs`：45 项通过，覆盖 ZIP 安全与解压、版本/加载器识别、搜索过滤、安装计划、依赖解析、哈希校验、冲突备份、更新、卸载、已有资源识别、地图导入、整合包安装/更新、HTTP 路由、跨站写入拒绝、Agent 工具，以及 CurseForge 映射/指纹、多源合并、AI 搜索与缓存翻译、可选/推荐计划、文件夹选择桥、整合包内模组哈希更新与备份、本地中文别名零 Token 搜索、自定义 Forge 实例版本推断、版本通道与任务历史清理、更新检查结果持久缓存、更新前模组兼容性预检、本地模组纳管与嵌套元数据、整批兼容求解、复杂版本范围、缺失必需依赖、Fabric depends/breaks 以及快照与回退。
 - 真实 Modrinth 生产接口冒烟：搜索模组/光影/材质包/整合包、获取 Sodium 详情、安装 Sodium、在没有新版本时检查更新。
 - 真实 Modrinth 生产接口整合包冒烟：安装 Fabulously Optimized 6.5.0（52 个下载步骤、48 个模组），成功创建独立版本目录并复制 Fabric 配置。
 - 在现有 DSH 窗口内通过 Web UI：连接测试实例、搜索 Sodium、查看项目详情、查看安装计划、通过工具完成安装、检查更新、导入地图 ZIP、移除地图、识别已有资源，并在「插件」页核对中文标题、图标与详情预览图。测试使用的假实例、安装的资源与插件状态已在交付前清理，插件保持连接为空、等待用户选择真实 `.minecraft` 目录。
