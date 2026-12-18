@@ -15,6 +15,7 @@ export const inject = ['tools', 'webServer'];
  */
 export function apply(ctx) {
   const service = new PclBoxService({ ai: createHostAi(ctx), web: createHostWeb(ctx) });
+  ctx.effect(() => () => service.dispose(), 'dsh-pclbox: abort downloads on dispose');
   ctx.effect(() => ctx.tools.register(createMinecraftTool(service)), 'dsh-pclbox: minecraft_manager tool');
   ctx.effect(
     () => ctx.webServer.register({

@@ -1,7 +1,7 @@
 import React from 'react';
 import cssText from './client.css';
 import { NS, zh, en, fill, errorText } from './i18n.js';
-import { api, loaderLabel } from './api.js';
+import { api, formatBytes, loaderLabel } from './api.js';
 import { BrandMark, BlockScene, Icon } from './icons.jsx';
 import { Spinner, Pill, Toast, handleTabArrowKeys } from './components.jsx';
 import { DiscoverView, DownloadsView, InstalledView, UpdatesView } from './panels.jsx';
@@ -32,11 +32,19 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
   const progress = job.progress ?? {};
   const total = Number(progress.total) || 0;
   const current = Number(progress.current) || 0;
+  const totalBytes = Number(progress.totalBytes) || 0;
+  const bytes = Number(progress.bytes) || 0;
   const phaseKey = progress.phaseKey ?? (job.status === 'done' ? 'done' : isError ? 'error' : 'queued');
   const phase = t(`job.phase.${phaseKey}`);
   const typeLabel = t(`job.type.${job.type}`);
-  const percent = job.status === 'done' ? 100 : total > 0 ? Math.max(0, Math.min(100, Math.round((current / total) * 100))) : null;
+  const byBytes = phaseKey === 'downloading' && totalBytes > 0;
+  const rawPercent = byBytes ? (bytes / totalBytes) * 100 : total > 0 ? (current / total) * 100 : null;
+  const percent = job.status === 'done' ? 100 : rawPercent === null ? null : Math.max(0, Math.min(100, Math.round(rawPercent)));
   const item = progress.item ?? null;
+  const activeItems = Array.isArray(progress.activeItems) ? progress.activeItems.filter(Boolean) : [];
+  const itemText = activeItems.length > 1
+    ? fill(t('job.parallel'), { count: activeItems.length, items: activeItems.slice(0, 2).join('、') })
+    : item ? fill(t('job.item'), { item }) : '';
   const backupDir = job.result?.backupDir ?? progress.backupDir ?? null;
   const bottomText = isError
     ? errorText(t, job.error)
@@ -49,7 +57,7 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
         <span className="pcl-jobGlyph" aria-hidden="true"><Icon name={isError || isPartial ? 'warning' : job.status === 'done' ? 'check' : 'download'} size={17} /></span>
         <div className="pcl-jobCopy">
           <strong>{typeLabel}</strong>
-          <span>{phase}{item ? ` · ${fill(t('job.item'), { item })}` : ''}</span>
+          <span>{phase}{itemText ? ` · ${itemText}` : ''}</span>
         </div>
         {running ? <Spinner /> : (
           <button type="button" className="pcl-iconButton" onClick={() => onDismiss(job.id)} aria-label={t('job.dismiss')}>
@@ -69,7 +77,11 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
       </div>
       <div className="pcl-jobBottom">
         <span>{bottomText}</span>
-        {total > 0 ? <span>{fill(t('job.progress'), { current: Math.min(current + (running ? 1 : 0), total), total })}</span> : null}
+        {total > 0 || totalBytes > 0 ? (
+          <span>
+            {[total > 0 ? `${Math.min(current, total)}/${total}` : null, totalBytes > 0 ? `${formatBytes(bytes)} / ${formatBytes(totalBytes)}` : (bytes > 0 ? formatBytes(bytes) : null)].filter(Boolean).join(' · ')}
+          </span>
+        ) : null}
       </div>
       {!running && backupDir ? (
         <div className="pcl-jobBackup">

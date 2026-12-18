@@ -332,6 +332,7 @@ var zh = {
   "job.phase.error": "操作失败",
   "job.item": "当前：{item}",
   "job.progress": "{current} / {total}",
+  "job.parallel": "{count} 路并发：{items}",
   "job.installDone": "安装完成，已写入 {count} 项。",
   "job.updateDone": "更新结束：{updated} 项成功，{failed} 项失败。",
   "job.importDone": "地图导入完成。",
@@ -760,6 +761,7 @@ var en = {
   "job.phase.error": "Failed",
   "job.item": "Now: {item}",
   "job.progress": "{current} / {total}",
+  "job.parallel": "{count} parallel: {items}",
   "job.installDone": "Install finished: {count} items written.",
   "job.updateDone": "Update finished: {updated} succeeded, {failed} failed.",
   "job.importDone": "World import finished.",
@@ -2047,13 +2049,19 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
       const progress = job.progress ?? {};
       const total = Number(progress.total) || 0;
       const current = Number(progress.current) || 0;
+      const totalBytes = Number(progress.totalBytes) || 0;
+      const bytes = Number(progress.bytes) || 0;
       const isDone = job.status === "done";
       const isError = job.status === "error";
       const isRunning = job.status === "running" || job.status === "queued";
-      const percent = isDone ? 100 : total > 0 ? Math.max(0, Math.min(100, Math.round(current / total * 100))) : null;
       const phaseKey = progress.phaseKey ?? job.status;
+      const byBytes = phaseKey === "downloading" && totalBytes > 0;
+      const rawPercent = byBytes ? bytes / totalBytes * 100 : total > 0 ? current / total * 100 : null;
+      const percent = isDone ? 100 : rawPercent === null ? null : Math.max(0, Math.min(100, Math.round(rawPercent)));
       const phase = t(`job.phase.${phaseKey}`);
       const typeLabel = t(`job.type.${job.type}`);
+      const activeItems = Array.isArray(progress.activeItems) ? progress.activeItems.filter(Boolean) : [];
+      const itemText = activeItems.length > 1 ? fill(t("job.parallel"), { count: activeItems.length, items: activeItems.slice(0, 2).join("、") }) : progress.item ?? job.message ?? job.label;
       const processed = job.result?.installed?.length ?? job.result?.updated?.length ?? job.result?.removed?.length ?? null;
       const backupDir = job.result?.backupDir ?? progress.backupDir ?? null;
       return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { className: `pcl-downloadCard is-${job.status}`, children: [
@@ -2065,7 +2073,7 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `pcl-downloadStatus is-${job.status}`, children: t(`downloads.status.${job.status}`) })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { children: [
-              fill(t("downloads.currentItem"), { item: progress.item ?? job.message ?? job.label }),
+              fill(t("downloads.currentItem"), { item: itemText }),
               " · ",
               formatDate(job.createdAt, lang)
             ] })
@@ -2086,8 +2094,12 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
         ),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-downloadMeta", children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: phase }),
-          total > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: fill(t("job.progress"), { current: Math.min(current + (isRunning ? 1 : 0), total), total }) }) : null,
-          Number(progress.bytes) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: formatBytes(Number(progress.bytes)) }) : null,
+          total > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: fill(t("job.progress"), { current: Math.min(current, total), total }) }) : null,
+          totalBytes > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+            formatBytes(bytes),
+            " / ",
+            formatBytes(totalBytes)
+          ] }) : bytes > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: formatBytes(bytes) }) : null,
           percent !== null ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
             percent,
             "%"
@@ -2856,11 +2868,17 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
   const progress = job.progress ?? {};
   const total = Number(progress.total) || 0;
   const current = Number(progress.current) || 0;
+  const totalBytes = Number(progress.totalBytes) || 0;
+  const bytes = Number(progress.bytes) || 0;
   const phaseKey = progress.phaseKey ?? (job.status === "done" ? "done" : isError ? "error" : "queued");
   const phase = t(`job.phase.${phaseKey}`);
   const typeLabel = t(`job.type.${job.type}`);
-  const percent = job.status === "done" ? 100 : total > 0 ? Math.max(0, Math.min(100, Math.round(current / total * 100))) : null;
+  const byBytes = phaseKey === "downloading" && totalBytes > 0;
+  const rawPercent = byBytes ? bytes / totalBytes * 100 : total > 0 ? current / total * 100 : null;
+  const percent = job.status === "done" ? 100 : rawPercent === null ? null : Math.max(0, Math.min(100, Math.round(rawPercent)));
   const item = progress.item ?? null;
+  const activeItems = Array.isArray(progress.activeItems) ? progress.activeItems.filter(Boolean) : [];
+  const itemText = activeItems.length > 1 ? fill(t("job.parallel"), { count: activeItems.length, items: activeItems.slice(0, 2).join("、") }) : item ? fill(t("job.item"), { item }) : "";
   const backupDir = job.result?.backupDir ?? progress.backupDir ?? null;
   const bottomText = isError ? errorText(t, job.error) : isPartial ? fill(t("updates.done"), { updated: job.result?.updated?.length ?? 0, failed }) : item ? fill(t("job.item"), { item }) : phase;
   return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: `pcl-jobDock ${toneClass}`, role: "status", "aria-live": "polite", "aria-label": t("job.running"), children: [
@@ -2870,7 +2888,7 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: typeLabel }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
           phase,
-          item ? ` · ${fill(t("job.item"), { item })}` : ""
+          itemText ? ` · ${itemText}` : ""
         ] })
       ] }),
       running ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-iconButton", onClick: () => onDismiss(job.id), "aria-label": t("job.dismiss"), children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "close", size: 15 }) })
@@ -2889,7 +2907,7 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
     ),
     /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-jobBottom", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: bottomText }),
-      total > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: fill(t("job.progress"), { current: Math.min(current + (running ? 1 : 0), total), total }) }) : null
+      total > 0 || totalBytes > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: [total > 0 ? `${Math.min(current, total)}/${total}` : null, totalBytes > 0 ? `${formatBytes(bytes)} / ${formatBytes(totalBytes)}` : bytes > 0 ? formatBytes(bytes) : null].filter(Boolean).join(" · ") }) : null
     ] }),
     !running && backupDir ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-jobBackup", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("job.backupPath") }),

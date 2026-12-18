@@ -761,13 +761,21 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
             const progress = job.progress ?? {};
             const total = Number(progress.total) || 0;
             const current = Number(progress.current) || 0;
+            const totalBytes = Number(progress.totalBytes) || 0;
+            const bytes = Number(progress.bytes) || 0;
             const isDone = job.status === 'done';
             const isError = job.status === 'error';
             const isRunning = job.status === 'running' || job.status === 'queued';
-            const percent = isDone ? 100 : total > 0 ? Math.max(0, Math.min(100, Math.round((current / total) * 100))) : null;
             const phaseKey = progress.phaseKey ?? job.status;
+            const byBytes = phaseKey === 'downloading' && totalBytes > 0;
+            const rawPercent = byBytes ? (bytes / totalBytes) * 100 : total > 0 ? (current / total) * 100 : null;
+            const percent = isDone ? 100 : rawPercent === null ? null : Math.max(0, Math.min(100, Math.round(rawPercent)));
             const phase = t(`job.phase.${phaseKey}`);
             const typeLabel = t(`job.type.${job.type}`);
+            const activeItems = Array.isArray(progress.activeItems) ? progress.activeItems.filter(Boolean) : [];
+            const itemText = activeItems.length > 1
+              ? fill(t('job.parallel'), { count: activeItems.length, items: activeItems.slice(0, 2).join('、') })
+              : progress.item ?? job.message ?? job.label;
             const processed = job.result?.installed?.length ?? job.result?.updated?.length ?? job.result?.removed?.length ?? null;
             const backupDir = job.result?.backupDir ?? progress.backupDir ?? null;
             return (
@@ -781,7 +789,7 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
                       <strong>{typeLabel}</strong>
                       <span className={`pcl-downloadStatus is-${job.status}`}>{t(`downloads.status.${job.status}`)}</span>
                     </div>
-                    <small>{fill(t('downloads.currentItem'), { item: progress.item ?? job.message ?? job.label })} · {formatDate(job.createdAt, lang)}</small>
+                    <small>{fill(t('downloads.currentItem'), { item: itemText })} · {formatDate(job.createdAt, lang)}</small>
                   </div>
                   {isRunning ? <Spinner /> : null}
                 </div>
@@ -797,8 +805,8 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
                 </div>
                 <div className="pcl-downloadMeta">
                   <span>{phase}</span>
-                  {total > 0 ? <span>{fill(t('job.progress'), { current: Math.min(current + (isRunning ? 1 : 0), total), total })}</span> : null}
-                  {Number(progress.bytes) > 0 ? <span>{formatBytes(Number(progress.bytes))}</span> : null}
+                  {total > 0 ? <span>{fill(t('job.progress'), { current: Math.min(current, total), total })}</span> : null}
+                  {totalBytes > 0 ? <span>{formatBytes(bytes)} / {formatBytes(totalBytes)}</span> : (bytes > 0 ? <span>{formatBytes(bytes)}</span> : null)}
                   {percent !== null ? <span>{percent}%</span> : null}
                 </div>
                 {isError ? <p className="pcl-downloadError" role="alert"><Icon name="warning" size={14} />{job.error?.message ?? job.message}</p> : null}

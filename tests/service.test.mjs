@@ -422,3 +422,39 @@ function setupAdd(service, { pack2, version2, bodies, url2, mrpack2 }) {
   service.catalog.modrinth.client.versions.push(version2);
   bodies[url2] = { bytes: mrpack2 };
 }
+
+test('selected resource updates are combined into one batch job with byte totals', async (t) => {
+  const setup = modSetup();
+  const { service, gameDir } = await makeService(t, {
+    modrinth: new FakeModrinth(setup),
+    fetchImpl: makeFakeFetch(setup.bodies).fetchImpl,
+  });
+  assert.equal((await service.waitForJob((await service.install({ projectId: 'rootmod' })).id)).status, 'done');
+  const rootJar = makeJar('root-v2');
+  const depJar = makeJar('dep-v2');
+  const rootUrl = 'https://cdn.modrinth.com/data/rootmod/versions/root-v2/root-2.jar';
+  const depUrl = 'https://cdn.modrinth.com/data/depmod/versions/dep-v2/dep-2.jar';
+  setup.bodies[rootUrl] = { bytes: rootJar };
+  setup.bodies[depUrl] = { bytes: depJar };
+  setup.versions.push(makeVersion(setup.projects[0], 'root-v2', {
+    versionNumber: '2.0.0', date: '2025-04-01T00:00:00.000Z',
+    file: { filename: 'root-2.0.0.jar', url: rootUrl, bytes: rootJar },
+  }));
+  setup.versions.push(makeVersion(setup.projects[1], 'dep-v2', {
+    versionNumber: '2.0.0', date: '2025-04-02T00:00:00.000Z',
+    file: { filename: 'dep-2.0.0.jar', url: depUrl, bytes: depJar },
+  }));
+  const check = await service.checkUpdates();
+  assert.equal(check.updates.length, 2);
+  const job = await service.waitForJob((await service.update({ all: true })).id);
+  assert.equal(job.status, 'done', job.error?.message);
+  assert.equal(job.result.updated.length, 2);
+  assert.equal(job.result.failures.length, 0);
+  assert.ok(job.progress.totalBytes > 0);
+  assert.equal(job.progress.bytes, job.progress.totalBytes);
+  assert.ok(existsSync(join(gameDir, 'versions/1.21.1-fabric/mods/root-2.0.0.jar')));
+  assert.ok(existsSync(join(gameDir, 'versions/1.21.1-fabric/mods/dep-2.0.0.jar')));
+  const bootstrap = await service.getBootstrap();
+  assert.equal(bootstrap.installed.find((entry) => entry.projectId === 'rootmod')?.versionId, 'root-v2');
+  assert.equal(bootstrap.installed.find((entry) => entry.projectId === 'depmod')?.versionId, 'dep-v2');
+});

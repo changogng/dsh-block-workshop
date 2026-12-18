@@ -407,3 +407,18 @@ test('job history manager keeps an active task and clears only finished tasks', 
   assert.equal(service.jobs.has('done-job'), false);
   assert.equal(service.jobs.has('running-job'), true);
 });
+
+test('the download pool runs several inputs concurrently and preserves result order', async (t) => {
+  const { service } = await makeService(t);
+  let active = 0;
+  let peak = 0;
+  const results = await service._runPool([1, 2, 3, 4, 5, 6], 4, async (value) => {
+    active += 1;
+    peak = Math.max(peak, active);
+    await new Promise((resolvePromise) => setTimeout(resolvePromise, 20 + (7 - value) * 4));
+    active -= 1;
+    return value * 10;
+  });
+  assert.equal(peak, 4);
+  assert.deepEqual(results.map((item) => item.value), [10, 20, 30, 40, 50, 60]);
+});
