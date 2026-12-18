@@ -80,6 +80,9 @@ test('Forge version range evaluation covers open ranges and explicit conflicts',
   assert.equal(evaluateVersionRange('[19.0.0.91,)', '18.0.0.592'), 'incompatible');
   assert.equal(evaluateVersionRange('[1.0.0,2.0.0)', '1.0.0'), 'ok');
   assert.equal(evaluateVersionRange('[1.0.0,2.0.0)', '2.0.0'), 'incompatible');
+  assert.equal(evaluateVersionRange('[1.2.0,)', '1.2.0-hotfix2'), 'ok');
+  assert.equal(evaluateVersionRange('[1.2.0,)', '1.1.8-hotfix2'), 'incompatible');
+  assert.equal(evaluateVersionRange('[1.0.0,2.0.0)', '2.0.0-beta'), 'ok');
   assert.equal(evaluateVersionRange('[0.0.0-NOT-COMPATIBLE]', '8.0.3'), 'incompatible');
   assert.equal(evaluateVersionRange('*', 'anything'), 'ok');
   assert.equal(evaluateVersionRange('[1.2.3,4.5.6]', 'not-a-numeric-version'), 'unknown');
@@ -122,4 +125,28 @@ test('a class @Mod id that disagrees with mods.toml is detected', () => {
   assert.equal(bad.annotationMismatches[0].annotationId, 'logfilter');
   assert.equal(annotationIssues([bad]).length, 1);
   assert.equal(good.annotationMismatches.length, 0);
+});
+
+test('loader-hybrid wrappers and JarJar nested jars contribute real metadata', () => {
+  const inner = jarFor({
+    modId: 'taczexpands', version: '1.4.2',
+    dependencies: [{ id: 'tacz', range: '[1.2.0,)' }],
+  });
+  const hybrid = makeZip({ 'META-INF/mod.jar': inner });
+  const hybridInfo = readModJarInfo(hybrid, 'Arcana.jar');
+  assert.equal(hybridInfo.readable, true);
+  assert.equal(hybridInfo.mods[0].id, 'taczexpands');
+  assert.equal(hybridInfo.mods[0].version, '1.4.2');
+  assert.equal(hybridInfo.mods[0].nested, false);
+  assert.equal(hybridInfo.dependencies[0].modId, 'tacz');
+  assert.equal(hybridInfo.dependencies[0].versionRange, '[1.2.0,)');
+
+  const nested = makeZip({ 'META-INF/jarjar/nested-lib.jar': jarFor({ modId: 'nestedlib', version: '2.6.3' }) });
+  const outer = makeZip([
+    { name: 'META-INF/mods.toml', data: forgeToml({ modId: 'parent', version: '1.2.0' }) },
+    { name: 'META-INF/jarjar/nested-lib.jar', data: nested },
+  ]);
+  const nestedInfo = readModJarInfo(outer, 'Parent.jar');
+  assert.deepEqual(nestedInfo.mods.filter((mod) => !mod.nested).map((mod) => mod.id), ['parent']);
+  assert.equal(nestedInfo.mods.find((mod) => mod.id === 'nestedlib')?.nested, true);
 });

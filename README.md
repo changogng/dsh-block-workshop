@@ -10,7 +10,15 @@
 
 ## 安装
 
-在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.6.0 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.6.0) 下载预构建包 `dsh-block-workshop-1.6.0.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.6.1 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.6.1) 下载预构建包 `dsh-block-workshop-1.6.1.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+
+## 1.6.1 本地模组纳管与嵌套元数据
+
+- **不让模组留在台账外**：识别已有资源后，未纳管的模组/光影/材质包都会加入台账。匹配 Modrinth 的照常获得远程来源；匹配不到的项目（GitHub 发布包、CurseForge 独有文件、loader-hybrid 扩展）也会以 `source: local` 写入台账，显示在已安装页，可卸载、备份和计入库存；它们没有远程版本链接，不进入更新列表，也不显示为“缺少项目链接”的跳过项。
+- **读取真实模组元数据**：本地纳管读取 Forge `mods.toml` 或 Fabric `fabric.mod.json` 的显示名和版本（如 Arcana 显示为 TACZExpands 1.4.2）；读取不到时退回文件名。
+- **loader-hybrid 与 JarJar**：兼容性预检拆开 `META-INF/mod.jar` 外层，并递归读取 `META-INF/jarjar/*.jar`、`META-INF/jars/*.jar` 中的嵌套元数据；嵌套库参与依赖版本匹配，同 ID 的 JarJar 副本不会与独立安装副本误报重复。
+- **版本范围**：支持数字版本后接常见限定词（如 `1.2.0-hotfix2`）；预发布版按低于同号正式版处理，可判断新版 Arcana 的 `tacz >= 1.2.0` 约束。
+- **测试**：当前 40 项测试通过，新增本地未匹配文件纳管、重复识别不重复入账、loader-hybrid 内层依赖与嵌套 JarJar、带后缀版本区间等用例。
 
 ## 1.6 更新前兼容性预检
 
@@ -166,7 +174,7 @@ node --check client.js
 
 本次交付中执行过的验证：
 
-- `node --test tests/*.test.mjs`：39 项通过，覆盖 ZIP 安全与解压、版本/加载器识别、搜索过滤、安装计划、依赖解析、哈希校验、冲突备份、更新、卸载、已有资源识别、地图导入、整合包安装/更新、HTTP 路由、跨站写入拒绝、Agent 工具，以及 CurseForge 映射/指纹、多源合并、AI 搜索与缓存翻译、可选/推荐计划、文件夹选择桥、整合包内模组哈希更新与备份、本地中文别名零 Token 搜索、自定义 Forge 实例版本推断、版本通道与任务历史清理、更新检查结果持久缓存、更新前模组兼容性预检。
+- `node --test tests/*.test.mjs`：40 项通过，覆盖 ZIP 安全与解压、版本/加载器识别、搜索过滤、安装计划、依赖解析、哈希校验、冲突备份、更新、卸载、已有资源识别、地图导入、整合包安装/更新、HTTP 路由、跨站写入拒绝、Agent 工具，以及 CurseForge 映射/指纹、多源合并、AI 搜索与缓存翻译、可选/推荐计划、文件夹选择桥、整合包内模组哈希更新与备份、本地中文别名零 Token 搜索、自定义 Forge 实例版本推断、版本通道与任务历史清理、更新检查结果持久缓存、更新前模组兼容性预检、本地模组纳管与嵌套元数据。
 - 真实 Modrinth 生产接口冒烟：搜索模组/光影/材质包/整合包、获取 Sodium 详情、安装 Sodium、在没有新版本时检查更新。
 - 真实 Modrinth 生产接口整合包冒烟：安装 Fabulously Optimized 6.5.0（52 个下载步骤、48 个模组），成功创建独立版本目录并复制 Fabric 配置。
 - 在现有 DSH 窗口内通过 Web UI：连接测试实例、搜索 Sodium、查看项目详情、查看安装计划、通过工具完成安装、检查更新、导入地图 ZIP、移除地图、识别已有资源，并在「插件」页核对中文标题、图标与详情预览图。测试使用的假实例、安装的资源与插件状态已在交付前清理，插件保持连接为空、等待用户选择真实 `.minecraft` 目录。

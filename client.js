@@ -169,13 +169,13 @@ var zh = {
   "installed.remove": "移除",
   "installed.adopt": "识别已有资源",
   "installed.adopting": "正在识别…",
-  "installed.adoptHint": "按文件 SHA-1 在 Modrinth 查找未纳管的模组、光影和材质包；不会移动文件。",
-  "installed.adoptDone": "已识别 {adopted} 项，{unrecognized} 项未匹配。",
+  "installed.adoptHint": "把未纳管的模组、光影和材质包加入台账：能匹配 Modrinth 的关联远程来源，其余按本地文件托管；不会移动文件。",
+  "installed.adoptDone": "已纳管 {adopted} 项，其中 {local} 项为无远程来源的本地文件。",
   "installed.adoptTruncated": "本次只检查了前 200 个文件；再次点击可继续识别其余文件。",
   "installed.inventoryPacks": "另有 {count} 个整合包实例。",
   "installed.missing": "文件缺失",
   "installed.sourceUrl": "在线 ZIP",
-  "installed.sourceLocal": "本地 ZIP",
+  "installed.sourceLocal": "本地文件",
   "installed.sourceModrinth": "Modrinth",
   "installed.versionLabel": "版本 {version}",
   "installed.installedAt": "安装于 {date}",
@@ -599,13 +599,13 @@ var en = {
   "installed.remove": "Remove",
   "installed.adopt": "Identify existing files",
   "installed.adopting": "Identifying…",
-  "installed.adoptHint": "Looks up unmanaged mods, shaders, and resource packs on Modrinth by file SHA-1; files are not moved.",
-  "installed.adoptDone": "Identified {adopted} resources; {unrecognized} did not match.",
+  "installed.adoptHint": "Adds unmanaged mods, shaders, and resource packs to the inventory: Modrinth matches get a remote source, the rest are tracked as local files; nothing is moved.",
+  "installed.adoptDone": "Added {adopted} items to the inventory; {local} are local files without a remote source.",
   "installed.adoptTruncated": "Only the first 200 files were checked; click again to continue.",
   "installed.inventoryPacks": "Plus {count} modpack instances.",
   "installed.missing": "File missing",
   "installed.sourceUrl": "Online ZIP",
-  "installed.sourceLocal": "Local ZIP",
+  "installed.sourceLocal": "Local file",
   "installed.sourceModrinth": "Modrinth",
   "installed.versionLabel": "Version {version}",
   "installed.installedAt": "Installed {date}",
@@ -3378,7 +3378,7 @@ function WorkshopApp({ t, lang }) {
       await loadBootstrap({ resetUpdates: true });
       const message = fill(tRef.current("installed.adoptDone"), {
         adopted: result.adopted.length,
-        unrecognized: result.unrecognized.length
+        local: result.local?.length ?? result.unrecognized?.length ?? 0
       });
       showToast(result.adopted.length > 0 ? "success" : "info", result.truncated ? `${message} ${tRef.current("installed.adoptTruncated")}` : message);
     } catch (error) {

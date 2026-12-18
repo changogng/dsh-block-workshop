@@ -591,7 +591,7 @@ function WorkshopApp({ t, lang }) {
       await loadBootstrap({ resetUpdates: true });
       const message = fill(tRef.current('installed.adoptDone'), {
         adopted: result.adopted.length,
-        unrecognized: result.unrecognized.length,
+        local: result.local?.length ?? result.unrecognized?.length ?? 0,
       });
       showToast(result.adopted.length > 0 ? 'success' : 'info', result.truncated
         ? `${message} ${tRef.current('installed.adoptTruncated')}`

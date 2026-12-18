@@ -214,16 +214,21 @@ test('adopt_existing matches untracked files by SHA-1 and makes them updateable 
   await writeFile(join(mods, 'unknown-local.jar'), 'not on modrinth');
   const result = await service.adoptExisting();
   assert.equal(result.scanned, 2);
-  assert.equal(result.adopted.length, 1);
-  assert.equal(result.adopted[0].projectId, 'existingmod');
-  assert.equal(result.adopted[0].relativePath, 'versions/1.21.1-fabric/mods/existing-local.jar');
-  assert.equal(result.unrecognized.length, 1);
-  assert.equal(result.unrecognized[0].fileName, 'unknown-local.jar');
+  assert.equal(result.adopted.length, 2);
+  assert.equal(result.recognized.length, 1);
+  assert.equal(result.recognized[0].projectId, 'existingmod');
+  assert.equal(result.recognized[0].relativePath, 'versions/1.21.1-fabric/mods/existing-local.jar');
+  assert.equal(result.local.length, 1);
+  assert.equal(result.local[0].fileName, 'unknown-local.jar');
+  assert.equal(result.local[0].source, 'local');
+  assert.equal(result.local[0].projectId, null);
+  assert.equal(result.unrecognized.length, 0);
   let bootstrap = await service.getBootstrap();
-  assert.equal(bootstrap.installed.length, 1);
+  assert.equal(bootstrap.installed.length, 2);
+  assert.equal(bootstrap.installed.some((entry) => entry.source === 'local' && entry.fileName === 'unknown-local.jar'), true);
   assert.equal(await readFile(join(mods, 'existing-local.jar')).then((buffer) => buffer.equals(existingJar)), true);
   const second = await service.adoptExisting();
-  assert.equal(second.scanned, 1);
+  assert.equal(second.scanned, 0);
   assert.equal(second.adopted.length, 0);
   // A newer compatible release becomes available through normal update checking.
   const nextJar = makeJar('existing-local-v2');
