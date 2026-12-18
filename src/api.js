@@ -44,6 +44,16 @@ export function proxyImage(rawUrl) {
   return rawUrl ? `${BASE}/image?src=${encodeURIComponent(rawUrl)}` : null;
 }
 
+export function safeExternalUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return null;
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function kindLabel(t, kind) {
   return t(`kind.${kind}`);
 }

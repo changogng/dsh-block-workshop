@@ -332,7 +332,7 @@ function DiscoverView({
                 {search.loading ? <Spinner label={t('search.loadMoreLoading')} /> : <Icon name="chevron" size={16} />}
                 {search.loading ? t('search.loadMoreLoading') : t('search.loadMore')}
               </button>
-            ) : <span className="pcl-endMark">{t('footer.version', { version: appVersion })}</span>}
+            ) : <span className="pcl-endMark">{fill(t('footer.version'), { version: appVersion })}</span>}
           </div>
         </>
       )}
@@ -429,7 +429,7 @@ function WorldImportPanel({ t, target, installed, onImport, onRequestRemove, job
           {error ? <p className="pcl-inlineError" role="alert">{error}</p> : null}
           {!target.configured ? <p className="pcl-inlineHint">{t('common.needTarget')}</p> : null}
           <button type="submit" className="pcl-button pcl-button--ink pcl-submitWide" disabled={disabled}>
-            {busy || (jobBusy && false) ? <Spinner /> : <Icon name="upload" size={17} />}
+            {busy ? <Spinner /> : <Icon name="upload" size={17} />}
             {busy ? t('world.importing') : t('world.import')}
           </button>
           <p className="pcl-formFootnote">{t('world.updateNote')}</p>
@@ -527,7 +527,7 @@ function InstalledView({ t, lang, installed, inventory, target, onRemove, onGoDi
         <div className="pcl-installList">
           {filtered.map((entry) => {
             const version = entry.versionNumber ?? entry.versionName;
-            const source = entry.source === 'url' ? t('installed.sourceUrl') : entry.source === 'local' ? t('installed.sourceLocal') : t('installed.sourceModrinth');
+            const source = entry.source === 'url' ? t('installed.sourceUrl') : entry.source === 'local' ? t('installed.sourceLocal') : entry.source === 'curseforge' ? t('installed.sourceCurseForge') : t('installed.sourceModrinth');
             return (
               <article className={`pcl-installRow pcl-kind-${entry.kind} ${!entry.exists ? 'is-missing' : ''}`} key={entry.id}>
                 <span className="pcl-installGlyph"><KindIcon kind={entry.kind} size={20} /></span>
@@ -580,9 +580,10 @@ function updateWarningText(t, warning) {
 
 function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onRequestApply, onRestoreSnapshot, snapshots = [], busy }) {
   const [selected, setSelected] = React.useState(() => new Set(updatesData?.updates?.map((item) => item.entryId) ?? []));
+  const updateIdsKey = (updatesData?.updates ?? []).map((item) => item.entryId).join(',');
   React.useEffect(() => {
     setSelected(new Set(updatesData?.updates?.map((item) => item.entryId) ?? []));
-  }, [updatesData?.checkedAt]);
+  }, [updatesData?.checkedAt, updateIdsKey]);
   const updates = updatesData?.updates ?? [];
   const allSelected = updates.length > 0 && updates.every((item) => selected.has(item.entryId));
   function toggle(id) {
@@ -684,7 +685,7 @@ function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onReques
               type="button"
               className="pcl-button pcl-button--ink"
               disabled={pendingCount === 0 || busy}
-              onClick={() => onRequestApply([...selected])}
+              onClick={() => onRequestApply(updates.filter((item) => selected.has(item.entryId)).map((item) => item.entryId))}
             >
               <Icon name="download" size={16} />{fill(t('updates.applySelected'), { n: pendingCount })}
             </button>

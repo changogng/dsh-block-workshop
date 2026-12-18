@@ -90,7 +90,7 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
         <div className="pcl-jobBackup">
           <span>{t('job.backupPath')}</span>
           <code title={backupDir}>{backupDir}</code>
-          <button type="button" className="pcl-jobCopy" onClick={() => onCopyPath?.(backupDir)}>{t('job.copyPath')}</button>
+          <button type="button" className="pcl-jobCopyBtn" onClick={() => onCopyPath?.(backupDir)}>{t('job.copyPath')}</button>
         </div>
       ) : null}
     </section>
@@ -296,12 +296,15 @@ function WorkshopApp({ t, lang }) {
 
   React.useEffect(() => {
     if (!job || (job.status !== 'queued' && job.status !== 'running')) return undefined;
+    const jobId = job.id;
     let cancelled = false;
     let timer = null;
+    let consecutiveErrors = 0;
     const poll = async () => {
       try {
-        const next = await api(`/job?id=${encodeURIComponent(job.id)}`);
+        const next = await api(`/job?id=${encodeURIComponent(jobId)}`);
         if (cancelled) return;
+        consecutiveErrors = 0;
         setJob(next);
         if (next.status === 'done' || next.status === 'error') {
           void handleJobFinished(next);
@@ -310,8 +313,15 @@ function WorkshopApp({ t, lang }) {
         }
       } catch (error) {
         if (cancelled) return;
+        consecutiveErrors += 1;
+        if (consecutiveErrors < 3 && error?.status !== 404) {
+          timer = window.setTimeout(poll, 1200 * consecutiveErrors);
+          return;
+        }
         const message = errorText(tRef.current, error);
-        setJob({ ...job, status: 'error', error: { code: error.code, message }, message });
+        setJob((previous) => (previous && previous.id === jobId
+          ? { ...previous, status: 'error', error: { code: error.code, message }, message }
+          : previous));
         showToast('error', fill(tRef.current('job.failed'), { message }));
       }
     };
@@ -514,8 +524,8 @@ function WorkshopApp({ t, lang }) {
     rootRef.current?.scrollTo({ top: 0 });
   }
 
-  async function checkUpdates(switchTab = false) {
-    if (switchTab) setTab('updates');
+  async function checkUpdates(openUpdatesTab = false) {
+    if (openUpdatesTab) setTab('updates');
     if (checking) return;
     if (!data?.target?.valid) return;
     setChecking(true);
@@ -613,7 +623,20 @@ function WorkshopApp({ t, lang }) {
 
   async function copyBackupPath(value) {
     try {
-      await navigator.clipboard.writeText(value);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const input = document.createElement('textarea');
+        input.value = String(value ?? '');
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(input);
+        if (!copied) throw new Error('Clipboard unavailable');
+      }
       showToast('success', tRef.current('job.pathCopied'));
     } catch (error) {
       showToast('error', fill(tRef.current('toast.actionError'), { message: errorText(tRef.current, error) }));

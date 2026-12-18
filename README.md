@@ -10,7 +10,16 @@
 
 ## 安装
 
-在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.6.5 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.6.5) 下载预构建包 `dsh-block-workshop-1.6.5.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.6.6 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.6.6) 下载预构建包 `dsh-block-workshop-1.6.6.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+
+## 1.6.6 安全与健壮性审查修复
+
+- **图片代理加固**：手动跟踪重定向（最多 5 跳，每一跳重新校验 Modrinth/CurseForge 白名单），阻止跳转到内网的 SSRF；仅允许安全位图 MIME，拒绝 `image/svg+xml`；响应体流式读取并在字节上限处中止，不再整块读入内存；图片响应加上 `Content-Security-Policy: default-src 'none'; sandbox`。
+- **跨站写请求与外部链接**：拒绝 `Sec-Fetch-Site: cross-site` 写请求并忽略 Host/Origin 大小写差异；`/jobs/clear` 先初始化服务；详情页与 AI 证据链接只渲染 `http:`/`https:`。
+- **数据安全**：下载使用已校验的规范化 URL 并传递 `--max-filesize`；快照恢复先完整校验所有快照源文件存在和类型正确，再删除当前文件恢复，损坏快照不会清空实例；哈希校验报错显示可读文件名；下载信号合并带清理且兼容旧运行时。
+- **前端小 bug**：修复大写 `LEVEL.DAT` 地图前缀、缺失/非法发布日期排序、任务标题/复制按钮样式冲突、搜索底部版本号未插值、CurseForge 来源标签、任务轮询瞬时错误、详情请求取消、更新选中项过期和剪贴板降级复制。
+- **视觉细节（不改布局）**：降低背景浓度，补充中文衬线字体回退与数字 `tabular-nums`，统一 hover/focus 反馈，完善细滚动条样式。
+- **测试**：当前 50 项测试通过，新增图片代理安全回归、跨站写拒绝、地图大写 `LEVEL.DAT`、非法日期排序、哈希错误文案与损坏快照不破坏现有文件等用例。
 
 ## 1.6.5 智能批量更新、版本求解与更新前快照
 
@@ -20,7 +29,7 @@
 - **更新前快照**：资源更新前自动保存 `mods`、`resourcepacks`、`shaderpacks`、`config`、`defaultconfigs`、`options.txt` 和资源台账相关条目到 `$DSH_HOME/pclbox/snapshots/`，保留最近 5 个。更新页可一键回退；回退前会另存安全快照。不改存档与整合包版本目录。Agent 工具新增 `restore_snapshot`。
 - **边界**：未在 `mods.toml`/`fabric.mod.json` 声明的 Mixin 或业务代码冲突，静态求解无法预知；插件不会把“无法判断”当成“不兼容”来阻止更新，这类故障可用更新前快照一键恢复。
 - **调查记录**：[1.3 批量更新事故复盘与修复矩阵](docs/INCIDENT-1.3-UPDATE.md)。
-- **测试**：当前 45 项测试通过，新增整批兼容求解（只暂缓冲突项）、补上依赖后的多轮重试、自动快照与回退（模组/配置/台账）、缺失必需依赖、复杂版本范围与 Fabric `depends`/`breaks` 用例。
+- **测试**：当时 45 项测试通过，新增整批兼容求解（只暂缓冲突项）、补上依赖后的多轮重试、自动快照与回退（模组/配置/台账）、缺失必需依赖、复杂版本范围与 Fabric `depends`/`breaks` 用例。
 
 ## 1.6.1 本地模组纳管与嵌套元数据
 
@@ -184,7 +193,7 @@ node --check client.js
 
 本次交付中执行过的验证：
 
-- `node --test tests/*.test.mjs`：45 项通过，覆盖 ZIP 安全与解压、版本/加载器识别、搜索过滤、安装计划、依赖解析、哈希校验、冲突备份、更新、卸载、已有资源识别、地图导入、整合包安装/更新、HTTP 路由、跨站写入拒绝、Agent 工具，以及 CurseForge 映射/指纹、多源合并、AI 搜索与缓存翻译、可选/推荐计划、文件夹选择桥、整合包内模组哈希更新与备份、本地中文别名零 Token 搜索、自定义 Forge 实例版本推断、版本通道与任务历史清理、更新检查结果持久缓存、更新前模组兼容性预检、本地模组纳管与嵌套元数据、整批兼容求解、复杂版本范围、缺失必需依赖、Fabric depends/breaks 以及快照与回退。
+- `node --test tests/*.test.mjs`：50 项通过，覆盖 ZIP 安全与解压、版本/加载器识别、搜索过滤、安装计划、依赖解析、哈希校验、冲突备份、更新、卸载、已有资源识别、地图导入、整合包安装/更新、HTTP 路由、跨站写入拒绝、Agent 工具，以及 CurseForge 映射/指纹、多源合并、AI 搜索与缓存翻译、可选/推荐计划、文件夹选择桥、整合包内模组哈希更新与备份、本地中文别名零 Token 搜索、自定义 Forge 实例版本推断、版本通道与任务历史清理、更新检查结果持久缓存、更新前模组兼容性预检、本地模组纳管与嵌套元数据、整批兼容求解、复杂版本范围、缺失必需依赖、Fabric depends/breaks、快照与回退，以及图片代理安全、快照完整性和大小写回归。
 - 真实 Modrinth 生产接口冒烟：搜索模组/光影/材质包/整合包、获取 Sodium 详情、安装 Sodium、在没有新版本时检查更新。
 - 真实 Modrinth 生产接口整合包冒烟：安装 Fabulously Optimized 6.5.0（52 个下载步骤、48 个模组），成功创建独立版本目录并复制 Fabric 配置。
 - 在现有 DSH 窗口内通过 Web UI：连接测试实例、搜索 Sodium、查看项目详情、查看安装计划、通过工具完成安装、检查更新、导入地图 ZIP、移除地图、识别已有资源，并在「插件」页核对中文标题、图标与详情预览图。测试使用的假实例、安装的资源与插件状态已在交付前清理，插件保持连接为空、等待用户选择真实 `.minecraft` 目录。

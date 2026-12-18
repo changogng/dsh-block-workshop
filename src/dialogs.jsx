@@ -1,7 +1,7 @@
 import React from 'react';
 import { Icon } from './icons.jsx';
 import { Modal, Pill, ProjectIcon, Spinner, Switch, ErrorPanel } from './components.jsx';
-import { api, channelLabel, formatBytes, formatDate, formatNumber, loaderLabel, proxyImage } from './api.js';
+import { api, channelLabel, formatBytes, formatDate, formatNumber, loaderLabel, proxyImage, safeExternalUrl } from './api.js';
 import { errorText, fill } from './i18n.js';
 
 const ISOLATION_OPTIONS = [
@@ -375,16 +375,20 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
   const [translationBusy, setTranslationBusy] = React.useState(false);
   const [translationError, setTranslationError] = React.useState(null);
   const translationEpoch = React.useRef(0);
+  const detailAbortRef = React.useRef(null);
   const titleId = React.useId();
   const versionGroup = React.useId();
 
   const load = React.useCallback(async () => {
+    detailAbortRef.current?.abort();
+    const controller = new AbortController();
+    detailAbortRef.current = controller;
     const requestEpoch = ++translationEpoch.current;
     setLoading(true);
     setError(null);
     try {
-      const result = await api('/project', { method: 'POST', body: { projectId } });
-      if (requestEpoch !== translationEpoch.current) return;
+      const result = await api('/project', { method: 'POST', body: { projectId }, signal: controller.signal });
+      if (controller.signal.aborted || requestEpoch !== translationEpoch.current) return;
       setDetail(result);
       setVersionLimit(6);
       setSelectedVersionId(result.target.valid ? result.suggestedVersionId : null);
@@ -393,29 +397,33 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
       setTranslationError(null);
       if (lang === 'zh' && aiAvailable) {
         setTranslationBusy(true);
-        api('/translate', { method: 'POST', body: { projectId } })
+        api('/translate', { method: 'POST', body: { projectId }, signal: controller.signal })
           .then((translated) => {
-            if (requestEpoch !== translationEpoch.current) return;
+            if (controller.signal.aborted || requestEpoch !== translationEpoch.current) return;
             if (translated?.translated) setTranslation(translated);
           })
           .catch((cause) => {
+            if (cause?.name === 'AbortError' || controller.signal.aborted) return;
             if (requestEpoch === translationEpoch.current) setTranslationError(cause?.message || String(cause));
           })
           .finally(() => {
-            if (requestEpoch === translationEpoch.current) setTranslationBusy(false);
+            if (!controller.signal.aborted && requestEpoch === translationEpoch.current) setTranslationBusy(false);
           });
       } else {
         setTranslationBusy(false);
       }
     } catch (cause) {
-      if (requestEpoch !== translationEpoch.current) return;
+      if (cause?.name === 'AbortError' || controller.signal.aborted || requestEpoch !== translationEpoch.current) return;
       setError(errorText(t, cause));
     } finally {
-      if (requestEpoch === translationEpoch.current) setLoading(false);
+      if (!controller.signal.aborted && requestEpoch === translationEpoch.current) setLoading(false);
     }
   }, [projectId, lang, aiAvailable]);
 
-  React.useEffect(() => { void load(); }, [load]);
+  React.useEffect(() => {
+    void load();
+    return () => detailAbortRef.current?.abort();
+  }, [load]);
 
   async function planSelected() {
     if (!detail || !selectedVersionId) return;
@@ -583,9 +591,11 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
             </div>
           ) : null}
           <footer className="pcl-modalFooter pcl-modalFooter--split">
-            <a className="pcl-textLink" href={project.webpageUrl} target="_blank" rel="noreferrer noopener">
-              <Icon name="external" size={14} />{t('detail.open')}
-            </a>
+            {safeExternalUrl(project.webpageUrl) ? (
+              <a className="pcl-textLink" href={safeExternalUrl(project.webpageUrl)} target="_blank" rel="noreferrer noopener">
+                <Icon name="external" size={14} />{t('detail.open')}
+              </a>
+            ) : <span />}
             <div className="pcl-modalActions">
               <button type="button" className="pcl-button pcl-button--quiet" onClick={onClose}>{t('common.cancel')}</button>
               <button type="button" className="pcl-button pcl-button--ink" onClick={() => void planSelected()} disabled={!canInstall || planning}>
@@ -680,10 +690,12 @@ export function PlanDialog({ t, lang = 'zh', plan, onClose, onConfirm, submittin
                       <li key={item.id}>
                         <strong>{item.title}</strong>
                         <span>{lang === 'zh' ? item.reasonZh : item.reasonEn}</span>
-                        {(item.evidenceUrls ?? []).map((url, index) => {
-                          let host = url;
-                          try { host = new URL(url).hostname; } catch { /* Keep the raw URL as the link label. */ }
-                          return <a key={url} href={url} target="_blank" rel="noreferrer noopener">{host || t('plan.evidenceLink')}</a>;
+                        {(item.evidenceUrls ?? []).map((url) => {
+                          const safeUrl = safeExternalUrl(url);
+                          if (!safeUrl) return null;
+                          let host = safeUrl;
+                          try { host = new URL(safeUrl).hostname; } catch { /* Keep the safe URL as the link label. */ }
+                          return <a key={safeUrl} href={safeUrl} target="_blank" rel="noreferrer noopener">{host || t('plan.evidenceLink')}</a>;
                         })}
                       </li>
                     ))}
@@ -696,7 +708,9 @@ export function PlanDialog({ t, lang = 'zh', plan, onClose, onConfirm, submittin
                   <ul>
                     {recommendations.webEvidence.map((item, index) => (
                       <li key={`${item.url}-${index}`}>
-                        <a href={item.url} target="_blank" rel="noreferrer noopener">{item.title || item.url}</a>
+                        {safeExternalUrl(item.url) ? (
+                          <a href={safeExternalUrl(item.url)} target="_blank" rel="noreferrer noopener">{item.title || item.url}</a>
+                        ) : <span>{item.title || item.url}</span>}
                         {item.snippet ? <span>{item.snippet}</span> : null}
                       </li>
                     ))}
