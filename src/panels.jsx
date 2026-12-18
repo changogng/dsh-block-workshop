@@ -806,6 +806,8 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
               : progress.item ?? job.message ?? job.label;
             const processed = job.result?.installed?.length ?? job.result?.updated?.length ?? job.result?.removed?.length ?? null;
             const backupDir = job.result?.backupDir ?? progress.backupDir ?? null;
+            const fallbackItems = Array.isArray(job.result?.updated) ? job.result.updated.filter((u) => u?.usedFallback) : [];
+            const limitReached = Boolean(job.result?.solverStats?.limitReached);
             return (
               <article className={`pcl-downloadCard is-${job.status}`} key={job.id}>
                 <div className="pcl-downloadHead">
@@ -840,6 +842,17 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
                 {isError ? <p className="pcl-downloadError" role="alert"><Icon name="warning" size={14} />{job.error?.message ?? job.message}</p> : null}
                 {!isError && processed !== null ? (
                   <p className="pcl-downloadResult">{fill(t('downloads.resultCount'), { count: processed })}</p>
+                ) : null}
+                {!isError && fallbackItems.length > 0 ? (
+                  <p className="pcl-downloadFallback">
+                    次新兼容版本：{fallbackItems.map((u) => (u.selectedVersionNumber ? `${u.title} (${u.selectedVersionNumber})` : u.title)).join('、')}
+                  </p>
+                ) : null}
+                {!isError && limitReached ? (
+                  <p className="pcl-downloadLimitNote">
+                    <Icon name="warning" size={13} />
+                    求解达到搜索或探测上限，已应用安全兼容子集（未必是全局最优）
+                  </p>
                 ) : null}
                 {backupDir ? <code className="pcl-downloadBackup" title={backupDir}>{backupDir}</code> : null}
               </article>

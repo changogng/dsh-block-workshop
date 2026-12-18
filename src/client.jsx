@@ -28,7 +28,9 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
   const isError = job.status === 'error';
   const failed = job.result?.failures?.length ?? 0;
   const deferred = job.result?.deferred?.length ?? 0;
-  const isPartial = job.status === 'done' && (failed > 0 || deferred > 0);
+  const fallbackItems = Array.isArray(job.result?.updated) ? job.result.updated.filter((u) => u?.usedFallback) : [];
+  const limitReached = Boolean(job.result?.solverStats?.limitReached);
+  const isPartial = job.status === 'done' && (failed > 0 || deferred > 0 || limitReached);
   const toneClass = running ? 'is-running' : isError ? 'is-error' : isPartial ? 'is-warning' : 'is-done';
   const progress = job.progress ?? {};
   const total = Number(progress.total) || 0;
@@ -47,12 +49,17 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
     ? fill(t('job.parallel'), { count: activeItems.length, items: activeItems.slice(0, 2).join('、') })
     : item ? fill(t('job.item'), { item }) : '';
   const backupDir = job.result?.backupDir ?? progress.backupDir ?? null;
+  const fallbackLabel = fallbackItems.length > 0
+    ? `次新兼容：${fallbackItems.slice(0, 3).map((u) => u.title).filter(Boolean).join('、')}${fallbackItems.length > 3 ? ` 等 ${fallbackItems.length} 项` : ''}`
+    : '';
   const bottomText = isError
     ? errorText(t, job.error)
       : deferred > 0
-      ? fill(t('job.updateDeferred'), { updated: job.result?.updated?.length ?? 0, deferred })
+      ? `${fill(t('job.updateDeferred'), { updated: job.result?.updated?.length ?? 0, deferred })}${fallbackLabel ? ` · ${fallbackLabel}` : ''}`
       : failed > 0
-      ? fill(t('updates.done'), { updated: job.result?.updated?.length ?? 0, failed })
+      ? `${fill(t('updates.done'), { updated: job.result?.updated?.length ?? 0, failed })}${fallbackLabel ? ` · ${fallbackLabel}` : ''}`
+      : fallbackLabel
+      ? fallbackLabel
       : item ? fill(t('job.item'), { item }) : phase;
   return (
     <section className={`pcl-jobDock ${toneClass}`} role="status" aria-live="polite" aria-label={t('job.running')}>
@@ -283,7 +290,10 @@ function WorkshopApp({ t, lang }) {
       const failed = finished.result?.failures?.length ?? 0;
       const updated = finished.result?.updated?.length ?? 0;
       const deferred = finished.result?.deferred?.length ?? 0;
-      if (deferred > 0) showToast('warning', fill(tRef.current('job.updateDeferred'), { updated, deferred }));
+      const fallbackItems = Array.isArray(finished.result?.updated) ? finished.result.updated.filter((u) => u?.usedFallback) : [];
+      const limitReached = Boolean(finished.result?.solverStats?.limitReached);
+      if (deferred > 0 || limitReached) showToast('warning', finished.message || fill(tRef.current('job.updateDeferred'), { updated, deferred }));
+      else if (fallbackItems.length > 0) showToast('success', finished.message);
       else showToast(failed > 0 ? 'warning' : 'success', fill(tRef.current('job.updateDone'), { updated, failed }));
     } else if (finished.type === 'rollback') {
       showToast('success', tRef.current('job.rollbackDone'));

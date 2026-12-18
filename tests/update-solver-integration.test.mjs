@@ -275,3 +275,95 @@ test('E2E: exhausting probe/search budget surfaces solverStats.limitReached, war
   assert.equal(job.result.warnings.some((w) => w.code === 'SOLVER_LIMIT_REACHED'), true);
   assert.ok(job.message.includes('上限'));
 });
+
+
+test('E2E: corrupted fallback candidate fails hash verification before solver and next valid candidate succeeds without rollback', async (t) => {
+  const h = await makeHarness(t);
+  const engine = makeProject({ id: 'engine', title: 'Engine Core' });
+  const plugin = makeProject({ id: 'plugin', title: 'Engine Plugin' });
+  h.projects.push(engine, plugin);
+
+  h.publish(engine, 'engine-1', '1.0.0', '2025-01-01T00:00:00.000Z');
+  h.publish(plugin, 'plugin-1', '1.0.0', '2025-01-01T00:00:00.000Z', {
+    jar: forgeTestJar('plugin', '1.0.0', [{ id: 'engine', range: '[1.0.0,2.0.0)' }]),
+  });
+  for (const proj of [engine, plugin]) {
+    const inst = await h.service.waitForJob((await h.service.install({ projectId: proj.id, versionId: `${proj.id}-1` })).id);
+    assert.equal(inst.status, 'done', inst.error?.message);
+  }
+
+  // engine-3 conflicts; engine-25 is compatible metadata-wise BUT served with corrupted bytes;
+  // engine-2 is valid and compatible!
+  h.publish(engine, 'engine-2', '2.0.0', '2025-03-01T00:00:00.000Z');
+  const corrupt = h.publish(engine, 'engine-25', '2.5.0', '2025-04-01T00:00:00.000Z');
+  h.bodies[corrupt.url] = { bytes: forgeTestJar('engine', '2.5.0-tampered') };
+  h.publish(engine, 'engine-3', '3.0.0', '2025-06-01T00:00:00.000Z');
+  h.publish(plugin, 'plugin-2', '2.0.0', '2025-05-01T00:00:00.000Z', {
+    jar: forgeTestJar('plugin', '2.0.0', [{ id: 'engine', range: '[2.0.0,3.0.0)' }]),
+  });
+
+  await h.service.checkUpdates({ force: true });
+  const job = await h.service.waitForJob((await h.service.update({ all: true })).id);
+  assert.equal(job.status, 'done', job.error?.message);
+  assert.equal(job.result.deferred.length, 0);
+  assert.equal(job.result.updated.length, 2);
+  assert.equal(job.result.updated.find((u) => u.title === 'Engine Core').selectedVersionId, 'engine-2');
+  assert.equal(job.result.solverStats.rejectedCorruptCandidates, 1);
+  assert.equal(existsSync(join(h.modsDir, 'engine-2.0.0.jar')), true);
+  assert.equal(existsSync(join(h.modsDir, 'engine-2.5.0.jar')), false);
+  assert.ok(job.message.includes('Engine Core'));
+});
+
+test('E2E: second-round expansion resolves conflict introduced by Round 1 fallback against previously clean mod', async (t) => {
+  const h = await makeHarness(t);
+  const engine = makeProject({ id: 'engine', title: 'Engine Core' });
+  const plugin = makeProject({ id: 'plugin', title: 'Engine Plugin' });
+  const helper = makeProject({ id: 'helper', title: 'Helper Lib' });
+  const bridge = makeProject({ id: 'bridge', title: 'Bridge Mod' });
+  h.projects.push(engine, plugin, helper, bridge);
+
+  // Installed: engine 1.0, plugin 1.0 (needs engine [1.0,2.0)), helper 1.0, bridge 1.0 (no dep on helper yet).
+  h.publish(engine, 'engine-1', '1.0.0', '2025-01-01T00:00:00.000Z');
+  h.publish(plugin, 'plugin-1', '1.0.0', '2025-01-01T00:00:00.000Z', {
+    jar: forgeTestJar('plugin', '1.0.0', [{ id: 'engine', range: '[1.0.0,2.0.0)' }]),
+  });
+  h.publish(helper, 'helper-1', '1.0.0', '2025-01-01T00:00:00.000Z');
+  h.publish(bridge, 'bridge-1', '1.0.0', '2025-01-01T00:00:00.000Z');
+  for (const proj of [engine, plugin, helper, bridge]) {
+    const inst = await h.service.waitForJob((await h.service.install({ projectId: proj.id, versionId: `${proj.id}-1` })).id);
+    assert.equal(inst.status, 'done', inst.error?.message);
+  }
+
+  // Round 1 latest:
+  // - engine 3.0 conflicts with plugin 2.0 (needs engine [2.0,3.0)).
+  // - engine 2.0 (fallback) declares optional incompatibility with bridge >= 2.0.0!
+  //   Note: engine 3.0 and engine 1.0 have NO reference to bridge, so bridge is in a
+  //   completely separate "clean" component in Round 1!
+  // - bridge 2.0 (latest) has no conflicts in Round 1, so Round 1 does NOT expand bridge.
+  // - Once Round 1 picks engine 2.0 + plugin 2.0, bridge 2.0 is deferred due to engine 2.0!
+  // - Round 2 sees bridge deferred, expands bridge to find bridge 1.5 (compatible with engine 2.0!),
+  //   and updates ALL FOUR mods!
+  h.publish(engine, 'engine-2', '2.0.0', '2025-03-01T00:00:00.000Z', {
+    jar: forgeTestJar('engine', '2.0.0', [{ id: 'bridge', mandatory: false, range: '[1.0.0,2.0.0)' }]),
+  });
+  h.publish(engine, 'engine-3', '3.0.0', '2025-06-01T00:00:00.000Z');
+  h.publish(plugin, 'plugin-2', '2.0.0', '2025-05-01T00:00:00.000Z', {
+    jar: forgeTestJar('plugin', '2.0.0', [{ id: 'engine', range: '[2.0.0,3.0.0)' }]),
+  });
+  h.publish(helper, 'helper-2', '2.0.0', '2025-06-01T00:00:00.000Z');
+  h.publish(bridge, 'bridge-15', '1.5.0', '2025-03-01T00:00:00.000Z');
+  h.publish(bridge, 'bridge-2', '2.0.0', '2025-06-01T00:00:00.000Z');
+
+  await h.service.checkUpdates({ force: true });
+  const job = await h.service.waitForJob((await h.service.update({ all: true })).id);
+  assert.equal(job.status, 'done', job.error?.message);
+  assert.equal(job.result.deferred.length, 0);
+  assert.equal(job.result.updated.length, 4);
+  assert.equal(job.result.solverStats.expansionRounds, 2);
+  assert.equal(job.result.updated.find((u) => u.title === 'Engine Core').selectedVersionId, 'engine-2');
+  assert.equal(job.result.updated.find((u) => u.title === 'Bridge Mod').selectedVersionId, 'bridge-15');
+  assert.equal(existsSync(join(h.modsDir, 'engine-2.0.0.jar')), true);
+  assert.equal(existsSync(join(h.modsDir, 'bridge-1.5.0.jar')), true);
+  assert.equal(existsSync(join(h.modsDir, 'helper-2.0.0.jar')), true);
+  assert.equal(existsSync(join(h.modsDir, 'plugin-2.0.0.jar')), true);
+});
