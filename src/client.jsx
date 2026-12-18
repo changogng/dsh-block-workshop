@@ -5,7 +5,7 @@ import { api, formatBytes, loaderLabel } from './api.js';
 import { BrandMark, BlockScene, Icon } from './icons.jsx';
 import { Spinner, Pill, Toast, handleTabArrowKeys } from './components.jsx';
 import { DiscoverView, DownloadsView, InstalledView, UpdatesView } from './panels.jsx';
-import { ConfigDialog, DetailDialog, PlanDialog, ConfirmDialog } from './dialogs.jsx';
+import { ConfigDialog, DetailDialog, PlanDialog, ConfirmDialog, GitHubBindingDialog } from './dialogs.jsx';
 
 const STYLE_ID = 'dsh-pclbox-style';
 const EMPTY_SEARCH = {
@@ -49,8 +49,11 @@ function JobDock({ job, t, onDismiss, onCopyPath }) {
     ? fill(t('job.parallel'), { count: activeItems.length, items: activeItems.slice(0, 2).join('、') })
     : item ? fill(t('job.item'), { item }) : '';
   const backupDir = job.result?.backupDir ?? progress.backupDir ?? null;
+  const fallbackPreview = fallbackItems.slice(0, 3).map((u) => u.title).filter(Boolean).join('、');
   const fallbackLabel = fallbackItems.length > 0
-    ? `次新兼容：${fallbackItems.slice(0, 3).map((u) => u.title).filter(Boolean).join('、')}${fallbackItems.length > 3 ? ` 等 ${fallbackItems.length} 项` : ''}`
+    ? fill(t('job.fallbackLabel'), {
+      items: fallbackItems.length > 3 ? fill(t('job.fallbackMore'), { items: fallbackPreview, count: fallbackItems.length }) : fallbackPreview,
+    })
     : '';
   const bottomText = isError
     ? errorText(t, job.error)
@@ -215,6 +218,10 @@ function WorkshopApp({ t, lang }) {
   const [bootError, setBootError] = React.useState(null);
   const [refreshing, setRefreshing] = React.useState(false);
   const [tab, setTab] = React.useState('discover');
+  const [tabMotionActive, setTabMotionActive] = React.useState(false);
+  const [githubTarget, setGithubTarget] = React.useState(null);
+  const [crashDiagnosis, setCrashDiagnosis] = React.useState(null);
+  const [diagnosingCrash, setDiagnosingCrash] = React.useState(false);
   const [kind, setKind] = React.useState('mod');
   const [query, setQuery] = React.useState('');
   const [sort, setSort] = React.useState('relevance');
@@ -530,12 +537,39 @@ function WorkshopApp({ t, lang }) {
   }
 
   function switchTab(nextTab) {
-    setTab(nextTab);
-    rootRef.current?.scrollTo({ top: 0 });
+    if (nextTab !== tab) {
+      setTabMotionActive(true);
+      setTab(nextTab);
+      rootRef.current?.scrollTo({ top: 0 });
+    }
+  }
+
+  async function runCrashDiagnosis() {
+    if (diagnosingCrash || !data?.target?.valid) return;
+    setDiagnosingCrash(true);
+    try {
+      const result = await api('/crash-diagnose');
+      setCrashDiagnosis(result);
+    } catch (error) {
+      showToast('error', fill(tRef.current('toast.actionError'), { message: errorText(tRef.current, error) }));
+    } finally {
+      setDiagnosingCrash(false);
+    }
+  }
+
+  async function handleGitHubSaved(mode, result) {
+    setGithubTarget(null);
+    await loadBootstrap({ resetUpdates: true });
+    if (mode === 'bound') {
+      const repo = result?.binding ? `${result.binding.owner}/${result.binding.repo}` : '';
+      showToast('success', fill(tRef.current('github.boundToast'), { repo }));
+    } else {
+      showToast('success', tRef.current('github.unboundToast'));
+    }
   }
 
   async function checkUpdates(openUpdatesTab = false) {
-    if (openUpdatesTab) setTab('updates');
+    if (openUpdatesTab) switchTab('updates');
     if (checking) return;
     if (!data?.target?.valid) return;
     setChecking(true);
@@ -559,6 +593,7 @@ function WorkshopApp({ t, lang }) {
   function onConfigSaved(bootstrap, toastKey) {
     setData(bootstrap);
     setUpdatesData(null);
+    setCrashDiagnosis(null);
     setConfigOpen(false);
     switchTab('discover');
     setBootError(null);
@@ -805,7 +840,7 @@ function WorkshopApp({ t, lang }) {
           ) : null}
         </div>
 
-        <div className="pcl-tabPanel" id={`pcl-panel-${tab}`} role="tabpanel" aria-labelledby={`pcl-tab-${tab}`}>
+        <div key={tab} className={`pcl-tabPanel ${tabMotionActive ? 'is-tab-entering' : ''}`} id={`pcl-panel-${tab}`} role="tabpanel" aria-labelledby={`pcl-tab-${tab}`}>
         {tab === 'discover' ? (
           <DiscoverView
             t={t}
@@ -842,6 +877,7 @@ function WorkshopApp({ t, lang }) {
             inventory={data.inventory}
             target={target}
             onRemove={requestRemove}
+            onEditGitHub={setGithubTarget}
             onGoDiscover={() => { switchTab('discover'); setKind('mod'); }}
             busy={jobBusy || adopting}
             adopting={adopting}
@@ -859,6 +895,9 @@ function WorkshopApp({ t, lang }) {
             onRequestApply={requestUpdate}
             onRestoreSnapshot={requestRollback}
             snapshots={data.snapshots ?? []}
+            crashDiagnosis={crashDiagnosis}
+            diagnosingCrash={diagnosingCrash}
+            onDiagnoseCrash={() => void runCrashDiagnosis()}
             busy={jobBusy}
           />
         ) : null}
@@ -899,6 +938,14 @@ function WorkshopApp({ t, lang }) {
         />
       ) : null}
       {plan ? <PlanDialog t={t} lang={lang} plan={plan} onClose={() => setPlan(null)} onConfirm={(chosen) => void confirmPlan(chosen)} submitting={planSubmitting} /> : null}
+      {githubTarget ? (
+        <GitHubBindingDialog
+          t={t}
+          entry={githubTarget}
+          onClose={() => setGithubTarget(null)}
+          onSaved={(mode, result) => void handleGitHubSaved(mode, result)}
+        />
+      ) : null}
       {confirm ? (
         <ConfirmDialog
           t={t}

@@ -815,3 +815,250 @@ export function ConfirmDialog({ t, title, body, confirmLabel, onCancel, onConfir
     </Modal>
   );
 }
+
+export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
+  const existing = entry?.externalSource ?? null;
+  const [owner, setOwner] = React.useState(existing?.owner ?? '');
+  const [repo, setRepo] = React.useState(existing?.repo ?? '');
+  const [assetGlob, setAssetGlob] = React.useState(existing?.assetGlob ?? '*.jar');
+  const [versionPrefix, setVersionPrefix] = React.useState(existing?.versionPrefix ?? '');
+  const [includePrerelease, setIncludePrerelease] = React.useState(Boolean(existing?.includePrerelease));
+  const [previewing, setPreviewing] = React.useState(false);
+  const [bindingBusy, setBindingBusy] = React.useState(false);
+  const [unbinding, setUnbinding] = React.useState(false);
+  const [preview, setPreview] = React.useState(null);
+  const [previewFingerprint, setPreviewFingerprint] = React.useState('');
+  const [error, setError] = React.useState(null);
+  const titleId = React.useId();
+
+  const currentFingerprint = JSON.stringify({
+    owner: owner.trim(),
+    repo: repo.trim(),
+    assetGlob: assetGlob.trim() || '*.jar',
+    versionPrefix: versionPrefix.trim(),
+    includePrerelease: Boolean(includePrerelease),
+  });
+  const previewIsFresh = Boolean(preview && previewFingerprint === currentFingerprint);
+  const canConfirm = Boolean(
+    previewIsFresh
+    && preview.candidates?.length > 0
+    && (preview.ambiguous?.length ?? 0) === 0
+    && !previewing
+    && !bindingBusy
+    && !unbinding
+  );
+
+  function buildPayload() {
+    return {
+      entryId: entry.id,
+      binding: {
+        owner: owner.trim(),
+        repo: repo.trim(),
+        assetGlob: assetGlob.trim() || '*.jar',
+        versionPrefix: versionPrefix.trim(),
+        includePrerelease: Boolean(includePrerelease),
+      },
+    };
+  }
+
+  async function runPreview(event) {
+    event?.preventDefault?.();
+    setError(null);
+    setPreviewing(true);
+    try {
+      const result = await api('/github/preview', { method: 'POST', body: buildPayload() });
+      setPreview(result);
+      setPreviewFingerprint(currentFingerprint);
+    } catch (err) {
+      setPreview(null);
+      setPreviewFingerprint('');
+      setError(errorText(t, err));
+    } finally {
+      setPreviewing(false);
+    }
+  }
+
+  async function confirmBind() {
+    if (!canConfirm) return;
+    setError(null);
+    setBindingBusy(true);
+    try {
+      const result = await api('/github/bind', { method: 'POST', body: buildPayload() });
+      onSaved?.('bound', result);
+    } catch (err) {
+      setError(errorText(t, err));
+    } finally {
+      setBindingBusy(false);
+    }
+  }
+
+  async function runUnbind() {
+    if (!existing || unbinding || bindingBusy) return;
+    setError(null);
+    setUnbinding(true);
+    try {
+      const result = await api('/github/unbind', { method: 'POST', body: { entryId: entry.id } });
+      onSaved?.('unbound', result);
+    } catch (err) {
+      setError(errorText(t, err));
+    } finally {
+      setUnbinding(false);
+    }
+  }
+
+  function renderIntegrityPill(integrity) {
+    const status = integrity?.integrityStatus ?? 'unverified-upstream-hash';
+    if (status === 'github-digest') {
+      return <Pill tone="success">{fill(t('github.hashDigest'), { algo: String(integrity.algorithm || 'sha256').toUpperCase() })}</Pill>;
+    }
+    if (status === 'sidecar-sha256' || status === 'sidecar-sha1') {
+      return <Pill tone="neutral">{fill(t('github.hashSidecar'), { algo: String(integrity.algorithm || 'sha256').toUpperCase() })}</Pill>;
+    }
+    return <Pill tone="warn">{t('github.hashUnverified')}</Pill>;
+  }
+
+  const busy = previewing || bindingBusy || unbinding;
+
+  return (
+    <Modal titleId={titleId} onClose={onClose} size="md" closeLabel={t('common.close')} closeDisabled={busy}>
+      <div className="pcl-modalBody">
+        <header className="pcl-modalHead">
+          <p className="pcl-microEyebrow">{t('github.eyebrow')}</p>
+          <h2 id={titleId}>{t('github.title')}</h2>
+          <p>{entry?.title} · {t('github.subtitle')}</p>
+        </header>
+        <form className="pcl-githubForm" onSubmit={runPreview}>
+          <div className="pcl-githubGrid">
+            <label className="pcl-field">
+              <span className="pcl-fieldLabel">{t('github.ownerLabel')}</span>
+              <input
+                type="text"
+                value={owner}
+                onChange={(e) => setOwner(e.target.value)}
+                placeholder={t('github.ownerPlaceholder')}
+                spellCheck="false"
+                autoComplete="off"
+                disabled={busy}
+              />
+            </label>
+            <label className="pcl-field">
+              <span className="pcl-fieldLabel">{t('github.repoLabel')}</span>
+              <input
+                type="text"
+                value={repo}
+                onChange={(e) => setRepo(e.target.value)}
+                placeholder={t('github.repoPlaceholder')}
+                spellCheck="false"
+                autoComplete="off"
+                disabled={busy}
+              />
+            </label>
+          </div>
+          <div className="pcl-githubGrid">
+            <label className="pcl-field">
+              <span className="pcl-fieldLabel">{t('github.globLabel')}</span>
+              <input
+                type="text"
+                value={assetGlob}
+                onChange={(e) => setAssetGlob(e.target.value)}
+                placeholder={t('github.globPlaceholder')}
+                spellCheck="false"
+                autoComplete="off"
+                disabled={busy}
+              />
+            </label>
+            <label className="pcl-field">
+              <span className="pcl-fieldLabel">{t('github.prefixLabel')}</span>
+              <input
+                type="text"
+                value={versionPrefix}
+                onChange={(e) => setVersionPrefix(e.target.value)}
+                placeholder={t('github.prefixPlaceholder')}
+                spellCheck="false"
+                autoComplete="off"
+                disabled={busy}
+              />
+            </label>
+          </div>
+          <Switch
+            checked={includePrerelease}
+            onChange={setIncludePrerelease}
+            label={t('github.prereleaseLabel')}
+            desc={t('github.prereleaseDesc')}
+            disabled={busy}
+          />
+          <div className="pcl-githubPreviewRow">
+            <button type="submit" className="pcl-button pcl-button--outline" disabled={busy || !owner.trim() || !repo.trim()}>
+              {previewing ? <Spinner /> : <Icon name="search" size={15} />}
+              {previewing ? t('github.previewing') : t('github.preview')}
+            </button>
+            {!previewIsFresh ? <span className="pcl-inlineHint">{t('github.previewRequired')}</span> : null}
+          </div>
+        </form>
+
+        {error ? <p className="pcl-inlineError" role="alert">{error}</p> : null}
+
+        {previewIsFresh ? (
+          <div className="pcl-githubPreviewBox">
+            {preview.currentModIds?.length > 0 ? (
+              <p className="pcl-githubModIds">{fill(t('github.currentModIds'), { ids: preview.currentModIds.join(', ') })}</p>
+            ) : null}
+            {preview.ambiguous?.length > 0 ? (
+              <div className="pcl-callout pcl-callout--warn" role="alert">
+                <Icon name="warning" size={16} />
+                <div>
+                  <strong>{fill(t('github.ambiguousTitle'), { count: preview.ambiguous.length })}</strong>
+                  <p>{t('github.ambiguousHint')}</p>
+                  <ul className="pcl-githubAmbiguousList">
+                    {preview.ambiguous.slice(0, 5).map((item) => (
+                      <li key={item.tag}>
+                        <code>{item.tag}</code>: {(item.matchedAssets ?? []).join(', ')}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : null}
+            <div className="pcl-githubCandidatesHead">
+              <strong>{fill(t('github.candidatesTitle'), { count: preview.candidates?.length ?? 0 })}</strong>
+            </div>
+            {(preview.candidates?.length ?? 0) === 0 ? (
+              <p className="pcl-quietText">{t('github.noCandidates')}</p>
+            ) : (
+              <ul className="pcl-githubCandidates">
+                {preview.candidates.slice(0, 6).map((cand) => (
+                  <li key={cand.releaseId}>
+                    <div className="pcl-githubCandTop">
+                      <strong>{cand.versionNumber}</strong>
+                      <code>{cand.fileName}</code>
+                    </div>
+                    <div className="pcl-githubCandBadges">
+                      {cand.prerelease ? <Pill tone="warn">{t('github.prereleaseBadge')}</Pill> : null}
+                      {renderIntegrityPill(cand.integrity)}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ) : null}
+      </div>
+      <footer className="pcl-modalFooter">
+        {existing ? (
+          <button type="button" className="pcl-button pcl-button--dangerQuiet" onClick={() => void runUnbind()} disabled={busy}>
+            {unbinding ? <Spinner /> : <Icon name="trash" size={15} />}
+            {unbinding ? t('github.unbinding') : t('github.unbind')}
+          </button>
+        ) : <span />}
+        <div className="pcl-modalActions">
+          <button type="button" className="pcl-button pcl-button--quiet" onClick={onClose} disabled={busy}>{t('common.cancel')}</button>
+          <button type="button" className="pcl-button pcl-button--ink" onClick={() => void confirmBind()} disabled={!canConfirm}>
+            {bindingBusy ? <Spinner /> : <Icon name="check" size={15} />}
+            {bindingBusy ? t('github.binding') : t('github.confirmBind')}
+          </button>
+        </div>
+      </footer>
+      <p className="pcl-modalFootnote">{t('github.noticeNoInstall')}</p>
+    </Modal>
+  );
+}

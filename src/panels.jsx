@@ -465,7 +465,7 @@ const INVENTORY_KEYS = [
   ['worlds', 'world', 'worlds'],
 ];
 
-function InstalledView({ t, lang, installed, inventory, target, onRemove, onGoDiscover, busy, adopting, onAdopt }) {
+function InstalledView({ t, lang, installed, inventory, target, onRemove, onEditGitHub, onGoDiscover, busy, adopting, onAdopt }) {
   const [filter, setFilter] = React.useState('all');
   const filtered = filter === 'all' ? installed : installed.filter((entry) => entry.kind === filter);
   const kindsPresent = KINDS.filter((kind) => kind !== 'world' || installed.some((entry) => entry.kind === 'world') || target.valid);
@@ -535,6 +535,9 @@ function InstalledView({ t, lang, installed, inventory, target, onRemove, onGoDi
                   <div className="pcl-installTitleLine">
                     <span className="pcl-installTitle">{entry.title}</span>
                     <Pill tone="neutral">{kindLabel(t, entry.kind)}</Pill>
+                    {entry.externalSource?.type === 'github-release' ? (
+                      <Pill tone="success">{fill(t('installed.githubBound'), { repo: `${entry.externalSource.owner}/${entry.externalSource.repo}` })}</Pill>
+                    ) : null}
                     {!entry.exists ? <Pill tone="danger">{t('installed.missing')}</Pill> : null}
                   </div>
                   <div className="pcl-installMeta">
@@ -545,9 +548,16 @@ function InstalledView({ t, lang, installed, inventory, target, onRemove, onGoDi
                   </div>
                   <code className="pcl-pathCode">{entry.relativePath}</code>
                 </div>
-                <button type="button" className="pcl-button pcl-button--dangerQuiet" onClick={() => onRemove(entry)} disabled={busy}>
-                  <Icon name="trash" size={15} />{t('installed.remove')}
-                </button>
+                <div className="pcl-installActions">
+                  {entry.kind === 'mod' && entry.source === 'local' && onEditGitHub ? (
+                    <button type="button" className="pcl-button pcl-button--outline pcl-button--sm" onClick={() => onEditGitHub(entry)} disabled={busy}>
+                      <Icon name="sliders" size={14} />{entry.externalSource ? t('installed.githubEdit') : t('installed.githubSource')}
+                    </button>
+                  ) : null}
+                  <button type="button" className="pcl-button pcl-button--dangerQuiet" onClick={() => onRemove(entry)} disabled={busy}>
+                    <Icon name="trash" size={15} />{t('installed.remove')}
+                  </button>
+                </div>
               </article>
             );
           })}
@@ -578,7 +588,7 @@ function updateWarningText(t, warning) {
   return translated !== key ? translated : (warning.message ?? warning.code ?? '');
 }
 
-function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onRequestApply, onRestoreSnapshot, snapshots = [], busy }) {
+function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onRequestApply, onRestoreSnapshot, snapshots = [], crashDiagnosis = null, diagnosingCrash = false, onDiagnoseCrash, busy }) {
   const [selected, setSelected] = React.useState(() => new Set(updatesData?.updates?.map((item) => item.entryId) ?? []));
   const updateIdsKey = (updatesData?.updates ?? []).map((item) => item.entryId).join(',');
   React.useEffect(() => {
@@ -666,6 +676,7 @@ function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onReques
                       <strong>{item.title}</strong>
                       <Pill tone="neutral">{kindLabel(t, item.kind)}</Pill>
                       {item.packTitle ? <Pill tone="neutral">{fill(t('updates.inPack'), { title: item.packTitle })}</Pill> : null}
+                      {item.source === 'github' ? <Pill tone="neutral">GitHub</Pill> : null}
                       <Pill tone={item.versionType === 'release' ? 'success' : 'warn'}>{channelLabel(t, item.versionType)}</Pill>
                     </span>
                     <span className="pcl-versionSwap">
@@ -711,6 +722,74 @@ function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onReques
           </ul>
         </section>
       ) : null}
+      <section className="pcl-crashBox" aria-labelledby="pcl-crash-heading">
+        <div className="pcl-crashHead">
+          <div>
+            <h3 id="pcl-crash-heading"><Icon name="warning" size={15} />{t('crash.title')}</h3>
+            <p>{t('crash.body')}</p>
+          </div>
+          <div className="pcl-crashHeadActions">
+            <Pill tone="neutral">{t('crash.readOnlyBadge')}</Pill>
+            <button
+              type="button"
+              className="pcl-button pcl-button--outline"
+              disabled={!target.valid || diagnosingCrash || busy}
+              onClick={() => onDiagnoseCrash?.()}
+            >
+              {diagnosingCrash ? <Spinner /> : <Icon name="search" size={15} />}
+              {diagnosingCrash ? t('crash.running') : t('crash.action')}
+            </button>
+          </div>
+        </div>
+        {crashDiagnosis ? (
+          <div className="pcl-crashResult">
+            {crashDiagnosis.reason === 'no-update-snapshot' ? (
+              <p className="pcl-quietText">{t('crash.noSnapshot')}</p>
+            ) : !crashDiagnosis.found ? (
+              <p className="pcl-quietText">{fill(t('crash.noFindings'), { count: crashDiagnosis.reportsChecked?.length ?? 0 })}</p>
+            ) : (
+              <>
+                <p className="pcl-crashSummary">
+                  {fill(t('crash.findingsSummary'), {
+                    count: crashDiagnosis.findings?.length ?? 0,
+                    reports: crashDiagnosis.reportsChecked?.length ?? 0,
+                  })}
+                </p>
+                <ul className="pcl-crashFindings">
+                  {(crashDiagnosis.findings ?? []).map((finding, idx) => (
+                    <li className="pcl-crashFinding" key={`${finding.file}-${finding.line}-${idx}`}>
+                      <div className="pcl-crashFindingTop">
+                        <Pill tone={finding.confidence === 'high' ? 'danger' : 'warn'}>
+                          {t(`crash.confidence.${finding.confidence || 'medium'}`)}
+                        </Pill>
+                        <Pill tone="neutral">{t(`crash.kind.${finding.kind || 'mixin-conflict'}`)}</Pill>
+                        {finding.culpritModId ? (
+                          <strong>{fill(t('crash.culprit'), { mod: finding.culpritModId })}</strong>
+                        ) : null}
+                        <span className="pcl-crashLoc">{fill(t('crash.location'), { file: finding.file, line: finding.line })}</span>
+                      </div>
+                      {finding.excerpt ? <code className="pcl-crashExcerpt">{finding.excerpt}</code> : null}
+                      {finding.relatedUpdates?.length > 0 ? (
+                        <small className="pcl-crashRelated">
+                          {fill(t('crash.relatedUpdates'), {
+                            mods: finding.relatedUpdates.map((u) => (u.version ? `${u.title} (${u.version})` : u.title)).join(', '),
+                          })}
+                        </small>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+                {crashDiagnosis.recommendedRollbackSnapshotId ? (
+                  <div className="pcl-callout pcl-callout--warn" role="status">
+                    <Icon name="info" size={16} />
+                    <span>{fill(t('crash.rollbackHint'), { id: crashDiagnosis.recommendedRollbackSnapshotId })}</span>
+                  </div>
+                ) : null}
+              </>
+            )}
+          </div>
+        ) : null}
+      </section>
       <section className="pcl-snapshotsBox" aria-labelledby="pcl-snapshots-heading">
         <div className="pcl-snapshotsHead">
           <div>
@@ -845,13 +924,15 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
                 ) : null}
                 {!isError && fallbackItems.length > 0 ? (
                   <p className="pcl-downloadFallback">
-                    次新兼容版本：{fallbackItems.map((u) => (u.selectedVersionNumber ? `${u.title} (${u.selectedVersionNumber})` : u.title)).join('、')}
+                    {fill(t('downloads.fallbackVersion'), {
+                      items: fallbackItems.map((u) => (u.selectedVersionNumber ? `${u.title} (${u.selectedVersionNumber})` : u.title)).join('、'),
+                    })}
                   </p>
                 ) : null}
                 {!isError && limitReached ? (
                   <p className="pcl-downloadLimitNote">
                     <Icon name="warning" size={13} />
-                    求解达到搜索或探测上限，已应用安全兼容子集（未必是全局最优）
+                    {t('downloads.solverLimitReached')}
                   </p>
                 ) : null}
                 {backupDir ? <code className="pcl-downloadBackup" title={backupDir}>{backupDir}</code> : null}

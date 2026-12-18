@@ -10,7 +10,16 @@
 
 ## 安装
 
-在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.6.9 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.6.9) 下载预构建包 `dsh-block-workshop-1.6.9.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.7.0 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.7.0) 下载预构建包 `dsh-block-workshop-1.7.0.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+
+## 1.7.0 领域拆分收尾、GitHub 来源、崩溃诊断与页面过渡
+
+- **服务拆分收尾**：`lib/service.js` 从 3,925 行降到 2,095 行，新增 `lib/planner.js`（安装规划、路径/节点、整合包清单与依赖递归）与 `lib/updater.js`（更新检查、批量求解编排、GitHub 更新、只读崩溃诊断）；公开行为保持兼容。
+- **GitHub Releases 本地来源**：本地模组可在已安装列表打开绑定弹窗，显式设置 owner/repo、资产 glob、版本前缀和预发布选项，预览候选/哈希/歧义后确认。检查更新只提供严格升级；更新下载逐跳校验 GitHub 重定向，验证 digest/sidecar/未验证标记与 jar modId，写入前快照、失败自动回滚。新增 `/github/preview`、`/github/bind`、`/github/unbind` 与对应工具动作。
+- **只读崩溃诊断**：更新页新增「诊断最近崩溃」，按最近 `update` 快照时间只读扫描之后的 crash-reports 与 latest.log，显示归因、置信度、文件行号、原文与关联近期更新，只提示可手动回退的快照 ID。新增 `GET /crash-diagnose` 与 `diagnose_crash`。
+- **页面切换微过渡**：仅主标签切换播放一次约 185ms 的淡入上移；数据刷新不重播，遵守 `prefers-reduced-motion`，不改布局、焦点或滚动。
+- **i18n**：新增 70 个中英文 key（各 514），清理 1.6.9 遗留的硬编码文案。
+- **测试**：当前 79 项通过（新增 GitHub/崩溃诊断集成与单元测试）。
 
 ## 1.6.9 求解器加固、UI 反馈与下载/快照模块拆分
 
@@ -19,7 +28,7 @@
 - **UI 反馈**：任务横幅、完成 Toast、下载卡片显示次新兼容版本名称/版本号；`limitReached` 明确提示“安全兼容子集、未必全局最优”。加入用户要求的克制过渡、进度光带与 `prefers-reduced-motion`。
 - **第一批拆分**：新增 `lib/downloader.js` 与 `lib/snapshots.js`；`service.js` 保留委托；恢复 `publicSnapshot` 的 `gameDir`/`appVersion` 字段避免 API 回退。
 - **待接线模块**：`lib/github-releases.js`（有界 glob、GitHub 重定向白名单/ETag/限流/完整性提示/JAR 来源提示）与 `lib/crash-diagnose.js`（只读、按时间过滤的 Mixin/ABI 崩溃归因）已加入并有测试，但尚未接入路由、服务或前端。
-- **测试**：当前 72 项测试通过。
+- **测试**：当时 72 项测试通过。
 
 ## 1.6.8 批量更新接入有界回溯求解器
 
@@ -218,7 +227,7 @@ node --check client.js
 
 本次交付中执行过的验证：
 
-- `node --test tests/*.test.mjs`：72 项通过，覆盖 ZIP 安全与解压、版本/加载器识别、搜索过滤、安装计划、依赖解析、哈希校验、冲突备份、更新、卸载、已有资源识别、地图导入、整合包安装/更新、HTTP 路由、跨站写入拒绝、Agent 工具，以及 CurseForge 映射/指纹、多源合并、AI 搜索与缓存翻译、可选/推荐计划、文件夹选择桥、整合包内模组哈希更新与备份、本地中文别名零 Token 搜索、自定义 Forge 实例版本推断、版本通道与任务历史清理、更新检查结果持久缓存、更新前模组兼容性预检、本地模组纳管与嵌套元数据、整批兼容求解、复杂版本范围、缺失必需依赖、Fabric depends/breaks、快照与回退、图片代理安全、快照完整性、大小写回归、自动回滚故障注入、有界回溯求解器、端到端接入、候选哈希预校验、第二轮展开、GitHub Releases 来源与只读崩溃归因。
+- `node --test tests/*.test.mjs`：79 项通过，覆盖 ZIP 安全与解压、版本/加载器识别、搜索过滤、安装计划、依赖解析、哈希校验、冲突备份、更新、卸载、已有资源识别、地图导入、整合包安装/更新、HTTP 路由、跨站写入拒绝、Agent 工具，以及 CurseForge 映射/指纹、多源合并、AI 搜索与缓存翻译、可选/推荐计划、文件夹选择桥、整合包内模组哈希更新与备份、本地中文别名零 Token 搜索、自定义 Forge 实例版本推断、版本通道与任务历史清理、更新检查结果持久缓存、更新前模组兼容性预检、本地模组纳管与嵌套元数据、整批兼容求解、复杂版本范围、缺失必需依赖、Fabric depends/breaks、快照与回退、图片代理安全、快照完整性、大小写回归、自动回滚故障注入、有界回溯求解器、端到端接入、候选哈希预校验、第二轮展开、GitHub Releases 绑定/更新/哈希与只读崩溃诊断接入。
 - 真实 Modrinth 生产接口冒烟：搜索模组/光影/材质包/整合包、获取 Sodium 详情、安装 Sodium、在没有新版本时检查更新。
 - 真实 Modrinth 生产接口整合包冒烟：安装 Fabulously Optimized 6.5.0（52 个下载步骤、48 个模组），成功创建独立版本目录并复制 Fabric 配置。
 - 在现有 DSH 窗口内通过 Web UI：连接测试实例、搜索 Sodium、查看项目详情、查看安装计划、通过工具完成安装、检查更新、导入地图 ZIP、移除地图、识别已有资源，并在「插件」页核对中文标题、图标与详情预览图。测试使用的假实例、安装的资源与插件状态已在交付前清理，插件保持连接为空、等待用户选择真实 `.minecraft` 目录。
