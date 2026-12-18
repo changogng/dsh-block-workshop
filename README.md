@@ -8,6 +8,10 @@
 - 源码仓库：`dsh-block-workshop`（GitHub 公开发布）
 - 许可证：MIT
 
+## 安装
+
+在 DeepSeek Harness 的插件管理器中通过 GitHub 来源填写 `https://github.com/changogng/dsh-block-workshop`；或从 [v1.3.0 发布页](https://github.com/changogng/dsh-block-workshop/releases/tag/v1.3.0) 下载预构建包 `dsh-block-workshop-1.3.0.tgz` 并在插件管理中指定本地包。需要 DSH `0.3.0-rc.4` 或兼容版本。首次使用请在「方块工坊 → 配置实例」连接自己的游戏目录。
+
 ## 1.1 新增
 
 - **多源目录**：Modrinth 官方 API + CurseForge。CurseForge 可以用你自己申请的官方 API key（DSH 环境变量 `CURSEFORGE_API_KEY`），也可以在配置里明确启用 **MCIM 镜像**（无需 CF key，但它是第三方公益缓存，需遵守其接入规则；当前配置可在 `config.curseForgeMode` 查看）。`auto` 模式只有官方 key 时不启用镜像。来源徽标会标明 `CurseForge · MCIM`。

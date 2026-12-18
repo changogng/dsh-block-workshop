@@ -6,3 +6,5 @@ Thumbs.db
 .env.*
 tmp/
 coverage/
+dist/
+*.tgz
