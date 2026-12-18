@@ -1,0 +1,82 @@
+# 更新日志（Changelog）
+
+本项目按语义化版本记录每次发布的主要变更。
+
+## v1.7.3（下载链路与来源解析加固）
+
+- **下载器逐跳校验**：`downloadOnce()` 改为手动跟随重定向（最多 5 跳），每跳重新验证协议、主机与端口；只向 `.forgecdn.net` 发送 CurseForge API Key，跨域后立即剥离，并释放 3xx/非 2xx/超大响应的 body。
+- **GitHub 来源解析**：拒绝 `.` / `..` 仓库名、非 HTTP(S) 链接，以及 `topics`、`sponsors`、`orgs`、`search` 等 GitHub 保留顶层路径；抽出纯内存候选人匹配函数，AI 来源匹配只请求一次 Release 列表。
+- **本地 JAR 与快照防护**：AI 来源匹配拒绝符号链接、非普通文件及超过 128 MiB 的本地 JAR；快照恢复预检使用 `lstat` 拒绝符号链接；CurseForge 重试退避可被取消并释放响应体。
+- **前端与 i18n**：GitHub 绑定弹窗补上 `aiMatching` 确认守卫、解绑 busy 守卫和卸载后状态保护；补齐剩余错误码的中英文翻译（中英文键完全一致）。
+- **文档整理**：README 重构为公开项目首页，版本历史迁移至本文件，移除本机路径和过期说明；新增示意图引用并补充开发与测试说明。
+- **测试**：94/94 通过（新增 6 项回归与错误码 i18n 全覆盖守卫）。
+
+## v1.7.2（审计加固版）
+
+- **本地模组收编修复**：补回 `lib/service.js` 领域拆分时遗漏的 `readModJarInfo` 导入，修复 `adoptExisting()` 静默丢失版本号与标题退化问题；清理无用导入与死函数。
+- **下载与重定向安全**：
+  - `downloadOnce()` 改为手动逐跳重定向校验（最多 5 跳），每跳重新验证信任主机与 HTTPS，离开 `.forgecdn.net` 时剥离 `x-api-key`，并拒绝非 443 端口。
+  - `fetchGitHubValidated()` 跨源重定向时剥离 `Authorization` / `Cookie`，拒绝非 443 端口并释放 3xx 响应体；`GitHubReleaseClient` 增加默认超时并将 ETag 缓存按 `owner/repo:perPage` 隔离（上限 100 条）。
+  - `validateGitHubBinding()` 与 `parseGitHubRepoUrl()` 拒绝 `.` / `..` 路径穿越、非 HTTP(S) 协议及 GitHub 保留顶层路径（`topics/`、`sponsors/`、`orgs/`、`search/` 等）。
+  - 图片代理拒绝包含凭据或非 443 端口的 URL 并释放 3xx 响应体；世界更新检查改为手动逐跳校验。
+- **更新、快照与崩溃诊断加固**：
+  - `updateGitHubMod()` 在写入文件前执行模组兼容性预检（不兼容时返回 `UPDATE_BLOCKED` 且不修改原 JAR），对 Sidecar 哈希文件采用有界流式读取，并在台账保存失败时回滚内存条目。
+  - `suggestGitHubBinding()` 的回退通配符收窄改为在内存中基于已拉取的 Release 列表计算，单次 AI 匹配仅请求 1 次 GitHub API；拒绝读取符号链接或超限体积的本地 JAR。
+  - `restoreSnapshotFiles()` 与 `diagnosePostUpdateCrash()` 统一改用 `lstat()` 拒绝符号链接；修复 `abi-mismatch` 完整类名提取与近期更新关联。
+  - `CurseForgeSource._request()` 重试退避支持取消信号并释放非 2xx 响应体。
+- **前端与双语补全**：
+  - 更新/回滚/安装/卸载完成后自动清理过期崩溃诊断结果，并以请求代次拦截切换实例产生的陈旧响应。
+  - `GitHubBindingDialog` 补齐 `aiMatching` 并发守卫与组件卸载保护。
+  - 补齐全部 93 个 `PclBoxError` 错误码的中英文翻译（中英文键完全一致）。
+
+## v1.7.1
+
+- **手动 AI 匹配本地模组 GitHub 来源**：在 GitHub 来源绑定弹窗新增「AI 匹配来源」按钮（仅手动点击触发，绝不自动运行或自动绑定）。
+- 结合本地 JAR 元数据、modId/版本与 DSH 网络搜索结果，仅从已验证候选中选择官方仓库并给出资产 glob、版本前缀与预发布建议，自动回填弹窗与预览供人工核对。
+- 新增 `POST /api/pclbox/github/ai-match` 与 `suggestGitHubBinding()`（严格只读）。
+
+## v1.7.0
+
+- **领域模块拆分收尾**：`lib/service.js` 从 3,925 行精简至 ~2,095 行，拆出 `lib/planner.js`（安装规划、路径/节点、整合包清单、依赖递归）与 `lib/updater.js`（更新检查、批量求解编排、GitHub 来源更新、崩溃诊断）。
+- **GitHub Releases 本地模组来源**：支持为本地托管模组显式绑定 `owner/repo`、有界 glob、版本前缀和预发布通道；更新时逐跳校验 GitHub 重定向、验证 digest/sidecar 哈希与 JAR 顶层 `modId`，写入前建快照、失败自动回滚。新增 `/github/preview`、`/github/bind`、`/github/unbind` 及对应 Agent 工具动作。
+- **只读更新后崩溃诊断**：新增 `GET /api/pclbox/crash-diagnose` 与 `diagnose_crash`，按最近一次 `update` 快照时间只读扫描之后的 `crash-reports/` 与 `logs/latest.log`，识别 Mixin/ABI 冲突线索并提示可手动回退的快照 ID。
+- **主标签微过渡与 i18n 补全**：为主标签切换加入约 185ms 的克制淡入上移过渡（遵守 `prefers-reduced-motion`），新增 70 组双语文案并清理硬编码文本。
+
+## v1.6.9
+
+- **次新候选哈希预校验**：次新候选下载后在进入求解器前即校验哈希，损坏候选直接剔除并尝试下一个。
+- **第二轮关联展开**：当首轮次新候选引入与原“干净分量”的新冲突时，自动对波及分量执行第二轮候选展开并重新求解。
+- **UI 反馈与首轮拆分**：任务横幅与完成提示展示降级采用的次新兼容版本及 `limitReached` 提示；拆出 `lib/downloader.js` 与 `lib/snapshots.js`。
+
+## v1.6.8
+
+- **批量更新接入有界回溯求解器**：`update()` 主流程接入 `solveModUpdates()`，支持同项目次新版本与自动依赖多节点候选。
+- **两步预算化懒展开**：仅对冲突连通分量展开最多 5 个候选版本，受 `maxFallbackDownloads`（默认 24）及四重搜索预算保护。
+
+## v1.6.7
+
+- **更新中途失败自动回滚**：快照创建后，校验、文件移动或台账保存任一步失败均自动恢复资源目录与台账，并在恢复前另存 `pre-rollback` 安全快照。
+- **独立有界回溯求解模块**：新增 `lib/update-solver.js`，支持连通分量拆图、分支定界与四重预算限制。
+
+## v1.6.6
+
+- **安全与健壮性加固**：图片代理手动逐跳校验、禁止 SVG、流式大小上限与沙盒 CSP；跨站写请求增加 `Sec-Fetch-Site` 检查；快照恢复前先完整校验源文件再写入；修复大写 `LEVEL.DAT` 与非法日期排序等回归。
+
+## v1.6.5
+
+- **智能批量更新与更新前快照**：支持在部分模组冲突时仅暂缓冲突项而非阻断整批；完善 Forge/Fabric 版本区间判定；新增更新前自动快照与一键回退（`restore_snapshot`）。事故复盘见 [docs/INCIDENT-1.3-UPDATE.md](docs/INCIDENT-1.3-UPDATE.md)。
+
+## v1.6.0 – v1.6.1
+
+- **更新前兼容性预检**：先下载校验全部候选 JAR，检查 `mods.toml` / `fabric.mod.json` 依赖与 `NOT-COMPATIBLE` 冲突及 `@Mod` ID 一致性。
+- **本地模组纳管与嵌套元数据**：未匹配 Modrinth 的本地模组以 `source: local` 纳入台账；支持 loader-hybrid 与 JarJar 嵌套元数据解析。
+
+## v1.5.0 – v1.5.1
+
+- **更新检查持久缓存**：检查结果按实例指纹缓存 24 小时，应用更新直接复用，变更操作后精确失效。
+- **稳定版通道防降级**：稳定版通道不再把较旧的正式版推荐为已装测试版的更新。
+
+## v1.1 – v1.3
+
+- **多源与 AI 能力**：接入 CurseForge（官方 API Key / 可选 MCIM 镜像）、本地中文模组别名零 Token 搜索、AI 中文检索与简介翻译、可选联动与 AI 附属推荐、网络兼容性线索。
+- **整合包内模组更新与下载管理**：支持基于 SHA-1 识别并更新 Modrinth 整合包内模组；新增下载管理页、有界并发下载池与稳定版/优先测试版通道切换。

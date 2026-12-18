@@ -841,6 +841,8 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
   const [preview, setPreview] = React.useState(null);
   const [previewFingerprint, setPreviewFingerprint] = React.useState('');
   const [error, setError] = React.useState(null);
+  const mountedRef = React.useRef(true);
+  React.useEffect(() => () => { mountedRef.current = false; }, []);
   const titleId = React.useId();
 
   const currentFingerprint = githubBindingFingerprint({
@@ -858,6 +860,7 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
     && !previewing
     && !bindingBusy
     && !unbinding
+    && !aiMatching
   );
 
   function buildPayload() {
@@ -882,14 +885,16 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
     setPreviewing(true);
     try {
       const result = await api('/github/preview', { method: 'POST', body: buildPayload() });
+      if (!mountedRef.current) return;
       setPreview(result);
       setPreviewFingerprint(requestedFingerprint);
     } catch (err) {
+      if (!mountedRef.current) return;
       setPreview(null);
       setPreviewFingerprint('');
       setError(errorText(t, err));
     } finally {
-      setPreviewing(false);
+      if (mountedRef.current) setPreviewing(false);
     }
   }
 
@@ -900,6 +905,7 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
     setAiMatching(true);
     try {
       const result = await api('/github/ai-match', { method: 'POST', body: { entryId: entry.id } });
+      if (!mountedRef.current) return;
       const binding = result.binding ?? {};
       setOwner(binding.owner ?? '');
       setRepo(binding.repo ?? '');
@@ -910,9 +916,10 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
       setPreviewFingerprint(githubBindingFingerprint(binding));
       setAiMatch(result);
     } catch (err) {
+      if (!mountedRef.current) return;
       setError(errorText(t, err));
     } finally {
-      setAiMatching(false);
+      if (mountedRef.current) setAiMatching(false);
     }
   }
 
@@ -922,25 +929,29 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
     setBindingBusy(true);
     try {
       const result = await api('/github/bind', { method: 'POST', body: buildPayload() });
+      if (!mountedRef.current) return;
       onSaved?.('bound', result);
     } catch (err) {
+      if (!mountedRef.current) return;
       setError(errorText(t, err));
     } finally {
-      setBindingBusy(false);
+      if (mountedRef.current) setBindingBusy(false);
     }
   }
 
   async function runUnbind() {
-    if (!existing || unbinding || bindingBusy) return;
+    if (!existing || busy) return;
     setError(null);
     setUnbinding(true);
     try {
       const result = await api('/github/unbind', { method: 'POST', body: { entryId: entry.id } });
+      if (!mountedRef.current) return;
       onSaved?.('unbound', result);
     } catch (err) {
+      if (!mountedRef.current) return;
       setError(errorText(t, err));
     } finally {
-      setUnbinding(false);
+      if (mountedRef.current) setUnbinding(false);
     }
   }
 

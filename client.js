@@ -574,6 +574,28 @@ var zh = {
   "error.SNAPSHOT_CORRUPT": "快照文件不完整或已损坏，无法恢复。",
   "error.SNAPSHOT_TARGET_MISMATCH": "这个快照属于另一个实例，无法套用到当前实例。",
   "error.TARGET_CHANGED": "安装目标在任务执行期间发生了变化，请重试。",
+  "error.ABORTED": "操作已取消。",
+  "error.ACCESS_DENIED": "没有访问目标目录或文件的权限。",
+  "error.AI_EMPTY": "AI 模型没有返回有效内容，请稍后重试。",
+  "error.BACKUP_COLLISION": "备份目标已存在，已取消覆盖。",
+  "error.BAD_IMAGE_URL": "图片地址无效或不在受信任来源上。",
+  "error.BAD_ORIGIN": "拒绝来自非同源页面的写入请求。",
+  "error.BODY_TOO_LARGE": "请求体过大，已拒绝处理。",
+  "error.DESTINATION_IS_DIRECTORY": "目标写入路径已存在同名目录，已中止覆盖。",
+  "error.FOLDER_PICKER_FAILED": "无法打开系统文件夹选择器，请手动粘贴目录路径。",
+  "error.FOLDER_PICKER_TIMEOUT": "等待文件夹选择器超时，请重试或手动粘贴路径。",
+  "error.FOLDER_PICKER_UNSUPPORTED": "当前系统不支持打开文件夹选择器，请手动粘贴目录路径。",
+  "error.IMAGE_FETCH_FAILED": "加载远程图片失败。",
+  "error.IMAGE_TOO_LARGE": "远程图片体积超过安全上限。",
+  "error.INTERNAL_ERROR": "发生未预期的内部错误，请查看日志后重试。",
+  "error.INVALID_PROJECT_ID": "项目 ID 格式无效。",
+  "error.INVALID_SETTINGS": "配置参数无效，请检查后重试。",
+  "error.INVALID_VERSION_ID": "版本 ID 格式无效。",
+  "error.METHOD_NOT_ALLOWED": "不支持该请求方式。",
+  "error.NAME_COLLISION": "无法生成不重复的目录名称。",
+  "error.UNKNOWN_ACTION": "不支持的操作类型。",
+  "error.UNSAFE_PATH": "目标路径超出允许的目录范围，已拒绝操作。",
+  "error.WEB_UNAVAILABLE": "当前 DSH 没有可用的网络搜索服务。",
   "warning.GITHUB_RATE_LIMITED": "GitHub API 触发速率限制，无法确认该模组是否有新版本。",
   "warning.GITHUB_BINDING_AMBIGUOUS": "GitHub 发布中存在多个匹配的 JAR 资产，请收窄匹配规则。",
   "warning.GITHUB_UNVERIFIED_HASH": "该 GitHub 发布未提供校验哈希，已按未验证哈希处理并保留更新前快照。",
@@ -1108,6 +1130,28 @@ var en = {
   "error.SNAPSHOT_CORRUPT": "Snapshot files are incomplete or corrupted.",
   "error.SNAPSHOT_TARGET_MISMATCH": "This snapshot belongs to a different instance.",
   "error.TARGET_CHANGED": "The target instance changed while the job was running. Please retry.",
+  "error.ABORTED": "Operation was cancelled.",
+  "error.ACCESS_DENIED": "Permission denied when accessing the target file or directory.",
+  "error.AI_EMPTY": "The AI model returned an empty response. Please try again.",
+  "error.BACKUP_COLLISION": "Backup destination already exists; overwrite was aborted.",
+  "error.BAD_IMAGE_URL": "The image URL is invalid or not from a trusted source.",
+  "error.BAD_ORIGIN": "Cross-origin write request rejected.",
+  "error.BODY_TOO_LARGE": "Request body exceeds the allowed size limit.",
+  "error.DESTINATION_IS_DIRECTORY": "A directory already exists at the target file path.",
+  "error.FOLDER_PICKER_FAILED": "Could not open the native folder picker. Please paste the path manually.",
+  "error.FOLDER_PICKER_TIMEOUT": "The folder picker timed out. Please retry or paste the path manually.",
+  "error.FOLDER_PICKER_UNSUPPORTED": "The native folder picker is not supported on this platform. Please paste the path manually.",
+  "error.IMAGE_FETCH_FAILED": "Failed to fetch the remote image.",
+  "error.IMAGE_TOO_LARGE": "The remote image exceeds the allowed size limit.",
+  "error.INTERNAL_ERROR": "An unexpected internal error occurred. Please check logs and retry.",
+  "error.INVALID_PROJECT_ID": "Invalid project ID.",
+  "error.INVALID_SETTINGS": "Invalid configuration settings.",
+  "error.INVALID_VERSION_ID": "Invalid version ID.",
+  "error.METHOD_NOT_ALLOWED": "HTTP method not allowed.",
+  "error.NAME_COLLISION": "Could not generate a unique directory name.",
+  "error.UNKNOWN_ACTION": "Unsupported action.",
+  "error.UNSAFE_PATH": "Target path escapes the allowed directory.",
+  "error.WEB_UNAVAILABLE": "No web search service is available in this DSH instance.",
   "warning.GITHUB_RATE_LIMITED": "GitHub API rate-limited; could not verify updates for this mod.",
   "warning.GITHUB_BINDING_AMBIGUOUS": "Multiple JAR assets matched in GitHub releases; narrow the asset glob.",
   "warning.GITHUB_UNVERIFIED_HASH": "This GitHub release provided no checksum; installed with unverified hash notice and pre-update snapshot.",
@@ -3186,6 +3230,10 @@ function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
   const [preview, setPreview] = import_react4.default.useState(null);
   const [previewFingerprint, setPreviewFingerprint] = import_react4.default.useState("");
   const [error, setError] = import_react4.default.useState(null);
+  const mountedRef = import_react4.default.useRef(true);
+  import_react4.default.useEffect(() => () => {
+    mountedRef.current = false;
+  }, []);
   const titleId = import_react4.default.useId();
   const currentFingerprint = githubBindingFingerprint({
     owner: owner.trim(),
@@ -3196,7 +3244,7 @@ function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
   });
   const previewIsFresh = Boolean(preview && previewFingerprint === currentFingerprint);
   const canConfirm = Boolean(
-    previewIsFresh && preview.candidates?.length > 0 && (preview.ambiguous?.length ?? 0) === 0 && !previewing && !bindingBusy && !unbinding
+    previewIsFresh && preview.candidates?.length > 0 && (preview.ambiguous?.length ?? 0) === 0 && !previewing && !bindingBusy && !unbinding && !aiMatching
   );
   function buildPayload() {
     return {
@@ -3219,14 +3267,16 @@ function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
     setPreviewing(true);
     try {
       const result = await api("/github/preview", { method: "POST", body: buildPayload() });
+      if (!mountedRef.current) return;
       setPreview(result);
       setPreviewFingerprint(requestedFingerprint);
     } catch (err) {
+      if (!mountedRef.current) return;
       setPreview(null);
       setPreviewFingerprint("");
       setError(errorText(t, err));
     } finally {
-      setPreviewing(false);
+      if (mountedRef.current) setPreviewing(false);
     }
   }
   async function runAiMatch() {
@@ -3236,6 +3286,7 @@ function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
     setAiMatching(true);
     try {
       const result = await api("/github/ai-match", { method: "POST", body: { entryId: entry.id } });
+      if (!mountedRef.current) return;
       const binding = result.binding ?? {};
       setOwner(binding.owner ?? "");
       setRepo(binding.repo ?? "");
@@ -3246,9 +3297,10 @@ function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
       setPreviewFingerprint(githubBindingFingerprint(binding));
       setAiMatch(result);
     } catch (err) {
+      if (!mountedRef.current) return;
       setError(errorText(t, err));
     } finally {
-      setAiMatching(false);
+      if (mountedRef.current) setAiMatching(false);
     }
   }
   async function confirmBind() {
@@ -3257,24 +3309,28 @@ function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
     setBindingBusy(true);
     try {
       const result = await api("/github/bind", { method: "POST", body: buildPayload() });
+      if (!mountedRef.current) return;
       onSaved?.("bound", result);
     } catch (err) {
+      if (!mountedRef.current) return;
       setError(errorText(t, err));
     } finally {
-      setBindingBusy(false);
+      if (mountedRef.current) setBindingBusy(false);
     }
   }
   async function runUnbind() {
-    if (!existing || unbinding || bindingBusy) return;
+    if (!existing || busy) return;
     setError(null);
     setUnbinding(true);
     try {
       const result = await api("/github/unbind", { method: "POST", body: { entryId: entry.id } });
+      if (!mountedRef.current) return;
       onSaved?.("unbound", result);
     } catch (err) {
+      if (!mountedRef.current) return;
       setError(errorText(t, err));
     } finally {
-      setUnbinding(false);
+      if (mountedRef.current) setUnbinding(false);
     }
   }
   function renderIntegrityPill(integrity) {
