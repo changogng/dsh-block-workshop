@@ -566,6 +566,14 @@ var zh = {
   "error.GITHUB_JAR_UNREADABLE": "当前本地模组 JAR 不存在或无法读取。",
   "error.GITHUB_MOD_ID_MISSING": "无法从本地模组 JAR 中识别顶层 modId。",
   "error.UNTRUSTED_GITHUB_URL": "拒绝访问非受信任的 GitHub 下载主机。",
+  "error.BAD_GITHUB_URL": "GitHub 下载或接口地址无效。",
+  "error.BAD_REDIRECT": "远端重定向响应无效。",
+  "error.TOO_MANY_REDIRECTS": "远端重定向次数超过安全上限。",
+  "error.UPDATE_BLOCKED": "更新已阻止：更新后的模组组合存在加载冲突，未修改任何文件。",
+  "error.SNAPSHOT_NOT_FOUND": "找不到对应的更新前快照。",
+  "error.SNAPSHOT_CORRUPT": "快照文件不完整或已损坏，无法恢复。",
+  "error.SNAPSHOT_TARGET_MISMATCH": "这个快照属于另一个实例，无法套用到当前实例。",
+  "error.TARGET_CHANGED": "安装目标在任务执行期间发生了变化，请重试。",
   "warning.GITHUB_RATE_LIMITED": "GitHub API 触发速率限制，无法确认该模组是否有新版本。",
   "warning.GITHUB_BINDING_AMBIGUOUS": "GitHub 发布中存在多个匹配的 JAR 资产，请收窄匹配规则。",
   "warning.GITHUB_UNVERIFIED_HASH": "该 GitHub 发布未提供校验哈希，已按未验证哈希处理并保留更新前快照。",
@@ -1092,6 +1100,14 @@ var en = {
   "error.GITHUB_JAR_UNREADABLE": "The installed local mod JAR is missing or unreadable.",
   "error.GITHUB_MOD_ID_MISSING": "Could not identify a top-level modId from the local mod JAR.",
   "error.UNTRUSTED_GITHUB_URL": "Blocked untrusted GitHub download host.",
+  "error.BAD_GITHUB_URL": "Invalid GitHub API or download URL.",
+  "error.BAD_REDIRECT": "Invalid remote redirect response.",
+  "error.TOO_MANY_REDIRECTS": "Too many remote redirects.",
+  "error.UPDATE_BLOCKED": "Update blocked: the resulting mod set has load-breaking conflicts; no files were modified.",
+  "error.SNAPSHOT_NOT_FOUND": "Snapshot not found.",
+  "error.SNAPSHOT_CORRUPT": "Snapshot files are incomplete or corrupted.",
+  "error.SNAPSHOT_TARGET_MISMATCH": "This snapshot belongs to a different instance.",
+  "error.TARGET_CHANGED": "The target instance changed while the job was running. Please retry.",
   "warning.GITHUB_RATE_LIMITED": "GitHub API rate-limited; could not verify updates for this mod.",
   "warning.GITHUB_BINDING_AMBIGUOUS": "Multiple JAR assets matched in GitHub releases; narrow the asset glob.",
   "warning.GITHUB_UNVERIFIED_HASH": "This GitHub release provided no checksum; installed with unverified hash notice and pre-update snapshot.",
@@ -3196,13 +3212,15 @@ function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
   }
   async function runPreview(event) {
     event?.preventDefault?.();
+    if (previewing || bindingBusy || unbinding || aiMatching || !owner.trim() || !repo.trim()) return;
+    const requestedFingerprint = currentFingerprint;
     setError(null);
     setAiMatch(null);
     setPreviewing(true);
     try {
       const result = await api("/github/preview", { method: "POST", body: buildPayload() });
       setPreview(result);
-      setPreviewFingerprint(currentFingerprint);
+      setPreviewFingerprint(requestedFingerprint);
     } catch (err) {
       setPreview(null);
       setPreviewFingerprint("");
@@ -3605,6 +3623,7 @@ function WorkshopApp({ t, lang }) {
   const [githubTarget, setGithubTarget] = import_react5.default.useState(null);
   const [crashDiagnosis, setCrashDiagnosis] = import_react5.default.useState(null);
   const [diagnosingCrash, setDiagnosingCrash] = import_react5.default.useState(false);
+  const diagnosisEpochRef = import_react5.default.useRef(0);
   const [kind, setKind] = import_react5.default.useState("mod");
   const [query, setQuery] = import_react5.default.useState("");
   const [sort, setSort] = import_react5.default.useState("relevance");
@@ -3669,6 +3688,10 @@ function WorkshopApp({ t, lang }) {
       await loadBootstrap();
       showToast("error", fill(tRef.current("job.failed"), { message: errorText(tRef.current, finished.error) }));
       return;
+    }
+    if (["update", "rollback", "install", "remove"].includes(finished.type)) {
+      diagnosisEpochRef.current += 1;
+      setCrashDiagnosis(null);
     }
     await loadBootstrap();
     if (finished.type === "install") {
@@ -3908,14 +3931,17 @@ function WorkshopApp({ t, lang }) {
   }
   async function runCrashDiagnosis() {
     if (diagnosingCrash || !data?.target?.valid) return;
+    const epoch = ++diagnosisEpochRef.current;
     setDiagnosingCrash(true);
     try {
       const result = await api("/crash-diagnose");
+      if (epoch !== diagnosisEpochRef.current) return;
       setCrashDiagnosis(result);
     } catch (error) {
+      if (epoch !== diagnosisEpochRef.current) return;
       showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
     } finally {
-      setDiagnosingCrash(false);
+      if (epoch === diagnosisEpochRef.current) setDiagnosingCrash(false);
     }
   }
   async function handleGitHubSaved(mode, result) {
@@ -3949,9 +3975,11 @@ function WorkshopApp({ t, lang }) {
     setRefreshing(false);
   }
   function onConfigSaved(bootstrap, toastKey) {
+    diagnosisEpochRef.current += 1;
     setData(bootstrap);
     setUpdatesData(null);
     setCrashDiagnosis(null);
+    setDiagnosingCrash(false);
     setConfigOpen(false);
     switchTab("discover");
     setBootError(null);

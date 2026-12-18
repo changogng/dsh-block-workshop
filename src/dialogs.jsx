@@ -875,13 +875,15 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
 
   async function runPreview(event) {
     event?.preventDefault?.();
+    if (previewing || bindingBusy || unbinding || aiMatching || !owner.trim() || !repo.trim()) return;
+    const requestedFingerprint = currentFingerprint;
     setError(null);
     setAiMatch(null);
     setPreviewing(true);
     try {
       const result = await api('/github/preview', { method: 'POST', body: buildPayload() });
       setPreview(result);
-      setPreviewFingerprint(currentFingerprint);
+      setPreviewFingerprint(requestedFingerprint);
     } catch (err) {
       setPreview(null);
       setPreviewFingerprint('');

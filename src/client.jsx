@@ -222,6 +222,7 @@ function WorkshopApp({ t, lang }) {
   const [githubTarget, setGithubTarget] = React.useState(null);
   const [crashDiagnosis, setCrashDiagnosis] = React.useState(null);
   const [diagnosingCrash, setDiagnosingCrash] = React.useState(false);
+  const diagnosisEpochRef = React.useRef(0);
   const [kind, setKind] = React.useState('mod');
   const [query, setQuery] = React.useState('');
   const [sort, setSort] = React.useState('relevance');
@@ -289,6 +290,10 @@ function WorkshopApp({ t, lang }) {
       await loadBootstrap();
       showToast('error', fill(tRef.current('job.failed'), { message: errorText(tRef.current, finished.error) }));
       return;
+    }
+    if (['update', 'rollback', 'install', 'remove'].includes(finished.type)) {
+      diagnosisEpochRef.current += 1;
+      setCrashDiagnosis(null);
     }
     await loadBootstrap();
     if (finished.type === 'install') {
@@ -546,14 +551,17 @@ function WorkshopApp({ t, lang }) {
 
   async function runCrashDiagnosis() {
     if (diagnosingCrash || !data?.target?.valid) return;
+    const epoch = ++diagnosisEpochRef.current;
     setDiagnosingCrash(true);
     try {
       const result = await api('/crash-diagnose');
+      if (epoch !== diagnosisEpochRef.current) return;
       setCrashDiagnosis(result);
     } catch (error) {
+      if (epoch !== diagnosisEpochRef.current) return;
       showToast('error', fill(tRef.current('toast.actionError'), { message: errorText(tRef.current, error) }));
     } finally {
-      setDiagnosingCrash(false);
+      if (epoch === diagnosisEpochRef.current) setDiagnosingCrash(false);
     }
   }
 
@@ -591,9 +599,11 @@ function WorkshopApp({ t, lang }) {
   }
 
   function onConfigSaved(bootstrap, toastKey) {
+    diagnosisEpochRef.current += 1;
     setData(bootstrap);
     setUpdatesData(null);
     setCrashDiagnosis(null);
+    setDiagnosingCrash(false);
     setConfigOpen(false);
     switchTab('discover');
     setBootError(null);
