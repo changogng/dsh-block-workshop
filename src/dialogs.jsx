@@ -816,6 +816,16 @@ export function ConfirmDialog({ t, title, body, confirmLabel, onCancel, onConfir
   );
 }
 
+function githubBindingFingerprint(binding) {
+  return JSON.stringify({
+    owner: String(binding?.owner ?? '').trim(),
+    repo: String(binding?.repo ?? '').trim(),
+    assetGlob: String(binding?.assetGlob ?? '*.jar').trim() || '*.jar',
+    versionPrefix: String(binding?.versionPrefix ?? '').trim(),
+    includePrerelease: Boolean(binding?.includePrerelease),
+  });
+}
+
 export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
   const existing = entry?.externalSource ?? null;
   const [owner, setOwner] = React.useState(existing?.owner ?? '');
@@ -826,12 +836,14 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
   const [previewing, setPreviewing] = React.useState(false);
   const [bindingBusy, setBindingBusy] = React.useState(false);
   const [unbinding, setUnbinding] = React.useState(false);
+  const [aiMatching, setAiMatching] = React.useState(false);
+  const [aiMatch, setAiMatch] = React.useState(null);
   const [preview, setPreview] = React.useState(null);
   const [previewFingerprint, setPreviewFingerprint] = React.useState('');
   const [error, setError] = React.useState(null);
   const titleId = React.useId();
 
-  const currentFingerprint = JSON.stringify({
+  const currentFingerprint = githubBindingFingerprint({
     owner: owner.trim(),
     repo: repo.trim(),
     assetGlob: assetGlob.trim() || '*.jar',
@@ -864,6 +876,7 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
   async function runPreview(event) {
     event?.preventDefault?.();
     setError(null);
+    setAiMatch(null);
     setPreviewing(true);
     try {
       const result = await api('/github/preview', { method: 'POST', body: buildPayload() });
@@ -875,6 +888,29 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
       setError(errorText(t, err));
     } finally {
       setPreviewing(false);
+    }
+  }
+
+  async function runAiMatch() {
+    if (aiMatching || busy) return;
+    setError(null);
+    setAiMatch(null);
+    setAiMatching(true);
+    try {
+      const result = await api('/github/ai-match', { method: 'POST', body: { entryId: entry.id } });
+      const binding = result.binding ?? {};
+      setOwner(binding.owner ?? '');
+      setRepo(binding.repo ?? '');
+      setAssetGlob(binding.assetGlob ?? '*.jar');
+      setVersionPrefix(binding.versionPrefix ?? '');
+      setIncludePrerelease(Boolean(binding.includePrerelease));
+      setPreview(result);
+      setPreviewFingerprint(githubBindingFingerprint(binding));
+      setAiMatch(result);
+    } catch (err) {
+      setError(errorText(t, err));
+    } finally {
+      setAiMatching(false);
     }
   }
 
@@ -917,7 +953,7 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
     return <Pill tone="warn">{t('github.hashUnverified')}</Pill>;
   }
 
-  const busy = previewing || bindingBusy || unbinding;
+  const busy = previewing || bindingBusy || unbinding || aiMatching;
 
   return (
     <Modal titleId={titleId} onClose={onClose} size="md" closeLabel={t('common.close')} closeDisabled={busy}>
@@ -928,6 +964,23 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
           <p>{entry?.title} · {t('github.subtitle')}</p>
         </header>
         <form className="pcl-githubForm" onSubmit={runPreview}>
+          <div className="pcl-githubPreviewRow">
+            <button type="button" className="pcl-button pcl-button--outline" onClick={() => void runAiMatch()} disabled={busy}>
+              {aiMatching ? <Spinner /> : <Icon name="spark" size={15} />}
+              {aiMatching ? t('github.aiMatching') : t('github.aiMatch')}
+            </button>
+            <span className="pcl-inlineHint">
+              {aiMatching ? t('github.aiMatchingHint') : t('github.aiMatchHint')}
+            </span>
+          </div>
+          {aiMatch && previewIsFresh ? (
+            <p className="pcl-inlineHint" role="status">
+              {fill(t('github.aiMatched'), {
+                confidence: t(`github.aiConfidence.${aiMatch.confidence ?? 'low'}`),
+                reason: aiMatch.reason ?? '',
+              })}
+            </p>
+          ) : null}
           <div className="pcl-githubGrid">
             <label className="pcl-field">
               <span className="pcl-fieldLabel">{t('github.ownerLabel')}</span>

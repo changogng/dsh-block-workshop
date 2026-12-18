@@ -607,6 +607,7 @@ test('HTTP routes and minecraft_manager tool expose GitHub binding and crash dia
   assert.ok(indexRes.data.endpoints.includes('github/preview'));
   assert.ok(indexRes.data.endpoints.includes('github/bind'));
   assert.ok(indexRes.data.endpoints.includes('github/unbind'));
+  assert.ok(indexRes.data.endpoints.includes('github/ai-match'));
   assert.ok(indexRes.data.endpoints.includes('crash-diagnose'));
 
   const post = async (path, body) => {
@@ -685,4 +686,112 @@ test('HTTP routes and minecraft_manager tool expose GitHub binding and crash dia
   const tDiag = await tool.execute({ action: 'diagnose_crash' });
   assert.equal(tDiag.ok, true);
   assert.equal(tDiag.data.readOnly, true);
+});
+
+test('manual AI GitHub matching fills a validated binding, narrows ambiguous assets, and never persists a binding', async (t) => {
+  const jarV2 = makeFabricModJar('arcana', '2.0.0');
+  const fabricUrl = 'https://github.com/acme/arcana/releases/download/v2.0.0/arcana-fabric-2.0.0.jar';
+  const forgeUrl = 'https://github.com/acme/arcana/releases/download/v2.0.0/arcana-forge-2.0.0.jar';
+  const gh = makeGitHubFetch({
+    releases: [{
+      id: 601,
+      tag_name: 'v2.0.0',
+      draft: false,
+      prerelease: false,
+      published_at: '2026-07-01T00:00:00Z',
+      assets: [
+        { id: 1, name: 'arcana-fabric-2.0.0.jar', size: jarV2.length, browser_download_url: fabricUrl, digest: `sha256:${sha256Hex(jarV2)}` },
+        { id: 2, name: 'arcana-forge-2.0.0.jar', size: jarV2.length, browser_download_url: forgeUrl, digest: `sha256:${sha256Hex(jarV2)}` },
+      ],
+    }],
+  });
+  const searchQueries = [];
+  const aiSystems = [];
+  const ai = {
+    isAvailable: () => true,
+    complete: async ({ system, prompt }) => {
+      aiSystems.push(system);
+      if (system.includes('identify the official GitHub repository')) {
+        assert.match(prompt, /candidate_repositories/);
+        assert.match(prompt, /acme/);
+        return JSON.stringify({
+          match: true,
+          owner: 'acme',
+          repo: 'arcana',
+          confidence: 'high',
+          reason: '搜索结果明确指向 acme/arcana。',
+        });
+      }
+      if (system.includes('conservative GitHub Release asset rule')) {
+        assert.match(prompt, /arcana-fabric-2\.0\.0\.jar/);
+        return JSON.stringify({
+          assetGlob: 'arcana-*.jar',
+          versionPrefix: 'v',
+          includePrerelease: false,
+          confidence: 'medium',
+          reason: '先按仓库名匹配，必要时再按加载器收窄。',
+        });
+      }
+      throw new Error('unexpected AI prompt');
+    },
+  };
+  const web = {
+    search: async (query) => {
+      searchQueries.push(query);
+      return [{
+        title: 'acme/arcana — Arcana Minecraft mod',
+        url: 'https://github.com/acme/arcana',
+        snippet: 'Arcana mod releases for Minecraft.',
+      }];
+    },
+  };
+  const { service, gameDir } = await makeService(t, {
+    serviceOptions: { githubFetchImpl: gh.fetchImpl, ai, web },
+  });
+  const { entry } = await seedLocalMod(service, gameDir);
+
+  const result = await service.suggestGitHubBinding(entry.id);
+  assert.equal(result.readOnly, true);
+  assert.equal(result.binding.owner, 'acme');
+  assert.equal(result.binding.repo, 'arcana');
+  assert.equal(result.binding.assetGlob, '*arcana*fabric*.jar');
+  assert.equal(result.binding.includePrerelease, false);
+  assert.equal(result.autoAdjusted, true);
+  assert.equal(result.confidence, 'medium');
+  assert.equal(result.candidates.length, 1);
+  assert.equal(result.candidates[0].fileName, 'arcana-fabric-2.0.0.jar');
+  assert.equal(result.ambiguous.length, 0);
+  assert.ok(searchQueries.length >= 1);
+  assert.equal(aiSystems.length, 2);
+  assert.match(result.reason, /搜索结果/);
+
+  // Calling the match action must not bind or change the installed entry.
+  const boot = await service.getBootstrap();
+  assert.equal(boot.installed.find((item) => item.id === entry.id).externalSource, null);
+
+  const handler = createRouteHandler(service);
+  const server = createServer((req, res) => { void handler(req, res); });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(async () => new Promise((resolve) => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const res = await fetch(`${base}/api/pclbox/github/ai-match`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: base },
+    body: JSON.stringify({ entryId: entry.id }),
+  });
+  const body = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(body.ok, true);
+  assert.equal(body.data.binding.assetGlob, '*arcana*fabric*.jar');
+});
+
+test('AI GitHub matching reports AI_UNAVAILABLE without changing state', async (t) => {
+  const { service, gameDir } = await makeService(t);
+  const { entry } = await seedLocalMod(service, gameDir);
+  await assert.rejects(
+    () => service.suggestGitHubBinding(entry.id),
+    (error) => error.code === 'AI_UNAVAILABLE',
+  );
+  const boot = await service.getBootstrap();
+  assert.equal(boot.installed.find((item) => item.id === entry.id).externalSource, null);
 });
