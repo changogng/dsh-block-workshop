@@ -269,11 +269,11 @@ function WorkshopApp({ t, lang }) {
 
   const handleJobFinished = React.useCallback(async (finished) => {
     if (finished.status === 'error') {
-      await loadBootstrap({ resetUpdates: true });
+      await loadBootstrap();
       showToast('error', fill(tRef.current('job.failed'), { message: errorText(tRef.current, finished.error) }));
       return;
     }
-    await loadBootstrap({ resetUpdates: true });
+    await loadBootstrap();
     if (finished.type === 'install') {
       showToast('success', fill(tRef.current('job.installDone'), { count: finished.result?.installed?.length ?? 0 }));
     } else if (finished.type === 'update') {

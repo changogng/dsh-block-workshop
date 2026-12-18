@@ -187,6 +187,7 @@ var zh = {
   "updates.eyebrow": "REFRESH",
   "updates.title": "让一切保持新鲜。",
   "updates.body": "只用当前实例的游戏版本和加载器检查已纳管资源；旧文件在替换前移入备份。",
+  "updates.cacheHint": "检查结果会缓存 24 小时，重新打开无需重复检查；点「检查更新」可立即强制刷新。",
   "updates.check": "检查更新",
   "updates.checking": "正在检查更新…",
   "updates.lastChecked": "上次检查：{date}",
@@ -616,6 +617,7 @@ var en = {
   "updates.eyebrow": "REFRESH",
   "updates.title": "Keep everything fresh.",
   "updates.body": "Checks managed resources against this instance’s game version and loader. Old files move into backups before replacement.",
+  "updates.cacheHint": "Results are cached for 24 hours, so reopening does not recheck. Press “Check updates” to force a fresh check.",
   "updates.check": "Check updates",
   "updates.checking": "Checking for updates…",
   "updates.lastChecked": "Last checked: {date}",
@@ -1919,7 +1921,8 @@ function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onReques
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-microEyebrow", children: t("updates.eyebrow") }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { className: "pcl-panelTitle", id: "pcl-updates-heading", children: t("updates.title") }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-panelLead", children: t("updates.body") })
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-panelLead", children: t("updates.body") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-panelLead", children: t("updates.cacheHint") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: onCheck, disabled: checking || busy || !target.valid, children: [
         checking ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "refresh", size: 16 }),
@@ -3077,11 +3080,11 @@ function WorkshopApp({ t, lang }) {
   const jobBusy = Boolean(job && (job.status === "queued" || job.status === "running"));
   const handleJobFinished = import_react5.default.useCallback(async (finished) => {
     if (finished.status === "error") {
-      await loadBootstrap({ resetUpdates: true });
+      await loadBootstrap();
       showToast("error", fill(tRef.current("job.failed"), { message: errorText(tRef.current, finished.error) }));
       return;
     }
-    await loadBootstrap({ resetUpdates: true });
+    await loadBootstrap();
     if (finished.type === "install") {
       showToast("success", fill(tRef.current("job.installDone"), { count: finished.result?.installed?.length ?? 0 }));
     } else if (finished.type === "update") {

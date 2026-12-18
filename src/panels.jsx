@@ -608,6 +608,7 @@ function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onReques
           <p className="pcl-microEyebrow">{t('updates.eyebrow')}</p>
           <h2 className="pcl-panelTitle" id="pcl-updates-heading">{t('updates.title')}</h2>
           <p className="pcl-panelLead">{t('updates.body')}</p>
+          <p className="pcl-panelLead">{t('updates.cacheHint')}</p>
         </div>
         <button type="button" className="pcl-button pcl-button--ink" onClick={onCheck} disabled={checking || busy || !target.valid}>
           {checking ? <Spinner /> : <Icon name="refresh" size={16} />}

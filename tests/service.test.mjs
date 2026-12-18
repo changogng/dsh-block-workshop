@@ -458,3 +458,51 @@ test('selected resource updates are combined into one batch job with byte totals
   assert.equal(bootstrap.installed.find((entry) => entry.projectId === 'rootmod')?.versionId, 'root-v2');
   assert.equal(bootstrap.installed.find((entry) => entry.projectId === 'depmod')?.versionId, 'dep-v2');
 });
+
+test('update check results persist for 24 hours, survive a service restart, and are reused by update', async (t) => {
+  const setup = modSetup();
+  const modrinth = new FakeModrinth(setup);
+  const fakeFetch = makeFakeFetch(setup.bodies);
+  const { service, dataDir, root } = await makeService(t, { modrinth, fetchImpl: fakeFetch.fetchImpl });
+  assert.equal((await service.waitForJob((await service.install({ projectId: 'rootmod' })).id)).status, 'done');
+  const rootJar = makeJar('root-cached-v2');
+  const rootUrl = 'https://cdn.modrinth.com/data/rootmod/versions/root-cached-v2/root-cached-2.jar';
+  setup.bodies[rootUrl] = { bytes: rootJar };
+  setup.versions.push(makeVersion(setup.projects[0], 'root-cached-v2', {
+    versionNumber: '2.0.0', date: '2025-05-01T00:00:00.000Z',
+    file: { filename: 'root-cached-2.jar', url: rootUrl, bytes: rootJar },
+  }));
+  const check = await service.checkUpdates();
+  assert.equal(check.updates.length, 1);
+  assert.equal((await service.getBootstrap()).updates?.updates.length, 1);
+  const freshCheckedAt = service.lastUpdateCheck.checkedAt;
+  service.lastUpdateCheck.checkedAt = new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString();
+  assert.equal((await service.getBootstrap()).updates, null);
+  service.lastUpdateCheck.checkedAt = freshCheckedAt;
+
+  // A fresh service instance loads the persisted check instead of asking upstream again.
+  const nextSession = new PclBoxService({
+    dataDir,
+    env: { USERPROFILE: root, APPDATA: join(root, 'appdata') },
+    modrinth,
+    fetchImpl: fakeFetch.fetchImpl,
+  });
+  await nextSession.init();
+  let upstreamChecks = 0;
+  const getProjectVersions = nextSession.catalog.getProjectVersions.bind(nextSession.catalog);
+  nextSession.catalog.getProjectVersions = async (...args) => { upstreamChecks += 1; return getProjectVersions(...args); };
+  assert.equal((await nextSession.getBootstrap()).updates?.updates.length, 1);
+  assert.equal(upstreamChecks, 0);
+
+  // Applying an update consumes the cached check and does not run checkUpdates again.
+  let fullChecks = 0;
+  const originalCheck = nextSession.checkUpdates.bind(nextSession);
+  nextSession.checkUpdates = async (...args) => { fullChecks += 1; return originalCheck(...args); };
+  const job = await nextSession.waitForJob((await nextSession.update({ all: true })).id);
+  assert.equal(job.status, 'done', job.error?.message);
+  assert.equal(job.result.updated.length, 1);
+  assert.equal(fullChecks, 0);
+  assert.equal((await nextSession.getBootstrap()).updates, null);
+  const cachePayload = JSON.parse(await readFile(join(dataDir, 'update-check.json'), 'utf8'));
+  assert.equal(cachePayload.result, null);
+});
