@@ -16,6 +16,7 @@ Block Workshop is independently developed. It is not affiliated with, sponsored 
 ## Highlights
 
 - **Updates that are safe by construction**: candidates are downloaded to a temporary area and verified; real JAR metadata participates in compatibility checks; a snapshot is created before writes, and failures during verification, file writes or ledger saves can trigger automatic rollback.
+- **Per-instance isolation inside one `.minecraft`**: version-isolated instances only see their own mods, shaders and resource packs in inventory, updates, snapshots and rollback; shared worlds and modpack entries remain owned by the game directory.
 - **Try to update, not just block**: batch updates use bounded constraint solving and can fall back to newer-but-not-latest compatible versions when a conflict is detected. Items that cannot be solved are reported as deferred with a reason.
 - **A path for local files too**: local mods can be explicitly bound to GitHub Releases sources, with candidate previews, integrity checks and a manual AI source-matching button.
 - **AI is an optional assistant, not the default decision maker**: AI features such as search translation, recommendation research and source matching have explicit entry points or fallbacks; downloads, replacements and rollbacks still require user confirmation.
@@ -149,7 +150,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 114 passing tests)
+  tests/                    built-in Node test suite (currently 115 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -159,7 +160,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 114 unit, integration and security regression tests
+npm test               # run all 115 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 
