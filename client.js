@@ -3537,6 +3537,34 @@ var client_default = `:where(.pcl-root, .pcl-overlay) {\r
   .pcl-relatedMaint.is-active i { animation: none !important; }
   .pcl-deskSubmit, .pcl-aiSubmit, .pcl-deskClear, .pcl-relatedScoreBar i { transition: none !important; }
   .pcl-deskSubmit:hover, .pcl-aiSubmit:hover:not(:disabled), .pcl-deskClear:hover { transform: none; }
+}
+/* === 2.1.5 Credit links, expandable description and fuller gallery === */
+.pcl-gallery--grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; height: auto; overflow: visible; border-radius: 0; }
+.pcl-gallery--grid.is-single { grid-template-columns: minmax(0, 440px); }
+.pcl-galleryItem { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--pcl-line); border-radius: 13px; background: var(--pcl-surface-2); }
+.pcl-galleryItem img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pcl-galleryItem:hover img { transform: scale(1.045); }
+.pcl-galleryZoom { position: absolute; right: 7px; bottom: 7px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: rgba(0, 0, 0, 0.58); color: #fff; opacity: 0; transition: opacity 160ms ease; }
+.pcl-galleryItem:hover .pcl-galleryZoom, .pcl-galleryItem:focus-visible .pcl-galleryZoom { opacity: 1; }
+.pcl-detailAbout p.is-expanded { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.pcl-aboutToggle { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 11.5px; }
+.pcl-aboutNote { display: flex; align-items: center; gap: 5px; margin: 8px 0 0; color: var(--pcl-muted); font-size: 11px; line-height: 1.5; }
+.pcl-detailRefs { display: flex; flex-direction: column; gap: 9px; padding: 13px 14px; border: 1px solid var(--pcl-line); border-radius: 14px; background: color-mix(in srgb, var(--pcl-surface-2) 60%, transparent); }
+.pcl-detailRefsHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pcl-detailRefsHead .pcl-subLabel { display: inline-flex; align-items: center; gap: 6px; }
+.pcl-detailRefsHead > span { color: var(--pcl-muted); font-size: 10.5px; line-height: 1.45; }
+.pcl-detailRefRow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pcl-detailWikiRow { padding-top: 9px; border-top: 1px dashed var(--pcl-line); }
+.pcl-detailWikiLabel { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 2px; }
+.pcl-detailRefChip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--pcl-line); border-radius: 10px; background: var(--pcl-surface); color: var(--pcl-text); font-size: 11px; font-weight: 600; line-height: 1.4; text-decoration: none; transition: border-color 160ms ease, background-color 160ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pcl-detailRefChip:hover { border-color: color-mix(in srgb, var(--pcl-accent) 55%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-accent) 7%, var(--pcl-surface)); transform: translateY(-1px); }
+.pcl-detailRefChip.is-primary { border-color: color-mix(in srgb, var(--pcl-accent) 45%, var(--pcl-line)); background: color-mix(in srgb, var(--pcl-accent) 12%, var(--pcl-surface)); }
+.pcl-detailRefChip .pcl-icon { color: var(--pcl-accent); }
+.pcl-detailWikiMark { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 6px; background: color-mix(in srgb, var(--pcl-accent) 16%, transparent); color: var(--pcl-accent); font-family: var(--pcl-mono); font-size: 9px; font-weight: 700; }
+.pcl-aiSourceBtn .pcl-icon { color: var(--pcl-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .pcl-galleryItem img, .pcl-detailRefChip { transition: none !important; }
+  .pcl-galleryItem:hover img, .pcl-detailRefChip:hover { transform: none; }
 }`;
 
 // src/i18n.js
@@ -4148,6 +4176,24 @@ var zh = {
   "ai.addonSearchErrors": "{n} 个查询失败，结果可能不完整。",
   "ai.addonSafety": "候选均来自真实目录检索，并已确认存在适配当前实例的版本；安装前仍会逐项校验并自动快照。",
   "detail.translating": "AI 正在生成中文简介…",
+  "ai.learned": "已从学习库命中（0 Token）",
+  "installed.aiMatchSource": "AI 匹配来源",
+  "detail.openSourcePage": "打开原页面",
+  "detail.aboutExpand": "展开完整简介",
+  "detail.aboutCollapse": "收起简介",
+  "detail.summaryOnly": "该来源仅提供摘要简介，完整介绍请打开原页面查看。",
+  "detail.linksLabel": "出处与百科",
+  "detail.linksHint": "尊重原作者：查看原页面、源码与社区百科",
+  "detail.openOn": "在 {source} 打开原页面",
+  "detail.sourceCode": "源代码 / 仓库",
+  "detail.issues": "问题反馈",
+  "detail.modWiki": "模组官方 Wiki",
+  "detail.wikisLabel": "百科参考",
+  "detail.mcmodWiki": "MC百科",
+  "detail.minecraftWiki": "Minecraft Wiki",
+  "detail.minecraftWikiZh": "中文 Minecraft Wiki",
+  "detail.wikiSearchHint": "在百科中搜索「{title}」",
+  "detail.openImage": "在新标签页查看原图",
   "detail.tabsLabel": "模组详情视图",
   "detail.tabOverview": "模组详情",
   "detail.tabAddons": "关联附属",
@@ -4974,6 +5020,24 @@ var en = {
   "ai.addonSearchErrors": "{n} query(ies) failed; results may be incomplete.",
   "ai.addonSafety": "Candidates come from real catalog searches and were checked for a version compatible with the current instance; every install is validated and snapshotted.",
   "detail.translating": "AI is generating a Chinese introduction…",
+  "ai.learned": "Reused from learned library (0 tokens)",
+  "installed.aiMatchSource": "AI match source",
+  "detail.openSourcePage": "Open original page",
+  "detail.aboutExpand": "Show full description",
+  "detail.aboutCollapse": "Collapse description",
+  "detail.summaryOnly": "This source only provides a summary; open the original page for the full description.",
+  "detail.linksLabel": "Source & references",
+  "detail.linksHint": "Credit the author: original page, source code and community wikis",
+  "detail.openOn": "Open original page on {source}",
+  "detail.sourceCode": "Source code / repository",
+  "detail.issues": "Issue tracker",
+  "detail.modWiki": "Official mod wiki",
+  "detail.wikisLabel": "Wiki references",
+  "detail.mcmodWiki": "MCMod Wiki",
+  "detail.minecraftWiki": "Minecraft Wiki",
+  "detail.minecraftWikiZh": "Chinese Minecraft Wiki",
+  "detail.wikiSearchHint": "Search “{title}” on the wiki",
+  "detail.openImage": "Open original image in a new tab",
   "detail.tabsLabel": "Mod detail views",
   "detail.tabOverview": "Overview",
   "detail.tabAddons": "Related add-ons",
@@ -5988,7 +6052,7 @@ function DiscoverView({
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiInterpretHead", children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-aiBadge", children: [
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 12 }),
-            search.queryPlan.aiMode === "llm" ? t("ai.interpreted") : search.queryPlan.aiMode === "local-alias" ? t("ai.localIndex") : t("ai.heuristic")
+            search.queryPlan.aiMode === "llm" ? t("ai.interpreted") : search.queryPlan.aiMode === "learned" ? t("ai.learned") : search.queryPlan.aiMode === "local-alias" ? t("ai.localIndex") : t("ai.heuristic")
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: lang === "zh" ? search.queryPlan.summaryZh || t("ai.interpretedFallback") : search.queryPlan.summaryEn || t("ai.interpretedFallback") })
         ] }),
@@ -6149,7 +6213,7 @@ var INVENTORY_KEYS = [
   ["resourcepacks", "resourcepack", "resourcepacks"],
   ["worlds", "world", "worlds"]
 ];
-function InstalledView({ t, lang, installed, inventory, target, onRemove, onEditGitHub, onGoDiscover, busy, adopting, onAdopt }) {
+function InstalledView({ t, lang, installed, inventory, target, onRemove, onEditGitHub, onAiMatchSource, onGoDiscover, busy, adopting, onAdopt }) {
   const [filter, setFilter] = import_react3.default.useState("all");
   const filtered = filter === "all" ? installed : installed.filter((entry) => entry.kind === filter);
   const kindsPresent = KINDS.filter((kind) => kind !== "world" || installed.some((entry) => entry.kind === "world") || target.valid);
@@ -6227,6 +6291,10 @@ function InstalledView({ t, lang, installed, inventory, target, onRemove, onEdit
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("code", { className: "pcl-pathCode", children: entry.relativePath })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-installActions", children: [
+          entry.kind === "mod" && entry.source === "local" && !entry.externalSource && onAiMatchSource ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline pcl-button--sm pcl-aiSourceBtn", onClick: () => onAiMatchSource(entry), disabled: busy, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 14 }),
+            t("installed.aiMatchSource")
+          ] }) : null,
           entry.kind === "mod" && entry.source === "local" && onEditGitHub ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline pcl-button--sm", onClick: () => onEditGitHub(entry), disabled: busy, children: [
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "sliders", size: 14 }),
             entry.externalSource ? t("installed.githubEdit") : t("installed.githubSource")
@@ -8396,11 +8464,18 @@ function ConfigDialog({ t, settings, installations, sources = [], onClose, onSav
     ] })
   ] });
 }
-function GalleryStrip({ urls }) {
+function GalleryStrip({ urls, t }) {
   const [failed, setFailed] = import_react5.default.useState(() => /* @__PURE__ */ new Set());
-  const visible = urls.filter((url) => !failed.has(url)).slice(0, 2);
+  const visible = urls.filter((url) => !failed.has(url)).slice(0, 6);
   if (visible.length === 0) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: `pcl-gallery ${visible.length === 1 ? "is-single" : ""}`, children: visible.map((url) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { src: proxyImage(url), alt: "", loading: "lazy", onError: () => setFailed((previous) => new Set(previous).add(url)) }, url)) });
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: `pcl-gallery pcl-gallery--grid ${visible.length === 1 ? "is-single" : ""}`, children: visible.map((url, index) => {
+    const safe = safeExternalUrl(url);
+    const image = /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { src: proxyImage(url), alt: "", loading: "lazy", onError: () => setFailed((previous) => new Set(previous).add(url)) });
+    return safe ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "pcl-galleryItem", href: safe, target: "_blank", rel: "noreferrer noopener", title: t("detail.openImage"), children: [
+      image,
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-galleryZoom", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "external", size: 13 }) })
+    ] }, `${url}-${index}`) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-galleryItem", children: image }, `${url}-${index}`);
+  }) });
 }
 function RelatedAddonsView({
   t,
@@ -8662,6 +8737,7 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
   const [translation, setTranslation] = import_react5.default.useState(null);
   const [translationBusy, setTranslationBusy] = import_react5.default.useState(false);
   const [translationError, setTranslationError] = import_react5.default.useState(null);
+  const [aboutExpanded, setAboutExpanded] = import_react5.default.useState(false);
   const [detailTab, setDetailTab] = import_react5.default.useState("overview");
   const [related, setRelated] = import_react5.default.useState(null);
   const [relatedLoading, setRelatedLoading] = import_react5.default.useState(false);
@@ -8692,6 +8768,7 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
       setTranslation(null);
       setTranslationError(null);
       setDetailTab("overview");
+      setAboutExpanded(false);
       setRelated(null);
       setRelatedError(null);
       setRelatedSelected(/* @__PURE__ */ new Set());
@@ -8812,6 +8889,20 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
   const translatedActive = Boolean(translation?.translated);
   const shownDescription = translatedActive && translation.descriptionZh ? translation.descriptionZh : project?.description ?? "";
   const shownBody = translatedActive && translation.bodyZh ? translation.bodyZh : project?.body ?? "";
+  const aboutText = shownBody || shownDescription;
+  const aboutClampable = aboutText.length > 300 || aboutText.split("\n").length > 7;
+  const encodedTitle = encodeURIComponent(project?.title ?? "");
+  const wikiSearchLinks = project?.title ? [
+    { key: "mcmod", label: t("detail.mcmodWiki"), url: `https://search.mcmod.cn/s?key=${encodedTitle}`, mark: "MC" },
+    { key: "minecraft-wiki", label: t("detail.minecraftWiki"), url: `https://minecraft.wiki/w/Special:Search?search=${encodedTitle}`, mark: "EN" },
+    { key: "zh-minecraft-wiki", label: t("detail.minecraftWikiZh"), url: `https://zh.minecraft.wiki/w/Special:Search?search=${encodedTitle}`, mark: "中" }
+  ] : [];
+  const sourceLinks = project ? [
+    { key: "webpage", label: fill(t("detail.openOn"), { source: project.sourceLabel || "Modrinth" }), url: safeExternalUrl(project.webpageUrl), primary: true },
+    { key: "source", label: t("detail.sourceCode"), url: safeExternalUrl(project.sourceUrl) },
+    { key: "issues", label: t("detail.issues"), url: safeExternalUrl(project.issuesUrl) },
+    { key: "wiki", label: t("detail.modWiki"), url: safeExternalUrl(project.wikiUrl) }
+  ].filter((item) => item.url) : [];
   return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Modal, { titleId, onClose, size: detail?.kind === "mod" ? "xl" : "lg", closeLabel: t("common.close"), closeDisabled: planning, children: loading ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-modalLoading", role: "status", children: [
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { id: titleId, className: "pcl-srOnly", children: seed?.title ?? t("detail.eyebrow") }),
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, { label: t("common.loading") }),
@@ -8915,8 +9006,8 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-detailTabHint", children: detail.kind === "mod" ? t("detail.tabsHint") : "" })
       ] }),
       detailTab === "overview" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-detailTabPanel", id: "pcl-detail-panel-overview", role: "tabpanel", "aria-labelledby": "pcl-detail-tab-overview", children: [
-        project.gallery?.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(GalleryStrip, { urls: project.gallery }) : null,
-        shownBody ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pcl-detailAbout", children: [
+        project.gallery?.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(GalleryStrip, { urls: project.gallery, t }) : null,
+        aboutText ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pcl-detailAbout", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-detailAboutHead", children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "pcl-subLabel", children: t("detail.about") }),
             translatedActive ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-translatedTag", children: [
@@ -8924,7 +9015,46 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
               t("detail.aiTranslated")
             ] }) : null
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: shownBody })
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: aboutExpanded ? "is-expanded" : "", children: aboutText }),
+          aboutClampable ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-textButton pcl-aboutToggle", onClick: () => setAboutExpanded((value) => !value), children: [
+            aboutExpanded ? t("detail.aboutCollapse") : t("detail.aboutExpand"),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "chevron", size: 13 })
+          ] }) : null,
+          !project.body ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "pcl-aboutNote", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "info", size: 13 }),
+            t("detail.summaryOnly")
+          ] }) : null
+        ] }) : null,
+        sourceLinks.length > 0 || wikiSearchLinks.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pcl-detailRefs", "aria-label": t("detail.linksLabel"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-detailRefsHead", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h3", { className: "pcl-subLabel", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "external", size: 14 }),
+              t("detail.linksLabel")
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("detail.linksHint") })
+          ] }),
+          sourceLinks.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-detailRefRow", children: sourceLinks.map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: `pcl-detailRefChip ${item.primary ? "is-primary" : ""}`, href: item.url, target: "_blank", rel: "noreferrer noopener", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "external", size: 13 }),
+            item.label
+          ] }, item.key)) }) : null,
+          wikiSearchLinks.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-detailRefRow pcl-detailWikiRow", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-detailWikiLabel", children: t("detail.wikisLabel") }),
+            wikiSearchLinks.map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+              "a",
+              {
+                className: "pcl-detailRefChip pcl-detailRefChip--wiki",
+                href: item.url,
+                target: "_blank",
+                rel: "noreferrer noopener",
+                title: fill(t("detail.wikiSearchHint"), { title: project.title }),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-detailWikiMark", "aria-hidden": "true", children: item.mark }),
+                  item.label
+                ]
+              },
+              item.key
+            ))
+          ] }) : null
         ] }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pcl-versionSection", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionHead", children: [
@@ -9027,7 +9157,7 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
     /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("footer", { className: "pcl-modalFooter pcl-modalFooter--split", children: [
       safeExternalUrl(project.webpageUrl) ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "pcl-textLink", href: safeExternalUrl(project.webpageUrl), target: "_blank", rel: "noreferrer noopener", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "external", size: 14 }),
-        t("detail.open")
+        t("detail.openSourcePage")
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", {}),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-modalActions", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: onClose, children: t("common.cancel") }),
@@ -9230,7 +9360,7 @@ function githubBindingFingerprint(binding) {
     includePrerelease: Boolean(binding?.includePrerelease)
   });
 }
-function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
+function GitHubBindingDialog({ t, entry, onClose, onSaved, autoAiMatch = false }) {
   const existing = entry?.externalSource ?? null;
   const [owner, setOwner] = import_react5.default.useState(existing?.owner ?? "");
   const [repo, setRepo] = import_react5.default.useState(existing?.repo ?? "");
@@ -9318,6 +9448,12 @@ function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
       if (mountedRef.current) setAiMatching(false);
     }
   }
+  const autoAiMatchDone = import_react5.default.useRef(false);
+  import_react5.default.useEffect(() => {
+    if (!autoAiMatch || autoAiMatchDone.current) return;
+    autoAiMatchDone.current = true;
+    void runAiMatch();
+  }, [autoAiMatch]);
   async function confirmBind() {
     if (!canConfirm) return;
     setError(null);
@@ -9696,6 +9832,7 @@ function WorkshopApp({ t, lang }) {
   const tabsRef = import_react6.default.useRef(null);
   const [tabIndicator, setTabIndicator] = import_react6.default.useState({ left: 0, width: 0, ready: false });
   const [githubTarget, setGithubTarget] = import_react6.default.useState(null);
+  const [githubAutoMatch, setGithubAutoMatch] = import_react6.default.useState(false);
   const [crashDiagnosis, setCrashDiagnosis] = import_react6.default.useState(null);
   const [diagnosingCrash, setDiagnosingCrash] = import_react6.default.useState(false);
   const diagnosisEpochRef = import_react6.default.useRef(0);
@@ -10050,6 +10187,7 @@ function WorkshopApp({ t, lang }) {
     }
   }
   async function handleGitHubSaved(mode, result) {
+    setGithubAutoMatch(false);
     setGithubTarget(null);
     await loadBootstrap({ resetUpdates: true });
     if (mode === "bound") {
@@ -10382,6 +10520,10 @@ function WorkshopApp({ t, lang }) {
             target,
             onRemove: requestRemove,
             onEditGitHub: setGithubTarget,
+            onAiMatchSource: (entry) => {
+              setGithubAutoMatch(true);
+              setGithubTarget(entry);
+            },
             onGoDiscover: () => {
               switchTab("discover");
               setKind("mod");
@@ -10472,7 +10614,11 @@ function WorkshopApp({ t, lang }) {
       {
         t,
         entry: githubTarget,
-        onClose: () => setGithubTarget(null),
+        autoAiMatch: githubAutoMatch,
+        onClose: () => {
+          setGithubAutoMatch(false);
+          setGithubTarget(null);
+        },
         onSaved: (mode, result) => void handleGitHubSaved(mode, result)
       }
     ) : null,

@@ -304,9 +304,11 @@ function DiscoverView({
               <Icon name="spark" size={12} />
               {search.queryPlan.aiMode === 'llm'
                 ? t('ai.interpreted')
-                : search.queryPlan.aiMode === 'local-alias'
-                  ? t('ai.localIndex')
-                  : t('ai.heuristic')}
+                : search.queryPlan.aiMode === 'learned'
+                  ? t('ai.learned')
+                  : search.queryPlan.aiMode === 'local-alias'
+                    ? t('ai.localIndex')
+                    : t('ai.heuristic')}
             </span>
             <p>
               {lang === 'zh'
@@ -499,7 +501,7 @@ const INVENTORY_KEYS = [
   ['worlds', 'world', 'worlds'],
 ];
 
-function InstalledView({ t, lang, installed, inventory, target, onRemove, onEditGitHub, onGoDiscover, busy, adopting, onAdopt }) {
+function InstalledView({ t, lang, installed, inventory, target, onRemove, onEditGitHub, onAiMatchSource, onGoDiscover, busy, adopting, onAdopt }) {
   const [filter, setFilter] = React.useState('all');
   const filtered = filter === 'all' ? installed : installed.filter((entry) => entry.kind === filter);
   const kindsPresent = KINDS.filter((kind) => kind !== 'world' || installed.some((entry) => entry.kind === 'world') || target.valid);
@@ -583,6 +585,11 @@ function InstalledView({ t, lang, installed, inventory, target, onRemove, onEdit
                   <code className="pcl-pathCode">{entry.relativePath}</code>
                 </div>
                 <div className="pcl-installActions">
+                  {entry.kind === 'mod' && entry.source === 'local' && !entry.externalSource && onAiMatchSource ? (
+                    <button type="button" className="pcl-button pcl-button--outline pcl-button--sm pcl-aiSourceBtn" onClick={() => onAiMatchSource(entry)} disabled={busy}>
+                      <Icon name="spark" size={14} />{t('installed.aiMatchSource')}
+                    </button>
+                  ) : null}
                   {entry.kind === 'mod' && entry.source === 'local' && onEditGitHub ? (
                     <button type="button" className="pcl-button pcl-button--outline pcl-button--sm" onClick={() => onEditGitHub(entry)} disabled={busy}>
                       <Icon name="sliders" size={14} />{entry.externalSource ? t('installed.githubEdit') : t('installed.githubSource')}

@@ -349,15 +349,22 @@ export function ConfigDialog({ t, settings, installations, sources = [], onClose
   );
 }
 
-function GalleryStrip({ urls }) {
+function GalleryStrip({ urls, t }) {
   const [failed, setFailed] = React.useState(() => new Set());
-  const visible = urls.filter((url) => !failed.has(url)).slice(0, 2);
+  const visible = urls.filter((url) => !failed.has(url)).slice(0, 6);
   if (visible.length === 0) return null;
   return (
-    <div className={`pcl-gallery ${visible.length === 1 ? 'is-single' : ''}`}>
-      {visible.map((url) => (
-        <img key={url} src={proxyImage(url)} alt="" loading="lazy" onError={() => setFailed((previous) => new Set(previous).add(url))} />
-      ))}
+    <div className={`pcl-gallery pcl-gallery--grid ${visible.length === 1 ? 'is-single' : ''}`}>
+      {visible.map((url, index) => {
+        const safe = safeExternalUrl(url);
+        const image = <img src={proxyImage(url)} alt="" loading="lazy" onError={() => setFailed((previous) => new Set(previous).add(url))} />;
+        return safe ? (
+          <a key={`${url}-${index}`} className="pcl-galleryItem" href={safe} target="_blank" rel="noreferrer noopener" title={t('detail.openImage')}>
+            {image}
+            <span className="pcl-galleryZoom" aria-hidden="true"><Icon name="external" size={13} /></span>
+          </a>
+        ) : <div key={`${url}-${index}`} className="pcl-galleryItem">{image}</div>;
+      })}
     </div>
   );
 }
@@ -627,6 +634,7 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
   const [translation, setTranslation] = React.useState(null);
   const [translationBusy, setTranslationBusy] = React.useState(false);
   const [translationError, setTranslationError] = React.useState(null);
+  const [aboutExpanded, setAboutExpanded] = React.useState(false);
   const [detailTab, setDetailTab] = React.useState('overview');
   const [related, setRelated] = React.useState(null);
   const [relatedLoading, setRelatedLoading] = React.useState(false);
@@ -658,6 +666,7 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
       setTranslation(null);
       setTranslationError(null);
       setDetailTab('overview');
+      setAboutExpanded(false);
       setRelated(null);
       setRelatedError(null);
       setRelatedSelected(new Set());
@@ -788,6 +797,20 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
   const translatedActive = Boolean(translation?.translated);
   const shownDescription = translatedActive && translation.descriptionZh ? translation.descriptionZh : project?.description ?? '';
   const shownBody = translatedActive && translation.bodyZh ? translation.bodyZh : project?.body ?? '';
+  const aboutText = shownBody || shownDescription;
+  const aboutClampable = aboutText.length > 300 || aboutText.split('\n').length > 7;
+  const encodedTitle = encodeURIComponent(project?.title ?? '');
+  const wikiSearchLinks = project?.title ? [
+    { key: 'mcmod', label: t('detail.mcmodWiki'), url: `https://search.mcmod.cn/s?key=${encodedTitle}`, mark: 'MC' },
+    { key: 'minecraft-wiki', label: t('detail.minecraftWiki'), url: `https://minecraft.wiki/w/Special:Search?search=${encodedTitle}`, mark: 'EN' },
+    { key: 'zh-minecraft-wiki', label: t('detail.minecraftWikiZh'), url: `https://zh.minecraft.wiki/w/Special:Search?search=${encodedTitle}`, mark: '中' },
+  ] : [];
+  const sourceLinks = project ? [
+    { key: 'webpage', label: fill(t('detail.openOn'), { source: project.sourceLabel || 'Modrinth' }), url: safeExternalUrl(project.webpageUrl), primary: true },
+    { key: 'source', label: t('detail.sourceCode'), url: safeExternalUrl(project.sourceUrl) },
+    { key: 'issues', label: t('detail.issues'), url: safeExternalUrl(project.issuesUrl) },
+    { key: 'wiki', label: t('detail.modWiki'), url: safeExternalUrl(project.wikiUrl) },
+  ].filter((item) => item.url) : [];
 
   return (
     <Modal titleId={titleId} onClose={onClose} size={detail?.kind === 'mod' ? 'xl' : 'lg'} closeLabel={t('common.close')} closeDisabled={planning}>
@@ -889,14 +912,55 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
             </div>
             {detailTab === 'overview' ? (
               <div className="pcl-detailTabPanel" key="overview" id="pcl-detail-panel-overview" role="tabpanel" aria-labelledby="pcl-detail-tab-overview">
-            {project.gallery?.length ? <GalleryStrip urls={project.gallery} /> : null}
-            {shownBody ? (
+            {project.gallery?.length ? <GalleryStrip urls={project.gallery} t={t} /> : null}
+            {aboutText ? (
               <section className="pcl-detailAbout">
                 <div className="pcl-detailAboutHead">
                   <h3 className="pcl-subLabel">{t('detail.about')}</h3>
                   {translatedActive ? <span className="pcl-translatedTag"><Icon name="spark" size={12} />{t('detail.aiTranslated')}</span> : null}
                 </div>
-                <p>{shownBody}</p>
+                <p className={aboutExpanded ? 'is-expanded' : ''}>{aboutText}</p>
+                {aboutClampable ? (
+                  <button type="button" className="pcl-textButton pcl-aboutToggle" onClick={() => setAboutExpanded((value) => !value)}>
+                    {aboutExpanded ? t('detail.aboutCollapse') : t('detail.aboutExpand')}
+                    <Icon name="chevron" size={13} />
+                  </button>
+                ) : null}
+                {!project.body ? <p className="pcl-aboutNote"><Icon name="info" size={13} />{t('detail.summaryOnly')}</p> : null}
+              </section>
+            ) : null}
+            {(sourceLinks.length > 0 || wikiSearchLinks.length > 0) ? (
+              <section className="pcl-detailRefs" aria-label={t('detail.linksLabel')}>
+                <div className="pcl-detailRefsHead">
+                  <h3 className="pcl-subLabel"><Icon name="external" size={14} />{t('detail.linksLabel')}</h3>
+                  <span>{t('detail.linksHint')}</span>
+                </div>
+                {sourceLinks.length > 0 ? (
+                  <div className="pcl-detailRefRow">
+                    {sourceLinks.map((item) => (
+                      <a key={item.key} className={`pcl-detailRefChip ${item.primary ? 'is-primary' : ''}`} href={item.url} target="_blank" rel="noreferrer noopener">
+                        <Icon name="external" size={13} />{item.label}
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
+                {wikiSearchLinks.length > 0 ? (
+                  <div className="pcl-detailRefRow pcl-detailWikiRow">
+                    <span className="pcl-detailWikiLabel">{t('detail.wikisLabel')}</span>
+                    {wikiSearchLinks.map((item) => (
+                      <a
+                        key={item.key}
+                        className="pcl-detailRefChip pcl-detailRefChip--wiki"
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        title={fill(t('detail.wikiSearchHint'), { title: project.title })}
+                      >
+                        <span className="pcl-detailWikiMark" aria-hidden="true">{item.mark}</span>{item.label}
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
               </section>
             ) : null}
             <section className="pcl-versionSection">
@@ -999,7 +1063,7 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
           <footer className="pcl-modalFooter pcl-modalFooter--split">
             {safeExternalUrl(project.webpageUrl) ? (
               <a className="pcl-textLink" href={safeExternalUrl(project.webpageUrl)} target="_blank" rel="noreferrer noopener">
-                <Icon name="external" size={14} />{t('detail.open')}
+                <Icon name="external" size={14} />{t('detail.openSourcePage')}
               </a>
             ) : <span />}
             <div className="pcl-modalActions">
@@ -1239,7 +1303,7 @@ function githubBindingFingerprint(binding) {
   });
 }
 
-export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
+export function GitHubBindingDialog({ t, entry, onClose, onSaved, autoAiMatch = false }) {
   const existing = entry?.externalSource ?? null;
   const [owner, setOwner] = React.useState(existing?.owner ?? '');
   const [repo, setRepo] = React.useState(existing?.repo ?? '');
@@ -1335,6 +1399,15 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved }) {
       if (mountedRef.current) setAiMatching(false);
     }
   }
+
+  const autoAiMatchDone = React.useRef(false);
+  React.useEffect(() => {
+    if (!autoAiMatch || autoAiMatchDone.current) return;
+    autoAiMatchDone.current = true;
+    void runAiMatch();
+  // Runs once per dialog open when the AI-match shortcut was used.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoAiMatch]);
 
   async function confirmBind() {
     if (!canConfirm) return;

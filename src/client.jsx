@@ -225,6 +225,7 @@ function WorkshopApp({ t, lang }) {
   const tabsRef = React.useRef(null);
   const [tabIndicator, setTabIndicator] = React.useState({ left: 0, width: 0, ready: false });
   const [githubTarget, setGithubTarget] = React.useState(null);
+  const [githubAutoMatch, setGithubAutoMatch] = React.useState(false);
   const [crashDiagnosis, setCrashDiagnosis] = React.useState(null);
   const [diagnosingCrash, setDiagnosingCrash] = React.useState(false);
   const diagnosisEpochRef = React.useRef(0);
@@ -608,6 +609,7 @@ function WorkshopApp({ t, lang }) {
   }
 
   async function handleGitHubSaved(mode, result) {
+    setGithubAutoMatch(false);
     setGithubTarget(null);
     await loadBootstrap({ resetUpdates: true });
     if (mode === 'bound') {
@@ -939,6 +941,7 @@ function WorkshopApp({ t, lang }) {
             target={target}
             onRemove={requestRemove}
             onEditGitHub={setGithubTarget}
+            onAiMatchSource={(entry) => { setGithubAutoMatch(true); setGithubTarget(entry); }}
             onGoDiscover={() => { switchTab('discover'); setKind('mod'); }}
             busy={jobBusy || adopting}
             adopting={adopting}
@@ -1019,7 +1022,8 @@ function WorkshopApp({ t, lang }) {
         <GitHubBindingDialog
           t={t}
           entry={githubTarget}
-          onClose={() => setGithubTarget(null)}
+          autoAiMatch={githubAutoMatch}
+          onClose={() => { setGithubAutoMatch(false); setGithubTarget(null); }}
           onSaved={(mode, result) => void handleGitHubSaved(mode, result)}
         />
       ) : null}

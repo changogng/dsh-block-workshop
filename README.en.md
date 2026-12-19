@@ -38,6 +38,8 @@ Once enabled, **Block Workshop** appears in the left sidebar and the `minecraft_
 
 - **Modrinth + CurseForge search**: Modrinth works out of the box. CurseForge can use an official API key from the `CURSEFORGE_API_KEY` environment variable, or the explicitly enabled keyless MCIM mirror (`config.curseForgeMode`). Results from multiple sources are deduplicated and labelled with their source.
 - **Zero-token Chinese aliases and AI translation**: common Chinese mod names and aliases are resolved locally to English search terms. More complex Chinese requests can use the configured DSH model, and project descriptions can be translated on demand and cached while the original text is preserved.
+- **Source credits and wiki links**: the mod detail view adds a Source & references section with the original page (by real source), source code / repository, issue tracker, official mod wiki when available, plus search links for MCMod Wiki, Minecraft Wiki and the Chinese Minecraft Wiki. Descriptions can be expanded in full, and up to 6 official screenshots are shown with click-through to the original image.
+- **AI memory that gets cheaper over time**: good AI search interpretations are distilled into `learned-aliases.json`, so the same request costs zero tokens on later runs (even after restart). Identical AI search interpretations, pack plans, tuning advice, recommendations and GitHub source matches reuse `ai-cache.json` (30-day TTL, 300-entry LRU). Translation texts, localization entries and related add-on lists already have their own persistent caches; AI crash diagnosis always reads fresh logs and never uses the cache.
 - **Related add-ons tab on the mod detail page**: open any mod card and switch between **Overview / Related add-ons** at the top of the detail dialog. Related add-ons are AI-curated from real catalog searches rather than a live search box; the first time a mod is opened, the configured DSH model produces Chinese use-case summaries, added/changed content highlights and compatibility notes, cached in `$DSH_HOME/pclbox/addon-links.json`. Reopening the same project/version/loader shows the cached result instantly with no extra tokens, and can be refreshed manually. Installed/disabled, incompatible and wrong-base-mod candidates (for example Cursed Fate add-ons for Jujutsu Craft) are excluded; select and batch-install with automatic dependency resolution and a snapshot. The current version aims to list all matching add-ons: each gets a pick score from normalized downloads (50%) and maintenance recency (50%); the strongest few (up to 4) are pinned as Top picks, and every remaining add-on is listed below with Recommended / Recently updated / Most downloaded sorting. The Discover page now presents plain and AI search in one unified Search & discover desk. Backed by `POST /api/pclbox/addons/related`, `addons/install` and `search_addons(project_id)` / `install_addons`.
 - **Recursive dependencies and optional add-ons**: installs resolve required dependencies; optional integrations marked by the author and AI-recommended additions can be included from the project page when requested. Every node is visible in the plan before confirmation.
 
@@ -55,7 +57,7 @@ Once enabled, **Block Workshop** appears in the left sidebar and the `minecraft_
 ### Local mods and GitHub Releases sources
 
 - **Local adoption**: existing untracked files can be matched by SHA-1; mods not present on Modrinth are still added as `source: local` with metadata read from the JAR for dependency checks.
-- **Explicit GitHub Releases binding**: a local mod can be bound to an `owner/repo`, a bounded filename glob (`assetGlob`), an optional tag prefix and a prerelease option. The manual **AI Match Source** button can fill the fields and candidate preview for review, but it never binds or installs by itself. GitHub update downloads validate every redirect, verify a release digest or `.sha256`/`.sha1` sidecar (or mark the hash as unverified), check the top-level JAR `modId`, run compatibility preflight and participate in snapshots and automatic rollback.
+- **Explicit GitHub Releases binding**: a local mod can be bound to an `owner/repo`, a bounded filename glob (`assetGlob`), an optional tag prefix and a prerelease option. The manual **AI Match Source** button can fill the fields and candidate preview for review, but it never binds or installs by itself. On the Installed page, local mods of unknown origin also get a one-click **AI match source** button that directly uses the LLM to match a GitHub repository and release asset rule, still requiring user confirmation. GitHub update downloads validate every redirect, verify a release digest or `.sha256`/`.sha1` sidecar (or mark the hash as unverified), check the top-level JAR `modId`, run compatibility preflight and participate in snapshots and automatic rollback.
 
 ### Read-only post-update crash diagnosis
 
@@ -176,7 +178,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 150 passing tests)
+  tests/                    built-in Node test suite (currently 154 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -186,7 +188,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 150 unit, integration and security regression tests
+npm test               # run all 154 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 
