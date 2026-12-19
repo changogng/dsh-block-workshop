@@ -115,16 +115,17 @@ function ResultCard({ t, hit, installedEntry = null, onOpen, index = 0 }) {
 function SearchForm({ t, draft, onDraft, submitted, onSubmitted, sort, onSort, onClear }) {
   return (
     <form
-      className="pcl-searchBar"
+      className="pcl-deskBar"
       role="search"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmitted(draft.trim());
       }}
     >
-      <label className="pcl-searchField">
+      <label className="pcl-deskField">
         <span className="pcl-srOnly">{t('search.placeholder')}</span>
-        <Icon name="search" size={19} />
+        <span className="pcl-deskFieldIcon" aria-hidden="true"><Icon name="search" size={18} /></span>
+        <span className="pcl-deskFieldLabel" aria-hidden="true">{t('search.fieldLabel')}</span>
         <input
           value={draft}
           onChange={(event) => onDraft(event.target.value)}
@@ -134,20 +135,22 @@ function SearchForm({ t, draft, onDraft, submitted, onSubmitted, sort, onSort, o
           enterKeyHint="search"
         />
         {draft ? (
-          <button type="button" className="pcl-searchClear" onClick={() => { onDraft(''); onClear(); }} aria-label={t('search.clear')}>
-            <Icon name="close" size={14} />
+          <button type="button" className="pcl-deskClear" onClick={() => { onDraft(''); onClear(); }} aria-label={t('search.clear')}>
+            <Icon name="close" size={13} />
           </button>
         ) : null}
       </label>
-      <button type="submit" className="pcl-button pcl-button--ink pcl-searchSubmit">
-        {t('search.submit')}
+      <button type="submit" className="pcl-deskSubmit">
+        <Icon name="search" size={15} />
+        <span>{t('search.submit')}</span>
       </button>
-      <label className="pcl-sortSelect">
-        <span>{t('search.sortLabel')}</span>
+      <label className="pcl-deskSort">
+        <Icon name="sliders" size={14} />
+        <span className="pcl-deskSortLabel">{t('search.sortLabel')}</span>
         <select value={sort} onChange={(event) => onSort(event.target.value)} aria-label={t('search.sortLabel')}>
           {SORTS.map((sortKey) => <option key={sortKey} value={sortKey}>{t(`sort.${sortKey}`)}</option>)}
         </select>
-        <Icon name="chevron" size={14} />
+        <Icon name="chevron" size={13} />
       </label>
     </form>
   );
@@ -244,44 +247,55 @@ function DiscoverView({
           ))}
         </div>
       ) : null}
-      <SearchForm
-        t={t}
-        draft={draft}
-        onDraft={setDraft}
-        submitted={query}
-        onSubmitted={onQueryChange}
-        sort={sort}
-        onSort={onSortChange}
-        onClear={() => onQueryChange('')}
-      />
-      <div className={`pcl-aiPanel ${aiAvailable ? 'is-ready' : 'is-local'}`}>
-        <div className="pcl-aiHead">
-          <span className="pcl-aiGlyph" aria-hidden="true"><Icon name="spark" size={16} /></span>
-          <div className="pcl-aiHeadCopy">
-            <strong>{t('ai.title')}</strong>
-            <small>{aiAvailable ? t('ai.ready') : t('ai.offline')}</small>
+      <div className="pcl-searchDesk">
+        <span className="pcl-searchDeskGlow" aria-hidden="true" />
+        <div className="pcl-searchDeskHead">
+          <div className="pcl-searchDeskTitle">
+            <p className="pcl-searchDeskEyebrow"><i aria-hidden="true" />{t('search.deskEyebrow')}</p>
+            <h3>{t('search.deskTitle')}</h3>
           </div>
-          <span className="pcl-aiStatus">{aiAvailable ? t('ai.online') : t('ai.localOnly')}</span>
+          <p className="pcl-searchDeskHint">{t('search.deskHint')}</p>
         </div>
-        <form className="pcl-aiForm" onSubmit={submitAi}>
-          <label className="pcl-aiField">
-            <span className="pcl-srOnly">{t('ai.placeholder')}</span>
-            <Icon name="spark" size={15} />
-            <input
-              value={aiDraft}
-              onChange={(event) => setAiDraft(event.target.value)}
-              placeholder={t('ai.placeholder')}
-              disabled={!aiAvailable || aiBusy}
-              maxLength={500}
-              autoComplete="off"
-            />
-          </label>
-          <button type="submit" className="pcl-button pcl-button--ink pcl-button--sm" disabled={!aiAvailable || aiBusy || !aiDraft.trim()}>
-            {aiBusy ? <Spinner /> : <Icon name="spark" size={15} />}
-            {aiBusy ? t('ai.searching') : t('ai.search')}
-          </button>
-        </form>
-        <p className="pcl-aiNote">{aiAvailable ? t('ai.privacy') : t('ai.offlineNote')}</p>
+        <SearchForm
+          t={t}
+          draft={draft}
+          onDraft={setDraft}
+          submitted={query}
+          onSubmitted={onQueryChange}
+          sort={sort}
+          onSort={onSortChange}
+          onClear={() => onQueryChange('')}
+        />
+        <div className="pcl-deskSplit"><span>{t('search.aiSplit')}</span></div>
+        <div className={`pcl-aiDesk ${aiAvailable ? 'is-ready' : 'is-local'}`}>
+          <div className="pcl-aiHead">
+            <span className="pcl-aiGlyph" aria-hidden="true"><Icon name="spark" size={16} /></span>
+            <div className="pcl-aiHeadCopy">
+              <strong>{t('ai.title')}</strong>
+              <small>{aiAvailable ? t('ai.ready') : t('ai.offline')}</small>
+            </div>
+            <span className="pcl-aiStatus">{aiAvailable ? t('ai.online') : t('ai.localOnly')}</span>
+          </div>
+          <form className="pcl-aiForm" onSubmit={submitAi}>
+            <label className="pcl-aiField">
+              <span className="pcl-srOnly">{t('ai.placeholder')}</span>
+              <span className="pcl-aiFieldIcon" aria-hidden="true"><Icon name="spark" size={14} /></span>
+              <input
+                value={aiDraft}
+                onChange={(event) => setAiDraft(event.target.value)}
+                placeholder={t('ai.placeholder')}
+                disabled={!aiAvailable || aiBusy}
+                maxLength={500}
+                autoComplete="off"
+              />
+            </label>
+            <button type="submit" className="pcl-aiSubmit" disabled={!aiAvailable || aiBusy || !aiDraft.trim()}>
+              {aiBusy ? <Spinner /> : <Icon name="spark" size={15} />}
+              <span>{aiBusy ? t('ai.searching') : t('ai.search')}</span>
+            </button>
+          </form>
+          <p className="pcl-aiNote">{aiAvailable ? t('ai.privacy') : t('ai.offlineNote')}</p>
+        </div>
       </div>
       {search.queryPlan && (search.queryPlan.aiMode !== 'off' || search.queryPlan.summaryZh || search.queryPlan.summaryEn) ? (
         <div className={`pcl-aiInterpret is-${search.queryPlan.aiMode ?? 'off'}`}>

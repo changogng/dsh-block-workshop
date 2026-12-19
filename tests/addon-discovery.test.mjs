@@ -5,6 +5,7 @@ import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { FakeModrinth, makeFakeFetch, makeJar, makeProject, makeService, makeVersion, makeZip } from './helpers.mjs';
 import { createMinecraftTool } from '../lib/tool.js';
+import { evaluateAddonQuality } from '../lib/addon-discovery.js';
 
 function buildAddonCatalog() {
   const base = makeProject({ id: 'BASEJJC1', slug: 'jujutsucraft', title: 'Jujutsu Craft', projectType: 'mod' });
@@ -156,7 +157,9 @@ test('AI addon search: plans addon queries, filters installed/incompatible, summ
   assert.ok(result.searchId);
   assert.equal(result.baseMod.name, 'Jujutsu Craft');
   assert.equal(result.baseMod.slug, 'jujutsucraft');
-  assert.deepEqual(result.searchQueries, ['jujutsu craft addon', 'jujutsu kaisen addon']);
+  assert.ok(result.searchQueries.includes('jujutsu craft addon'));
+  assert.ok(result.searchQueries.includes('jujutsu kaisen addon'));
+  assert.ok(result.searchQueries.length >= 3 && result.searchQueries.length <= 6, 'coverage is broadened with addon query variants');
   assert.equal(result.addons.length, 1);
   assert.equal(result.total, 1);
   assert.equal(result.excludedMismatches.length, 1);
@@ -281,4 +284,127 @@ test('related addons: persistent cache per instance, refresh and live filtering 
   assert.equal(refreshed.cached, false);
   assert.equal(aiCalls, callsAfterFirst + 2);
   assert.ok(!refreshed.addons.some((item) => item.id === 'ADDONJJ1'), 'regenerated list also excludes installed addon');
+});
+
+test('related addons: lists all discovered addons ranked by maintenance and downloads, pinning top picks first', async (t) => {
+  const now = Date.now();
+  const daysAgo = (days) => new Date(now - days * 86400000).toISOString();
+  const specs = [
+    { id: 'FRESH_POP', title: 'Fresh Popular', downloads: 800000, days: 10 },
+    { id: 'OLD_POP', title: 'Old Popular', downloads: 900000, days: 900 },
+    { id: 'FRESH_SMALL', title: 'Fresh Small', downloads: 500, days: 5 },
+    { id: 'MID', title: 'Middle Addon', downloads: 50000, days: 200 },
+    { id: 'RECENT_MID', title: 'Recent Mid', downloads: 120000, days: 60 },
+    { id: 'AGING_HIGH', title: 'Aging High', downloads: 400000, days: 300 },
+    { id: 'STALE_MID', title: 'Stale Mid', downloads: 30000, days: 500 },
+    { id: 'FRESH_LOW', title: 'Fresh Low', downloads: 8000, days: 20 },
+    { id: 'OLD_SMALL', title: 'Old Small', downloads: 200, days: 800 },
+    { id: 'FRESH_TINY', title: 'Fresh Tiny', downloads: 60, days: 3 },
+  ];
+  const base = makeProject({ id: 'BASEJJC1', slug: 'jujutsucraft', title: 'Jujutsu Craft', projectType: 'mod' });
+  base.updated = daysAgo(30);
+  const projects = [base];
+  const versions = [makeVersion(base, 'v-base', {
+    versionNumber: '1.0.0',
+    loaders: ['fabric'],
+    gameVersions: ['1.21.1'],
+    date: daysAgo(30),
+    file: { filename: 'jujutsucraft-1.0.0.jar', url: 'https://cdn.modrinth.com/data/BASEJJC1/base.jar', bytes: makeJar('base') },
+  })];
+  const hits = [];
+  for (const spec of specs) {
+    const project = makeProject({
+      id: spec.id,
+      slug: spec.id.toLowerCase().replace(/_/g, '-'),
+      title: spec.title,
+      projectType: 'mod',
+    });
+    project.downloads = spec.downloads;
+    project.updated = daysAgo(spec.days);
+    projects.push(project);
+    versions.push(makeVersion(project, `v-${spec.id}`, {
+      versionNumber: '1.0.0',
+      loaders: ['fabric'],
+      gameVersions: ['1.21.1'],
+      date: daysAgo(spec.days),
+      file: { filename: `${spec.id}.jar`, url: `https://cdn.modrinth.com/data/${spec.id}/file.jar`, bytes: makeJar(spec.id) },
+    }));
+    hits.push({
+      project_id: spec.id,
+      id: spec.id,
+      slug: project.slug,
+      title: project.title,
+      description: `${spec.title} addon for Jujutsu Craft`,
+      author: 'TestAuthor',
+      project_type: 'mod',
+      categories: ['fabric'],
+      downloads: spec.downloads,
+      follows: 10,
+      icon_url: null,
+      source: 'modrinth',
+      sourceLabel: 'Modrinth',
+    });
+  }
+  class RankModrinth extends FakeModrinth {
+    async search() { return { hits, total_hits: hits.length }; }
+  }
+  let planCalls = 0;
+  let summaryBatches = 0;
+  const fakeAi = {
+    isAvailable: () => true,
+    async complete({ system, prompt }) {
+      if (system.includes('附属模组（addon')) {
+        planCalls += 1;
+        return JSON.stringify({ baseModName: 'Jujutsu Craft', baseModSlug: 'jujutsucraft', summaryZh: '围绕 Jujutsu Craft 找附属。', searchQueries: ['jujutsu craft addon'] });
+      }
+      summaryBatches += 1;
+      const input = JSON.parse(prompt);
+      return JSON.stringify({ items: input.candidates.map((item) => ({ id: item.id, matchesBaseMod: true, summaryZh: `${item.title} 的中文解读`, highlightsZh: ['要点'], compatibilityNoteZh: '' })) });
+    },
+  };
+  const { service } = await makeService(t, {
+    modrinth: new RankModrinth({ projects, versions, hits }),
+    serviceOptions: { ai: fakeAi },
+  });
+  const result = await service.relatedAddons('BASEJJC1');
+  assert.equal(planCalls, 1);
+  assert.equal(result.addons.length, specs.length, 'all discovered addons must be listed, not truncated to a few');
+  assert.equal(result.total, specs.length);
+  assert.equal(summaryBatches, 2, '10 candidates summarized in 2 batches of 8');
+  // Ordering: qualityScore non-increasing; top picks are the strongest few pinned first.
+  for (let i = 1; i < result.addons.length; i += 1) {
+    assert.ok(result.addons[i - 1].qualityScore >= result.addons[i].qualityScore, 'addons sorted by quality score');
+  }
+  const topPicks = result.addons.filter((item) => item.topPick);
+  assert.equal(topPicks.length, result.stats.topPicks);
+  assert.ok(topPicks.length >= 1 && topPicks.length <= 4);
+  assert.deepEqual(result.addons.slice(0, topPicks.length).map((item) => item.id), topPicks.map((item) => item.id));
+  assert.equal(result.addons[0].id, 'FRESH_POP', 'fresh + very popular addon is the first top pick');
+  assert.equal(result.addons[0].topPick, true);
+  const byId = new Map(result.addons.map((item) => [item.id, item]));
+  assert.equal(byId.get('FRESH_POP').maintenance.labelKey, 'active');
+  assert.equal(byId.get('RECENT_MID').maintenance.labelKey, 'recent');
+  assert.equal(byId.get('MID').maintenance.labelKey, 'aging');
+  assert.equal(byId.get('OLD_POP').maintenance.labelKey, 'stale');
+  assert.ok(byId.get('OLD_POP').qualityScore < byId.get('FRESH_POP').qualityScore, 'maintenance recency affects the ranking');
+  assert.ok(byId.get('FRESH_POP').qualityScore > byId.get('FRESH_TINY').qualityScore, 'downloads affect the ranking');
+  assert.ok(result.stats.totalDownloads > 0);
+  assert.ok(result.addons.every((item) => typeof item.summaryZh === 'string' && item.summaryZh.length > 0));
+});
+
+test('addon quality evaluator: maintenance tiers and download scaling', () => {
+  const now = Date.UTC(2026, 11, 19);
+  const at = (days) => new Date(now - days * 86400000).toISOString();
+  const freshPopular = evaluateAddonQuality({ downloads: 1000000, updatedAt: at(10) }, now);
+  const stalePopular = evaluateAddonQuality({ downloads: 1000000, updatedAt: at(900) }, now);
+  const freshTiny = evaluateAddonQuality({ downloads: 10, updatedAt: at(10) }, now);
+  const unknown = evaluateAddonQuality({ downloads: 1000, updatedAt: null }, now);
+  assert.equal(freshPopular.maintenance.labelKey, 'active');
+  assert.equal(stalePopular.maintenance.labelKey, 'stale');
+  assert.equal(evaluateAddonQuality({ downloads: 10, updatedAt: at(60) }, now).maintenance.labelKey, 'recent');
+  assert.equal(evaluateAddonQuality({ downloads: 10, updatedAt: at(200) }, now).maintenance.labelKey, 'aging');
+  assert.equal(unknown.maintenance.labelKey, 'unknown');
+  assert.ok(freshPopular.qualityScore > stalePopular.qualityScore);
+  assert.ok(freshPopular.qualityScore > freshTiny.qualityScore);
+  assert.ok(freshPopular.qualityScore <= 100 && stalePopular.qualityScore >= 0);
 });

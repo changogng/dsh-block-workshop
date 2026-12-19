@@ -384,6 +384,92 @@ function RelatedAddonsView({
   const addons = related?.addons ?? [];
   const cachedTime = related?.generatedAt ? formatDate(related.generatedAt, lang) : '';
   const allSelected = addons.length > 0 && selected.size === addons.length;
+  const [sortMode, setSortMode] = React.useState('recommended');
+  React.useEffect(() => { setSortMode('recommended'); }, [project?.id]);
+  const topPicks = addons.filter((item) => item.topPick);
+  const restAddons = React.useMemo(() => {
+    const rest = addons.filter((item) => !item.topPick);
+    if (sortMode === 'updated') {
+      return [...rest].sort((a, b) => (
+        (a.maintenance?.daysSinceUpdate ?? Number.MAX_SAFE_INTEGER) - (b.maintenance?.daysSinceUpdate ?? Number.MAX_SAFE_INTEGER)
+        || ((Number(b.downloads) || 0) - (Number(a.downloads) || 0))
+      ));
+    }
+    if (sortMode === 'downloads') {
+      return [...rest].sort((a, b) => ((Number(b.downloads) || 0) - (Number(a.downloads) || 0)));
+    }
+    return rest;
+  }, [related, sortMode]);
+  const maintenanceLabel = (addon) => t(`related.maintenance.${addon.maintenance?.labelKey ?? 'unknown'}`);
+  const renderAddonCard = (addon, index, featured) => {
+    const checked = selected.has(addon.id);
+    const maintenanceKey = addon.maintenance?.labelKey ?? 'unknown';
+    const days = addon.maintenance?.daysSinceUpdate;
+    const maintenanceDetail = days === null || days === undefined
+      ? t('related.maintenanceUnknown')
+      : fill(t('related.maintenanceDays'), { n: days });
+    return (
+      <article
+        key={addon.id}
+        className={`pcl-relatedCard ${featured ? 'is-featured' : ''} ${checked ? 'is-checked' : ''}`}
+        style={{ '--pcl-stagger': Math.min(index, 12) }}
+      >
+        <div className="pcl-relatedCardTop">
+          <label className="pcl-relatedCheck">
+            <input type="checkbox" checked={checked} onChange={() => onToggle(addon.id)} aria-label={addon.title} disabled={installing} />
+            <ProjectIcon title={addon.title} iconUrl={addon.iconUrl} kind="mod" />
+          </label>
+          <div className="pcl-relatedCardHeading">
+            {featured ? (
+              <span className="pcl-relatedRankBadge"><Icon name="spark" size={11} />{fill(t('related.topRank'), { rank: addon.rank ?? (index + 1) })}</span>
+            ) : null}
+            <button type="button" className="pcl-relatedTitle" onClick={() => onOpenAddon?.({ projectId: addon.id, kind: 'mod', seed: { ...addon, projectType: 'mod' } })}>
+              {addon.title}
+            </button>
+            <small>
+              {fill(t('detail.by'), { author: addon.author || '—' })}
+              <span aria-hidden="true">·</span>
+              <Icon name="download" size={11} />{formatNumber(addon.downloads)}
+            </small>
+          </div>
+        </div>
+        <div className="pcl-relatedCardBadges">
+          <span className={`pcl-relatedMaint is-${maintenanceKey}`} title={maintenanceDetail}><i aria-hidden="true" />{maintenanceLabel(addon)}</span>
+          {typeof addon.qualityScore === 'number' ? (
+            <span className="pcl-relatedScore" title={t('related.picksHint')}>
+              <span className="pcl-relatedScoreBar"><i style={{ width: `${Math.max(0, Math.min(100, addon.qualityScore))}%` }} /></span>
+              {fill(t('related.scoreLabel'), { score: addon.qualityScore })}
+            </span>
+          ) : null}
+          {target?.valid ? <Pill tone="success"><Icon name="check" size={12} />{fill(t('related.compatible'), { mc: target.minecraftVersion, loader: loaderLabel(target.loader) })}</Pill> : null}
+          {addon.versionNumber ? <Pill tone="neutral">{addon.versionNumber}</Pill> : null}
+          <span className="pcl-tag">{addon.sourceLabel}</span>
+        </div>
+        <div className="pcl-relatedBlock">
+          <strong className="pcl-relatedLabel">{t('related.takeaway')}</strong>
+          <p>{addon.summaryZh}</p>
+        </div>
+        {addon.highlightsZh?.length ? (
+          <div className="pcl-relatedBlock">
+            <strong className="pcl-relatedLabel">{t('related.highlights')}</strong>
+            <ul className="pcl-relatedHighlights">
+              {addon.highlightsZh.map((line, i) => <li key={i}>{line}</li>)}
+            </ul>
+          </div>
+        ) : null}
+        <div className="pcl-relatedBlock">
+          <strong className="pcl-relatedLabel">{t('related.compat')}</strong>
+          <p>{addon.compatibilityNoteZh}</p>
+        </div>
+        <div className="pcl-relatedDeps">
+          {addon.requires?.length
+            ? fill(t('related.deps'), { deps: addon.requires.map((dep) => dep.title).join('、') })
+            : t('related.noDeps')}
+        </div>
+        <span className="pcl-relatedCardIndex" aria-hidden="true">{String(addon.rank ?? (index + 1)).padStart(2, '0')}</span>
+      </article>
+    );
+  };
   return (
     <div className={`pcl-related ${loading ? 'is-loading' : ''}`}>
       <div className="pcl-relatedHero">
@@ -465,6 +551,12 @@ function RelatedAddonsView({
 
       {related && addons.length > 0 ? (
         <>
+          <div className="pcl-relatedStats">
+            <span><Icon name="check" size={12} />{fill(t('related.statTotal'), { n: addons.length })}</span>
+            <span><Icon name="spark" size={12} />{fill(t('related.statPicks'), { n: topPicks.length })}</span>
+            {typeof related.stats?.recentlyUpdated === 'number' ? <span><Icon name="activity" size={12} />{fill(t('related.statActive'), { n: related.stats.recentlyUpdated })}</span> : null}
+            {typeof related.stats?.totalDownloads === 'number' ? <span><Icon name="download" size={12} />{fill(t('related.statDownloads'), { n: formatNumber(related.stats.totalDownloads) })}</span> : null}
+          </div>
           <div className="pcl-relatedToolbar">
             <span>{fill(t('related.selected'), { n: selected.size })} / {addons.length}</span>
             <div className="pcl-relatedToolbarActions">
@@ -472,62 +564,40 @@ function RelatedAddonsView({
               <button type="button" className="pcl-textButton" onClick={onClear} disabled={selected.size === 0 || installing}>{t('related.clear')}</button>
             </div>
           </div>
-          <div className="pcl-relatedGrid" role="group" aria-label={fill(t('related.gridLabel'), { count: addons.length })}>
-            {addons.map((addon, index) => {
-              const checked = selected.has(addon.id);
-              return (
-                <article
-                  key={addon.id}
-                  className={`pcl-relatedCard ${checked ? 'is-checked' : ''}`}
-                  style={{ '--pcl-stagger': Math.min(index, 12) }}
-                >
-                  <div className="pcl-relatedCardTop">
-                    <label className="pcl-relatedCheck">
-                      <input type="checkbox" checked={checked} onChange={() => onToggle(addon.id)} aria-label={addon.title} disabled={installing} />
-                      <ProjectIcon title={addon.title} iconUrl={addon.iconUrl} kind="mod" />
-                    </label>
-                    <div className="pcl-relatedCardHeading">
-                      <button type="button" className="pcl-relatedTitle" onClick={() => onOpenAddon?.({ projectId: addon.id, kind: 'mod', seed: { ...addon, projectType: 'mod' } })}>
-                        {addon.title}
-                      </button>
-                      <small>
-                        {fill(t('detail.by'), { author: addon.author || '—' })}
-                        <span aria-hidden="true">·</span>
-                        <Icon name="download" size={11} />{formatNumber(addon.downloads)}
-                      </small>
-                    </div>
-                  </div>
-                  <div className="pcl-relatedCardBadges">
-                    {target?.valid ? <Pill tone="success"><Icon name="check" size={12} />{fill(t('related.compatible'), { mc: target.minecraftVersion, loader: loaderLabel(target.loader) })}</Pill> : null}
-                    {addon.versionNumber ? <Pill tone="neutral">{addon.versionNumber}</Pill> : null}
-                    <span className="pcl-tag">{addon.sourceLabel}</span>
-                  </div>
-                  <div className="pcl-relatedBlock">
-                    <strong className="pcl-relatedLabel">{t('related.takeaway')}</strong>
-                    <p>{addon.summaryZh}</p>
-                  </div>
-                  {addon.highlightsZh?.length ? (
-                    <div className="pcl-relatedBlock">
-                      <strong className="pcl-relatedLabel">{t('related.highlights')}</strong>
-                      <ul className="pcl-relatedHighlights">
-                        {addon.highlightsZh.map((line, i) => <li key={i}>{line}</li>)}
-                      </ul>
-                    </div>
-                  ) : null}
-                  <div className="pcl-relatedBlock">
-                    <strong className="pcl-relatedLabel">{t('related.compat')}</strong>
-                    <p>{addon.compatibilityNoteZh}</p>
-                  </div>
-                  <div className="pcl-relatedDeps">
-                    {addon.requires?.length
-                      ? fill(t('related.deps'), { deps: addon.requires.map((dep) => dep.title).join('、') })
-                      : t('related.noDeps')}
-                  </div>
-                  <span className="pcl-relatedCardIndex" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                </article>
-              );
-            })}
-          </div>
+          {topPicks.length > 0 ? (
+            <section className="pcl-picksSection" aria-label={t('related.picksTitle')}>
+              <div className="pcl-relatedSectionHead">
+                <div>
+                  <h4><Icon name="spark" size={15} />{t('related.picksTitle')}</h4>
+                  <p>{t('related.picksHint')}</p>
+                </div>
+                <span className="pcl-relatedSectionCount">{topPicks.length}</span>
+              </div>
+              <div className="pcl-relatedGrid pcl-relatedGrid--picks" role="group" aria-label={fill(t('related.gridLabel'), { count: topPicks.length })}>
+                {topPicks.map((addon, index) => renderAddonCard(addon, index, true))}
+              </div>
+            </section>
+          ) : null}
+          {restAddons.length > 0 ? (
+            <section className="pcl-restSection" aria-label={t('related.restTitle')}>
+              <div className="pcl-relatedSectionHead">
+                <div>
+                  <h4>{t('related.restTitle')}</h4>
+                  <p>{fill(t('related.restHint'), { n: restAddons.length })}</p>
+                </div>
+                <div className="pcl-relatedSort" role="group" aria-label={t('related.sortLabel')}>
+                  {['recommended', 'updated', 'downloads'].map((mode) => (
+                    <button key={mode} type="button" className={sortMode === mode ? 'is-active' : ''} aria-pressed={sortMode === mode} onClick={() => setSortMode(mode)}>
+                      {t(`related.sort.${mode}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="pcl-relatedGrid" role="group" aria-label={fill(t('related.gridLabel'), { count: restAddons.length })}>
+                {restAddons.map((addon, index) => renderAddonCard(addon, index, false))}
+              </div>
+            </section>
+          ) : null}
           {related.excludedMismatches?.length ? (
             <details className="pcl-relatedExcluded">
               <summary>{fill(t('related.excludedCount'), { n: related.excludedMismatches.length })}</summary>
