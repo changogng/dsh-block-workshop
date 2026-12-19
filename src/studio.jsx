@@ -19,6 +19,15 @@ const THEME_PRESETS = [
   { id: 'lightweight-vanilla', key: 'studio.pack.theme.vanilla', icon: 'cube', hue: '#60a5fa' },
 ];
 
+const MODIFY_QUICK_CHIPS = [
+  { key: 'studio.pack.chip.create', textZh: '增加机械动力', textEn: 'add Create' },
+  { key: 'studio.pack.chip.farming', textZh: '增加农夫乐事', textEn: "add Farmer's Delight" },
+  { key: 'studio.pack.chip.twilight', textZh: '增加暮色森林', textEn: 'add Twilight Forest' },
+  { key: 'studio.pack.chip.qol', textZh: '增加小地图和JEI', textEn: 'add Xaero Minimap and JEI' },
+  { key: 'studio.pack.chip.shaders', textZh: '增加光影和互补光影', textEn: 'add shaders and Complementary' },
+  { key: 'studio.pack.chip.conflicts', textZh: '禁用冲突的优化模组', textEn: 'disable conflicting optimizers' },
+];
+
 const SUB_TABS = [
   { id: 'tune', index: 0, icon: 'sliders', titleKey: 'studio.sub.tune', descKey: 'studio.sub.tuneDesc', badgeKey: 'studio.badge.ready' },
   { id: 'pack', index: 1, icon: 'modpack', titleKey: 'studio.sub.pack', descKey: 'studio.sub.packDesc', badgeKey: 'studio.badge.ready' },
@@ -680,6 +689,29 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
               </>
             ) : null}
 
+            {packMode === 'modify' ? (
+              <div className="pcl-studioChips" aria-label={t('studio.pack.quickChipsLabel')}>
+                {MODIFY_QUICK_CHIPS.map((chip) => {
+                  const snippet = lang === 'en' ? chip.textEn : chip.textZh;
+                  return (
+                    <button
+                      key={chip.key}
+                      type="button"
+                      className="pcl-studioChipBtn"
+                      onClick={() => setPackPrompt((prev) => {
+                        const base = prev.trim();
+                        if (!base) return snippet;
+                        if (base.includes(snippet)) return base;
+                        return base + (lang === 'en' ? ', ' : '，') + snippet;
+                      })}
+                    >
+                      + {t(chip.key)}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+
             <div className="pcl-studioField">
               <label htmlFor="pcl-pack-prompt">
                 {packMode === 'create' ? t('studio.pack.extraPromptLabel') : t('studio.pack.modifyPromptLabel')}
@@ -733,6 +765,13 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                 </div>
                 <TokenBadge t={t} estimate={packPlan.tokenEstimate} />
               </div>
+
+              {packPlan.skippedNotes?.length > 0 ? (
+                <div className="pcl-callout">
+                  <Icon name="info" size={16} />
+                  <span>{packPlan.skippedNotes.join(' · ')}</span>
+                </div>
+              ) : null}
 
               {!packPlan.canApply ? (
                 <div className="pcl-callout"><Icon name="info" size={16} /><span>{t('studio.pack.emptyPlan')}</span></div>

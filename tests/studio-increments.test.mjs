@@ -426,3 +426,58 @@ test('Increment 3: full 3-layer applyLocalizationPack builds zh_cn resource pack
   assert.equal(scan2.tokenEstimate.totalTokens, 0);
   assert.equal(scan2.tokenEstimate.willUseAi, false);
 });
+
+test('Increment 2 modify mode: live search fallback, bilingual Chinese removal, conflict cleanup, and empty-prompt fallback', async (t) => {
+  const { modrinth, fetchImpl } = makeStudioCatalogFixtures();
+  // Add Twilight Forest only findable via search (different slug than query)
+  const tfBytes = makeJar('twilight');
+  const tfProject = makeProject({ id: 'TF123456', slug: 'twilightforest', title: 'The Twilight Forest', projectType: 'mod', iconUrl: 'https://cdn.modrinth.com/data/TF123456/icon.png' });
+  const tfVersion = makeVersion(tfProject, 'v-tf', {
+    versionNumber: '4.5.0',
+    loaders: ['fabric'],
+    gameVersions: ['1.21.1'],
+    file: { filename: 'twilightforest-4.5.0.jar', url: 'https://cdn.modrinth.com/data/TF123456/twilightforest-4.5.0.jar', bytes: tfBytes },
+  });
+  modrinth.projects.push(tfProject);
+  modrinth.versions.push(tfVersion);
+  modrinth.hits.push({
+    project_id: tfProject.id,
+    slug: tfProject.slug,
+    title: tfProject.title,
+    description: tfProject.description,
+    project_type: 'mod',
+    categories: ['fabric'],
+    downloads: 9999,
+    icon_url: tfProject.icon_url,
+    latest_version: '1.21.1',
+  });
+
+  const { gameDir, service } = await makeService(t, { modrinth, fetchImpl });
+  const versionDir = join(gameDir, 'versions', '1.21.1-fabric');
+  await writeFile(join(versionDir, 'mods', '[史诗战斗] epic-fight-20.15.2.jar'), makeJar('epic'));
+  await writeFile(join(versionDir, 'mods', 'OptiFine_1.21.1_HD_U.jar'), makeJar('optifine'));
+  await writeFile(join(versionDir, 'mods', 'sodium-0.6.0.jar'), makeJar('sodium'));
+
+  // 1. Bilingual modify prompt: add via live search + remove Chinese mod name + clean conflicts
+  const plan1 = await service.previewPackBuilder({
+    mode: 'modify',
+    prompt: '想增加暮色森林和钠，去掉史诗战斗，禁用冲突的优化模组',
+    useAi: false,
+  });
+  assert.equal(plan1.canApply, true);
+  assert.ok(plan1.addItems.some((item) => item.projectId === 'TF123456'));
+  assert.ok(plan1.disableItems.some((item) => item.fileName === '[史诗战斗] epic-fight-20.15.2.jar'));
+  assert.ok(plan1.disableItems.some((item) => item.fileName === 'OptiFine_1.21.1_HD_U.jar'));
+  assert.ok(plan1.skippedNotes.some((note) => note.includes('sodium')));
+
+  // 2. Empty prompt in modify mode falls back to uninstalled theme recommendations
+  const plan2 = await service.previewPackBuilder({
+    mode: 'modify',
+    theme: 'create-tech',
+    prompt: '',
+    useAi: false,
+  });
+  assert.equal(plan2.canApply, true);
+  assert.ok(plan2.addItems.length > 0);
+  assert.ok(!plan2.addItems.some((item) => item.slug === 'sodium'));
+});

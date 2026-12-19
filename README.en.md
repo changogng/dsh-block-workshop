@@ -161,7 +161,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 125 passing tests)
+  tests/                    built-in Node test suite (currently 126 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -171,7 +171,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 125 unit, integration and security regression tests
+npm test               # run all 126 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 

@@ -3133,3 +3133,29 @@
     animation: none !important;
   }
 }
+
+.pcl-studioChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pcl-studioChipBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--pcl-line);
+  background: color-mix(in srgb, var(--pcl-surface-2) 72%, var(--pcl-surface));
+  color: var(--pcl-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.pcl-studioChipBtn:hover {
+  border-color: color-mix(in srgb, var(--pcl-accent) 60%, var(--pcl-line-strong));
+  background: color-mix(in srgb, var(--pcl-accent) 12%, var(--pcl-surface));
+  transform: translateY(-1px);
+}
