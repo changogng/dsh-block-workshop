@@ -2217,7 +2217,7 @@
 
 .pcl-studioNav {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -3192,4 +3192,80 @@
 }
 .pcl-auditDiagItem.is-warn {
   color: #fbbf24;
+}
+
+/* v2.0.0 Instance Health Audit Dashboard & SVG Gauge */
+.pcl-auditDashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: pcl-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pcl-auditHeroRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.pcl-healthGauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+.pcl-healthGaugeNum {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.pcl-healthGaugeNum strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pcl-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.pcl-healthGaugeNum span {
+  font-size: 10px;
+  color: var(--pcl-muted);
+  margin-top: 2px;
+}
+
+.pcl-auditStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.pcl-locModRow {
+  cursor: pointer;
+}
+
+.pcl-locModRow.is-checked {
+  border-color: color-mix(in srgb, var(--pcl-accent) 40%, var(--pcl-line));
+}
+
+@media (max-width: 1120px) {
+  .pcl-studioNav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pcl-auditStatsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .pcl-auditStatsGrid {
+    grid-template-columns: 1fr;
+  }
 }

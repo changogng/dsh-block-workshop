@@ -2261,7 +2261,7 @@ var client_default = `:where(.pcl-root, .pcl-overlay) {
 
 .pcl-studioNav {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -3237,6 +3237,82 @@ var client_default = `:where(.pcl-root, .pcl-overlay) {
 .pcl-auditDiagItem.is-warn {
   color: #fbbf24;
 }
+
+/* v2.0.0 Instance Health Audit Dashboard & SVG Gauge */
+.pcl-auditDashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: pcl-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pcl-auditHeroRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.pcl-healthGauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+.pcl-healthGaugeNum {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.pcl-healthGaugeNum strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pcl-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.pcl-healthGaugeNum span {
+  font-size: 10px;
+  color: var(--pcl-muted);
+  margin-top: 2px;
+}
+
+.pcl-auditStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.pcl-locModRow {
+  cursor: pointer;
+}
+
+.pcl-locModRow.is-checked {
+  border-color: color-mix(in srgb, var(--pcl-accent) 40%, var(--pcl-line));
+}
+
+@media (max-width: 1120px) {
+  .pcl-studioNav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pcl-auditStatsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .pcl-auditStatsGrid {
+    grid-template-columns: 1fr;
+  }
+}
 `;
 
 // src/i18n.js
@@ -3702,6 +3778,28 @@ var zh = {
   "studio.audit.mods": "{n} 个启用模组",
   "studio.audit.disabled": "{n} 个已禁用",
   "studio.audit.clean": "未检测到模组冲突或明显瓶颈",
+  "studio.sub.audit": "0. 实例深度体检",
+  "studio.sub.auditDesc": "0 Token 扫描全部 JAR 元数据、前置依赖缺口、声明式冲突与 options.txt 健康度。",
+  "studio.audit.title": "实例健康体检与依赖诊断",
+  "studio.audit.desc": "严格只读扫描当前实例的 mods/*.jar（含 NeoForge / Forge / Fabric 依赖清单）、已禁用模组与 options.txt，发现问题可一键跳转修复。",
+  "studio.audit.scanBtn": "立即深度体检（0 Token）",
+  "studio.audit.scanning": "扫描 JAR 依赖与冲突中…",
+  "studio.audit.statMods": "启用模组",
+  "studio.audit.statMissingDeps": "缺失必需前置",
+  "studio.audit.statConflicts": "冲突与重复项",
+  "studio.audit.statRenderDist": "当前渲染视距",
+  "studio.audit.missingDepsTitle": "检测到缺失的必需前置依赖",
+  "studio.audit.requiredBy": "需求方：{mods}",
+  "studio.audit.fixDepsBtn": "一键前往修复前置",
+  "studio.audit.conflictsTitle": "检测到冲突或重复模组",
+  "studio.audit.fixConflictsBtn": "一键前往清理冲突",
+  "studio.audit.disabledTitle": "已安全禁用的模组（.jar.disabled）",
+  "studio.audit.restoreBtn": "一键前往恢复启用",
+  "studio.audit.crashesTitle": "近期崩溃日志诊断",
+  "studio.audit.crashFixBtn": "去智能修复",
+  "studio.audit.crashTuneBtn": "去智能调优",
+  "studio.pack.chip.repairDeps": "修复缺失前置",
+  "studio.loc.modSelectTitle": "按模组筛选汉化范围（{selected}/{total}）",
   "studio.loc.title": "实例汉化缺口扫描与 Token 预估",
   "studio.loc.desc": "只读扫描当前实例 mods/ 内所有 JAR 的 en_us.json 与 zh_cn.json 差集，以及 FTB Quests / KubeJS 脚本，精准估算后续一键汉化资源包所需的 AI Token 消耗。",
   "studio.loc.scanBtn": "扫描当前实例汉化缺口",
@@ -4383,6 +4481,28 @@ var en = {
   "studio.audit.mods": "{n} active mods",
   "studio.audit.disabled": "{n} disabled",
   "studio.audit.clean": "No mod conflicts or obvious bottlenecks detected",
+  "studio.sub.audit": "0. Instance Health Audit",
+  "studio.sub.auditDesc": "0-Token scan of JAR metadata, missing required dependencies, declared conflicts, and options.txt.",
+  "studio.audit.title": "Instance Health & Dependency Audit",
+  "studio.audit.desc": "Strictly read-only scan of mods/*.jar (NeoForge / Forge / Fabric manifests), disabled mods, and options.txt with one-click repair jumps.",
+  "studio.audit.scanBtn": "Run deep audit (0 Tokens)",
+  "studio.audit.scanning": "Scanning JAR manifests & dependencies…",
+  "studio.audit.statMods": "Active mods",
+  "studio.audit.statMissingDeps": "Missing dependencies",
+  "studio.audit.statConflicts": "Conflicts & duplicates",
+  "studio.audit.statRenderDist": "Render distance",
+  "studio.audit.missingDepsTitle": "Missing required dependencies",
+  "studio.audit.requiredBy": "Required by: {mods}",
+  "studio.audit.fixDepsBtn": "Fix dependencies in Modifier",
+  "studio.audit.conflictsTitle": "Detected conflicts & duplicates",
+  "studio.audit.fixConflictsBtn": "Clean conflicts in Modifier",
+  "studio.audit.disabledTitle": "Safely disabled mods (.jar.disabled)",
+  "studio.audit.restoreBtn": "Restore disabled mods",
+  "studio.audit.crashesTitle": "Recent crash log diagnostics",
+  "studio.audit.crashFixBtn": "Fix in Studio",
+  "studio.audit.crashTuneBtn": "Open Tuning",
+  "studio.pack.chip.repairDeps": "Fix missing dependencies",
+  "studio.loc.modSelectTitle": "Filter mods to localize ({selected}/{total})",
   "studio.loc.title": "Localization Gap Scanner & Token Estimator",
   "studio.loc.desc": "Read-only scan comparing en_us.json vs zh_cn.json inside mods/*.jar plus FTB Quests / KubeJS scripts to estimate AI token usage for a Chinese resource pack.",
   "studio.loc.scanBtn": "Scan instance localization gaps",
@@ -5993,12 +6113,14 @@ var MODIFY_QUICK_CHIPS = [
   { key: "studio.pack.chip.qol", textZh: "补全实用辅助模组", textEn: "add QoL essentials" },
   { key: "studio.pack.chip.shaders", textZh: "增加光影和互补光影", textEn: "add shaders and Complementary" },
   { key: "studio.pack.chip.create", textZh: "增加机械动力", textEn: "add Create" },
+  { key: "studio.pack.chip.repairDeps", textZh: "修复缺失前置依赖", textEn: "fix missing dependencies" },
   { key: "studio.pack.chip.restoreDisabled", textZh: "恢复已禁用模组", textEn: "re-enable disabled mods" }
 ];
 var SUB_TABS = [
-  { id: "tune", index: 0, icon: "sliders", titleKey: "studio.sub.tune", descKey: "studio.sub.tuneDesc", badgeKey: "studio.badge.ready" },
-  { id: "pack", index: 1, icon: "modpack", titleKey: "studio.sub.pack", descKey: "studio.sub.packDesc", badgeKey: "studio.badge.ready" },
-  { id: "localize", index: 2, icon: "spark", titleKey: "studio.sub.localize", descKey: "studio.sub.localizeDesc", badgeKey: "studio.badge.ready" }
+  { id: "audit", index: 0, icon: "activity", titleKey: "studio.sub.audit", descKey: "studio.sub.auditDesc", badgeKey: "studio.badge.ready" },
+  { id: "tune", index: 1, icon: "sliders", titleKey: "studio.sub.tune", descKey: "studio.sub.tuneDesc", badgeKey: "studio.badge.ready" },
+  { id: "pack", index: 2, icon: "modpack", titleKey: "studio.sub.pack", descKey: "studio.sub.packDesc", badgeKey: "studio.badge.ready" },
+  { id: "localize", index: 3, icon: "spark", titleKey: "studio.sub.localize", descKey: "studio.sub.localizeDesc", badgeKey: "studio.badge.ready" }
 ];
 function estimateLocalTokens(text) {
   const s = String(text ?? "");
@@ -6047,6 +6169,45 @@ function StudioSkeletonGrid({ count = 4 }) {
     ] })
   ] }, idx)) });
 }
+function HealthGaugeSvg({ score = 100 }) {
+  const uid = import_react4.default.useId().replace(/[^a-zA-Z0-9_-]/gu, "");
+  const gradId = `pclHealthGrad-${uid}`;
+  const clamped = Math.max(0, Math.min(100, Number(score) || 0));
+  const r = 34;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - clamped / 100);
+  const [cStart, cEnd] = clamped >= 85 ? ["#34d399", "#14b8a6"] : clamped >= 65 ? ["#fbbf24", "#f97316"] : ["#fb7185", "#ef4444"];
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-healthGauge", "aria-label": `${clamped}/100`, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("svg", { viewBox: "0 0 88 88", width: "88", height: "88", shapeRendering: "geometricPrecision", role: "img", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "1", y2: "1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("stop", { offset: "0%", stopColor: cStart }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("stop", { offset: "100%", stopColor: cEnd })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: "44", cy: "44", r: r + 5, fill: "none", stroke: "var(--pcl-line, rgba(148,163,184,0.16))", strokeWidth: "1", strokeDasharray: "2 5" }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: "44", cy: "44", r, fill: "none", stroke: "var(--pcl-line, rgba(148,163,184,0.22))", strokeWidth: "7" }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        "circle",
+        {
+          cx: "44",
+          cy: "44",
+          r,
+          fill: "none",
+          stroke: `url(#${gradId})`,
+          strokeWidth: "7",
+          strokeLinecap: "round",
+          strokeDasharray: circ.toFixed(2),
+          strokeDashoffset: offset.toFixed(2),
+          transform: "rotate(-90 44 44)",
+          style: { transition: "stroke-dashoffset 480ms cubic-bezier(0.22, 1, 0.36, 1)" }
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-healthGaugeNum", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: clamped }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "/100" })
+    ] })
+  ] });
+}
 function InstanceProfileBar({ t, lang, profile }) {
   if (!profile) return null;
   const score = Number(profile.healthScore) || 0;
@@ -6072,8 +6233,10 @@ function InstanceProfileBar({ t, lang, profile }) {
   ] });
 }
 function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast }) {
-  const [subTab, setSubTab] = import_react4.default.useState("tune");
+  const [subTab, setSubTab] = import_react4.default.useState("audit");
   const [subDir, setSubDir] = import_react4.default.useState("forward");
+  const [auditLoading, setAuditLoading] = import_react4.default.useState(false);
+  const [auditData, setAuditData] = import_react4.default.useState(null);
   const [hardware, setHardware] = import_react4.default.useState(null);
   const [probingHw, setProbingHw] = import_react4.default.useState(false);
   const [tuneTier, setTuneTier] = import_react4.default.useState("balanced");
@@ -6101,10 +6264,13 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
   const [locIncludeLayer3, setLocIncludeLayer3] = import_react4.default.useState(false);
   const [locUseAi, setLocUseAi] = import_react4.default.useState(true);
   const [locAutoEnable, setLocAutoEnable] = import_react4.default.useState(true);
+  const [locSelectedMods, setLocSelectedMods] = import_react4.default.useState(() => /* @__PURE__ */ new Set());
   import_react4.default.useEffect(() => {
+    setAuditData(null);
     setTunePlan(null);
     setPackPlan(null);
     setLocReport(null);
+    setLocSelectedMods(/* @__PURE__ */ new Set());
   }, [target?.gameDir, target?.versionId]);
   function switchSubTab(nextId) {
     if (nextId === subTab) return;
@@ -6133,6 +6299,25 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
     const outputTokens = 220;
     return { willUseAi: true, inputTokens, outputTokens, totalTokens: inputTokens + outputTokens };
   }, [packPlan, packUseAi, aiAvailable, packPrompt]);
+  async function runAudit() {
+    if (!target.valid) return;
+    setAuditLoading(true);
+    try {
+      const res = await api("/studio/audit", { method: "POST", body: {} });
+      setAuditData(res);
+    } catch (error) {
+      onToast?.("error", errorText(t, error));
+    } finally {
+      setAuditLoading(false);
+    }
+  }
+  function jumpToModifyWithPrompt(promptText) {
+    setPackMode("modify");
+    setPackPrompt(promptText);
+    setPackPlan(null);
+    switchSubTab("pack");
+    void previewPack({ modeOverride: "modify", promptOverride: promptText });
+  }
   async function detectHardware() {
     setProbingHw(true);
     try {
@@ -6186,18 +6371,20 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
       onToast?.("error", errorText(t, error));
     }
   }
-  async function previewPack() {
+  async function previewPack({ modeOverride, promptOverride } = {}) {
     if (!target.valid) return;
+    const effectiveMode = modeOverride ?? packMode;
+    const effectivePrompt = (promptOverride !== void 0 ? promptOverride : packPrompt).trim();
     setPackLoading(true);
     try {
       const plan = await api("/studio/pack/preview", {
         method: "POST",
         body: {
-          mode: packMode,
+          mode: effectiveMode,
           theme: packTheme,
           tier: packTier,
-          packName: packMode === "create" ? packName.trim() : void 0,
-          prompt: packPrompt.trim(),
+          packName: effectiveMode === "create" ? packName.trim() : void 0,
+          prompt: effectivePrompt,
           useAi: packUseAi && aiAvailable
         }
       });
@@ -6252,6 +6439,7 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
         }
       });
       setLocReport(report);
+      setLocSelectedMods(new Set((report?.topMods ?? []).map((m) => m.fileName)));
     } catch (error) {
       onToast?.("error", errorText(t, error));
     } finally {
@@ -6260,6 +6448,8 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
   }
   async function applyLocalize() {
     if (!target.valid || !locReport) return;
+    const allTopMods = locReport.topMods ?? [];
+    const filterActive = allTopMods.length > 0 && locSelectedMods.size > 0 && locSelectedMods.size < allTopMods.length;
     try {
       const started = await api("/studio/localize/apply", {
         method: "POST",
@@ -6268,7 +6458,8 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
           includeLayer2: locIncludeLayer2,
           includeLayer3: locIncludeLayer3,
           autoEnablePack: locAutoEnable,
-          setLangZhCn: locAutoEnable
+          setLangZhCn: locAutoEnable,
+          selectedMods: filterActive ? [...locSelectedMods] : void 0
         }
       });
       onStartJob?.(started);
@@ -6338,6 +6529,180 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "info", size: 18 }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("studio.noTarget") })
     ] }) : null,
+    subTab === "audit" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `pcl-studioBody is-${subDir}`, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioCard", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioCardHead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: t("studio.audit.title") }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: t("studio.audit.desc") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: "pcl-button pcl-button--ink",
+            disabled: !target.valid || auditLoading,
+            onClick: () => void runAudit(),
+            children: [
+              auditLoading ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "activity", size: 15 }),
+              auditLoading ? t("studio.audit.scanning") : t("studio.audit.scanBtn")
+            ]
+          }
+        )
+      ] }),
+      auditLoading ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(StudioSkeletonGrid, { count: 4 }) : null,
+      !auditLoading && auditData?.profile ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-auditDashboard", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-auditHeroRow", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(HealthGaugeSvg, { score: auditData.profile.healthScore }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-auditStatsGrid", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-locStat", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("studio.audit.statMods") }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: auditData.profile.modCount })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `pcl-locStat ${auditData.profile.missingDependencyCount > 0 ? "is-highlight" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("studio.audit.statMissingDeps") }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: auditData.profile.missingDependencyCount ?? 0 })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `pcl-locStat ${auditData.profile.conflictCount > 0 ? "is-highlight" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("studio.audit.statConflicts") }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: auditData.profile.conflictCount ?? 0 })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-locStat", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("studio.audit.statRenderDist") }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: auditData.options?.renderDistance ?? "—" })
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(InstanceProfileBar, { t, lang, profile: auditData.profile }),
+        (auditData.profile.missingDependencies?.length ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioPlanSection", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioSecHead", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("h4", { children: [
+              t("studio.audit.missingDepsTitle"),
+              " (",
+              auditData.profile.missingDependencies.length,
+              ")"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "pcl-button pcl-button--subtle",
+                onClick: () => jumpToModifyWithPrompt(lang === "en" ? "fix missing dependencies" : "修复缺失前置依赖"),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "spark", size: 14 }),
+                  t("studio.audit.fixDepsBtn")
+                ]
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-studioChecklist", children: auditData.profile.missingDependencies.map((dep) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-studioRow", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRowBody", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRowTitle", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { children: dep.slug || dep.modId }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: "danger", children: dep.requiredRange || "*" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: fill(t("studio.audit.requiredBy"), { mods: (dep.requiredBy ?? []).join(", ") }) })
+          ] }) }, dep.modId)) })
+        ] }) : null,
+        (auditData.profile.conflicts?.length ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioPlanSection", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioSecHead", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("h4", { children: [
+              t("studio.audit.conflictsTitle"),
+              " (",
+              auditData.profile.conflicts.length,
+              ")"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "pcl-button pcl-button--subtle",
+                onClick: () => jumpToModifyWithPrompt(lang === "en" ? "clean conflicting mods" : "清理冲突模组"),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "sliders", size: 14 }),
+                  t("studio.audit.fixConflictsBtn")
+                ]
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-studioChecklist", children: auditData.profile.conflicts.map((item) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-studioRow", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRowBody", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRowTitle", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { children: item.fileName }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: item.severity === "error" ? "danger" : "warn", children: item.code })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: lang === "en" ? item.reasonEn : item.reasonZh })
+          ] }) }, item.fileName)) })
+        ] }) : null,
+        (auditData.profile.disabledModNames?.length ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioPlanSection", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioSecHead", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("h4", { children: [
+              t("studio.audit.disabledTitle"),
+              " (",
+              auditData.profile.disabledModCount,
+              ")"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "pcl-button pcl-button--subtle",
+                onClick: () => jumpToModifyWithPrompt(lang === "en" ? "re-enable disabled mods" : "恢复已禁用模组"),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "restore", size: 14 }),
+                  t("studio.audit.restoreBtn")
+                ]
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-studioChips", children: auditData.profile.disabledModNames.map((name) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: "neutral", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { children: name }) }, name)) })
+        ] }) : null,
+        (auditData.recentCrash?.findings?.length ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioPlanSection", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-studioSecHead", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("h4", { children: [
+            t("studio.audit.crashesTitle"),
+            " (",
+            auditData.recentCrash.findings.length,
+            ")"
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-studioChecklist", children: auditData.recentCrash.findings.map((finding, idx) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRow", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRowBody", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRowTitle", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: finding.confidence === "high" ? "danger" : "warn", children: finding.kind }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("code", { children: [
+                  finding.file,
+                  ":",
+                  finding.line
+                ] }),
+                finding.culpritModId ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: "neutral", children: finding.culpritModId }) : null
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: lang === "en" ? finding.remediationEn || finding.excerpt : finding.remediationZh || finding.excerpt })
+            ] }),
+            finding.fixIntent === "fix-missing-deps" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "pcl-button pcl-button--subtle",
+                onClick: () => jumpToModifyWithPrompt(lang === "en" ? "fix missing dependencies" : "修复缺失前置依赖"),
+                children: t("studio.audit.crashFixBtn")
+              }
+            ) : finding.fixIntent === "disable-mod" && finding.culpritModId ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "pcl-button pcl-button--subtle",
+                onClick: () => jumpToModifyWithPrompt(lang === "en" ? `disable ${finding.culpritModId}` : `禁用 ${finding.culpritModId}`),
+                children: t("studio.audit.crashFixBtn")
+              }
+            ) : finding.fixIntent === "tune-memory" || finding.fixIntent === "tune-gpu" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "pcl-button pcl-button--subtle",
+                onClick: () => switchSubTab("tune"),
+                children: t("studio.audit.crashTuneBtn")
+              }
+            ) : null
+          ] }, `${finding.kind}-${finding.line}-${idx}`)) })
+        ] }) : null
+      ] }) : null
+    ] }) }, "audit") : null,
     subTab === "tune" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `pcl-studioBody is-${subDir}`, children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioCard", children: [
         /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioCardHead", children: [
@@ -6999,19 +7364,44 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
             unique: locReport.optimization.uniqueToTranslate
           }) })
         ] }) : null,
-        locReport.topMods.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-locModList", children: locReport.topMods.map((mod, idx) => {
-          const pct = mod.totalKeys > 0 ? Math.max(0, Math.min(100, Math.round((mod.totalKeys - mod.missingKeys) / mod.totalKeys * 100))) : 0;
-          return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-locModRow", style: { "--stagger": `${Math.min(idx, 10) * 24}ms` }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-locModInfo", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { children: mod.fileName }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-locMiniBar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { style: { width: `${pct}%` } }) })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-locModCount", children: [
-              fill(t("studio.loc.modMissingCount"), { missing: mod.missingKeys, total: mod.totalKeys }),
-              mod.hardcodedCount > 0 ? " · " + fill(t("studio.loc.hardcodedCount"), { n: mod.hardcodedCount }) : ""
-            ] })
-          ] }, mod.fileName);
-        }) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-callout", children: [
+        locReport.topMods.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioPlanSection", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioSecHead", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h4", { children: fill(t("studio.loc.modSelectTitle"), { selected: locSelectedMods.size, total: locReport.topMods.length }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "pcl-linkBtn",
+                onClick: () => setLocSelectedMods(
+                  locSelectedMods.size === locReport.topMods.length ? /* @__PURE__ */ new Set() : new Set(locReport.topMods.map((m) => m.fileName))
+                ),
+                children: locSelectedMods.size === locReport.topMods.length ? t("studio.clearAll") : t("studio.selectAll")
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-locModList", children: locReport.topMods.map((mod, idx) => {
+            const pct = mod.totalKeys > 0 ? Math.max(0, Math.min(100, Math.round((mod.totalKeys - mod.missingKeys) / mod.totalKeys * 100))) : 0;
+            const checked = locSelectedMods.has(mod.fileName);
+            return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: `pcl-locModRow ${checked ? "is-checked" : ""}`, style: { "--stagger": `${Math.min(idx, 10) * 24}ms` }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                "input",
+                {
+                  type: "checkbox",
+                  checked,
+                  onChange: () => toggleSet(setLocSelectedMods, mod.fileName)
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-locModInfo", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { children: mod.fileName }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-locMiniBar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { style: { width: `${pct}%` } }) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-locModCount", children: [
+                fill(t("studio.loc.modMissingCount"), { missing: mod.missingKeys, total: mod.totalKeys }),
+                mod.hardcodedCount > 0 ? " · " + fill(t("studio.loc.hardcodedCount"), { n: mod.hardcodedCount }) : ""
+              ] })
+            ] }, mod.fileName);
+          }) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-callout", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "check", size: 16 }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("studio.loc.allTranslated") })
         ] }),
@@ -7025,7 +7415,7 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
             {
               type: "button",
               className: "pcl-button pcl-button--ink",
-              disabled: busy || !target.valid,
+              disabled: busy || !target.valid || locReport.topMods.length > 0 && locSelectedMods.size === 0,
               onClick: () => void applyLocalize(),
               children: [
                 /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "spark", size: 15 }),

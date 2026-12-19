@@ -25,13 +25,15 @@ const MODIFY_QUICK_CHIPS = [
   { key: 'studio.pack.chip.qol', textZh: '补全实用辅助模组', textEn: 'add QoL essentials' },
   { key: 'studio.pack.chip.shaders', textZh: '增加光影和互补光影', textEn: 'add shaders and Complementary' },
   { key: 'studio.pack.chip.create', textZh: '增加机械动力', textEn: 'add Create' },
+  { key: 'studio.pack.chip.repairDeps', textZh: '修复缺失前置依赖', textEn: 'fix missing dependencies' },
   { key: 'studio.pack.chip.restoreDisabled', textZh: '恢复已禁用模组', textEn: 're-enable disabled mods' },
 ];
 
 const SUB_TABS = [
-  { id: 'tune', index: 0, icon: 'sliders', titleKey: 'studio.sub.tune', descKey: 'studio.sub.tuneDesc', badgeKey: 'studio.badge.ready' },
-  { id: 'pack', index: 1, icon: 'modpack', titleKey: 'studio.sub.pack', descKey: 'studio.sub.packDesc', badgeKey: 'studio.badge.ready' },
-  { id: 'localize', index: 2, icon: 'spark', titleKey: 'studio.sub.localize', descKey: 'studio.sub.localizeDesc', badgeKey: 'studio.badge.ready' },
+  { id: 'audit', index: 0, icon: 'activity', titleKey: 'studio.sub.audit', descKey: 'studio.sub.auditDesc', badgeKey: 'studio.badge.ready' },
+  { id: 'tune', index: 1, icon: 'sliders', titleKey: 'studio.sub.tune', descKey: 'studio.sub.tuneDesc', badgeKey: 'studio.badge.ready' },
+  { id: 'pack', index: 2, icon: 'modpack', titleKey: 'studio.sub.pack', descKey: 'studio.sub.packDesc', badgeKey: 'studio.badge.ready' },
+  { id: 'localize', index: 3, icon: 'spark', titleKey: 'studio.sub.localize', descKey: 'studio.sub.localizeDesc', badgeKey: 'studio.badge.ready' },
 ];
 
 function estimateLocalTokens(text) {
@@ -102,6 +104,51 @@ function StudioSkeletonGrid({ count = 4 }) {
   );
 }
 
+function HealthGaugeSvg({ score = 100 }) {
+  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/gu, '');
+  const gradId = `pclHealthGrad-${uid}`;
+  const clamped = Math.max(0, Math.min(100, Number(score) || 0));
+  const r = 34;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - clamped / 100);
+  const [cStart, cEnd] = clamped >= 85
+    ? ['#34d399', '#14b8a6']
+    : clamped >= 65
+      ? ['#fbbf24', '#f97316']
+      : ['#fb7185', '#ef4444'];
+  return (
+    <div className="pcl-healthGauge" aria-label={`${clamped}/100`}>
+      <svg viewBox="0 0 88 88" width="88" height="88" shapeRendering="geometricPrecision" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor={cStart} />
+            <stop offset="100%" stopColor={cEnd} />
+          </linearGradient>
+        </defs>
+        <circle cx="44" cy="44" r={r + 5} fill="none" stroke="var(--pcl-line, rgba(148,163,184,0.16))" strokeWidth="1" strokeDasharray="2 5" />
+        <circle cx="44" cy="44" r={r} fill="none" stroke="var(--pcl-line, rgba(148,163,184,0.22))" strokeWidth="7" />
+        <circle
+          cx="44"
+          cy="44"
+          r={r}
+          fill="none"
+          stroke={`url(#${gradId})`}
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeDasharray={circ.toFixed(2)}
+          strokeDashoffset={offset.toFixed(2)}
+          transform="rotate(-90 44 44)"
+          style={{ transition: 'stroke-dashoffset 480ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+        />
+      </svg>
+      <div className="pcl-healthGaugeNum">
+        <strong>{clamped}</strong>
+        <span>/100</span>
+      </div>
+    </div>
+  );
+}
+
 function InstanceProfileBar({ t, lang, profile }) {
   if (!profile) return null;
   const score = Number(profile.healthScore) || 0;
@@ -132,8 +179,12 @@ function InstanceProfileBar({ t, lang, profile }) {
 }
 
 export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast }) {
-  const [subTab, setSubTab] = React.useState('tune');
+  const [subTab, setSubTab] = React.useState('audit');
   const [subDir, setSubDir] = React.useState('forward');
+
+  // Increment 0 (v2.0): Deep Instance Health Audit state
+  const [auditLoading, setAuditLoading] = React.useState(false);
+  const [auditData, setAuditData] = React.useState(null);
 
   // Increment 1: Smart Tuning state
   const [hardware, setHardware] = React.useState(null);
@@ -167,12 +218,15 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
   const [locIncludeLayer3, setLocIncludeLayer3] = React.useState(false);
   const [locUseAi, setLocUseAi] = React.useState(true);
   const [locAutoEnable, setLocAutoEnable] = React.useState(true);
+  const [locSelectedMods, setLocSelectedMods] = React.useState(() => new Set());
 
   // Clear instance-scoped plans when switching Minecraft instance
   React.useEffect(() => {
+    setAuditData(null);
     setTunePlan(null);
     setPackPlan(null);
     setLocReport(null);
+    setLocSelectedMods(new Set());
   }, [target?.gameDir, target?.versionId]);
 
   function switchSubTab(nextId) {
@@ -204,6 +258,27 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
     const outputTokens = 220;
     return { willUseAi: true, inputTokens, outputTokens, totalTokens: inputTokens + outputTokens };
   }, [packPlan, packUseAi, aiAvailable, packPrompt]);
+
+  async function runAudit() {
+    if (!target.valid) return;
+    setAuditLoading(true);
+    try {
+      const res = await api('/studio/audit', { method: 'POST', body: {} });
+      setAuditData(res);
+    } catch (error) {
+      onToast?.('error', errorText(t, error));
+    } finally {
+      setAuditLoading(false);
+    }
+  }
+
+  function jumpToModifyWithPrompt(promptText) {
+    setPackMode('modify');
+    setPackPrompt(promptText);
+    setPackPlan(null);
+    switchSubTab('pack');
+    void previewPack({ modeOverride: 'modify', promptOverride: promptText });
+  }
 
   async function detectHardware() {
     setProbingHw(true);
@@ -261,18 +336,20 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
     }
   }
 
-  async function previewPack() {
+  async function previewPack({ modeOverride, promptOverride } = {}) {
     if (!target.valid) return;
+    const effectiveMode = modeOverride ?? packMode;
+    const effectivePrompt = (promptOverride !== undefined ? promptOverride : packPrompt).trim();
     setPackLoading(true);
     try {
       const plan = await api('/studio/pack/preview', {
         method: 'POST',
         body: {
-          mode: packMode,
+          mode: effectiveMode,
           theme: packTheme,
           tier: packTier,
-          packName: packMode === 'create' ? packName.trim() : undefined,
-          prompt: packPrompt.trim(),
+          packName: effectiveMode === 'create' ? packName.trim() : undefined,
+          prompt: effectivePrompt,
           useAi: packUseAi && aiAvailable,
         },
       });
@@ -329,6 +406,7 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
         },
       });
       setLocReport(report);
+      setLocSelectedMods(new Set((report?.topMods ?? []).map((m) => m.fileName)));
     } catch (error) {
       onToast?.('error', errorText(t, error));
     } finally {
@@ -338,6 +416,8 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
 
   async function applyLocalize() {
     if (!target.valid || !locReport) return;
+    const allTopMods = locReport.topMods ?? [];
+    const filterActive = allTopMods.length > 0 && locSelectedMods.size > 0 && locSelectedMods.size < allTopMods.length;
     try {
       const started = await api('/studio/localize/apply', {
         method: 'POST',
@@ -347,6 +427,7 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
           includeLayer3: locIncludeLayer3,
           autoEnablePack: locAutoEnable,
           setLangZhCn: locAutoEnable,
+          selectedMods: filterActive ? [...locSelectedMods] : undefined,
         },
       });
       onStartJob?.(started);
@@ -423,6 +504,184 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
 
       {!target.valid ? (
         <div className="pcl-callout pcl-callout--warn"><Icon name="info" size={18} /><span>{t('studio.noTarget')}</span></div>
+      ) : null}
+
+      {subTab === 'audit' ? (
+        <div className={`pcl-studioBody is-${subDir}`} key="audit">
+          <div className="pcl-studioCard">
+            <div className="pcl-studioCardHead">
+              <div>
+                <h3>{t('studio.audit.title')}</h3>
+                <p>{t('studio.audit.desc')}</p>
+              </div>
+              <button
+                type="button"
+                className="pcl-button pcl-button--ink"
+                disabled={!target.valid || auditLoading}
+                onClick={() => void runAudit()}
+              >
+                {auditLoading ? <Spinner /> : <Icon name="activity" size={15} />}
+                {auditLoading ? t('studio.audit.scanning') : t('studio.audit.scanBtn')}
+              </button>
+            </div>
+
+            {auditLoading ? <StudioSkeletonGrid count={4} /> : null}
+
+            {!auditLoading && auditData?.profile ? (
+              <div className="pcl-auditDashboard">
+                <div className="pcl-auditHeroRow">
+                  <HealthGaugeSvg score={auditData.profile.healthScore} />
+                  <div className="pcl-auditStatsGrid">
+                    <div className="pcl-locStat">
+                      <span>{t('studio.audit.statMods')}</span>
+                      <strong>{auditData.profile.modCount}</strong>
+                    </div>
+                    <div className={`pcl-locStat ${auditData.profile.missingDependencyCount > 0 ? 'is-highlight' : ''}`}>
+                      <span>{t('studio.audit.statMissingDeps')}</span>
+                      <strong>{auditData.profile.missingDependencyCount ?? 0}</strong>
+                    </div>
+                    <div className={`pcl-locStat ${auditData.profile.conflictCount > 0 ? 'is-highlight' : ''}`}>
+                      <span>{t('studio.audit.statConflicts')}</span>
+                      <strong>{auditData.profile.conflictCount ?? 0}</strong>
+                    </div>
+                    <div className="pcl-locStat">
+                      <span>{t('studio.audit.statRenderDist')}</span>
+                      <strong>{auditData.options?.renderDistance ?? '—'}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <InstanceProfileBar t={t} lang={lang} profile={auditData.profile} />
+
+                {(auditData.profile.missingDependencies?.length ?? 0) > 0 ? (
+                  <div className="pcl-studioPlanSection">
+                    <div className="pcl-studioSecHead">
+                      <h4>{t('studio.audit.missingDepsTitle')} ({auditData.profile.missingDependencies.length})</h4>
+                      <button
+                        type="button"
+                        className="pcl-button pcl-button--subtle"
+                        onClick={() => jumpToModifyWithPrompt(lang === 'en' ? 'fix missing dependencies' : '修复缺失前置依赖')}
+                      >
+                        <Icon name="spark" size={14} />
+                        {t('studio.audit.fixDepsBtn')}
+                      </button>
+                    </div>
+                    <div className="pcl-studioChecklist">
+                      {auditData.profile.missingDependencies.map((dep) => (
+                        <div key={dep.modId} className="pcl-studioRow">
+                          <div className="pcl-studioRowBody">
+                            <div className="pcl-studioRowTitle">
+                              <code>{dep.slug || dep.modId}</code>
+                              <Pill tone="danger">{dep.requiredRange || '*'}</Pill>
+                            </div>
+                            <small>{fill(t('studio.audit.requiredBy'), { mods: (dep.requiredBy ?? []).join(', ') })}</small>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                {(auditData.profile.conflicts?.length ?? 0) > 0 ? (
+                  <div className="pcl-studioPlanSection">
+                    <div className="pcl-studioSecHead">
+                      <h4>{t('studio.audit.conflictsTitle')} ({auditData.profile.conflicts.length})</h4>
+                      <button
+                        type="button"
+                        className="pcl-button pcl-button--subtle"
+                        onClick={() => jumpToModifyWithPrompt(lang === 'en' ? 'clean conflicting mods' : '清理冲突模组')}
+                      >
+                        <Icon name="sliders" size={14} />
+                        {t('studio.audit.fixConflictsBtn')}
+                      </button>
+                    </div>
+                    <div className="pcl-studioChecklist">
+                      {auditData.profile.conflicts.map((item) => (
+                        <div key={item.fileName} className="pcl-studioRow">
+                          <div className="pcl-studioRowBody">
+                            <div className="pcl-studioRowTitle">
+                              <code>{item.fileName}</code>
+                              <Pill tone={item.severity === 'error' ? 'danger' : 'warn'}>{item.code}</Pill>
+                            </div>
+                            <small>{lang === 'en' ? item.reasonEn : item.reasonZh}</small>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                {(auditData.profile.disabledModNames?.length ?? 0) > 0 ? (
+                  <div className="pcl-studioPlanSection">
+                    <div className="pcl-studioSecHead">
+                      <h4>{t('studio.audit.disabledTitle')} ({auditData.profile.disabledModCount})</h4>
+                      <button
+                        type="button"
+                        className="pcl-button pcl-button--subtle"
+                        onClick={() => jumpToModifyWithPrompt(lang === 'en' ? 're-enable disabled mods' : '恢复已禁用模组')}
+                      >
+                        <Icon name="restore" size={14} />
+                        {t('studio.audit.restoreBtn')}
+                      </button>
+                    </div>
+                    <div className="pcl-studioChips">
+                      {auditData.profile.disabledModNames.map((name) => (
+                        <Pill key={name} tone="neutral"><code>{name}</code></Pill>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                {(auditData.recentCrash?.findings?.length ?? 0) > 0 ? (
+                  <div className="pcl-studioPlanSection">
+                    <div className="pcl-studioSecHead">
+                      <h4>{t('studio.audit.crashesTitle')} ({auditData.recentCrash.findings.length})</h4>
+                    </div>
+                    <div className="pcl-studioChecklist">
+                      {auditData.recentCrash.findings.map((finding, idx) => (
+                        <div key={`${finding.kind}-${finding.line}-${idx}`} className="pcl-studioRow">
+                          <div className="pcl-studioRowBody">
+                            <div className="pcl-studioRowTitle">
+                              <Pill tone={finding.confidence === 'high' ? 'danger' : 'warn'}>{finding.kind}</Pill>
+                              <code>{finding.file}:{finding.line}</code>
+                              {finding.culpritModId ? <Pill tone="neutral">{finding.culpritModId}</Pill> : null}
+                            </div>
+                            <small>{lang === 'en' ? (finding.remediationEn || finding.excerpt) : (finding.remediationZh || finding.excerpt)}</small>
+                          </div>
+                          {finding.fixIntent === 'fix-missing-deps' ? (
+                            <button
+                              type="button"
+                              className="pcl-button pcl-button--subtle"
+                              onClick={() => jumpToModifyWithPrompt(lang === 'en' ? 'fix missing dependencies' : '修复缺失前置依赖')}
+                            >
+                              {t('studio.audit.crashFixBtn')}
+                            </button>
+                          ) : finding.fixIntent === 'disable-mod' && finding.culpritModId ? (
+                            <button
+                              type="button"
+                              className="pcl-button pcl-button--subtle"
+                              onClick={() => jumpToModifyWithPrompt(lang === 'en' ? `disable ${finding.culpritModId}` : `禁用 ${finding.culpritModId}`)}
+                            >
+                              {t('studio.audit.crashFixBtn')}
+                            </button>
+                          ) : finding.fixIntent === 'tune-memory' || finding.fixIntent === 'tune-gpu' ? (
+                            <button
+                              type="button"
+                              className="pcl-button pcl-button--subtle"
+                              onClick={() => switchSubTab('tune')}
+                            >
+                              {t('studio.audit.crashTuneBtn')}
+                            </button>
+                          ) : null}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        </div>
       ) : null}
 
       {subTab === 'tune' ? (
@@ -1049,22 +1308,44 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                 ) : null}
 
                 {locReport.topMods.length > 0 ? (
-                  <div className="pcl-locModList">
-                    {locReport.topMods.map((mod, idx) => {
-                      const pct = mod.totalKeys > 0 ? Math.max(0, Math.min(100, Math.round(((mod.totalKeys - mod.missingKeys) / mod.totalKeys) * 100))) : 0;
-                      return (
-                        <div className="pcl-locModRow" key={mod.fileName} style={{ '--stagger': `${Math.min(idx, 10) * 24}ms` }}>
-                          <div className="pcl-locModInfo">
-                            <code>{mod.fileName}</code>
-                            <div className="pcl-locMiniBar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
-                          </div>
-                          <span className="pcl-locModCount">
-                            {fill(t('studio.loc.modMissingCount'), { missing: mod.missingKeys, total: mod.totalKeys })}
-                            {mod.hardcodedCount > 0 ? (' · ' + fill(t('studio.loc.hardcodedCount'), { n: mod.hardcodedCount })) : ''}
-                          </span>
-                        </div>
-                      );
-                    })}
+                  <div className="pcl-studioPlanSection">
+                    <div className="pcl-studioSecHead">
+                      <h4>{fill(t('studio.loc.modSelectTitle'), { selected: locSelectedMods.size, total: locReport.topMods.length })}</h4>
+                      <button
+                        type="button"
+                        className="pcl-linkBtn"
+                        onClick={() => setLocSelectedMods(
+                          locSelectedMods.size === locReport.topMods.length
+                            ? new Set()
+                            : new Set(locReport.topMods.map((m) => m.fileName)),
+                        )}
+                      >
+                        {locSelectedMods.size === locReport.topMods.length ? t('studio.clearAll') : t('studio.selectAll')}
+                      </button>
+                    </div>
+                    <div className="pcl-locModList">
+                      {locReport.topMods.map((mod, idx) => {
+                        const pct = mod.totalKeys > 0 ? Math.max(0, Math.min(100, Math.round(((mod.totalKeys - mod.missingKeys) / mod.totalKeys) * 100))) : 0;
+                        const checked = locSelectedMods.has(mod.fileName);
+                        return (
+                          <label className={`pcl-locModRow ${checked ? 'is-checked' : ''}`} key={mod.fileName} style={{ '--stagger': `${Math.min(idx, 10) * 24}ms` }}>
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleSet(setLocSelectedMods, mod.fileName)}
+                            />
+                            <div className="pcl-locModInfo">
+                              <code>{mod.fileName}</code>
+                              <div className="pcl-locMiniBar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+                            </div>
+                            <span className="pcl-locModCount">
+                              {fill(t('studio.loc.modMissingCount'), { missing: mod.missingKeys, total: mod.totalKeys })}
+                              {mod.hardcodedCount > 0 ? (' · ' + fill(t('studio.loc.hardcodedCount'), { n: mod.hardcodedCount })) : ''}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
                   </div>
                 ) : (
                   <div className="pcl-callout"><Icon name="check" size={16} /><span>{t('studio.loc.allTranslated')}</span></div>
@@ -1079,7 +1360,7 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                     <button
                       type="button"
                       className="pcl-button pcl-button--ink"
-                      disabled={busy || !target.valid}
+                      disabled={busy || !target.valid || (locReport.topMods.length > 0 && locSelectedMods.size === 0)}
                       onClick={() => void applyLocalize()}
                     >
                       <Icon name="spark" size={15} />

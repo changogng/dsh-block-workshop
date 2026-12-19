@@ -2,6 +2,15 @@
 
 本项目按语义化版本记录每次发布的主要变更。
 
+## v2.0.0（实例深度体检、全场景崩溃诊断、NeoForge 原生依赖与汉化引擎 v2）
+
+- **NeoForge 1.20.5+ / 1.21+ 原生清单与冲突引擎**：`lib/mod-compat.js` 新增 `META-INF/neoforge.mods.toml` 解析及 `type = "required" | "optional" | "incompatible" | "discouraged"` 语义支持；`lib/minecraft.js` 新增 NeoForge 依赖库版本推断（如 `21.1.x → 1.21.1`）。
+- **修复 JAR 元数据缓存失效静默 Bug**：`lib/minecraft.js` 的 `listRegularFiles` 补齐真实 `size` 与 `mtimeMs`，彻底修复 `instance-profile.js` 中同文件名替换 JAR 后缓存不失效、64 MiB 体积保护被绕过及重复 modId 排序失效的问题。
+- **全场景只读崩溃诊断引擎**：`lib/crash-diagnose.js` 升级支持 7 类崩溃识别（Mixin 冲突、ABI 变更、Java 版本不匹配并自动解码 class 主版本、OutOfMemoryError、缺失必需前置、重复 modId、GPU/OpenGL 驱动崩溃），每条诊断均附中英文修复建议与一键跳转意图。
+- **0 Token 实例深度体检仪表盘与 SVG 升级**：新增 `POST /api/pclbox/studio/audit` 与 AI 工具动作 `audit_instance`，智能工坊新增「0. 实例深度体检」子页签（含多色渐变 SVG 环形健康度仪表盘、缺失前置/冲突/禁用模组与近期崩溃诊断卡片，支持一键跳转智能修复或调优）。
+- **汉化引擎 v2 与 170+ 中文别名库**：`lib/localizer.js` 将 AI 批处理升级为有界并发池（concurrency=2），内置 0-Token 术语库扩充至 160+ 条，新增 Patchouli 引导书探测；`lib/chinese-aliases.js` 扩充至 170+ 模组与光影中文别名；前端支持按模组复选框精准勾选汉化范围。
+- **安全、AI 鲁棒性与跨平台加固**：`lib/fs-utils.js` 新增 `moveFileAcrossVolumes` 与 `atomicWriteTextSafe`；`snapshots.js`、`zip.js`、`pack-builder.js` 与 `localizer.js` 全面补齐符号链接防护；`lib/ai.js` 增强平衡大括号 JSON 提取；`lib/downloader.js` 增加轮询重入保护与 `unref()`；补全 `lib/tool.js` 的 `apply_localization_pack` 分支并透传层开关。
+
 ## v1.8.5（智能工坊审计与改造增强）
 
 - **只读实例健康分析**：新增 `lib/instance-profile.js`，读取真实 JAR 元数据（缓存）、`.jar.disabled`、光影/资源包与 `options.txt`，审计重复 modId、依赖、已禁用的优化模组和性能档位；供性能调优与整合包改造共用。

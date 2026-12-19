@@ -58,7 +58,7 @@ Once enabled, **Block Workshop** appears in the left sidebar and the `minecraft_
 
 ### Read-only post-update crash diagnosis
 
-On the Updates page, **Diagnose Recent Crash** scans only `crash-reports/` and the tail of `logs/latest.log` that are newer than the latest `update` snapshot (symlinks are rejected). It reports Mixin injection failures, missing-class/ABI mismatches and related recent updates with confidence, file and 1-based line number, and verbatim excerpts. It only suggests a snapshot ID for manual rollback; it never modifies files or rolls back automatically.
+On the Updates page, **Diagnose Recent Crash** scans only `crash-reports/` and the tail of `logs/latest.log` that are newer than the latest `update` snapshot (symlinks are rejected). It recognizes seven categories: Mixin conflicts, ABI changes, Java version mismatch (including class major-version decoding), out-of-memory errors, missing required dependencies, duplicate mod IDs and GPU/OpenGL driver crashes. Every result includes confidence, file and 1-based line number, verbatim excerpts, related recent updates, bilingual fix suggestions and a manual-rollback snapshot hint.
 
 ### Modpacks and world saves
 
@@ -97,14 +97,19 @@ Check Block Workshop status, set the game folder to D:\Games\.minecraft, choose 
 | `preview_github_binding` | Preview GitHub Releases candidates and hash status without writing |
 | `bind_github_source` / `clear_github_source` | Persist or clear a local mod's GitHub Releases source (never deletes the JAR) |
 | `diagnose_crash` | Read-only diagnosis of recent post-update crash logs |
+| `audit_instance` | Zero-token read-only instance audit: missing dependencies, conflicts, duplicate mod IDs, disabled mods and recent crash clues |
 | `preview_smart_tuning` / `apply_smart_tuning` | Preview or apply tuning mods and settings for a performance tier; hardware is probed locally only with `detect_hardware: true` |
 | `preview_pack_builder` / `apply_pack_builder` | Preview theme- or prompt-based plans, then create an isolated pack or modify the current instance |
 | `estimate_localization_tokens` / `apply_localization_pack` | Estimate localization gaps and token cost, or generate a Chinese resource pack and quest localization |
 | `job` | Read background job progress and results |
 
-## Smart Studio (1.8)
+## Smart Studio (2.0)
 
 Every Smart Studio step is previewed and estimated first, and writes happen only after confirmation; operations that change the game directory create a snapshot first. Hardware information is read locally only after the user clicks **Detect Hardware**; it is never collected in the background or uploaded.
+
+### Deep instance audit
+
+The **0. Instance Audit** tab has a health-score ring gauge and a zero-token, read-only check of missing required dependencies, incompatible dependencies, duplicate mod IDs, disabled mods and recent crash clues. Findings offer one-click hand-off to Smart Tuning or Pack Modifier. Backed by `POST /api/pclbox/studio/audit` and `audit_instance`.
 
 ### Smart performance tuning
 
@@ -116,9 +121,9 @@ Uses themes such as building and shaders, Create technology, farming and cooking
 
 ### One-click localization
 
-Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using a built-in glossary, deduplication and local cache to reduce repeated work. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps.
+Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using an expanded 160+ entry glossary, cross-mod deduplication and local cache to reduce repeated work. You can select the mods to localize; AI batches run with bounded concurrency. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS / Patchouli guide text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps.
 
-Agent tool actions: `preview_smart_tuning` / `apply_smart_tuning`, `preview_pack_builder` / `apply_pack_builder`, and `estimate_localization_tokens` / `apply_localization_pack`.
+Agent tool actions: `audit_instance`, `preview_smart_tuning` / `apply_smart_tuning`, `preview_pack_builder` / `apply_pack_builder`, and `estimate_localization_tokens` / `apply_localization_pack`.
 
 ## Security and data boundaries
 
@@ -147,7 +152,7 @@ dsh-block-workshop/
     update-solver.js        bounded backtracking and branch-and-bound batch solver
     mod-compat.js           mods.toml / fabric.mod.json / JarJar / @Mod compatibility checks
     github-releases.js      GitHub allowlist, bounded globs and integrity metadata
-    crash-diagnose.js       read-only post-update crash attribution
+    crash-diagnose.js       read-only crash attribution (Mixin / ABI / Java / OOM / missing deps / duplicate IDs / GPU)
     hardware-tuner.js       local hardware probing and performance tuning plans
     pack-builder.js         themed modpack plans and current-instance modification
     localizer.js            localization gap scanning, translation cache and Chinese resource-pack generation
@@ -162,7 +167,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 127 passing tests)
+  tests/                    built-in Node test suite (currently 134 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -172,7 +177,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 127 unit, integration and security regression tests
+npm test               # run all 134 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 

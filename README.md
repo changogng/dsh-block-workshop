@@ -53,7 +53,7 @@
 - **显式 GitHub Releases 绑定**：可为本地模组绑定固定 `owner/repo`、有界通配符（`assetGlob`）、版本前缀与预发布通道，支持在弹窗中手动点击 **AI 匹配来源** 辅助回填候选规则（严格只读、绝不自动绑定）。更新前逐跳校验 GitHub 重定向、验证 Release Digest / `.sha256` / `.sha1` 完整性与 JAR 顶层 `modId`、执行兼容性预检，并纳入快照与自动回滚保护。
 
 ### 只读更新后崩溃诊断
-- 在更新页点击 **诊断最近崩溃**，按最近一次 `update` 快照时间戳只读扫描之后的 `crash-reports/` 与 `logs/latest.log`（严格拒绝符号链接），识别 Mixin 注入异常、缺类/ABI 不匹配等线索，输出文件行号、置信度、原文片段及关联的近期更新模组，并提示可手动回退的快照 ID。
+- 在更新页点击 **诊断最近崩溃**，按最近一次 `update` 快照时间戳只读扫描之后的 `crash-reports/` 与 `logs/latest.log`（严格拒绝符号链接），识别 Mixin 冲突、ABI 变更、Java 版本不匹配（解码 class 主版本）、内存溢出、缺失必需前置、重复 modId 与 GPU/OpenGL 驱动崩溃 7 类线索。每条结果附文件行号、置信度、原文片段、近期更新关联、中英文修复建议与手动回退快照提示。
 
 ### 整合包与地图管理
 - **Modrinth `.mrpack` 整合包**：预览阶段即校验清单与文件体积；安装时基于当前兼容实例克隆配置到独立 `versions/<pack-id>/` 目录，按标准顺序应用 `overrides/` 与 `client-overrides/`；支持识别并单独更新整合包内已收录的模组。
@@ -91,14 +91,19 @@
 | `preview_github_binding` | 只读预览本地模组的 GitHub Releases 绑定候选与哈希状态 |
 | `bind_github_source` / `clear_github_source` | 持久化或解除本地模组的 GitHub Releases 来源绑定（不删 JAR） |
 | `diagnose_crash` | 只读诊断最近一次更新后的崩溃日志与关联更新 |
+| `audit_instance` | 0 Token 的只读实例深度体检：缺失前置、冲突、重复 modId、禁用模组与近期崩溃 |
 | `preview_smart_tuning` / `apply_smart_tuning` | 按性能档位预览或应用优化模组与配置；`detect_hardware: true` 时才在本地探测硬件 |
 | `preview_pack_builder` / `apply_pack_builder` | 按主题或文字需求预览，并创建独立整合包或改造当前实例 |
 | `estimate_localization_tokens` / `apply_localization_pack` | 估算汉化缺口与 Token，或生成中文资源包和任务本地化 |
 | `job` | 查询后台任务进度与结果 |
 
-## 智能工坊（1.8）
+## 智能工坊（2.0）
 
 智能工坊中的每一步都先给出预览与估算，确认后才写入；会修改游戏目录的操作会先创建快照。硬件信息只在用户点击“检测本机硬件”后于本地读取，不会在后台采集或上传。
+
+### 实例深度体检
+
+新增「0. 实例深度体检」子页签与健康度环形仪表盘，0 Token 只读检查当前实例的缺失必需前置、冲突/不兼容依赖、重复 modId、被禁用的模组以及最近一次崩溃诊断线索，并给出一键跳转到智能调优或改造修复的入口。对应 `POST /api/pclbox/studio/audit` 与 `audit_instance`。
 
 ### 智能性能调优
 
@@ -110,9 +115,9 @@
 
 ### 一键全量汉化
 
-扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用内置术语库、去重和本地缓存减少重复翻译。确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS 文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。
+扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用扩充到 160+ 条的内置术语库、跨模组去重和本地缓存减少重复翻译。可按模组勾选汉化范围，AI 批处理采用有界并发；确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS / Patchouli 引导书文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。
 
-对应 Agent 工具动作：`preview_smart_tuning` / `apply_smart_tuning`、`preview_pack_builder` / `apply_pack_builder`、`estimate_localization_tokens` / `apply_localization_pack`。
+对应 Agent 工具动作：`audit_instance`、`preview_smart_tuning` / `apply_smart_tuning`、`preview_pack_builder` / `apply_pack_builder`、`estimate_localization_tokens` / `apply_localization_pack`。
 
 ## 安全与数据边界
 
@@ -134,7 +139,7 @@ dsh-block-workshop/
     update-solver.js        有界回溯与分支定界批量更新求解器
     mod-compat.js           mods.toml / fabric.mod.json / JarJar / @Mod 兼容性预检
     github-releases.js      GitHub Releases 白名单校验、有界 glob 与完整性解析
-    crash-diagnose.js       只读更新后崩溃日志归因引擎
+    crash-diagnose.js       全场景只读崩溃日志归因引擎（Mixin / ABI / Java / OOM / 缺前置 / 重复 ID / GPU）
     hardware-tuner.js       本机硬件探测与性能调优计划
     pack-builder.js         主题整合包方案与当前实例改造
     localizer.js            汉化缺口扫描、翻译缓存与中文资源包生成
@@ -149,7 +154,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React 前端源码（client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 127 项全量通过）
+  tests/                    Node 内置测试套件（当前 134 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -166,7 +171,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 127 项单元测试与集成/安全回归测试
+npm test               # 运行全部 134 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 
