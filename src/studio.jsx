@@ -1,17 +1,28 @@
 import React from 'react';
-import { api, formatBytes } from './api.js';
+import { api, formatBytes, formatNumber, kindLabel, loaderLabel, proxyImage } from './api.js';
 import { fill, errorText } from './i18n.js';
 import { Icon } from './icons.jsx';
 import { Pill, Spinner } from './components.jsx';
 
-const TIERS = ['eco', 'balanced', 'high', 'ultra'];
+const TIERS = [
+  { id: 'eco', level: 1, tone: 'success' },
+  { id: 'balanced', level: 2, tone: 'accent' },
+  { id: 'high', level: 3, tone: 'warn' },
+  { id: 'ultra', level: 4, tone: 'danger' },
+];
 
 const THEME_PRESETS = [
-  { id: 'cozy-building', key: 'studio.pack.theme.cozy' },
-  { id: 'create-tech', key: 'studio.pack.theme.create' },
-  { id: 'farming-life', key: 'studio.pack.theme.farming' },
-  { id: 'rpg-adventure', key: 'studio.pack.theme.adventure' },
-  { id: 'lightweight-vanilla', key: 'studio.pack.theme.vanilla' },
+  { id: 'cozy-building', key: 'studio.pack.theme.cozy', icon: 'shader', hue: '#f59e0b' },
+  { id: 'create-tech', key: 'studio.pack.theme.create', icon: 'sliders', hue: '#38bdf8' },
+  { id: 'farming-life', key: 'studio.pack.theme.farming', icon: 'resourcepack', hue: '#4ade80' },
+  { id: 'rpg-adventure', key: 'studio.pack.theme.adventure', icon: 'map', hue: '#c084fc' },
+  { id: 'lightweight-vanilla', key: 'studio.pack.theme.vanilla', icon: 'cube', hue: '#60a5fa' },
+];
+
+const SUB_TABS = [
+  { id: 'tune', index: 0, icon: 'sliders', titleKey: 'studio.sub.tune', descKey: 'studio.sub.tuneDesc', badgeKey: 'studio.badge.ready' },
+  { id: 'pack', index: 1, icon: 'modpack', titleKey: 'studio.sub.pack', descKey: 'studio.sub.packDesc', badgeKey: 'studio.badge.ready' },
+  { id: 'localize', index: 2, icon: 'spark', titleKey: 'studio.sub.localize', descKey: 'studio.sub.localizeDesc', badgeKey: 'studio.badge.ready' },
 ];
 
 function estimateLocalTokens(text) {
@@ -34,7 +45,7 @@ function TokenBadge({ t, estimate }) {
   const output = Number(estimate?.outputTokens) || 0;
   return (
     <div className={`pcl-tokenBadge ${isAi ? 'is-ai' : 'is-local'}`} role="status">
-      <Icon name="sparkles" size={14} />
+      <Icon name="spark" size={14} />
       <span className="pcl-tokenMain">
         {isAi
           ? fill(t('studio.tokens.estimated'), { total: total.toLocaleString(), input: input.toLocaleString(), output: output.toLocaleString() })
@@ -44,8 +55,47 @@ function TokenBadge({ t, estimate }) {
   );
 }
 
+function ResourceThumb({ iconUrl, kind = 'mod', title }) {
+  const [broken, setBroken] = React.useState(false);
+  const src = !broken && iconUrl ? proxyImage(iconUrl) : null;
+  const fallbackIcon = kind === 'shader' ? 'shader' : kind === 'resourcepack' ? 'resourcepack' : 'cube';
+  return (
+    <div className="pcl-studioThumb" aria-hidden="true">
+      {src ? (
+        <img
+          src={src}
+          alt={title || ''}
+          loading="lazy"
+          decoding="async"
+          onError={() => setBroken(true)}
+        />
+      ) : (
+        <Icon name={fallbackIcon} size={20} />
+      )}
+    </div>
+  );
+}
+
+function StudioSkeletonGrid({ count = 4 }) {
+  return (
+    <div className="pcl-studioResGrid" aria-busy="true">
+      {Array.from({ length: count }).map((_, idx) => (
+        <div className="pcl-studioResCard pcl-skeletonCard" key={idx}>
+          <div className="pcl-skeleton pcl-skeletonIcon" />
+          <div className="pcl-skeletonCol">
+            <span className="pcl-skeleton pcl-skeletonTitle" />
+            <span className="pcl-skeleton pcl-skeletonShort" />
+            <span className="pcl-skeleton pcl-skeletonLine pcl-skeletonLine--short" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast }) {
   const [subTab, setSubTab] = React.useState('tune');
+  const [subDir, setSubDir] = React.useState('forward');
 
   // Increment 1: Smart Tuning state
   const [hardware, setHardware] = React.useState(null);
@@ -58,10 +108,10 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
   const [tuneDisableSel, setTuneDisableSel] = React.useState(() => new Set());
   const [tuneCfgSel, setTuneCfgSel] = React.useState(() => new Set());
 
-  // Increment 2: Pack Builder & Modifier state
-  const [packMode, setPackMode] = React.useState('modify');
-  const [packName, setPackName] = React.useState('');
+  // Increment 2: Modpack Builder & Modifier state
+  const [packMode, setPackMode] = React.useState('create');
   const [packTheme, setPackTheme] = React.useState('cozy-building');
+  const [packName, setPackName] = React.useState('');
   const [packTier, setPackTier] = React.useState('balanced');
   const [packPrompt, setPackPrompt] = React.useState('');
   const [packUseAi, setPackUseAi] = React.useState(false);
@@ -77,6 +127,21 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
   const [locIncludeLayer3, setLocIncludeLayer3] = React.useState(false);
   const [locUseAi, setLocUseAi] = React.useState(true);
   const [locAutoEnable, setLocAutoEnable] = React.useState(true);
+
+  // Clear instance-scoped plans when switching Minecraft instance
+  React.useEffect(() => {
+    setTunePlan(null);
+    setPackPlan(null);
+    setLocReport(null);
+  }, [target?.gameDir, target?.versionId]);
+
+  function switchSubTab(nextId) {
+    if (nextId === subTab) return;
+    const prevIdx = SUB_TABS.find((item) => item.id === subTab)?.index ?? 0;
+    const nextIdx = SUB_TABS.find((item) => item.id === nextId)?.index ?? 0;
+    setSubDir(nextIdx >= prevIdx ? 'forward' : 'backward');
+    setSubTab(nextId);
+  }
 
   const liveTuneTokenEstimate = React.useMemo(() => {
     if (tunePlan?.tokenEstimate && tunePlan.tokenEstimate.willUseAi === (tuneUseAi && aiAvailable)) {
@@ -117,13 +182,17 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
     }
   }
 
-  async function runTunePreview() {
+  async function previewTuning() {
     if (!target.valid) return;
     setTuneLoading(true);
     try {
       const plan = await api('/studio/tune/preview', {
         method: 'POST',
-        body: { tier: tuneTier, detectHardware: false, useAi: tuneUseAi && aiAvailable },
+        body: {
+          tier: tuneTier,
+          detectHardware: false,
+          useAi: tuneUseAi && aiAvailable,
+        },
       });
       setTunePlan(plan);
       setTuneAddSel(new Set((plan.addMods ?? []).map((item) => item.projectId)));
@@ -136,12 +205,11 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
     }
   }
 
-  async function applyTune() {
+  async function applyTuning() {
     if (!tunePlan) return;
     const addMods = (tunePlan.addMods ?? []).filter((item) => tuneAddSel.has(item.projectId));
     const disableFiles = (tunePlan.disableMods ?? []).filter((item) => tuneDisableSel.has(item.fileName)).map((item) => item.fileName);
     const configTweaks = (tunePlan.configTweaks ?? []).filter((item) => tuneCfgSel.has(item.key));
-    if (addMods.length === 0 && disableFiles.length === 0 && configTweaks.length === 0) return;
     try {
       const started = await api('/studio/tune/apply', {
         method: 'POST',
@@ -153,7 +221,7 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
     }
   }
 
-  async function runPackPreview() {
+  async function previewPack() {
     if (!target.valid) return;
     setPackLoading(true);
     try {
@@ -161,15 +229,17 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
         method: 'POST',
         body: {
           mode: packMode,
-          packName: packMode === 'create' ? packName : undefined,
           theme: packTheme,
           tier: packTier,
-          prompt: packPrompt,
+          packName: packMode === 'create' ? packName.trim() : undefined,
+          prompt: packPrompt.trim(),
           useAi: packUseAi && aiAvailable,
         },
       });
       setPackPlan(plan);
-      if (packMode === 'create' && !packName && plan.packName) setPackName(plan.packName);
+      if (packMode === 'create' && !packName.trim() && plan.packName) {
+        setPackName(plan.packName);
+      }
       setPackAddSel(new Set((plan.addItems ?? []).map((item) => `${item.kind}:${item.projectId}`)));
       setPackDisableSel(new Set((plan.disableItems ?? []).map((item) => item.fileName)));
     } catch (error) {
@@ -183,13 +253,12 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
     if (!packPlan) return;
     const addItems = (packPlan.addItems ?? []).filter((item) => packAddSel.has(`${item.kind}:${item.projectId}`));
     const disableFiles = (packPlan.disableItems ?? []).filter((item) => packDisableSel.has(item.fileName)).map((item) => item.fileName);
-    if (addItems.length === 0 && disableFiles.length === 0) return;
     try {
       const started = await api('/studio/pack/apply', {
         method: 'POST',
         body: {
           mode: packPlan.mode,
-          packName: packMode === 'create' ? (packName.trim() || packPlan.packName) : undefined,
+          packName: packPlan.mode === 'create' ? (packName.trim() || packPlan.packName) : undefined,
           theme: packPlan.theme,
           tier: packPlan.tier,
           addItems,
@@ -252,38 +321,58 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
   const tuneSelectedTotal = tuneAddSel.size + tuneDisableSel.size + tuneCfgSel.size;
   const packSelectedTotal = packAddSel.size + packDisableSel.size;
 
+  const locOptimizedRatio = locReport?.optimization?.naiveTotalTokens > 0
+    ? Math.max(4, Math.min(100, Math.round((locReport.tokenEstimate.totalTokens / locReport.optimization.naiveTotalTokens) * 100)))
+    : 0;
+
   return (
-    <section className="pcl-section pcl-studio" aria-labelledby="pcl-studio-heading">
-      <div className="pcl-panelHead">
-        <div>
-          <p className="pcl-microEyebrow">{t('studio.eyebrow')}</p>
-          <h2 className="pcl-panelTitle" id="pcl-studio-heading">{t('studio.title')}</h2>
-          <p className="pcl-panelLead">{t('studio.subtitle')}</p>
+    <section className="pcl-studio">
+      <div className="pcl-hero pcl-studioHero">
+        <div className="pcl-studioHeroTop">
+          <div>
+            <p className="pcl-eyebrow">{t('studio.eyebrow')}</p>
+            <h2 className="pcl-headline">{t('studio.title')}</h2>
+            <p className="pcl-subhead">{t('studio.subtitle')}</p>
+          </div>
+          {target.valid ? (
+            <div className="pcl-studioTargetChip">
+              <Icon name="cube" size={14} />
+              <span>{target.minecraftVersion}</span>
+              <span className="pcl-studioDot" />
+              <span>{loaderLabel(target.loader)}</span>
+              <span className="pcl-studioDot" />
+              <code>{target.versionId}</code>
+            </div>
+          ) : null}
         </div>
-        <Pill tone="success"><Icon name="shield" size={13} />{t('studio.safetyPill')}</Pill>
+        <div className="pcl-studioSafety">
+          <Pill tone="neutral"><Icon name="shield" size={12} /> {t('studio.safetyPill')}</Pill>
+        </div>
       </div>
 
       <div className="pcl-studioNav" role="tablist" aria-label={t('studio.title')}>
-        {[
-          ['tune', 'studio.sub.tune', 'studio.sub.tuneDesc', 'studio.badge.ready'],
-          ['pack', 'studio.sub.pack', 'studio.sub.packDesc', 'studio.badge.ready'],
-          ['localize', 'studio.sub.localize', 'studio.sub.localizeDesc', 'studio.badge.ready'],
-        ].map(([id, titleKey, descKey, badgeKey]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={subTab === id}
-            className={`pcl-studioNavCard ${subTab === id ? 'is-active' : ''}`}
-            onClick={() => setSubTab(id)}
-          >
-            <div className="pcl-studioNavTop">
-              <strong>{t(titleKey)}</strong>
-              <Pill tone="success">{t(badgeKey)}</Pill>
-            </div>
-            <small>{t(descKey)}</small>
-          </button>
-        ))}
+        {SUB_TABS.map((item) => {
+          const active = subTab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              className={`pcl-studioNavCard ${active ? 'is-active' : ''}`}
+              onClick={() => switchSubTab(item.id)}
+            >
+              <div className="pcl-studioNavTop">
+                <span className="pcl-studioNavTitle">
+                  <span className="pcl-studioNavIcon"><Icon name={item.icon} size={15} /></span>
+                  <strong>{t(item.titleKey)}</strong>
+                </span>
+                <Pill tone={active ? 'accent' : 'success'}>{t(item.badgeKey)}</Pill>
+              </div>
+              <small>{t(item.descKey)}</small>
+            </button>
+          );
+        })}
       </div>
 
       {!target.valid ? (
@@ -291,31 +380,53 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
       ) : null}
 
       {subTab === 'tune' ? (
-        <div className="pcl-studioBody" key="tune">
+        <div className={`pcl-studioBody is-${subDir}`} key="tune">
           <div className="pcl-studioCard">
-            <div className="pcl-studioRowHead">
+            <div className="pcl-studioCardHead">
               <div>
                 <h3>{t('studio.tune.hwTitle')}</h3>
                 <p>{t('studio.tune.hwDesc')}</p>
               </div>
-              <button type="button" className="pcl-button pcl-button--outline" onClick={() => void detectHardware()} disabled={probingHw}>
+              <button
+                type="button"
+                className="pcl-button pcl-button--subtle"
+                disabled={probingHw}
+                onClick={() => void detectHardware()}
+              >
                 {probingHw ? <Spinner /> : <Icon name="sliders" size={15} />}
                 {probingHw ? t('studio.tune.probing') : t('studio.tune.detectBtn')}
               </button>
             </div>
+
             {hardware ? (
-              <div className="pcl-hwGrid">
-                <div className="pcl-hwItem"><span>CPU</span><strong>{hardware.cpuModel} ({hardware.cpuCores}T)</strong></div>
-                <div className="pcl-hwItem"><span>RAM</span><strong>{hardware.ramGb} GB</strong></div>
-                <div className="pcl-hwItem"><span>GPU</span><strong>{hardware.gpuName || '—'}{hardware.vramGb ? ` · ${hardware.vramGb} GB` : ''}</strong></div>
-                <div className="pcl-hwItem"><span>{t('studio.tune.recommendedTier')}</span><strong>{t(`studio.tier.${hardware.recommendedTier}`)}</strong></div>
-                <p className="pcl-hwNote">{lang === 'zh' ? hardware.reasonZh : hardware.reasonEn}</p>
+              <div className="pcl-hwTelemetry">
+                <div className="pcl-hwGrid">
+                  <div className="pcl-hwMetric">
+                    <span>CPU</span>
+                    <strong>{hardware.cpuCores} Cores</strong>
+                    <small>{hardware.cpuModel}</small>
+                  </div>
+                  <div className="pcl-hwMetric">
+                    <span>RAM</span>
+                    <strong>{hardware.ramGb} GB</strong>
+                    <small>{hardware.platform}</small>
+                  </div>
+                  <div className="pcl-hwMetric">
+                    <span>GPU</span>
+                    <strong>{hardware.gpuName || 'Standard / Integrated'}</strong>
+                    <small>{hardware.vramGb ? `${hardware.vramGb} GB VRAM` : t('studio.tune.recommendedTier') + ': ' + t(`studio.tier.${hardware.recommendedTier}`)}</small>
+                  </div>
+                </div>
+                <div className="pcl-hwFooter">
+                  <Pill tone="accent">{t('studio.tune.recommendedTier')}: {t(`studio.tier.${hardware.recommendedTier}`)}</Pill>
+                  <p className="pcl-hwNote">{lang === 'en' ? hardware.reasonEn : hardware.reasonZh}</p>
+                </div>
               </div>
             ) : null}
           </div>
 
           <div className="pcl-studioCard">
-            <div className="pcl-studioRowHead">
+            <div className="pcl-studioCardHead">
               <div>
                 <h3>{t('studio.tune.tierTitle')}</h3>
                 <p>{t('studio.tune.tierDesc')}</p>
@@ -324,44 +435,59 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
             </div>
 
             <div className="pcl-tierGrid">
-              {TIERS.map((tierId) => (
+              {TIERS.map((tier) => (
                 <button
-                  key={tierId}
+                  key={tier.id}
                   type="button"
-                  className={`pcl-tierPill ${tuneTier === tierId ? 'is-active' : ''}`}
-                  onClick={() => setTuneTier(tierId)}
+                  className={`pcl-tierCard ${tuneTier === tier.id ? 'is-selected' : ''}`}
+                  onClick={() => setTuneTier(tier.id)}
                 >
-                  <strong>{t(`studio.tier.${tierId}`)}</strong>
-                  <small>{t(`studio.tier.${tierId}.hint`)}</small>
+                  <div className="pcl-tierCardTop">
+                    <strong>{t(`studio.tier.${tier.id}`)}</strong>
+                    <span className="pcl-tierBars" aria-hidden="true">
+                      {[1, 2, 3, 4].map((n) => (
+                        <i key={n} className={n <= tier.level ? 'is-on' : ''} />
+                      ))}
+                    </span>
+                  </div>
+                  <small>{t(`studio.tier.${tier.id}.hint`)}</small>
                 </button>
               ))}
             </div>
 
-            <div className="pcl-studioControls">
-              <label className={`pcl-inlineCheck ${!aiAvailable ? 'is-disabled' : ''}`}>
+            <div className="pcl-studioActionRow">
+              <label className="pcl-studioCheck">
                 <input
                   type="checkbox"
                   checked={tuneUseAi && aiAvailable}
                   disabled={!aiAvailable}
                   onChange={(e) => setTuneUseAi(e.target.checked)}
                 />
-                <span>{aiAvailable ? t('studio.useAiSummary') : t('studio.aiUnavailable')}</span>
+                <span>{t('studio.useAiSummary')}</span>
+                {!aiAvailable ? <small className="pcl-studioMuted">({t('studio.aiUnavailable')})</small> : null}
               </label>
+
               <button
                 type="button"
                 className="pcl-button pcl-button--ink"
-                disabled={!target.valid || tuneLoading || busy}
-                onClick={() => void runTunePreview()}
+                disabled={!target.valid || tuneLoading}
+                onClick={() => void previewTuning()}
               >
-                {tuneLoading ? <Spinner /> : <Icon name="sparkles" size={15} />}
+                {tuneLoading ? <Spinner /> : <Icon name="spark" size={15} />}
                 {tuneLoading ? t('studio.analyzing') : t('studio.tune.previewBtn')}
               </button>
             </div>
           </div>
 
-          {tunePlan ? (
-            <div className="pcl-studioCard pcl-studioPlan">
-              <div className="pcl-studioRowHead">
+          {tuneLoading ? (
+            <div className="pcl-studioCard">
+              <StudioSkeletonGrid count={4} />
+            </div>
+          ) : null}
+
+          {!tuneLoading && tunePlan ? (
+            <div className="pcl-studioCard pcl-studioCard--plan">
+              <div className="pcl-studioCardHead">
                 <div>
                   <h3>{t('studio.tune.planTitle')}</h3>
                   <p>{tunePlan.aiSummary || fill(t('studio.tune.planSummary'), { add: tunePlan.addMods.length, disable: tunePlan.disableMods.length, config: tunePlan.configTweaks.length })}</p>
@@ -374,70 +500,113 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
               ) : (
                 <>
                   {tunePlan.addMods.length > 0 ? (
-                    <div className="pcl-planGroup">
-                      <h4>{t('studio.tune.addSection')}</h4>
-                      {tunePlan.addMods.map((item) => {
-                        const checked = tuneAddSel.has(item.projectId);
-                        return (
-                          <label className={`pcl-studioItem ${checked ? 'is-selected' : ''}`} key={item.projectId}>
-                            <input type="checkbox" checked={checked} onChange={() => toggleSet(setTuneAddSel, item.projectId)} />
-                            <div className="pcl-studioItemCopy">
-                              <div><strong>{item.title}</strong><Pill tone="success">{item.versionNumber}</Pill></div>
-                              <small>{lang === 'zh' ? item.reasonZh : item.reasonEn}</small>
-                            </div>
-                          </label>
-                        );
-                      })}
+                    <div className="pcl-studioPlanSection">
+                      <div className="pcl-studioSecHead">
+                        <h4>{t('studio.tune.addSection')} ({tuneAddSel.size}/{tunePlan.addMods.length})</h4>
+                        <button
+                          type="button"
+                          className="pcl-linkBtn"
+                          onClick={() => setTuneAddSel(
+                            tuneAddSel.size === tunePlan.addMods.length
+                              ? new Set()
+                              : new Set(tunePlan.addMods.map((item) => item.projectId)),
+                          )}
+                        >
+                          {tuneAddSel.size === tunePlan.addMods.length ? t('studio.clearAll') : t('studio.selectAll')}
+                        </button>
+                      </div>
+                      <div className="pcl-studioResGrid">
+                        {tunePlan.addMods.map((item, idx) => {
+                          const checked = tuneAddSel.has(item.projectId);
+                          return (
+                            <label
+                              key={item.projectId}
+                              className={`pcl-studioResCard ${checked ? 'is-checked' : ''}`}
+                              style={{ '--stagger': `${Math.min(idx, 8) * 28}ms` }}
+                            >
+                              <input
+                                type="checkbox"
+                                className="pcl-studioCheckInput"
+                                checked={checked}
+                                onChange={() => toggleSet(setTuneAddSel, item.projectId)}
+                              />
+                              <ResourceThumb iconUrl={item.iconUrl} kind={item.kind} title={item.title} />
+                              <div className="pcl-studioResBody">
+                                <div className="pcl-studioRowTitle">
+                                  <strong>{item.title}</strong>
+                                  <Pill tone="neutral">{item.versionNumber}</Pill>
+                                </div>
+                                <small className="pcl-studioResDesc">{lang === 'en' ? item.reasonEn : item.reasonZh}</small>
+                                <div className="pcl-studioResMeta">
+                                  {item.downloads > 0 ? <span>{formatNumber(item.downloads)}</span> : null}
+                                  {item.fileSize ? <span>{formatBytes(item.fileSize)}</span> : null}
+                                </div>
+                              </div>
+                            </label>
+                          );
+                        })}
+                      </div>
                     </div>
                   ) : null}
 
                   {tunePlan.disableMods.length > 0 ? (
-                    <div className="pcl-planGroup">
-                      <h4>{t('studio.tune.disableSection')}</h4>
-                      {tunePlan.disableMods.map((item) => {
-                        const checked = tuneDisableSel.has(item.fileName);
-                        return (
-                          <label className={`pcl-studioItem ${checked ? 'is-selected' : ''}`} key={item.fileName}>
-                            <input type="checkbox" checked={checked} onChange={() => toggleSet(setTuneDisableSel, item.fileName)} />
-                            <div className="pcl-studioItemCopy">
-                              <div><strong>{item.fileName}</strong><Pill tone="warn">.jar.disabled</Pill></div>
-                              <small>{lang === 'zh' ? item.reasonZh : item.reasonEn}</small>
-                            </div>
-                          </label>
-                        );
-                      })}
+                    <div className="pcl-studioPlanSection">
+                      <h4>{t('studio.tune.disableSection')} ({tuneDisableSel.size}/{tunePlan.disableMods.length})</h4>
+                      <div className="pcl-studioChecklist">
+                        {tunePlan.disableMods.map((item) => {
+                          const checked = tuneDisableSel.has(item.fileName);
+                          return (
+                            <label key={item.fileName} className={`pcl-studioRow ${checked ? 'is-checked' : ''}`}>
+                              <input type="checkbox" checked={checked} onChange={() => toggleSet(setTuneDisableSel, item.fileName)} />
+                              <div className="pcl-studioRowBody">
+                                <div className="pcl-studioRowTitle">
+                                  <code>{item.fileName}</code>
+                                  <Pill tone="warn">.jar.disabled</Pill>
+                                </div>
+                                <small>{lang === 'en' ? item.reasonEn : item.reasonZh}</small>
+                              </div>
+                            </label>
+                          );
+                        })}
+                      </div>
                     </div>
                   ) : null}
 
                   {tunePlan.configTweaks.length > 0 ? (
-                    <div className="pcl-planGroup">
-                      <h4>{t('studio.tune.configSection')}</h4>
-                      {tunePlan.configTweaks.map((item) => {
-                        const checked = tuneCfgSel.has(item.key);
-                        return (
-                          <label className={`pcl-studioItem ${checked ? 'is-selected' : ''}`} key={item.key}>
-                            <input type="checkbox" checked={checked} onChange={() => toggleSet(setTuneCfgSel, item.key)} />
-                            <div className="pcl-studioItemCopy">
-                              <div>
-                                <strong>{lang === 'zh' ? item.labelZh : item.labelEn}</strong>
-                                <code className="pcl-pathCode">{item.key}: {item.currentValue ?? 'default'} → {item.recommendedValue}</code>
+                    <div className="pcl-studioPlanSection">
+                      <h4>{t('studio.tune.configSection')} ({tuneCfgSel.size}/{tunePlan.configTweaks.length})</h4>
+                      <div className="pcl-studioChecklist">
+                        {tunePlan.configTweaks.map((item) => {
+                          const checked = tuneCfgSel.has(item.key);
+                          return (
+                            <label key={item.key} className={`pcl-studioRow ${checked ? 'is-checked' : ''}`}>
+                              <input type="checkbox" checked={checked} onChange={() => toggleSet(setTuneCfgSel, item.key)} />
+                              <div className="pcl-studioRowBody">
+                                <div className="pcl-studioRowTitle">
+                                  <strong>{lang === 'en' ? item.labelEn : item.labelZh}</strong>
+                                  <code>{item.key}: {item.currentValue ?? 'default'} → {item.recommendedValue}</code>
+                                </div>
+                                <small>{lang === 'en' ? item.reasonEn : item.reasonZh}</small>
                               </div>
-                            </div>
-                          </label>
-                        );
-                      })}
+                            </label>
+                          );
+                        })}
+                      </div>
                     </div>
                   ) : null}
 
-                  <div className="pcl-studioFooter">
-                    <span>{fill(t('studio.selectedCount'), { n: tuneSelectedTotal })}</span>
+                  <div className="pcl-studioStickyBar">
+                    <div className="pcl-studioStickyMeta">
+                      <strong>{fill(t('studio.selectedCount'), { n: tuneSelectedTotal })}</strong>
+                      <small>{t('studio.safetyPill')}</small>
+                    </div>
                     <button
                       type="button"
                       className="pcl-button pcl-button--ink"
                       disabled={busy || tuneSelectedTotal === 0}
-                      onClick={() => void applyTune()}
+                      onClick={() => void applyTuning()}
                     >
-                      <Icon name="download" size={15} />
+                      <Icon name="check" size={15} />
                       {t('studio.tune.applyBtn')}
                     </button>
                   </div>
@@ -449,15 +618,29 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
       ) : null}
 
       {subTab === 'pack' ? (
-        <div className="pcl-studioBody" key="pack">
+        <div className={`pcl-studioBody is-${subDir}`} key="pack">
           <div className="pcl-studioCard">
-            <div className="pcl-studioRowHead">
-              <div className="pcl-segmented pcl-studioModeSeg">
-                <button type="button" className={packMode === 'modify' ? 'is-active' : ''} onClick={() => { setPackMode('modify'); setPackPlan(null); }}>
-                  {t('studio.pack.modeModify')}
-                </button>
-                <button type="button" className={packMode === 'create' ? 'is-active' : ''} onClick={() => { setPackMode('create'); setPackPlan(null); }}>
+            <div className="pcl-studioCardHead">
+              <div className="pcl-studioSegmented" role="tablist">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={packMode === 'create'}
+                  className={`pcl-studioSegBtn ${packMode === 'create' ? 'is-active' : ''}`}
+                  onClick={() => { setPackMode('create'); setPackPlan(null); }}
+                >
+                  <Icon name="modpack" size={14} />
                   {t('studio.pack.modeCreate')}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={packMode === 'modify'}
+                  className={`pcl-studioSegBtn ${packMode === 'modify' ? 'is-active' : ''}`}
+                  onClick={() => { setPackMode('modify'); setPackPlan(null); }}
+                >
+                  <Icon name="sliders" size={14} />
+                  {t('studio.pack.modeModify')}
                 </button>
               </div>
               <TokenBadge t={t} estimate={livePackTokenEstimate} />
@@ -465,27 +648,31 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
 
             {packMode === 'create' ? (
               <>
-                <div className="pcl-studioFieldRow">
-                  <label className="pcl-fieldLabel">
-                    <span>{t('studio.pack.nameLabel')}</span>
-                    <input
-                      type="text"
-                      className="pcl-textInput"
-                      value={packName}
-                      onChange={(e) => setPackName(e.target.value)}
-                      placeholder={`${target.minecraftVersion || '1.21.1'}-${packTheme}`}
-                    />
-                  </label>
+                <div className="pcl-studioField">
+                  <label htmlFor="pcl-pack-name">{t('studio.pack.nameLabel')}</label>
+                  <input
+                    id="pcl-pack-name"
+                    type="text"
+                    className="pcl-input"
+                    value={packName}
+                    onChange={(e) => setPackName(e.target.value)}
+                    placeholder={`${target.minecraftVersion || '1.21.1'}-${packTheme}`}
+                  />
                 </div>
+
                 <div className="pcl-themeGrid">
                   {THEME_PRESETS.map((theme) => (
                     <button
                       key={theme.id}
                       type="button"
-                      className={`pcl-tierPill ${packTheme === theme.id ? 'is-active' : ''}`}
+                      className={`pcl-themeCard ${packTheme === theme.id ? 'is-selected' : ''}`}
+                      style={{ '--theme-hue': theme.hue }}
                       onClick={() => setPackTheme(theme.id)}
                     >
-                      <strong>{t(theme.key)}</strong>
+                      <div className="pcl-themeCardTop">
+                        <span className="pcl-themeIcon"><Icon name={theme.icon} size={15} /></span>
+                        <strong>{t(theme.key)}</strong>
+                      </div>
                       <small>{t(`${theme.key}.desc`)}</small>
                     </button>
                   ))}
@@ -493,44 +680,53 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
               </>
             ) : null}
 
-            <div className="pcl-studioFieldRow">
-              <label className="pcl-fieldLabel">
-                <span>{packMode === 'create' ? t('studio.pack.extraPromptLabel') : t('studio.pack.modifyPromptLabel')}</span>
-                <input
-                  type="text"
-                  className="pcl-textInput"
-                  value={packPrompt}
-                  onChange={(e) => setPackPrompt(e.target.value)}
-                  placeholder={packMode === 'create' ? t('studio.pack.extraPromptPlaceholder') : t('studio.pack.modifyPromptPlaceholder')}
-                />
+            <div className="pcl-studioField">
+              <label htmlFor="pcl-pack-prompt">
+                {packMode === 'create' ? t('studio.pack.extraPromptLabel') : t('studio.pack.modifyPromptLabel')}
               </label>
+              <textarea
+                id="pcl-pack-prompt"
+                className="pcl-studioTextarea"
+                rows={2}
+                value={packPrompt}
+                onChange={(e) => setPackPrompt(e.target.value)}
+                placeholder={packMode === 'create' ? t('studio.pack.extraPromptPlaceholder') : t('studio.pack.modifyPromptPlaceholder')}
+              />
             </div>
 
-            <div className="pcl-studioControls">
-              <label className={`pcl-inlineCheck ${!aiAvailable ? 'is-disabled' : ''}`}>
+            <div className="pcl-studioActionRow">
+              <label className="pcl-studioCheck">
                 <input
                   type="checkbox"
                   checked={packUseAi && aiAvailable}
                   disabled={!aiAvailable}
                   onChange={(e) => setPackUseAi(e.target.checked)}
                 />
-                <span>{aiAvailable ? t('studio.useAiPlan') : t('studio.aiUnavailable')}</span>
+                <span>{t('studio.useAiPlan')}</span>
+                {!aiAvailable ? <small className="pcl-studioMuted">({t('studio.aiUnavailable')})</small> : null}
               </label>
+
               <button
                 type="button"
                 className="pcl-button pcl-button--ink"
-                disabled={!target.valid || packLoading || busy}
-                onClick={() => void runPackPreview()}
+                disabled={!target.valid || packLoading}
+                onClick={() => void previewPack()}
               >
-                {packLoading ? <Spinner /> : <Icon name="sparkles" size={15} />}
+                {packLoading ? <Spinner /> : <Icon name="spark" size={15} />}
                 {packLoading ? t('studio.analyzing') : t('studio.pack.previewBtn')}
               </button>
             </div>
           </div>
 
-          {packPlan ? (
-            <div className="pcl-studioCard pcl-studioPlan">
-              <div className="pcl-studioRowHead">
+          {packLoading ? (
+            <div className="pcl-studioCard">
+              <StudioSkeletonGrid count={6} />
+            </div>
+          ) : null}
+
+          {!packLoading && packPlan ? (
+            <div className="pcl-studioCard pcl-studioCard--plan">
+              <div className="pcl-studioCardHead">
                 <div>
                   <h3>{packPlan.mode === 'create' ? fill(t('studio.pack.createPlanTitle'), { name: packName.trim() || packPlan.packName }) : t('studio.pack.modifyPlanTitle')}</h3>
                   <p>{packPlan.aiSummary || fill(t('studio.pack.planSummary'), { add: packPlan.addItems.length, disable: packPlan.disableItems.length })}</p>
@@ -543,48 +739,86 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
               ) : (
                 <>
                   {packPlan.addItems.length > 0 ? (
-                    <div className="pcl-planGroup">
-                      <h4>{t('studio.pack.addSection')}</h4>
-                      {packPlan.addItems.map((item) => {
-                        const key = `${item.kind}:${item.projectId}`;
-                        const checked = packAddSel.has(key);
-                        return (
-                          <label className={`pcl-studioItem ${checked ? 'is-selected' : ''}`} key={key}>
-                            <input type="checkbox" checked={checked} onChange={() => toggleSet(setPackAddSel, key)} />
-                            <div className="pcl-studioItemCopy">
-                              <div>
-                                <strong>{item.title}</strong>
-                                <Pill tone="neutral">{item.kind}</Pill>
-                                <Pill tone="success">{item.versionNumber}</Pill>
-                                {item.fileSize ? <small>{formatBytes(item.fileSize)}</small> : null}
+                    <div className="pcl-studioPlanSection">
+                      <div className="pcl-studioSecHead">
+                        <h4>{t('studio.pack.addSection')} ({packAddSel.size}/{packPlan.addItems.length})</h4>
+                        <button
+                          type="button"
+                          className="pcl-linkBtn"
+                          onClick={() => setPackAddSel(
+                            packAddSel.size === packPlan.addItems.length
+                              ? new Set()
+                              : new Set(packPlan.addItems.map((item) => `${item.kind}:${item.projectId}`)),
+                          )}
+                        >
+                          {packAddSel.size === packPlan.addItems.length ? t('studio.clearAll') : t('studio.selectAll')}
+                        </button>
+                      </div>
+                      <div className="pcl-studioResGrid">
+                        {packPlan.addItems.map((item, idx) => {
+                          const key = `${item.kind}:${item.projectId}`;
+                          const checked = packAddSel.has(key);
+                          return (
+                            <label
+                              key={key}
+                              className={`pcl-studioResCard ${checked ? 'is-checked' : ''}`}
+                              style={{ '--stagger': `${Math.min(idx, 10) * 26}ms` }}
+                            >
+                              <input
+                                type="checkbox"
+                                className="pcl-studioCheckInput"
+                                checked={checked}
+                                onChange={() => toggleSet(setPackAddSel, key)}
+                              />
+                              <ResourceThumb iconUrl={item.iconUrl} kind={item.kind} title={item.title} />
+                              <div className="pcl-studioResBody">
+                                <div className="pcl-studioRowTitle">
+                                  <strong>{item.title}</strong>
+                                  <Pill tone="neutral">{kindLabel(t, item.kind)}</Pill>
+                                  <Pill tone="accent">{item.versionNumber}</Pill>
+                                </div>
+                                {item.description ? <small className="pcl-studioResDesc">{item.description}</small> : null}
+                                <div className="pcl-studioResMeta">
+                                  <code>{item.fileName}</code>
+                                  {item.downloads > 0 ? <span>{formatNumber(item.downloads)}</span> : null}
+                                  {item.fileSize ? <span>{formatBytes(item.fileSize)}</span> : null}
+                                </div>
                               </div>
-                            </div>
-                          </label>
-                        );
-                      })}
+                            </label>
+                          );
+                        })}
+                      </div>
                     </div>
                   ) : null}
 
                   {packPlan.disableItems.length > 0 ? (
-                    <div className="pcl-planGroup">
-                      <h4>{t('studio.pack.disableSection')}</h4>
-                      {packPlan.disableItems.map((item) => {
-                        const checked = packDisableSel.has(item.fileName);
-                        return (
-                          <label className={`pcl-studioItem ${checked ? 'is-selected' : ''}`} key={item.fileName}>
-                            <input type="checkbox" checked={checked} onChange={() => toggleSet(setPackDisableSel, item.fileName)} />
-                            <div className="pcl-studioItemCopy">
-                              <div><strong>{item.fileName}</strong><Pill tone="warn">.jar.disabled</Pill></div>
-                              <small>{lang === 'zh' ? item.reasonZh : item.reasonEn}</small>
-                            </div>
-                          </label>
-                        );
-                      })}
+                    <div className="pcl-studioPlanSection">
+                      <h4>{t('studio.pack.disableSection')} ({packDisableSel.size}/{packPlan.disableItems.length})</h4>
+                      <div className="pcl-studioChecklist">
+                        {packPlan.disableItems.map((item) => {
+                          const checked = packDisableSel.has(item.fileName);
+                          return (
+                            <label key={item.fileName} className={`pcl-studioRow ${checked ? 'is-checked' : ''}`}>
+                              <input type="checkbox" checked={checked} onChange={() => toggleSet(setPackDisableSel, item.fileName)} />
+                              <div className="pcl-studioRowBody">
+                                <div className="pcl-studioRowTitle">
+                                  <code>{item.fileName}</code>
+                                  <Pill tone="warn">.jar.disabled</Pill>
+                                </div>
+                                <small>{lang === 'en' ? item.reasonEn : item.reasonZh}</small>
+                              </div>
+                            </label>
+                          );
+                        })}
+                      </div>
                     </div>
                   ) : null}
 
-                  <div className="pcl-studioFooter">
-                    <span>{fill(t('studio.selectedCount'), { n: packSelectedTotal })}</span>
+                  <div className="pcl-studioStickyBar">
+                    <div className="pcl-studioStickyMeta">
+                      <strong>{fill(t('studio.selectedCount'), { n: packSelectedTotal })}</strong>
+                      <small>{packPlan.mode === 'create' ? `versions/${packName.trim() || packPlan.packName}` : t('studio.safetyPill')}</small>
+                    </div>
                     <button
                       type="button"
                       className="pcl-button pcl-button--ink"
@@ -603,7 +837,7 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
       ) : null}
 
       {subTab === 'localize' ? (
-        <div className="pcl-studioBody" key="localize">
+        <div className={`pcl-studioBody is-${subDir}`} key="localize">
           <div className="pcl-studioCard">
             <div className="pcl-studioCardHead">
               <div>
@@ -644,13 +878,15 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
               <div className="pcl-callout"><Icon name="info" size={16} /><span>{t('studio.loc.aiFallbackNote')}</span></div>
             ) : null}
 
-            {locReport ? (
+            {locLoading ? <StudioSkeletonGrid count={4} /> : null}
+
+            {!locLoading && locReport ? (
               <div className="pcl-locReport">
                 <div className="pcl-locStats">
                   <div className="pcl-locStat"><span>{t('studio.loc.statMods')}</span><strong>{locReport.scannedMods}</strong></div>
                   <div className="pcl-locStat"><span>{t('studio.loc.statNeedZh')}</span><strong>{locReport.modsWithMissing}</strong></div>
                   <div className="pcl-locStat"><span>{t('studio.loc.statMissingKeys')}</span><strong>{locReport.missingKeys.toLocaleString()}</strong></div>
-                  <div className="pcl-locStat"><span>{t('studio.loc.statTokens')}</span><strong>{(locUseAi && aiAvailable ? locReport.tokenEstimate.totalTokens : 0).toLocaleString()}</strong></div>
+                  <div className="pcl-locStat is-highlight"><span>{t('studio.loc.statTokens')}</span><strong>{(locUseAi && aiAvailable ? locReport.tokenEstimate.totalTokens : 0).toLocaleString()}</strong></div>
                 </div>
 
                 <div className="pcl-studioActionRow">
@@ -670,6 +906,11 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
 
                 {locReport.optimization ? (
                   <div className="pcl-locSavings">
+                    {locReport.optimization.naiveTotalTokens > 0 ? (
+                      <div className="pcl-locSavingsBar" aria-hidden="true">
+                        <div className="pcl-locSavingsFill" style={{ width: `${locOptimizedRatio}%` }} />
+                      </div>
+                    ) : null}
                     <span>{fill(t('studio.loc.savingsDetail'), {
                       cache: locReport.optimization.cacheHits,
                       glossary: locReport.optimization.glossaryHits,
@@ -681,30 +922,39 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
 
                 {locReport.topMods.length > 0 ? (
                   <div className="pcl-locModList">
-                    {locReport.topMods.map((mod) => (
-                      <div className="pcl-locModRow" key={mod.fileName}>
-                        <code>{mod.fileName}</code>
-                        <span>
-                          {fill(t('studio.loc.modMissingCount'), { missing: mod.missingKeys, total: mod.totalKeys })}
-                          {mod.hardcodedCount > 0 ? (' · ' + fill(t('studio.loc.hardcodedCount'), { n: mod.hardcodedCount })) : ''}
-                        </span>
-                      </div>
-                    ))}
+                    {locReport.topMods.map((mod, idx) => {
+                      const pct = mod.totalKeys > 0 ? Math.max(0, Math.min(100, Math.round(((mod.totalKeys - mod.missingKeys) / mod.totalKeys) * 100))) : 0;
+                      return (
+                        <div className="pcl-locModRow" key={mod.fileName} style={{ '--stagger': `${Math.min(idx, 10) * 24}ms` }}>
+                          <div className="pcl-locModInfo">
+                            <code>{mod.fileName}</code>
+                            <div className="pcl-locMiniBar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+                          </div>
+                          <span className="pcl-locModCount">
+                            {fill(t('studio.loc.modMissingCount'), { missing: mod.missingKeys, total: mod.totalKeys })}
+                            {mod.hardcodedCount > 0 ? (' · ' + fill(t('studio.loc.hardcodedCount'), { n: mod.hardcodedCount })) : ''}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 ) : (
                   <div className="pcl-callout"><Icon name="check" size={16} /><span>{t('studio.loc.allTranslated')}</span></div>
                 )}
 
                 {locReport.optimization?.totalCandidates > 0 ? (
-                  <div className="pcl-studioApplyBar">
-                    <span>{fill(t('studio.loc.readySummary'), { n: locReport.optimization.totalCandidates })}</span>
+                  <div className="pcl-studioStickyBar">
+                    <div className="pcl-studioStickyMeta">
+                      <strong>{fill(t('studio.loc.readySummary'), { n: locReport.optimization.totalCandidates })}</strong>
+                      <small>{t('studio.safetyPill')}</small>
+                    </div>
                     <button
                       type="button"
                       className="pcl-button pcl-button--ink"
                       disabled={busy || !target.valid}
                       onClick={() => void applyLocalize()}
                     >
-                      <Icon name="sparkles" size={15} />
+                      <Icon name="spark" size={15} />
                       {t('studio.loc.applyBtn')}
                     </button>
                   </div>

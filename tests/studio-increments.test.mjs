@@ -18,11 +18,11 @@ function makeStudioCatalogFixtures() {
   const irisBytes = makeJar('iris');
   const createBytes = makeJar('create-fabric');
 
-  const sodium = makeProject({ id: 'AANobbMI', slug: 'sodium', title: 'Sodium', projectType: 'mod' });
+  const sodium = makeProject({ id: 'AANobbMI', slug: 'sodium', title: 'Sodium', projectType: 'mod', iconUrl: 'https://cdn.modrinth.com/data/AANobbMI/icon.png' });
   const lithium = makeProject({ id: 'gvQqBUqZ', slug: 'lithium', title: 'Lithium', projectType: 'mod' });
   const ferrite = makeProject({ id: 'uXXizFIs', slug: 'ferrite-core', title: 'FerriteCore', projectType: 'mod' });
   const iris = makeProject({ id: 'YL57xq9U', slug: 'iris', title: 'Iris Shaders', projectType: 'mod' });
-  const create = makeProject({ id: 'Xbc0uyRg', slug: 'create-fabric', title: 'Create Fabric', projectType: 'mod' });
+  const create = makeProject({ id: 'Xbc0uyRg', slug: 'create-fabric', title: 'Create Fabric', projectType: 'mod', iconUrl: 'https://cdn.modrinth.com/data/Xbc0uyRg/icon.png' });
 
   const versions = [
     makeVersion(sodium, 'v-sodium', {
@@ -130,7 +130,10 @@ test('Increment 1: previewSmartTuning and applySmartTuning snapshot, disable Opt
   const preview = await service.previewSmartTuning({ tier: 'eco', useAi: false });
   assert.equal(preview.tier, 'eco');
   assert.equal(preview.tokenEstimate.totalTokens, 0);
-  assert.ok(preview.addMods.some((m) => m.slug === 'sodium'));
+  const sodiumMod = preview.addMods.find((m) => m.slug === 'sodium');
+  assert.ok(sodiumMod);
+  assert.equal(sodiumMod.iconUrl, 'https://cdn.modrinth.com/data/AANobbMI/icon.png');
+  assert.ok(sodiumMod.fileSize > 0);
   assert.ok(preview.disableMods.some((m) => m.fileName === 'OptiFine_1.21.1_HD_U.jar'));
   assert.ok(preview.configTweaks.some((c) => c.key === 'renderDistance'));
 
@@ -176,6 +179,7 @@ test('Increment 2: previewPackBuilder and applyPackBuilder support both modify a
   assert.equal(createPreview.mode, 'create');
   assert.equal(createPreview.packName, 'MyCreatePack');
   assert.ok(createPreview.addItems.length > 0);
+  assert.ok(createPreview.addItems.some((item) => item.iconUrl === 'https://cdn.modrinth.com/data/AANobbMI/icon.png'));
 
   // Rejects invalid pack name inside job
   const badJob = await service.applyPackBuilder({ mode: 'create', packName: '../bad', addItems: createPreview.addItems.slice(0, 1) });
