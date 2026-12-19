@@ -38,6 +38,7 @@ Once enabled, **Block Workshop** appears in the left sidebar and the `minecraft_
 
 - **Modrinth + CurseForge search**: Modrinth works out of the box. CurseForge can use an official API key from the `CURSEFORGE_API_KEY` environment variable, or the explicitly enabled keyless MCIM mirror (`config.curseForgeMode`). Results from multiple sources are deduplicated and labelled with their source.
 - **Zero-token Chinese aliases and AI translation**: common Chinese mod names and aliases are resolved locally to English search terms. More complex Chinese requests can use the configured DSH model, and project descriptions can be translated on demand and cached while the original text is preserved.
+- **AI addon search**: in the Discover/install screen, describe what you want in natural language (for example “find add-ons for Jujutsu Craft”) or click an installed mod to start; AI plans addon-focused queries, searches real catalogs for installable candidates and reads each project's actual description/body to produce a Chinese "what it is" summary, concrete content highlights and compatibility notes. Installed/incompatible candidates are filtered out; selected add-ons install after confirmation with automatic dependency resolution and a snapshot. Backed by `POST /api/pclbox/addons/search`, `POST /api/pclbox/addons/install` and `search_addons` / `install_addons`.
 - **Recursive dependencies and optional add-ons**: installs resolve required dependencies; optional integrations marked by the author and AI-recommended additions can be included from the project page when requested. Every node is visible in the plan before confirmation.
 
 ### Instance discovery and atomic installation
@@ -102,6 +103,7 @@ Check Block Workshop status, set the game folder to D:\Games\.minecraft, choose 
 | `preview_smart_tuning` / `apply_smart_tuning` | Preview or apply tuning mods and settings for a performance tier; hardware is probed locally only with `detect_hardware: true` |
 | `preview_pack_builder` / `apply_pack_builder` | Preview theme- or prompt-based plans, then create an isolated pack or modify the current instance |
 | `estimate_localization_tokens` / `apply_localization_pack` | Estimate localization gaps and token cost, or generate a Chinese resource pack and quest localization |
+| `search_addons` / `install_addons` | Use AI to find addon candidates and summarize their content, then install selected project IDs from a `search_id` (dependencies and snapshot handled automatically) |
 | `job` | Read background job progress and results |
 
 ## Smart Studio (2.1)
@@ -162,6 +164,7 @@ dsh-block-workshop/
     pack-builder.js         themed modpack plans and current-instance modification
     localizer.js            localization gap scanning, translation cache and Chinese resource-pack generation
     ai-repair.js            model-driven crash repair: real log evidence, repair plans, config edits and snapshot-backed apply
+    addon-discovery.js      AI addon discovery: query planning, real candidate filtering, content summaries and install cache
     instance-profile.js     read-only instance health audit (real JAR metadata, disabled mods, duplicate IDs and options)
     downloader.js           bounded download pool, hop-by-hop URL checks and proxy support
     snapshots.js            pre-update snapshots, prevalidation and restoration
@@ -173,7 +176,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 145 passing tests)
+  tests/                    built-in Node test suite (currently 147 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -183,7 +186,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 145 unit, integration and security regression tests
+npm test               # run all 147 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 

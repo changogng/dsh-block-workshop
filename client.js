@@ -3325,6 +3325,44 @@ var client_default = `:where(.pcl-root, .pcl-overlay) {\r
 @media (max-width: 720px) {\r
   .pcl-aiRepair .pcl-studioSecHead { flex-direction: column; align-items: stretch; }\r
 }\r
+
+/* AI addon search (Discover / install screen) */
+.pcl-addonPanel { margin-top: 4px; }
+.pcl-addonQuick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pcl-addonQuick > span { color: var(--pcl-muted); font-size: 11px; }
+.pcl-addonQuickLabel { color: var(--pcl-muted); font-size: 11px; align-self: center; margin-right: 2px; }
+.pcl-addonChip { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 9px; border: 1px solid var(--pcl-line); border-radius: 999px; background: var(--pcl-bg); color: var(--pcl-muted); font: inherit; font-size: 11px; line-height: 1.5; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; }
+.pcl-addonChip:hover:not(:disabled) { border-color: color-mix(in srgb, var(--pcl-accent) 45%, var(--pcl-line)); color: var(--pcl-text); }
+.pcl-addonChip:disabled { opacity: 0.5; cursor: not-allowed; }
+.pcl-addonResults { display: flex; flex-direction: column; gap: 11px; margin-top: 2px; }
+.pcl-addonResultHead { display: flex; flex-direction: column; gap: 4px; }
+.pcl-addonResultHead strong { font-size: 13px; }
+.pcl-addonResultHead p { margin: 0; color: var(--pcl-muted); font-size: 12px; line-height: 1.6; }
+.pcl-addonToolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pcl-muted); font-size: 11.5px; }
+.pcl-addonToolbar > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.pcl-addonToolbar--bottom { padding-top: 2px; }
+.pcl-addonGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 11px; }
+.pcl-addonCard { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 12px; border: 1px solid var(--pcl-line); border-radius: 13px; background: var(--pcl-surface-2); transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.pcl-addonCard.is-checked { border-color: color-mix(in srgb, var(--pcl-accent) 55%, var(--pcl-line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pcl-accent) 28%, transparent); }
+.pcl-addonCardTop { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.pcl-addonCheck { display: flex; align-items: center; gap: 7px; cursor: pointer; flex-shrink: 0; }
+.pcl-addonCheck input { width: 15px; height: 15px; cursor: pointer; accent-color: var(--pcl-accent); }
+.pcl-addonCardHeading { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.pcl-addonCardHeading .pcl-cardTitle { text-align: left; white-space: normal; overflow-wrap: anywhere; font-size: 13px; line-height: 1.35; }
+.pcl-addonCardHeading small { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; color: var(--pcl-muted); font-size: 10.5px; }
+.pcl-addonBadges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.pcl-addonBlock { display: flex; flex-direction: column; gap: 3px; }
+.pcl-addonBlock strong { color: var(--pcl-muted); font-size: 10px; font-weight: 650; letter-spacing: 0.02em; }
+.pcl-addonBlock p { margin: 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.pcl-addonList { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.55; }
+.pcl-addonDeps { padding-top: 7px; border-top: 1px dashed var(--pcl-line); color: var(--pcl-muted); font-size: 10.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.pcl-addonCardFooter { display: flex; justify-content: flex-end; margin-top: auto; }
+.pcl-addonConfirm { display: flex; flex-direction: column; gap: 7px; padding: 12px; border: 1px solid color-mix(in srgb, var(--pcl-accent) 45%, var(--pcl-line)); border-radius: 13px; background: color-mix(in srgb, var(--pcl-accent) 7%, var(--pcl-surface)); }
+.pcl-addonConfirm strong { font-size: 12.5px; }
+.pcl-addonConfirm p { margin: 0; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.6; }
+@media (max-width: 720px) {
+  .pcl-addonGrid { grid-template-columns: 1fr; }
+}\r
 `;
 
 // src/i18n.js
@@ -3894,6 +3932,42 @@ var zh = {
   "ai.localIndex": "本地中文名索引",
   "ai.fallback": "AI 未成功，已回退本地词表：{message}",
   "ai.unavailableHint": "当前 DSH 没有可用的默认模型，无法运行 AI 搜索；可以改用普通搜索。",
+  "ai.addonTitle": "AI 附属模组搜索",
+  "ai.addonSubtitle": "用 AI 读懂你的想法，搜索某个模组的附属 / 扩展模组；先看清它能做什么、新增了什么内容，再决定安装。",
+  "ai.addonPlaceholder": "例如：给我当前整合包找咒术回战的附属模组 / 机械动力有什么附属",
+  "ai.addonButton": "AI 搜索附属",
+  "ai.addonSearching": "AI 正在搜索附属并解读内容…",
+  "ai.addonReady": "AI 已找出以下可安装的附属模组，并阅读了它们的真实介绍。",
+  "ai.addonOffline": "需先在 DSH 配置可用模型才能使用 AI 附属模组搜索。",
+  "ai.addonQuick": "从已安装模组快速搜索：",
+  "ai.addonQuickSuffix": "{name} 的附属模组",
+  "ai.addonFound": "为「{name}」找到 {n} 个可安装的附属模组",
+  "ai.addonSummary": "AI 搜索解读：{summary}",
+  "ai.addonQueries": "实际搜索词",
+  "ai.addonCompatible": "适配 {mc} · {loader}",
+  "ai.addonVersion": "将安装 {version}",
+  "ai.addonDepends": "必需前置：{deps}",
+  "ai.addonNoDepends": "无必需前置（安装时仍会自动解析依赖）",
+  "ai.addonTakeaway": "它是什么",
+  "ai.addonHighlights": "新增 / 改动内容",
+  "ai.addonCompat": "兼容提示",
+  "ai.addonDetail": "查看详情",
+  "ai.addonSelectAll": "全选可安装",
+  "ai.addonClear": "清空选择",
+  "ai.addonSelected": "已选 {n} 个附属模组",
+  "ai.addonInstall": "安装所选（{n}）",
+  "ai.addonConfirmTitle": "确认安装 {n} 个附属模组？",
+  "ai.addonConfirmBody": "将按当前实例（{mc} · {loader}）解析兼容版本与必需前置，安装前自动创建快照，可在“更新”页回退。",
+  "ai.addonConfirm": "确认并安装",
+  "ai.addonCancel": "取消",
+  "ai.addonStarted": "已开始安装 {n} 个附属模组，任务进度见下载管理。",
+  "ai.addonNoneSelected": "请先勾选要安装的附属模组。",
+  "ai.addonNoResult": "没有搜到适配当前实例的附属模组。可以换个说法，或让 AI 更具体地描述基础模组。",
+  "ai.addonError": "AI 附属模组搜索失败：{message}",
+  "ai.addonPlanError": "AI 规划阶段未成功，已改用基础关键词搜索：{message}",
+  "ai.addonSummarizeError": "候选已找到，但 AI 内容解读失败（显示原始简介）：{message}",
+  "ai.addonSearchErrors": "{n} 个查询失败，结果可能不完整。",
+  "ai.addonSafety": "候选均来自真实目录检索，并已确认存在适配当前实例的版本；安装前仍会逐项校验并自动快照。",
   "detail.translating": "AI 正在生成中文简介…",
   "detail.aiTranslatedNote": "中文简介由当前 DSH 模型机器翻译（原文来自 {source}）；以原文为准。",
   "detail.translateError": "中文简介暂时不可用，已显示原文：{message}",
@@ -3945,6 +4019,7 @@ var zh = {
   "error.PLAN_TARGET_CHANGED": "当前实例或游戏目录已变化，请重新生成修复方案。",
   "error.ROLLBACK_FAILED": "AI 修复选择的快照回滚失败。",
   "error.NOTHING_TO_REPAIR": "AI 没有给出可执行的修复动作。",
+  "error.ADDON_SEARCH_EXPIRED": "这个附属模组搜索结果已过期，请重新搜索后再安装。",
   "error.BAD_UPSTREAM_RESPONSE": "数据源返回了无法解析的数据。",
   "job.fallbackLabel": "次新兼容：{items}",
   "job.fallbackMore": "{items} 等 {count} 项",
@@ -4624,6 +4699,42 @@ var en = {
   "ai.localIndex": "Local Chinese name index",
   "ai.fallback": "AI did not complete; fell back to the local glossary: {message}",
   "ai.unavailableHint": "No usable DSH default model is available, so AI search cannot run. Try regular search instead.",
+  "ai.addonTitle": "AI addon search",
+  "ai.addonSubtitle": "Let AI understand your request and find add-ons / expansions for a mod. Read what each one does and what content it adds before installing.",
+  "ai.addonPlaceholder": "e.g. find add-ons for Jujutsu Craft in my pack / expansions for Create",
+  "ai.addonButton": "AI search addons",
+  "ai.addonSearching": "AI is searching add-ons and reading their content…",
+  "ai.addonReady": "AI found these installable add-ons and read their real descriptions.",
+  "ai.addonOffline": "Configure an available DSH model before using AI addon search.",
+  "ai.addonQuick": "Search from an installed mod:",
+  "ai.addonQuickSuffix": "add-ons for {name}",
+  "ai.addonFound": "Found {n} installable add-ons for “{name}”",
+  "ai.addonSummary": "AI interpretation: {summary}",
+  "ai.addonQueries": "Queries actually searched",
+  "ai.addonCompatible": "Matches {mc} · {loader}",
+  "ai.addonVersion": "Installs {version}",
+  "ai.addonDepends": "Required dependencies: {deps}",
+  "ai.addonNoDepends": "No required dependencies (still resolved automatically on install)",
+  "ai.addonTakeaway": "What it is",
+  "ai.addonHighlights": "Added / changed content",
+  "ai.addonCompat": "Compatibility notes",
+  "ai.addonDetail": "Details",
+  "ai.addonSelectAll": "Select all installable",
+  "ai.addonClear": "Clear selection",
+  "ai.addonSelected": "{n} add-on(s) selected",
+  "ai.addonInstall": "Install selected ({n})",
+  "ai.addonConfirmTitle": "Install {n} addon mod(s)?",
+  "ai.addonConfirmBody": "Compatible versions and required dependencies will be resolved for the current instance ({mc} · {loader}). A snapshot is created before installing and can be rolled back on the Updates tab.",
+  "ai.addonConfirm": "Confirm and install",
+  "ai.addonCancel": "Cancel",
+  "ai.addonStarted": "Started installing {n} addon mod(s). See Downloads for progress.",
+  "ai.addonNoneSelected": "Select at least one add-on to install first.",
+  "ai.addonNoResult": "No add-ons compatible with the current instance were found. Try rephrasing, or make the base mod more specific.",
+  "ai.addonError": "AI addon search failed: {message}",
+  "ai.addonPlanError": "AI planning did not succeed; fell back to basic keyword search: {message}",
+  "ai.addonSummarizeError": "Candidates were found, but the AI content summary failed; showing raw descriptions: {message}",
+  "ai.addonSearchErrors": "{n} query(ies) failed; results may be incomplete.",
+  "ai.addonSafety": "Candidates come from real catalog searches and were checked for a version compatible with the current instance; every install is validated and snapshotted.",
   "detail.translating": "AI is generating a Chinese introduction…",
   "detail.aiTranslatedNote": "Chinese introduction machine-translated by the current DSH model from {source}; the original remains authoritative.",
   "detail.translateError": "The Chinese introduction is unavailable; showing the original: {message}",
@@ -4675,6 +4786,7 @@ var en = {
   "error.PLAN_TARGET_CHANGED": "The current instance or game directory changed. Generate a new repair plan.",
   "error.ROLLBACK_FAILED": "The snapshot rollback selected by the AI repair plan failed.",
   "error.NOTHING_TO_REPAIR": "The AI did not return any executable repair action.",
+  "error.ADDON_SEARCH_EXPIRED": "This addon search result expired. Search again before installing.",
   "error.BAD_UPSTREAM_RESPONSE": "A download source returned unreadable data.",
   "job.fallbackLabel": "Fallback compatible: {items}",
   "job.fallbackMore": "{items} ({count} total)",
@@ -5456,6 +5568,7 @@ function DiscoverView({
   aiAvailable = false,
   aiBusy = false,
   onAiSearch,
+  onJobStarted,
   appVersion = "1.1.0",
   onImportMap,
   onRequestRemove,
@@ -5561,6 +5674,18 @@ function DiscoverView({
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiNote", children: aiAvailable ? t("ai.privacy") : t("ai.offlineNote") })
       ] }),
+      kind === "mod" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        AddonSearchPanel,
+        {
+          t,
+          lang,
+          target,
+          installed,
+          aiAvailable,
+          onOpenProject,
+          onJobStarted
+        }
+      ) : null,
       search.queryPlan && (search.queryPlan.aiMode !== "off" || search.queryPlan.summaryZh || search.queryPlan.summaryEn) ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pcl-aiInterpret is-${search.queryPlan.aiMode ?? "off"}`, children: [
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiInterpretHead", children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-aiBadge", children: [
@@ -5604,6 +5729,225 @@ function DiscoverView({
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-endMark", children: fill(t("footer.version"), { version: appVersion }) }) })
       ] })
     ] })
+  ] });
+}
+function AddonSearchPanel({ t, lang, target, installed, aiAvailable, onOpenProject, onJobStarted }) {
+  const [draft, setDraft] = import_react3.default.useState("");
+  const [busy, setBusy] = import_react3.default.useState(false);
+  const [error, setError] = import_react3.default.useState(null);
+  const [result, setResult] = import_react3.default.useState(null);
+  const [selected, setSelected] = import_react3.default.useState(() => /* @__PURE__ */ new Set());
+  const [installing, setInstalling] = import_react3.default.useState(false);
+  const [confirming, setConfirming] = import_react3.default.useState(false);
+  const quickMods = import_react3.default.useMemo(() => {
+    const seen = /* @__PURE__ */ new Set();
+    const list = [];
+    for (const entry of installed ?? []) {
+      if (entry.kind !== "mod") continue;
+      const name = String(entry.title ?? "").trim();
+      if (!name) continue;
+      const keyName = name.toLowerCase();
+      if (seen.has(keyName)) continue;
+      seen.add(keyName);
+      list.push(name);
+      if (list.length >= 8) break;
+    }
+    return list;
+  }, [installed]);
+  import_react3.default.useEffect(() => {
+    setResult(null);
+    setSelected(/* @__PURE__ */ new Set());
+    setError(null);
+    setConfirming(false);
+    setBusy(false);
+  }, [target?.gameDir, target?.versionId]);
+  async function runSearch(rawText) {
+    const value = String(rawText ?? "").trim();
+    if (!value || busy || !aiAvailable) return;
+    setBusy(true);
+    setError(null);
+    setConfirming(false);
+    setResult(null);
+    setSelected(/* @__PURE__ */ new Set());
+    try {
+      const data = await api("/addons/search", { method: "POST", body: { query: value } });
+      setResult(data);
+    } catch (cause) {
+      setError(errorText(t, cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function installSelected() {
+    if (!result?.searchId || selected.size === 0 || installing) return;
+    setInstalling(true);
+    setError(null);
+    try {
+      const started = await api("/addons/install", {
+        method: "POST",
+        body: { searchId: result.searchId, projectIds: [...selected] }
+      });
+      onJobStarted?.(started);
+      setResult(null);
+      setSelected(/* @__PURE__ */ new Set());
+      setConfirming(false);
+    } catch (cause) {
+      setError(errorText(t, cause));
+      setConfirming(false);
+    } finally {
+      setInstalling(false);
+    }
+  }
+  function toggle(id) {
+    setSelected((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pcl-aiPanel pcl-addonPanel ${aiAvailable ? "is-ready" : "is-local"}`, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiHead", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-aiGlyph", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 16 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiHeadCopy", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("ai.addonTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: aiAvailable ? t("ai.addonSubtitle") : t("ai.addonOffline") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-aiStatus", children: aiAvailable ? t("ai.online") : t("ai.localOnly") })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("form", { className: "pcl-aiForm", onSubmit: (event) => {
+      event.preventDefault();
+      void runSearch(draft);
+    }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pcl-aiField", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-srOnly", children: t("ai.addonPlaceholder") }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "search", size: 15 }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          "input",
+          {
+            value: draft,
+            onChange: (event) => setDraft(event.target.value),
+            placeholder: t("ai.addonPlaceholder"),
+            disabled: !aiAvailable || busy,
+            maxLength: 300,
+            autoComplete: "off"
+          }
+        )
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "submit", className: "pcl-button pcl-button--ink pcl-button--sm", disabled: !aiAvailable || busy || !draft.trim(), children: [
+        busy ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 15 }),
+        busy ? t("ai.addonSearching") : t("ai.addonButton")
+      ] })
+    ] }),
+    aiAvailable && quickMods.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonQuick", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: t("ai.addonQuick") }),
+      quickMods.map((name) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        "button",
+        {
+          type: "button",
+          className: "pcl-addonChip",
+          disabled: busy,
+          onClick: () => {
+            const text = fill(t("ai.addonQuickSuffix"), { name });
+            setDraft(text);
+            void runSearch(text);
+          },
+          children: name
+        },
+        name
+      ))
+    ] }) : null,
+    error ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiError", role: "alert", children: fill(t("ai.addonError"), { message: error }) }) : null,
+    busy ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { "aria-label": t("ai.addonSearching"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SkeletonCards, { count: 3 }) }) : null,
+    !busy && result ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonResults", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonResultHead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: fill(t("ai.addonFound"), { name: result.baseMod?.name ?? "", n: result.addons?.length ?? 0 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: fill(t("ai.addonSummary"), { summary: result.summaryZh ?? "" }) })
+      ] }),
+      result.searchQueries?.length ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiKeywords", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-addonQuickLabel", children: t("ai.addonQueries") }),
+        result.searchQueries.map((keyword) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("code", { children: keyword }, keyword))
+      ] }) : null,
+      result.planError ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiError", children: fill(t("ai.addonPlanError"), { message: result.planError }) }) : null,
+      result.summarizeError ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiError", children: fill(t("ai.addonSummarizeError"), { message: result.summarizeError }) }) : null,
+      result.searchErrors?.length ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiError", children: fill(t("ai.addonSearchErrors"), { n: result.searchErrors.length }) }) : null,
+      (result.addons?.length ?? 0) === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(EmptyState, { title: t("ai.addonNoResult"), body: t("ai.addonSafety"), label: t("ai.addonTitle") }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonToolbar", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: fill(t("ai.addonSelected"), { n: selected.size }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-button pcl-button--subtle pcl-button--sm", onClick: () => setSelected(new Set(result.addons.map((item) => item.id))), children: t("ai.addonSelectAll") }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-button pcl-button--subtle pcl-button--sm", onClick: () => setSelected(/* @__PURE__ */ new Set()), children: t("ai.addonClear") })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-addonGrid", children: result.addons.map((addon) => {
+          const checked = selected.has(addon.id);
+          const openDetail = () => onOpenProject?.({ projectId: addon.id, kind: "mod", seed: { ...addon, projectType: "mod" } });
+          return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { className: `pcl-addonCard ${checked ? "is-checked" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonCardTop", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pcl-addonCheck", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { type: "checkbox", checked, onChange: () => toggle(addon.id), "aria-label": addon.title }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ProjectIcon, { title: addon.title, iconUrl: addon.iconUrl, kind: "mod" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonCardHeading", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-cardTitle", onClick: openDetail, children: addon.title }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { children: [
+                  fill(t("detail.by"), { author: addon.author || "—" }),
+                  " · ",
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "download", size: 11 }),
+                  " ",
+                  formatNumber(addon.downloads)
+                ] })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonBadges", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(Pill, { tone: "success", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "check", size: 12 }),
+                " ",
+                fill(t("ai.addonCompatible"), { mc: result.minecraftVersion, loader: loaderLabel(result.loader) })
+              ] }),
+              addon.versionNumber ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Pill, { tone: "neutral", children: fill(t("ai.addonVersion"), { version: addon.versionNumber }) }) : null,
+              addon.sourceLabel ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-tag", children: addon.sourceLabel }) : null
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonBlock", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("ai.addonTakeaway") }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: addon.summaryZh })
+            ] }),
+            addon.highlightsZh?.length ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonBlock", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("ai.addonHighlights") }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ul", { className: "pcl-addonList", children: addon.highlightsZh.map((line, idx) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("li", { children: line }, idx)) })
+            ] }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonBlock", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("ai.addonCompat") }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: addon.compatibilityNoteZh })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-addonDeps", children: addon.requires?.length ? fill(t("ai.addonDepends"), { deps: addon.requires.map((dep) => dep.title).join("、") }) : t("ai.addonNoDepends") }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-addonCardFooter", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-cardAction", onClick: openDetail, children: [
+              t("ai.addonDetail"),
+              " ",
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "arrow", size: 15 })
+            ] }) })
+          ] }, addon.id);
+        }) }),
+        confirming ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonConfirm", role: "alertdialog", "aria-label": fill(t("ai.addonConfirmTitle"), { n: selected.size }), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: fill(t("ai.addonConfirmTitle"), { n: selected.size }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: fill(t("ai.addonConfirmBody"), { mc: result.minecraftVersion, loader: loaderLabel(result.loader) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonToolbar", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink pcl-button--sm", disabled: installing, onClick: () => void installSelected(), children: [
+              installing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "download", size: 14 }),
+              t("ai.addonConfirm")
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-button pcl-button--subtle pcl-button--sm", disabled: installing, onClick: () => setConfirming(false), children: t("ai.addonCancel") })
+          ] })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonToolbar pcl-addonToolbar--bottom", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: fill(t("ai.addonSelected"), { n: selected.size }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink pcl-button--sm", disabled: selected.size === 0, onClick: () => setConfirming(true), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "download", size: 15 }),
+            fill(t("ai.addonInstall"), { n: selected.size })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiNote", children: t("ai.addonSafety") })
+      ] })
+    ] }) : null
   ] });
 }
 function WorldImportPanel({ t, target, installed, onImport, onRequestRemove, jobBusy }) {
@@ -8940,6 +9284,14 @@ function WorkshopApp({ t, lang }) {
     await loadBootstrap();
     if (finished.type === "install") {
       showToast("success", fill(tRef.current("job.installDone"), { count: finished.result?.installed?.length ?? 0 }));
+    } else if (finished.type === "pack_build") {
+      const installedCount = finished.result?.installed?.length ?? 0;
+      const failedCount = finished.result?.failures?.length ?? 0;
+      if (failedCount > 0) {
+        showToast("warning", fill(tRef.current("job.installDone"), { count: installedCount }));
+      } else {
+        showToast("success", fill(tRef.current("job.installDone"), { count: installedCount }));
+      }
     } else if (finished.type === "update") {
       const failed = finished.result?.failures?.length ?? 0;
       const updated = finished.result?.updated?.length ?? 0;
@@ -9527,6 +9879,7 @@ function WorkshopApp({ t, lang }) {
             aiAvailable: Boolean(data.ai?.available),
             aiBusy,
             onAiSearch: (text) => void runAiSearch(text),
+            onJobStarted: acceptJob,
             appVersion: data.app.version,
             onImportMap: importMap,
             onRequestRemove: requestRemove,

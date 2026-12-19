@@ -3281,3 +3281,41 @@
 @media (max-width: 720px) {
   .pcl-aiRepair .pcl-studioSecHead { flex-direction: column; align-items: stretch; }
 }
+
+/* AI addon search (Discover / install screen) */
+.pcl-addonPanel { margin-top: 4px; }
+.pcl-addonQuick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pcl-addonQuick > span { color: var(--pcl-muted); font-size: 11px; }
+.pcl-addonQuickLabel { color: var(--pcl-muted); font-size: 11px; align-self: center; margin-right: 2px; }
+.pcl-addonChip { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 9px; border: 1px solid var(--pcl-line); border-radius: 999px; background: var(--pcl-bg); color: var(--pcl-muted); font: inherit; font-size: 11px; line-height: 1.5; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; }
+.pcl-addonChip:hover:not(:disabled) { border-color: color-mix(in srgb, var(--pcl-accent) 45%, var(--pcl-line)); color: var(--pcl-text); }
+.pcl-addonChip:disabled { opacity: 0.5; cursor: not-allowed; }
+.pcl-addonResults { display: flex; flex-direction: column; gap: 11px; margin-top: 2px; }
+.pcl-addonResultHead { display: flex; flex-direction: column; gap: 4px; }
+.pcl-addonResultHead strong { font-size: 13px; }
+.pcl-addonResultHead p { margin: 0; color: var(--pcl-muted); font-size: 12px; line-height: 1.6; }
+.pcl-addonToolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pcl-muted); font-size: 11.5px; }
+.pcl-addonToolbar > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.pcl-addonToolbar--bottom { padding-top: 2px; }
+.pcl-addonGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 11px; }
+.pcl-addonCard { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 12px; border: 1px solid var(--pcl-line); border-radius: 13px; background: var(--pcl-surface-2); transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.pcl-addonCard.is-checked { border-color: color-mix(in srgb, var(--pcl-accent) 55%, var(--pcl-line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pcl-accent) 28%, transparent); }
+.pcl-addonCardTop { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.pcl-addonCheck { display: flex; align-items: center; gap: 7px; cursor: pointer; flex-shrink: 0; }
+.pcl-addonCheck input { width: 15px; height: 15px; cursor: pointer; accent-color: var(--pcl-accent); }
+.pcl-addonCardHeading { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.pcl-addonCardHeading .pcl-cardTitle { text-align: left; white-space: normal; overflow-wrap: anywhere; font-size: 13px; line-height: 1.35; }
+.pcl-addonCardHeading small { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; color: var(--pcl-muted); font-size: 10.5px; }
+.pcl-addonBadges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.pcl-addonBlock { display: flex; flex-direction: column; gap: 3px; }
+.pcl-addonBlock strong { color: var(--pcl-muted); font-size: 10px; font-weight: 650; letter-spacing: 0.02em; }
+.pcl-addonBlock p { margin: 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.pcl-addonList { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.55; }
+.pcl-addonDeps { padding-top: 7px; border-top: 1px dashed var(--pcl-line); color: var(--pcl-muted); font-size: 10.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.pcl-addonCardFooter { display: flex; justify-content: flex-end; margin-top: auto; }
+.pcl-addonConfirm { display: flex; flex-direction: column; gap: 7px; padding: 12px; border: 1px solid color-mix(in srgb, var(--pcl-accent) 45%, var(--pcl-line)); border-radius: 13px; background: color-mix(in srgb, var(--pcl-accent) 7%, var(--pcl-surface)); }
+.pcl-addonConfirm strong { font-size: 12.5px; }
+.pcl-addonConfirm p { margin: 0; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.6; }
+@media (max-width: 720px) {
+  .pcl-addonGrid { grid-template-columns: 1fr; }
+}

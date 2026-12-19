@@ -303,6 +303,14 @@ function WorkshopApp({ t, lang }) {
     await loadBootstrap();
     if (finished.type === 'install') {
       showToast('success', fill(tRef.current('job.installDone'), { count: finished.result?.installed?.length ?? 0 }));
+    } else if (finished.type === 'pack_build') {
+      const installedCount = finished.result?.installed?.length ?? 0;
+      const failedCount = finished.result?.failures?.length ?? 0;
+      if (failedCount > 0) {
+        showToast('warning', fill(tRef.current('job.installDone'), { count: installedCount }));
+      } else {
+        showToast('success', fill(tRef.current('job.installDone'), { count: installedCount }));
+      }
     } else if (finished.type === 'update') {
       const failed = finished.result?.failures?.length ?? 0;
       const updated = finished.result?.updated?.length ?? 0;
@@ -916,6 +924,7 @@ function WorkshopApp({ t, lang }) {
             aiAvailable={Boolean(data.ai?.available)}
             aiBusy={aiBusy}
             onAiSearch={(text) => void runAiSearch(text)}
+            onJobStarted={acceptJob}
             appVersion={data.app.version}
             onImportMap={importMap}
             onRequestRemove={requestRemove}

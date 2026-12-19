@@ -2,6 +2,7 @@ import React from 'react';
 import { Icon, KindIcon } from './icons.jsx';
 import { EmptyState, ErrorPanel, Pill, ProjectIcon, SkeletonCards, Spinner, handleTabArrowKeys } from './components.jsx';
 import {
+  api,
   channelLabel,
   formatBytes,
   formatDate,
@@ -174,6 +175,7 @@ function DiscoverView({
   aiAvailable = false,
   aiBusy = false,
   onAiSearch,
+  onJobStarted,
   appVersion = '1.1.0',
   onImportMap,
   onRequestRemove,
@@ -283,6 +285,17 @@ function DiscoverView({
         </form>
         <p className="pcl-aiNote">{aiAvailable ? t('ai.privacy') : t('ai.offlineNote')}</p>
       </div>
+      {kind === 'mod' ? (
+        <AddonSearchPanel
+          t={t}
+          lang={lang}
+          target={target}
+          installed={installed}
+          aiAvailable={aiAvailable}
+          onOpenProject={onOpenProject}
+          onJobStarted={onJobStarted}
+        />
+      ) : null}
       {search.queryPlan && (search.queryPlan.aiMode !== 'off' || search.queryPlan.summaryZh || search.queryPlan.summaryEn) ? (
         <div className={`pcl-aiInterpret is-${search.queryPlan.aiMode ?? 'off'}`}>
           <div className="pcl-aiInterpretHead">
@@ -358,6 +371,240 @@ function DiscoverView({
       )}
       </div>
     </section>
+  );
+}
+
+function AddonSearchPanel({ t, lang, target, installed, aiAvailable, onOpenProject, onJobStarted }) {
+  const [draft, setDraft] = React.useState('');
+  const [busy, setBusy] = React.useState(false);
+  const [error, setError] = React.useState(null);
+  const [result, setResult] = React.useState(null);
+  const [selected, setSelected] = React.useState(() => new Set());
+  const [installing, setInstalling] = React.useState(false);
+  const [confirming, setConfirming] = React.useState(false);
+
+  const quickMods = React.useMemo(() => {
+    const seen = new Set();
+    const list = [];
+    for (const entry of installed ?? []) {
+      if (entry.kind !== 'mod') continue;
+      const name = String(entry.title ?? '').trim();
+      if (!name) continue;
+      const keyName = name.toLowerCase();
+      if (seen.has(keyName)) continue;
+      seen.add(keyName);
+      list.push(name);
+      if (list.length >= 8) break;
+    }
+    return list;
+  }, [installed]);
+
+  React.useEffect(() => {
+    setResult(null);
+    setSelected(new Set());
+    setError(null);
+    setConfirming(false);
+    setBusy(false);
+  }, [target?.gameDir, target?.versionId]);
+
+  async function runSearch(rawText) {
+    const value = String(rawText ?? '').trim();
+    if (!value || busy || !aiAvailable) return;
+    setBusy(true);
+    setError(null);
+    setConfirming(false);
+    setResult(null);
+    setSelected(new Set());
+    try {
+      const data = await api('/addons/search', { method: 'POST', body: { query: value } });
+      setResult(data);
+    } catch (cause) {
+      setError(errorText(t, cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function installSelected() {
+    if (!result?.searchId || selected.size === 0 || installing) return;
+    setInstalling(true);
+    setError(null);
+    try {
+      const started = await api('/addons/install', {
+        method: 'POST',
+        body: { searchId: result.searchId, projectIds: [...selected] },
+      });
+      onJobStarted?.(started);
+      setResult(null);
+      setSelected(new Set());
+      setConfirming(false);
+    } catch (cause) {
+      setError(errorText(t, cause));
+      setConfirming(false);
+    } finally {
+      setInstalling(false);
+    }
+  }
+
+  function toggle(id) {
+    setSelected((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  return (
+    <div className={`pcl-aiPanel pcl-addonPanel ${aiAvailable ? 'is-ready' : 'is-local'}`}>
+      <div className="pcl-aiHead">
+        <span className="pcl-aiGlyph" aria-hidden="true"><Icon name="spark" size={16} /></span>
+        <div className="pcl-aiHeadCopy">
+          <strong>{t('ai.addonTitle')}</strong>
+          <small>{aiAvailable ? t('ai.addonSubtitle') : t('ai.addonOffline')}</small>
+        </div>
+        <span className="pcl-aiStatus">{aiAvailable ? t('ai.online') : t('ai.localOnly')}</span>
+      </div>
+      <form className="pcl-aiForm" onSubmit={(event) => { event.preventDefault(); void runSearch(draft); }}>
+        <label className="pcl-aiField">
+          <span className="pcl-srOnly">{t('ai.addonPlaceholder')}</span>
+          <Icon name="search" size={15} />
+          <input
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            placeholder={t('ai.addonPlaceholder')}
+            disabled={!aiAvailable || busy}
+            maxLength={300}
+            autoComplete="off"
+          />
+        </label>
+        <button type="submit" className="pcl-button pcl-button--ink pcl-button--sm" disabled={!aiAvailable || busy || !draft.trim()}>
+          {busy ? <Spinner /> : <Icon name="spark" size={15} />}
+          {busy ? t('ai.addonSearching') : t('ai.addonButton')}
+        </button>
+      </form>
+      {aiAvailable && quickMods.length > 0 ? (
+        <div className="pcl-addonQuick">
+          <span>{t('ai.addonQuick')}</span>
+          {quickMods.map((name) => (
+            <button
+              key={name}
+              type="button"
+              className="pcl-addonChip"
+              disabled={busy}
+              onClick={() => {
+                const text = fill(t('ai.addonQuickSuffix'), { name });
+                setDraft(text);
+                void runSearch(text);
+              }}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {error ? <p className="pcl-aiError" role="alert">{fill(t('ai.addonError'), { message: error })}</p> : null}
+      {busy ? <div aria-label={t('ai.addonSearching')}><SkeletonCards count={3} /></div> : null}
+      {!busy && result ? (
+        <div className="pcl-addonResults">
+          <div className="pcl-addonResultHead">
+            <strong>{fill(t('ai.addonFound'), { name: result.baseMod?.name ?? '', n: result.addons?.length ?? 0 })}</strong>
+            <p>{fill(t('ai.addonSummary'), { summary: result.summaryZh ?? '' })}</p>
+          </div>
+          {result.searchQueries?.length ? (
+            <div className="pcl-aiKeywords">
+              <span className="pcl-addonQuickLabel">{t('ai.addonQueries')}</span>
+              {result.searchQueries.map((keyword) => <code key={keyword}>{keyword}</code>)}
+            </div>
+          ) : null}
+          {result.planError ? <p className="pcl-aiError">{fill(t('ai.addonPlanError'), { message: result.planError })}</p> : null}
+          {result.summarizeError ? <p className="pcl-aiError">{fill(t('ai.addonSummarizeError'), { message: result.summarizeError })}</p> : null}
+          {result.searchErrors?.length ? <p className="pcl-aiError">{fill(t('ai.addonSearchErrors'), { n: result.searchErrors.length })}</p> : null}
+          {(result.addons?.length ?? 0) === 0 ? (
+            <EmptyState title={t('ai.addonNoResult')} body={t('ai.addonSafety')} label={t('ai.addonTitle')} />
+          ) : (
+            <>
+              <div className="pcl-addonToolbar">
+                <span>{fill(t('ai.addonSelected'), { n: selected.size })}</span>
+                <div>
+                  <button type="button" className="pcl-button pcl-button--subtle pcl-button--sm" onClick={() => setSelected(new Set(result.addons.map((item) => item.id)))}>{t('ai.addonSelectAll')}</button>
+                  <button type="button" className="pcl-button pcl-button--subtle pcl-button--sm" onClick={() => setSelected(new Set())}>{t('ai.addonClear')}</button>
+                </div>
+              </div>
+              <div className="pcl-addonGrid">
+                {result.addons.map((addon) => {
+                  const checked = selected.has(addon.id);
+                  const openDetail = () => onOpenProject?.({ projectId: addon.id, kind: 'mod', seed: { ...addon, projectType: 'mod' } });
+                  return (
+                    <article key={addon.id} className={`pcl-addonCard ${checked ? 'is-checked' : ''}`}>
+                      <div className="pcl-addonCardTop">
+                        <label className="pcl-addonCheck">
+                          <input type="checkbox" checked={checked} onChange={() => toggle(addon.id)} aria-label={addon.title} />
+                          <ProjectIcon title={addon.title} iconUrl={addon.iconUrl} kind="mod" />
+                        </label>
+                        <div className="pcl-addonCardHeading">
+                          <button type="button" className="pcl-cardTitle" onClick={openDetail}>{addon.title}</button>
+                          <small>{fill(t('detail.by'), { author: addon.author || '—' })} · <Icon name="download" size={11} /> {formatNumber(addon.downloads)}</small>
+                        </div>
+                      </div>
+                      <div className="pcl-addonBadges">
+                        <Pill tone="success"><Icon name="check" size={12} /> {fill(t('ai.addonCompatible'), { mc: result.minecraftVersion, loader: loaderLabel(result.loader) })}</Pill>
+                        {addon.versionNumber ? <Pill tone="neutral">{fill(t('ai.addonVersion'), { version: addon.versionNumber })}</Pill> : null}
+                        {addon.sourceLabel ? <span className="pcl-tag">{addon.sourceLabel}</span> : null}
+                      </div>
+                      <div className="pcl-addonBlock">
+                        <strong>{t('ai.addonTakeaway')}</strong>
+                        <p>{addon.summaryZh}</p>
+                      </div>
+                      {addon.highlightsZh?.length ? (
+                        <div className="pcl-addonBlock">
+                          <strong>{t('ai.addonHighlights')}</strong>
+                          <ul className="pcl-addonList">{addon.highlightsZh.map((line, idx) => <li key={idx}>{line}</li>)}</ul>
+                        </div>
+                      ) : null}
+                      <div className="pcl-addonBlock">
+                        <strong>{t('ai.addonCompat')}</strong>
+                        <p>{addon.compatibilityNoteZh}</p>
+                      </div>
+                      <div className="pcl-addonDeps">
+                        {addon.requires?.length
+                          ? fill(t('ai.addonDepends'), { deps: addon.requires.map((dep) => dep.title).join('、') })
+                          : t('ai.addonNoDepends')}
+                      </div>
+                      <div className="pcl-addonCardFooter">
+                        <button type="button" className="pcl-cardAction" onClick={openDetail}>
+                          {t('ai.addonDetail')} <Icon name="arrow" size={15} />
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+              {confirming ? (
+                <div className="pcl-addonConfirm" role="alertdialog" aria-label={fill(t('ai.addonConfirmTitle'), { n: selected.size })}>
+                  <strong>{fill(t('ai.addonConfirmTitle'), { n: selected.size })}</strong>
+                  <p>{fill(t('ai.addonConfirmBody'), { mc: result.minecraftVersion, loader: loaderLabel(result.loader) })}</p>
+                  <div className="pcl-addonToolbar">
+                    <button type="button" className="pcl-button pcl-button--ink pcl-button--sm" disabled={installing} onClick={() => void installSelected()}>
+                      {installing ? <Spinner /> : <Icon name="download" size={14} />}{t('ai.addonConfirm')}
+                    </button>
+                    <button type="button" className="pcl-button pcl-button--subtle pcl-button--sm" disabled={installing} onClick={() => setConfirming(false)}>{t('ai.addonCancel')}</button>
+                  </div>
+                </div>
+              ) : (
+                <div className="pcl-addonToolbar pcl-addonToolbar--bottom">
+                  <span>{fill(t('ai.addonSelected'), { n: selected.size })}</span>
+                  <button type="button" className="pcl-button pcl-button--ink pcl-button--sm" disabled={selected.size === 0} onClick={() => setConfirming(true)}>
+                    <Icon name="download" size={15} />{fill(t('ai.addonInstall'), { n: selected.size })}
+                  </button>
+                </div>
+              )}
+              <p className="pcl-aiNote">{t('ai.addonSafety')}</p>
+            </>
+          )}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
