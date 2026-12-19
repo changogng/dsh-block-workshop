@@ -1915,3 +1915,246 @@
     animation: none !important;
   }
 }
+
+/* === 1.7.7 UI Polish, Sliding Tab Indicator, Directional & Staggered Motion === */
+.pcl-tabs {
+  position: relative;
+}
+
+.pcl-tabs.has-indicator .pcl-tab.is-active {
+  border-bottom-color: transparent;
+}
+
+.pcl-tabIndicator {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--pcl-text);
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.pcl-tabIndicator.is-animated {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pcl-tabCount,
+.pcl-countBubble {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pcl-tab-enter-forward {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 2px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pcl-tab-enter-backward {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 2px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pcl-tabPanel.is-tab-entering.is-dir-forward {
+  animation: pcl-tab-enter-forward 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pcl-tabPanel.is-tab-entering.is-dir-backward {
+  animation: pcl-tab-enter-backward 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pcl-item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pcl-card,
+.pcl-installRow,
+.pcl-updateRow,
+.pcl-downloadCard {
+  animation: pcl-item-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--pcl-stagger, 0) * 20ms);
+}
+
+.pcl-installRow,
+.pcl-updateRow {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pcl-installRow:hover,
+.pcl-updateRow:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--pcl-shadow-sm);
+}
+
+.pcl-updateRow.is-selected {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--pcl-accent) 18%, transparent),
+    0 8px 20px -18px color-mix(in srgb, var(--pcl-accent) 55%, transparent);
+}
+
+.pcl-checkBox {
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pcl-updateRow:active .pcl-checkBox {
+  transform: scale(0.92);
+}
+
+.pcl-checkBox .pcl-icon {
+  transform: scale(0.68);
+  transition: opacity 140ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pcl-updateRow.is-selected .pcl-checkBox .pcl-icon {
+  transform: scale(1);
+}
+
+.pcl-button:active:not(:disabled),
+.pcl-checkBtn:active:not(:disabled),
+.pcl-kindCard:active,
+.pcl-filterPills button:active,
+.pcl-segmented button:active,
+.pcl-sourcePill:active {
+  transform: scale(0.985);
+}
+
+.pcl-changelog {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pcl-updatesFooter {
+  position: sticky;
+  bottom: 14px;
+  z-index: 20;
+  padding: 11px 14px;
+  border: 1px solid var(--pcl-line-strong);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--pcl-surface) 84%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.45);
+}
+
+.pcl-updatesFooter > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--pcl-line);
+  border-radius: 999px;
+  background: var(--pcl-surface-2);
+  color: var(--pcl-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pcl-checking {
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 0;
+  padding: 4px 0;
+}
+
+.pcl-checkingHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--pcl-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pcl-updateSkeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pcl-updateSkeleton {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 15px;
+  border: 1px solid var(--pcl-line);
+  border-radius: 15px;
+  background: var(--pcl-surface);
+  animation: pcl-item-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--pcl-stagger, 0) * 40ms);
+}
+
+.pcl-updateSkelCheck {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border-radius: 5px;
+}
+
+.pcl-updateSkelBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pcl-updateSkelTitle {
+  width: 34%;
+  height: 14px;
+}
+
+.pcl-updateSkelMeta {
+  width: 24%;
+  height: 11px;
+}
+
+.pcl-updateSkelLine {
+  width: 78%;
+  height: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcl-tabIndicator,
+  .pcl-tabPanel.is-tab-entering.is-dir-forward,
+  .pcl-tabPanel.is-tab-entering.is-dir-backward,
+  .pcl-card,
+  .pcl-installRow,
+  .pcl-updateRow,
+  .pcl-downloadCard,
+  .pcl-updateSkeleton {
+    animation: none !important;
+    transition: none !important;
+  }
+  .pcl-installRow:hover,
+  .pcl-updateRow:hover,
+  .pcl-button:active:not(:disabled),
+  .pcl-checkBtn:active:not(:disabled),
+  .pcl-kindCard:active {
+    transform: none !important;
+  }
+}

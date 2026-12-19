@@ -217,8 +217,12 @@ function WorkshopApp({ t, lang }) {
   const [bootLoading, setBootLoading] = React.useState(true);
   const [bootError, setBootError] = React.useState(null);
   const [refreshing, setRefreshing] = React.useState(false);
+  const TAB_ORDER = React.useMemo(() => ['discover', 'installed', 'updates', 'downloads'], []);
   const [tab, setTab] = React.useState('discover');
   const [tabMotionActive, setTabMotionActive] = React.useState(false);
+  const [tabDirection, setTabDirection] = React.useState('forward');
+  const tabsRef = React.useRef(null);
+  const [tabIndicator, setTabIndicator] = React.useState({ left: 0, width: 0, ready: false });
   const [githubTarget, setGithubTarget] = React.useState(null);
   const [crashDiagnosis, setCrashDiagnosis] = React.useState(null);
   const [diagnosingCrash, setDiagnosingCrash] = React.useState(false);
@@ -543,11 +547,40 @@ function WorkshopApp({ t, lang }) {
 
   function switchTab(nextTab) {
     if (nextTab !== tab) {
+      const fromIndex = TAB_ORDER.indexOf(tab);
+      const toIndex = TAB_ORDER.indexOf(nextTab);
+      setTabDirection(toIndex >= fromIndex ? 'forward' : 'backward');
       setTabMotionActive(true);
       setTab(nextTab);
       rootRef.current?.scrollTo({ top: 0 });
     }
   }
+
+  const measureTabIndicator = React.useCallback(() => {
+    const container = tabsRef.current;
+    if (!container) return;
+    const activeEl = container.querySelector('.pcl-tab.is-active');
+    if (!activeEl) return;
+    const left = activeEl.offsetLeft;
+    const width = activeEl.offsetWidth;
+    setTabIndicator((prev) => (
+      prev.ready && prev.left === left && prev.width === width
+        ? prev
+        : { left, width, ready: true }
+    ));
+  }, []);
+
+  React.useLayoutEffect(() => {
+    measureTabIndicator();
+  }, [tab, lang, data?.installed?.length, updatesData?.updates?.length, job?.status, measureTabIndicator]);
+
+  React.useEffect(() => {
+    const container = tabsRef.current;
+    if (!container || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => measureTabIndicator());
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [measureTabIndicator]);
 
   async function runCrashDiagnosis() {
     if (diagnosingCrash || !data?.target?.valid) return;
@@ -809,10 +842,11 @@ function WorkshopApp({ t, lang }) {
 
         <div className="pcl-navRow">
           <div
-            className="pcl-tabs"
+            ref={tabsRef}
+            className={`pcl-tabs ${tabIndicator.ready ? 'has-indicator' : ''}`}
             role="tablist"
             aria-label={t('nav.label')}
-            onKeyDown={(event) => handleTabArrowKeys(event, ['discover', 'installed', 'updates', 'downloads'], tab, switchTab)}
+            onKeyDown={(event) => handleTabArrowKeys(event, TAB_ORDER, tab, switchTab)}
           >
             {[
               ['discover', 'tabs.discover', null],
@@ -835,6 +869,13 @@ function WorkshopApp({ t, lang }) {
                 {count !== null && count !== undefined ? <span className="pcl-tabCount">{count}</span> : null}
               </button>
             ))}
+            {tabIndicator.ready ? (
+              <span
+                className={`pcl-tabIndicator ${tabMotionActive ? 'is-animated' : ''}`}
+                style={{ transform: `translateX(${tabIndicator.left}px)`, width: `${tabIndicator.width}px` }}
+                aria-hidden="true"
+              />
+            ) : null}
           </div>
           {tab !== 'updates' ? (
             <button
@@ -850,7 +891,7 @@ function WorkshopApp({ t, lang }) {
           ) : null}
         </div>
 
-        <div key={tab} className={`pcl-tabPanel ${tabMotionActive ? 'is-tab-entering' : ''}`} id={`pcl-panel-${tab}`} role="tabpanel" aria-labelledby={`pcl-tab-${tab}`}>
+        <div key={tab} className={`pcl-tabPanel ${tabMotionActive ? `is-tab-entering is-dir-${tabDirection}` : ''}`} id={`pcl-panel-${tab}`} role="tabpanel" aria-labelledby={`pcl-tab-${tab}`}>
         {tab === 'discover' ? (
           <DiscoverView
             t={t}

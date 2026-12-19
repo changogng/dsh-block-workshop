@@ -45,13 +45,32 @@ function CategoryTabs({ t, value, onChange }) {
   );
 }
 
-function ResultCard({ t, hit, installedEntry = null, onOpen }) {
+/** Strips raw Markdown syntax from update changelogs so release notes read cleanly in cards. */
+function formatChangelogPreview(raw) {
+  return String(raw ?? '')
+    .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/gu, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/gu, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/gu, '$1')
+    .replace(/<[^>]+>/gu, '')
+    .replace(/```[^\n]*\n?/gu, '')
+    .replace(/`([^`]+)`/gu, '$1')
+    .replace(/\*\*([^*\n]+)\*\*/gu, '$1')
+    .replace(/__([^_\n]+)__/gu, '$1')
+    .replace(/^\s{0,3}#{1,6}\s+/gmu, '')
+    .replace(/^\s*>\s?/gmu, '')
+    .replace(/^\s*[-*_]{3,}\s*$/gmu, '')
+    .replace(/^\s*[-*+]\s+/gmu, '• ')
+    .replace(/\n{2,}/gu, '\n')
+    .trim();
+}
+
+function ResultCard({ t, hit, installedEntry = null, onOpen, index = 0 }) {
   const categories = hit.categories?.slice(0, 3) ?? [];
   const hitSources = hit.sources?.length
     ? hit.sources
     : [{ id: hit.source ?? 'modrinth', label: hit.sourceLabel ?? 'Modrinth', via: hit.sourceVia ?? null }];
   return (
-    <article className={`pcl-card pcl-kind-${hit.projectType ?? 'mod'}`}>
+    <article className={`pcl-card pcl-kind-${hit.projectType ?? 'mod'}`} style={{ '--pcl-stagger': Math.min(index, 10) }}>
       <div className="pcl-cardTop">
         <ProjectIcon title={hit.title} iconUrl={hit.iconUrl} kind={hit.projectType ?? 'mod'} />
         <div className="pcl-cardHeading">
@@ -316,9 +335,10 @@ function DiscoverView({
       ) : (
         <>
           <div className="pcl-cardGrid" aria-busy={search.loading}>
-            {search.hits.map((hit) => (
+            {search.hits.map((hit, index) => (
               <ResultCard
                 key={hit.id}
+                index={index}
                 t={t}
                 hit={hit}
                 installedEntry={installedByProject.get(hit.id) ?? null}
@@ -525,11 +545,11 @@ function InstalledView({ t, lang, installed, inventory, target, onRemove, onEdit
         <p className="pcl-quietText pcl-quietText--center">{t('installed.emptyBody')}</p>
       ) : (
         <div className="pcl-installList">
-          {filtered.map((entry) => {
+          {filtered.map((entry, index) => {
             const version = entry.versionNumber ?? entry.versionName;
             const source = entry.source === 'url' ? t('installed.sourceUrl') : entry.source === 'local' ? t('installed.sourceLocal') : entry.source === 'curseforge' ? t('installed.sourceCurseForge') : t('installed.sourceModrinth');
             return (
-              <article className={`pcl-installRow pcl-kind-${entry.kind} ${!entry.exists ? 'is-missing' : ''}`} key={entry.id}>
+              <article className={`pcl-installRow pcl-kind-${entry.kind} ${!entry.exists ? 'is-missing' : ''}`} key={entry.id} style={{ '--pcl-stagger': Math.min(index, 10) }}>
                 <span className="pcl-installGlyph"><KindIcon kind={entry.kind} size={20} /></span>
                 <div className="pcl-installMain">
                   <div className="pcl-installTitleLine">
@@ -641,7 +661,21 @@ function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onReques
         <div className="pcl-callout pcl-callout--warn"><Icon name="info" size={18} /><span>{t('updates.noTarget')}</span></div>
       ) : null}
       {checking && !updatesData ? (
-        <div className="pcl-checking"><Spinner label={t('updates.checking')} /><p>{t('updates.checking')}</p></div>
+        <div className="pcl-checking" aria-busy="true">
+          <div className="pcl-checkingHead"><Spinner label={t('updates.checking')} /><span>{t('updates.checking')}</span></div>
+          <div className="pcl-updateSkeletonList" aria-hidden="true">
+            {[0, 1, 2].map((index) => (
+              <div className="pcl-updateSkeleton" key={index} style={{ '--pcl-stagger': index }}>
+                <span className="pcl-skeleton pcl-updateSkelCheck" />
+                <div className="pcl-updateSkelBody">
+                  <span className="pcl-skeleton pcl-updateSkelTitle" />
+                  <span className="pcl-skeleton pcl-updateSkelMeta" />
+                  <span className="pcl-skeleton pcl-updateSkelLine" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       ) : !updatesData ? (
         <EmptyState title={t('updates.needCheck')} label={t('updates.check')} />
       ) : updates.length === 0 ? (
@@ -665,10 +699,11 @@ function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onReques
             <button type="button" className="pcl-button pcl-button--quiet" onClick={toggleAll} disabled={busy}>{allSelected ? t('updates.clearAll') : t('updates.selectAll')}</button>
           </div>
           <div className="pcl-updateList">
-            {updates.map((item) => {
+            {updates.map((item, index) => {
               const checked = selected.has(item.entryId);
+              const cleanChangelog = item.changelog ? formatChangelogPreview(item.changelog) : '';
               return (
-                <label className={`pcl-updateRow pcl-kind-${item.kind} ${checked ? 'is-selected' : ''}`} key={item.entryId}>
+                <label className={`pcl-updateRow pcl-kind-${item.kind} ${checked ? 'is-selected' : ''}`} key={item.entryId} style={{ '--pcl-stagger': Math.min(index, 10) }}>
                   <input type="checkbox" checked={checked} onChange={() => toggle(item.entryId)} />
                   <span className="pcl-checkBox" aria-hidden="true"><Icon name="check" size={13} /></span>
                   <span className="pcl-updateMain">
@@ -684,7 +719,7 @@ function UpdatesView({ t, lang, target, updatesData, checking, onCheck, onReques
                       <Icon name="arrow" size={15} />
                       <strong>{item.newVersionNumber ?? item.newVersionName}</strong>
                     </span>
-                    {item.changelog ? <p className="pcl-changelog">{item.changelog}</p> : <p className="pcl-changelog is-empty">{t('updates.changelogEmpty')}</p>}
+                    {cleanChangelog ? <p className="pcl-changelog">{cleanChangelog}</p> : <p className="pcl-changelog is-empty">{t('updates.changelogEmpty')}</p>}
                   </span>
                 </label>
               );
@@ -864,7 +899,7 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
         </EmptyState>
       ) : (
         <div className="pcl-downloadList">
-          {jobs.map((job) => {
+          {jobs.map((job, index) => {
             const progress = job.progress ?? {};
             const total = Number(progress.total) || 0;
             const current = Number(progress.current) || 0;
@@ -888,7 +923,7 @@ function DownloadsView({ t, lang, jobs = [], loading = false, clearing = false, 
             const fallbackItems = Array.isArray(job.result?.updated) ? job.result.updated.filter((u) => u?.usedFallback) : [];
             const limitReached = Boolean(job.result?.solverStats?.limitReached);
             return (
-              <article className={`pcl-downloadCard is-${job.status}`} key={job.id}>
+              <article className={`pcl-downloadCard is-${job.status}`} key={job.id} style={{ '--pcl-stagger': Math.min(index, 10) }}>
                 <div className="pcl-downloadHead">
                   <span className={`pcl-downloadGlyph is-${job.status}`} aria-hidden="true">
                     <Icon name={isError ? 'warning' : isDone ? 'check' : 'download'} size={17} />
