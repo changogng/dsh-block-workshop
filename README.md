@@ -104,7 +104,7 @@
 
 ### 实例深度体检
 
-新增「0. 实例深度体检」子页签与健康度环形仪表盘，0 Token 只读检查当前实例的缺失必需前置、冲突/不兼容依赖、重复 modId、被禁用的模组以及最近一次崩溃诊断线索，并给出一键跳转到智能调优或改造修复的入口。对应 `POST /api/pclbox/studio/audit` 与 `audit_instance`。
+新增「0. 实例深度体检」子页签与健康度环形仪表盘，0 Token 只读检查当前实例的缺失必需前置、冲突/不兼容依赖、重复 modId、被禁用的模组以及最近一次崩溃诊断线索，并给出一键跳转到智能调优或改造修复的入口。JarJar 嵌套库不会被误判为重复顶层模组；PCL 的 `.jar.disabled` 与 `.jar.old` 两种禁用态都会被识别并可恢复。对应 `POST /api/pclbox/studio/audit` 与 `audit_instance`。
 
 ### AI 深度修复（模型实际参与）
 
@@ -160,7 +160,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React 前端源码（client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 143 项全量通过）
+  tests/                    Node 内置测试套件（当前 145 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -177,7 +177,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 143 项单元测试与集成/安全回归测试
+npm test               # 运行全部 145 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 

@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { FakeModrinth, makeFakeFetch, makeJar, makeProject, makeService, makeVersion } from './helpers.mjs';
+import { FakeModrinth, makeFakeFetch, makeJar, makeProject, makeService, makeVersion, makeZip } from './helpers.mjs';
 import { createHostAi } from '../lib/ai.js';
+import { analyzeInstanceProfile } from '../lib/instance-profile.js';
 
 function makeSodiumCatalog() {
   const sodiumBytes = makeJar('sodium');
@@ -165,4 +166,38 @@ test('host AI bridge retries max-tokens with a larger completion budget', async 
   assert.equal(answer, '{"ok":true}');
   assert.equal(calls, 2);
   assert.ok(budgets[1] > budgets[0]);
+});
+
+test('instance profile: shared nested JarJar libraries are not duplicate top-level mods', async (t) => {
+  const { gameDir, service } = await makeService(t);
+  const versionDir = join(gameDir, 'versions', '1.21.1-fabric');
+  const sharedNested = makeJar('sharedlib');
+  const outer = (id) => makeZip({
+    'fabric.mod.json': JSON.stringify({ schemaVersion: 1, id, version: '1.0.0' }),
+    'META-INF/jarjar/shared-lib.jar': sharedNested,
+  });
+  await writeFile(join(versionDir, 'mods', 'outer-a.jar'), outer('outera'));
+  await writeFile(join(versionDir, 'mods', 'outer-b.jar'), outer('outerb'));
+  const target = await service._resolveTargetFull();
+  const profile = await analyzeInstanceProfile(service._updaterContext(), target);
+  assert.equal(profile.duplicateModIds.includes('test-sharedlib'), false);
+  assert.equal(profile.conflicts.some((conflict) => conflict.code === 'duplicate-mod-id'), false);
+  assert.deepEqual(profile.installedMods.map((mod) => mod.fileName).sort(), ['outer-a.jar', 'outer-b.jar']);
+  assert.deepEqual(profile.installedMods.flatMap((mod) => mod.modIds).sort(), ['outera', 'outerb']);
+});
+
+test('PCL-disabled .jar.old files are recognized and can be re-enabled', async (t) => {
+  const { gameDir, service } = await makeService(t);
+  const versionDir = join(gameDir, 'versions', '1.21.1-fabric');
+  await writeFile(join(versionDir, 'mods', 'legacy-mod.jar.old'), makeJar('legacy'));
+
+  const audit = await service.auditInstance();
+  assert.equal(audit.profile.disabledModCount, 1);
+  assert.ok(audit.profile.disabledModNames.includes('legacy-mod.jar.old'));
+
+  const started = await service.applyPackBuilder({ mode: 'modify', enableFiles: ['legacy-mod.jar.old'] });
+  const done = await service.waitForJob(started.id);
+  assert.equal(done.status, 'done');
+  assert.equal(existsSync(join(versionDir, 'mods', 'legacy-mod.jar.old')), false);
+  assert.equal(existsSync(join(versionDir, 'mods', 'legacy-mod.jar')), true);
 });

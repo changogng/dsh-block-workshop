@@ -110,7 +110,7 @@ Every Smart Studio step is previewed and estimated first, and writes happen only
 
 ### Deep instance audit
 
-The **0. Instance Audit** tab has a health-score ring gauge and a zero-token, read-only check of missing required dependencies, incompatible dependencies, duplicate mod IDs, disabled mods and recent crash clues. Findings offer one-click hand-off to Smart Tuning or Pack Modifier. Backed by `POST /api/pclbox/studio/audit` and `audit_instance`.
+The **0. Instance Audit** tab has a health-score ring gauge and a zero-token, read-only check of missing required dependencies, incompatible dependencies, duplicate mod IDs, disabled mods and recent crash clues. Findings offer one-click hand-off to Smart Tuning or Pack Modifier. JarJar nested libraries are not mistaken for duplicate top-level mods; both PCL disabled forms (`.jar.disabled` and `.jar.old`) are recognized and can be re-enabled. Backed by `POST /api/pclbox/studio/audit` and `audit_instance`.
 
 ### AI deep repair (model-driven)
 
@@ -173,7 +173,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 143 passing tests)
+  tests/                    built-in Node test suite (currently 145 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -183,7 +183,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 143 unit, integration and security regression tests
+npm test               # run all 145 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 
