@@ -20,12 +20,12 @@ const THEME_PRESETS = [
 ];
 
 const MODIFY_QUICK_CHIPS = [
-  { key: 'studio.pack.chip.create', textZh: '增加机械动力', textEn: 'add Create' },
-  { key: 'studio.pack.chip.farming', textZh: '增加农夫乐事', textEn: "add Farmer's Delight" },
-  { key: 'studio.pack.chip.twilight', textZh: '增加暮色森林', textEn: 'add Twilight Forest' },
-  { key: 'studio.pack.chip.qol', textZh: '增加小地图和JEI', textEn: 'add Xaero Minimap and JEI' },
+  { key: 'studio.pack.chip.perf', textZh: '太卡了帮我优化帧率并清理冲突', textEn: 'optimize FPS and clean conflicts' },
+  { key: 'studio.pack.chip.swapOptifine', textZh: '把 OptiFine 换成现代渲染', textEn: 'replace OptiFine with Sodium' },
+  { key: 'studio.pack.chip.qol', textZh: '补全实用辅助模组', textEn: 'add QoL essentials' },
   { key: 'studio.pack.chip.shaders', textZh: '增加光影和互补光影', textEn: 'add shaders and Complementary' },
-  { key: 'studio.pack.chip.conflicts', textZh: '禁用冲突的优化模组', textEn: 'disable conflicting optimizers' },
+  { key: 'studio.pack.chip.create', textZh: '增加机械动力', textEn: 'add Create' },
+  { key: 'studio.pack.chip.restoreDisabled', textZh: '恢复已禁用模组', textEn: 're-enable disabled mods' },
 ];
 
 const SUB_TABS = [
@@ -102,6 +102,35 @@ function StudioSkeletonGrid({ count = 4 }) {
   );
 }
 
+function InstanceProfileBar({ t, lang, profile }) {
+  if (!profile) return null;
+  const score = Number(profile.healthScore) || 0;
+  const tone = score >= 85 ? 'success' : score >= 65 ? 'warn' : 'danger';
+  const diags = Array.isArray(profile.diagnostics) ? profile.diagnostics : [];
+  return (
+    <div className="pcl-instanceAudit">
+      <div className="pcl-instanceAuditTop">
+        <Pill tone={tone}><Icon name="activity" size={12} /> {fill(t('studio.audit.health'), { score })}</Pill>
+        <Pill tone="neutral">{fill(t('studio.audit.mods'), { n: profile.modCount ?? 0 })}</Pill>
+        {profile.disabledModCount > 0 ? (
+          <Pill tone="warn">{fill(t('studio.audit.disabled'), { n: profile.disabledModCount })}</Pill>
+        ) : null}
+      </div>
+      {diags.length > 0 ? (
+        <div className="pcl-auditDiagList">
+          {diags.map((d, idx) => (
+            <span key={d.code || idx} className={`pcl-auditDiagItem is-${d.severity || 'info'}`}>
+              • {lang === 'en' ? d.messageEn : d.messageZh}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <span className="pcl-auditDiagItem">✓ {t('studio.audit.clean')}</span>
+      )}
+    </div>
+  );
+}
+
 export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast }) {
   const [subTab, setSubTab] = React.useState('tune');
   const [subDir, setSubDir] = React.useState('forward');
@@ -128,6 +157,8 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
   const [packPlan, setPackPlan] = React.useState(null);
   const [packAddSel, setPackAddSel] = React.useState(() => new Set());
   const [packDisableSel, setPackDisableSel] = React.useState(() => new Set());
+  const [packEnableSel, setPackEnableSel] = React.useState(() => new Set());
+  const [packCfgSel, setPackCfgSel] = React.useState(() => new Set());
 
   // Increment 3: Auto Localizer state
   const [locLoading, setLocLoading] = React.useState(false);
@@ -251,6 +282,8 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
       }
       setPackAddSel(new Set((plan.addItems ?? []).map((item) => `${item.kind}:${item.projectId}`)));
       setPackDisableSel(new Set((plan.disableItems ?? []).map((item) => item.fileName)));
+      setPackEnableSel(new Set((plan.enableItems ?? []).map((item) => item.fileName)));
+      setPackCfgSel(new Set((plan.configTweaks ?? []).map((item) => item.key)));
     } catch (error) {
       onToast?.('error', errorText(t, error));
     } finally {
@@ -262,6 +295,8 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
     if (!packPlan) return;
     const addItems = (packPlan.addItems ?? []).filter((item) => packAddSel.has(`${item.kind}:${item.projectId}`));
     const disableFiles = (packPlan.disableItems ?? []).filter((item) => packDisableSel.has(item.fileName)).map((item) => item.fileName);
+    const enableFiles = (packPlan.enableItems ?? []).filter((item) => packEnableSel.has(item.fileName)).map((item) => item.fileName);
+    const configTweaks = (packPlan.configTweaks ?? []).filter((item) => packCfgSel.has(item.key));
     try {
       const started = await api('/studio/pack/apply', {
         method: 'POST',
@@ -272,6 +307,8 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
           tier: packPlan.tier,
           addItems,
           disableFiles,
+          enableFiles,
+          configTweaks,
         },
       });
       onStartJob?.(started);
@@ -328,7 +365,7 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
   };
 
   const tuneSelectedTotal = tuneAddSel.size + tuneDisableSel.size + tuneCfgSel.size;
-  const packSelectedTotal = packAddSel.size + packDisableSel.size;
+  const packSelectedTotal = packAddSel.size + packDisableSel.size + packEnableSel.size + packCfgSel.size;
 
   const locOptimizedRatio = locReport?.optimization?.naiveTotalTokens > 0
     ? Math.max(4, Math.min(100, Math.round((locReport.tokenEstimate.totalTokens / locReport.optimization.naiveTotalTokens) * 100)))
@@ -503,6 +540,8 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                 </div>
                 <TokenBadge t={t} estimate={tunePlan.tokenEstimate} />
               </div>
+
+              <InstanceProfileBar t={t} lang={lang} profile={tunePlan.instanceProfile} />
 
               {!tunePlan.canApply ? (
                 <div className="pcl-callout"><Icon name="check" size={16} /><span>{t('studio.tune.alreadyOptimal')}</span></div>
@@ -766,6 +805,8 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                 <TokenBadge t={t} estimate={packPlan.tokenEstimate} />
               </div>
 
+              {packPlan.mode === 'modify' ? <InstanceProfileBar t={t} lang={lang} profile={packPlan.instanceProfile} /> : null}
+
               {packPlan.skippedNotes?.length > 0 ? (
                 <div className="pcl-callout">
                   <Icon name="info" size={16} />
@@ -816,7 +857,9 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                                   <Pill tone="neutral">{kindLabel(t, item.kind)}</Pill>
                                   <Pill tone="accent">{item.versionNumber}</Pill>
                                 </div>
-                                {item.description ? <small className="pcl-studioResDesc">{item.description}</small> : null}
+                                {(lang === 'en' ? item.reasonEn : item.reasonZh) || item.description ? (
+                                  <small className="pcl-studioResDesc">{(lang === 'en' ? item.reasonEn : item.reasonZh) || item.description}</small>
+                                ) : null}
                                 <div className="pcl-studioResMeta">
                                   <code>{item.fileName}</code>
                                   {item.downloads > 0 ? <span>{formatNumber(item.downloads)}</span> : null}
@@ -843,6 +886,52 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                                 <div className="pcl-studioRowTitle">
                                   <code>{item.fileName}</code>
                                   <Pill tone="warn">.jar.disabled</Pill>
+                                </div>
+                                <small>{lang === 'en' ? item.reasonEn : item.reasonZh}</small>
+                              </div>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {(packPlan.enableItems?.length ?? 0) > 0 ? (
+                    <div className="pcl-studioPlanSection">
+                      <h4>{t('studio.pack.enableSection')} ({packEnableSel.size}/{packPlan.enableItems.length})</h4>
+                      <div className="pcl-studioChecklist">
+                        {packPlan.enableItems.map((item) => {
+                          const checked = packEnableSel.has(item.fileName);
+                          return (
+                            <label key={item.fileName} className={`pcl-studioRow ${checked ? 'is-checked' : ''}`}>
+                              <input type="checkbox" checked={checked} onChange={() => toggleSet(setPackEnableSel, item.fileName)} />
+                              <div className="pcl-studioRowBody">
+                                <div className="pcl-studioRowTitle">
+                                  <code>{item.restoredName || item.fileName}</code>
+                                  <Pill tone="success"><Icon name="restore" size={12} /> .jar</Pill>
+                                </div>
+                                <small>{lang === 'en' ? item.reasonEn : item.reasonZh}</small>
+                              </div>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {(packPlan.configTweaks?.length ?? 0) > 0 ? (
+                    <div className="pcl-studioPlanSection">
+                      <h4>{t('studio.pack.configSection')} ({packCfgSel.size}/{packPlan.configTweaks.length})</h4>
+                      <div className="pcl-studioChecklist">
+                        {packPlan.configTweaks.map((item) => {
+                          const checked = packCfgSel.has(item.key);
+                          return (
+                            <label key={item.key} className={`pcl-studioRow ${checked ? 'is-checked' : ''}`}>
+                              <input type="checkbox" checked={checked} onChange={() => toggleSet(setPackCfgSel, item.key)} />
+                              <div className="pcl-studioRowBody">
+                                <div className="pcl-studioRowTitle">
+                                  <strong>{lang === 'en' ? item.labelEn : item.labelZh}</strong>
+                                  <code>{item.key}: {item.currentValue ?? 'default'} → {item.recommendedValue}</code>
                                 </div>
                                 <small>{lang === 'en' ? item.reasonEn : item.reasonZh}</small>
                               </div>

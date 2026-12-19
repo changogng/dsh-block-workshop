@@ -108,11 +108,11 @@ Every Smart Studio step is previewed and estimated first, and writes happen only
 
 ### Smart performance tuning
 
-Recommends an `eco`, `balanced`, `high` or `ultra` tier from CPU core count, RAM and GPU information, with manual override. The preview lists compatible optimization mods for the current loader, safe-disable suggestions (renamed to `.jar.disabled`), and performance values for `options.txt`; the selected plan is applied together after confirmation.
+Recommends an `eco`, `balanced`, `high` or `ultra` tier from CPU core count, RAM and GPU information, with manual override. A read-only instance health pass checks duplicate mod IDs, dependencies and disabled mods first, then lists optimization mods for the current loader and Minecraft version, safe-disable suggestions (renamed to `.jar.disabled`), and `options.txt` values; the selected plan is applied together after confirmation.
 
 ### Pack builder and modifier
 
-Uses themes such as building and shaders, Create technology, farming and cooking, or RPG adventure, or extra natural-language requirements, to resolve available mods, shaders and resource packs for the selected Minecraft version and loader. It can create an isolated `versions/<name>/` modpack, or produce a reviewable add/disable diff for the current instance before applying it.
+Uses themes such as building and shaders, Create technology, farming and cooking, or RPG adventure, or extra natural-language requirements, to resolve available mods, shaders and resource packs for the selected Minecraft version and loader. It can create an isolated `versions/<name>/` modpack (resolving required dependencies automatically), or produce a reviewable add/disable/re-enable/settings plan for the current instance; instructions such as “swap OptiFine for Sodium” and “re-enable disabled mods” are supported.
 
 ### One-click localization
 
@@ -151,6 +151,7 @@ dsh-block-workshop/
     hardware-tuner.js       local hardware probing and performance tuning plans
     pack-builder.js         themed modpack plans and current-instance modification
     localizer.js            localization gap scanning, translation cache and Chinese resource-pack generation
+    instance-profile.js     read-only instance health audit (real JAR metadata, disabled mods, duplicate IDs and options)
     downloader.js           bounded download pool, hop-by-hop URL checks and proxy support
     snapshots.js            pre-update snapshots, prevalidation and restoration
     catalog.js / modrinth.js  source catalog and Modrinth / CurseForge clients
@@ -161,7 +162,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 126 passing tests)
+  tests/                    built-in Node test suite (currently 127 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -171,7 +172,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 126 unit, integration and security regression tests
+npm test               # run all 127 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 

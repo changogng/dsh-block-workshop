@@ -328,9 +328,11 @@ test('Increment 3: full 3-layer applyLocalizationPack builds zh_cn resource pack
   const { modrinth, fetchImpl } = makeStudioCatalogFixtures();
   let aiCalls = 0;
   const fakeAi = {
-    async complete({ messages }) {
+    async complete({ system, prompt }) {
+      assert.equal(typeof system, 'string');
+      assert.equal(typeof prompt, 'string');
       aiCalls += 1;
-      const input = JSON.parse(messages[1].content);
+      const input = JSON.parse(prompt);
       const out = {};
       for (const [idx, en] of Object.entries(input)) {
         out[idx] = `[中] ${en}`;
@@ -480,4 +482,111 @@ test('Increment 2 modify mode: live search fallback, bilingual Chinese removal, 
   assert.equal(plan2.canApply, true);
   assert.ok(plan2.addItems.length > 0);
   assert.ok(!plan2.addItems.some((item) => item.slug === 'sodium'));
+});
+
+test('Audit & Smart Modify: real {system, prompt} AI contract, swap/re-enable/perf intents, duplicate ID audit, and dependency resolution on pack create', async (t) => {
+  const { modrinth, fetchImpl } = makeStudioCatalogFixtures();
+  // Add a required library mod (fabric-api) and make create-fabric require it
+  const fapiBytes = makeJar('fabric-api');
+  const fapiProject = makeProject({ id: 'P7dR8mSH', slug: 'fabric-api', title: 'Fabric API', projectType: 'mod' });
+  const fapiVersion = makeVersion(fapiProject, 'v-fapi', {
+    versionNumber: '0.105.0',
+    loaders: ['fabric'],
+    gameVersions: ['1.21.1'],
+    file: { filename: 'fabric-api-0.105.0.jar', url: 'https://cdn.modrinth.com/data/P7dR8mSH/fabric-api-0.105.0.jar', bytes: fapiBytes },
+  });
+  modrinth.projects.push(fapiProject);
+  modrinth.versions.push(fapiVersion);
+  const createVer = modrinth.versions.find((v) => v.id === 'v-create');
+  createVer.dependencies = [{ project_id: 'P7dR8mSH', dependency_type: 'required' }];
+
+  const baseFetch = fetchImpl;
+  const wrappedFetch = async (url, init) => {
+    if (String(url) === 'https://cdn.modrinth.com/data/P7dR8mSH/fabric-api-0.105.0.jar') {
+      return new Response(fapiBytes, { status: 200, headers: { 'content-length': String(fapiBytes.length) } });
+    }
+    return baseFetch(url, init);
+  };
+
+  let aiContractCalls = 0;
+  const strictHostAi = {
+    isAvailable: () => true,
+    async complete({ system, prompt, messages }) {
+      assert.equal(messages, undefined, 'must call createHostAi with {system, prompt}, not {messages}');
+      assert.equal(typeof system, 'string');
+      assert.equal(typeof prompt, 'string');
+      aiContractCalls += 1;
+      if (system.includes('性能调优专家')) return '检测到 OptiFine 冲突与重复模组，建议切换至 Sodium。';
+      return JSON.stringify({
+        addSlugs: ['lithium'],
+        disableKeywords: [],
+        enableKeywords: ['minimap'],
+        configTweaks: [{ key: 'renderDistance', value: '10', reasonZh: '稳定帧率' }],
+        summaryZh: '已为你规划性能与恢复方案。',
+      });
+    },
+  };
+
+  const { gameDir, service } = await makeService(t, {
+    modrinth,
+    fetchImpl: wrappedFetch,
+    serviceOptions: { ai: strictHostAi },
+  });
+  const versionDir = join(gameDir, 'versions', '1.21.1-fabric');
+  await writeFile(join(versionDir, 'mods', 'OptiFine_1.21.1.jar'), makeJar('optifine'));
+  await writeFile(join(versionDir, 'mods', 'starlight-1.1.3.jar'), makeJar('starlight'));
+  await writeFile(join(versionDir, 'mods', 'xaeros-minimap.jar.disabled'), makeJar('xaerominimap'));
+  await writeFile(join(versionDir, 'options.txt'), 'renderDistance:20\ngraphicsMode:2\n');
+
+  // 1. Smart Tuning detects Starlight 1.20+ obsolete, Fabulous! graphicsMode, populates config reasonZh, and uses {system, prompt}
+  const tune = await service.previewSmartTuning({ tier: 'balanced', useAi: true });
+  assert.equal(aiContractCalls, 1);
+  assert.ok(tune.aiSummary.includes('Sodium'));
+  assert.ok(tune.instanceProfile.healthScore < 100);
+  assert.ok(tune.disableMods.some((m) => m.fileName === 'starlight-1.1.3.jar'));
+  const gfxTweak = tune.configTweaks.find((c) => c.key === 'graphicsMode');
+  assert.ok(gfxTweak && gfxTweak.recommendedValue === '1' && gfxTweak.reasonZh.length > 0);
+
+  // 2. Smart Modify: swap + re-enable + explicit renderDistance + AI architect
+  const modPlan = await service.previewPackBuilder({
+    mode: 'modify',
+    prompt: '把 OptiFine 换成钠，恢复已禁用模组，视距改为 10',
+    useAi: true,
+  });
+  assert.equal(aiContractCalls, 2);
+  assert.ok(modPlan.addItems.some((item) => item.slug === 'sodium'));
+  assert.ok(modPlan.disableItems.some((item) => item.fileName === 'OptiFine_1.21.1.jar'));
+  assert.ok(modPlan.enableItems.some((item) => item.fileName === 'xaeros-minimap.jar.disabled'));
+  assert.ok(modPlan.configTweaks.some((c) => c.key === 'renderDistance' && c.recommendedValue === '10'));
+
+  // Apply smart modify (disable + re-enable + install + options.txt in one snapshot-protected job)
+  const modJob = await service.applyPackBuilder({
+    mode: 'modify',
+    addItems: modPlan.addItems.filter((item) => item.slug === 'sodium'),
+    disableFiles: ['OptiFine_1.21.1.jar'],
+    enableFiles: ['xaeros-minimap.jar.disabled'],
+    configTweaks: modPlan.configTweaks,
+  });
+  const modDone = await service.waitForJob(modJob.id);
+  assert.equal(modDone.status, 'done');
+  assert.equal(existsSync(join(versionDir, 'mods', 'OptiFine_1.21.1.jar.disabled')), true);
+  assert.equal(existsSync(join(versionDir, 'mods', 'xaeros-minimap.jar')), true);
+  assert.equal(existsSync(join(versionDir, 'mods', 'xaeros-minimap.jar.disabled')), false);
+  const optAfter = await readFile(join(versionDir, 'options.txt'), 'utf8');
+  assert.match(optAfter, /renderDistance:10/);
+
+  // 3. Re-previewing already-installed Sodium must NOT produce a bogus "暂无适配版本" note
+  const recheck = await service.previewPackBuilder({ mode: 'modify', prompt: '增加钠', useAi: false });
+  assert.ok(!recheck.skippedNotes.some((note) => note.includes('暂无适配')));
+
+  // 4. Isolated pack create auto-resolves required dependencies (create-fabric -> fabric-api)
+  const createJob = await service.applyPackBuilder({
+    mode: 'create',
+    packName: 'DepResolvedPack',
+    addItems: [{ projectId: 'Xbc0uyRg', versionId: 'v-create', title: 'Create Fabric', kind: 'mod' }],
+  });
+  const createDone = await service.waitForJob(createJob.id);
+  assert.equal(createDone.status, 'done');
+  assert.equal(existsSync(join(gameDir, 'versions', 'DepResolvedPack', 'mods', 'create-fabric-6.0.0.jar')), true);
+  assert.equal(existsSync(join(gameDir, 'versions', 'DepResolvedPack', 'mods', 'fabric-api-0.105.0.jar')), true);
 });

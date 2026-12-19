@@ -102,11 +102,11 @@
 
 ### 智能性能调优
 
-按 CPU 核心数、内存和显卡信息推荐 `eco` / `balanced` / `high` / `ultra` 性能档位，也可以手动选择。预览会列出当前加载器兼容的优化模组、安全禁用建议（改名为 `.jar.disabled`）和 `options.txt` 性能参数，确认后统一应用。
+按 CPU 核心数、内存和显卡信息推荐 `eco` / `balanced` / `high` / `ultra` 性能档位，也可以手动选择。先只读分析当前实例的模组健康度（重复 modId、依赖、已禁用模组等），再列出按加载器与 Minecraft 版本匹配的优化模组、安全禁用建议（改名为 `.jar.disabled`）和 `options.txt` 参数，确认后统一应用。
 
 ### 整合包搭建与改造
 
-按建筑光影、机械动力、农业烹饪、冒险等主题，或按自然语言补充需求，解析当前 Minecraft 版本与加载器可用的模组、光影和资源包。可以创建独立的 `versions/<name>/` 整合包，也可以先对当前实例生成“新增/禁用”改造 Diff，再确认应用。
+按建筑光影、机械动力、农业烹饪、冒险等主题，或按自然语言补充需求，解析当前 Minecraft 版本与加载器可用的模组、光影和资源包。可以创建独立的 `versions/<name>/` 整合包（自动解析必需依赖），也可以先对当前实例生成“新增/禁用/重新启用/参数调整”的改造方案；支持“把 OptiFine 换成钠”“恢复已禁用的模组”等替换和性能指令。
 
 ### 一键全量汉化
 
@@ -138,6 +138,7 @@ dsh-block-workshop/
     hardware-tuner.js       本机硬件探测与性能调优计划
     pack-builder.js         主题整合包方案与当前实例改造
     localizer.js            汉化缺口扫描、翻译缓存与中文资源包生成
+    instance-profile.js     只读实例健康分析（真实 JAR 元数据、禁用模组、重复 ID 与选项）
     downloader.js           有界并发下载池、逐跳 URL 校验与代理支持
     snapshots.js            实例更新前快照创建、预校验与原子恢复
     catalog.js / modrinth.js多源目录与 Modrinth / CurseForge 客户端
@@ -148,7 +149,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React 前端源码（client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 126 项全量通过）
+  tests/                    Node 内置测试套件（当前 127 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -165,7 +166,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 126 项单元测试与集成/安全回归测试
+npm test               # 运行全部 127 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 

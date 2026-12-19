@@ -3159,3 +3159,37 @@
   background: color-mix(in srgb, var(--pcl-accent) 12%, var(--pcl-surface));
   transform: translateY(-1px);
 }
+
+/* Instance Health Audit Banner inside Smart Studio */
+.pcl-instanceAudit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--pcl-surface-2, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--pcl-border, rgba(128, 128, 128, 0.2));
+  margin-bottom: 14px;
+}
+.pcl-instanceAuditTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pcl-auditDiagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pcl-auditDiagItem {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--pcl-muted, #94a3b8);
+}
+.pcl-auditDiagItem.is-error {
+  color: #f87171;
+}
+.pcl-auditDiagItem.is-warn {
+  color: #fbbf24;
+}

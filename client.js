@@ -3203,6 +3203,40 @@ var client_default = `:where(.pcl-root, .pcl-overlay) {
   background: color-mix(in srgb, var(--pcl-accent) 12%, var(--pcl-surface));
   transform: translateY(-1px);
 }
+
+/* Instance Health Audit Banner inside Smart Studio */
+.pcl-instanceAudit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--pcl-surface-2, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--pcl-border, rgba(128, 128, 128, 0.2));
+  margin-bottom: 14px;
+}
+.pcl-instanceAuditTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pcl-auditDiagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pcl-auditDiagItem {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--pcl-muted, #94a3b8);
+}
+.pcl-auditDiagItem.is-error {
+  color: #f87171;
+}
+.pcl-auditDiagItem.is-warn {
+  color: #fbbf24;
+}
 `;
 
 // src/i18n.js
@@ -3659,6 +3693,15 @@ var zh = {
   "studio.pack.disableSection": "计划安全禁用的现有模组（改为 .jar.disabled）",
   "studio.pack.createApplyBtn": "创建独立整合包",
   "studio.pack.modifyApplyBtn": "快照并应用改造",
+  "studio.pack.chip.perf": "优化帧率 + 清理冲突",
+  "studio.pack.chip.swapOptifine": "OptiFine 换现代渲染",
+  "studio.pack.chip.restoreDisabled": "恢复已禁用模组",
+  "studio.pack.enableSection": "计划重新启用的已禁用模组（.jar.disabled → .jar）",
+  "studio.pack.configSection": "计划联动的 options.txt 参数调整",
+  "studio.audit.health": "实例健康度 {score}/100",
+  "studio.audit.mods": "{n} 个启用模组",
+  "studio.audit.disabled": "{n} 个已禁用",
+  "studio.audit.clean": "未检测到模组冲突或明显瓶颈",
   "studio.loc.title": "实例汉化缺口扫描与 Token 预估",
   "studio.loc.desc": "只读扫描当前实例 mods/ 内所有 JAR 的 en_us.json 与 zh_cn.json 差集，以及 FTB Quests / KubeJS 脚本，精准估算后续一键汉化资源包所需的 AI Token 消耗。",
   "studio.loc.scanBtn": "扫描当前实例汉化缺口",
@@ -4331,6 +4374,15 @@ var en = {
   "studio.pack.disableSection": "Existing mods to safely disable (.jar.disabled)",
   "studio.pack.createApplyBtn": "Create isolated modpack",
   "studio.pack.modifyApplyBtn": "Snapshot & apply changes",
+  "studio.pack.chip.perf": "Boost FPS + clean conflicts",
+  "studio.pack.chip.swapOptifine": "Swap OptiFine → Sodium",
+  "studio.pack.chip.restoreDisabled": "Restore disabled mods",
+  "studio.pack.enableSection": "Disabled mods to re-enable (.jar.disabled → .jar)",
+  "studio.pack.configSection": "Linked options.txt config tweaks",
+  "studio.audit.health": "Instance Health {score}/100",
+  "studio.audit.mods": "{n} active mods",
+  "studio.audit.disabled": "{n} disabled",
+  "studio.audit.clean": "No mod conflicts or obvious bottlenecks detected",
   "studio.loc.title": "Localization Gap Scanner & Token Estimator",
   "studio.loc.desc": "Read-only scan comparing en_us.json vs zh_cn.json inside mods/*.jar plus FTB Quests / KubeJS scripts to estimate AI token usage for a Chinese resource pack.",
   "studio.loc.scanBtn": "Scan instance localization gaps",
@@ -4670,9 +4722,9 @@ var paths = {
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m21 7.8-9 5v8.4l9-5Z" })
   ] }),
   shader: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "3.7" }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3 19c3.5-2.4 6.8 1.4 10.2-.4 2.8-1.5 4.5-2 7.8-1.1" })
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "10.2", r: "3.4" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 2.5v2.3M12 15.6v1.4M3.5 10.2h2.3M18.2 10.2h2.3M6 4.2l1.6 1.6M16.4 14.6l1.6 1.6M18 4.2l-1.6 1.6M7.6 14.6 6 16.2" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3 20c3.5-2 6.8 1.2 10.2-.3 2.8-1.3 4.5-1.7 7.8-.9" })
   ] }),
   resourcepack: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M4 5.5c2.8-.8 5.4-.7 8 .8 2.6-1.5 5.2-1.6 8-.8v12c-2.8-.8-5.4-.7-8 .8-2.6-1.5-5.2-1.6-8-.8Z" }),
@@ -4698,6 +4750,11 @@ var paths = {
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M20 7v5h-5" }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M18.3 16.3A8 8 0 1 1 20 12" })
   ] }),
+  restore: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M4 7v5h5" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M5.7 16.3A8 8 0 1 0 4 12" })
+  ] }),
+  activity: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3 12h4l2.5-6.5L14 18.5 16.8 12H21" }) }),
   sliders: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M4 7h6M14 7h6M4 17h10M18 17h2M4 12h2M10 12h10" }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "7", r: "2" }),
@@ -4769,73 +4826,107 @@ function KindIcon({ kind, size = 20 }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { name, size });
 }
 function BrandMark({ size = 22 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { width: size, height: size, viewBox: "0 0 36 36", "aria-hidden": "true", focusable: "false", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M18 5.6 30 11.6 18 17.6 6 11.6Z", fill: "#78aa62" }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M6.8 12.8 17.2 18v13.2L6.8 26.3Z", fill: "#a6754c" }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M29.2 12.8 18.8 18v13.2l10.4-4.9Z", fill: "#805439" }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M18 17.6 30 11.6l-1.4-.7-10.8 5.3L7.3 11.1l-1.1.4Z", fill: "#527b48", opacity: ".55" }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M9.3 10.8 17 7l1.6.8-7.7 3.9Z", fill: "#b8d59f", opacity: ".8" }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m11.3 19.3 3 1.4v2.5l-3-1.5Zm4 3.4 1.1.5v2.2l-1.1-.5Z", fill: "#7f5838", opacity: ".65" })
+  const uid = import_react.default.useId().replace(/[^a-zA-Z0-9_-]/gu, "");
+  const gTop = `bwTop-${uid}`;
+  const gLeft = `bwLeft-${uid}`;
+  const gRight = `bwRight-${uid}`;
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { width: size, height: size, viewBox: "0 0 36 36", shapeRendering: "geometricPrecision", "aria-hidden": "true", focusable: "false", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: gTop, x1: "0", y1: "0", x2: "1", y2: "1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "0", stopColor: "#9ad07a" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "1", stopColor: "#609652" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: gLeft, x1: "0", y1: "0", x2: "0", y2: "1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "0", stopColor: "#b48155" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "1", stopColor: "#93643e" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: gRight, x1: "0", y1: "0", x2: "0", y2: "1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "0", stopColor: "#8b5b3c" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "1", stopColor: "#6c452d" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "18,4 30,10 18,16 6,10", fill: `url(#${gTop})` }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "6,10 18,16 18,30 6,24", fill: `url(#${gLeft})` }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "30,10 18,16 18,30 30,24", fill: `url(#${gRight})` }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "6,10 18,16 18,19.4 15,17.9 15,19.5 12,18 12,16.4 9,14.9 9,16.5 6,15", fill: "#639a54" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "18,16 30,10 30,14.8 27,16.3 27,14.9 24,16.4 24,18.2 21,19.7 21,17.9 18,19.4", fill: "#4b7b44" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "9.2,10 18,5.6 21,7.1 12.2,11.5", fill: "#d3ebba", opacity: ".55" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "9,18.8 11.8,20.2 11.8,22.8 9,21.4", fill: "#7c5234", opacity: ".62" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "21.5,21.2 24.4,19.7 24.4,22.2 21.5,23.7", fill: "#593723", opacity: ".62" })
   ] });
 }
 function BlockScene() {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { className: "pcl-blockScene", viewBox: "0 0 220 180", "aria-hidden": "true", focusable: "false", children: [
+  const uid = import_react.default.useId().replace(/[^a-zA-Z0-9_-]/gu, "");
+  const skyId = `pclSceneSky-${uid}`;
+  const grassId = `pclGrass-${uid}`;
+  const dirtLId = `pclDirtL-${uid}`;
+  const dirtRId = `pclDirtR-${uid}`;
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { className: "pcl-blockScene", viewBox: "0 0 220 180", shapeRendering: "geometricPrecision", "aria-hidden": "true", focusable: "false", children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: "pclSceneSky", x1: "0", y1: "0", x2: "1", y2: "1", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: skyId, x1: "0", y1: "0", x2: "1", y2: "1", children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "0", stopColor: "#f1c780", stopOpacity: "0.24" }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "1", stopColor: "#5e9e72", stopOpacity: "0.04" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: "pclGrass", x1: "0", y1: "0", x2: "0.8", y2: "1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "0", stopColor: "#8fbd70" }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "1", stopColor: "#5c8e52" })
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: grassId, x1: "0", y1: "0", x2: "0.85", y2: "1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "0", stopColor: "#9cd17c" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "1", stopColor: "#5b8e52" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: dirtLId, x1: "0", y1: "0", x2: "0", y2: "1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "0", stopColor: "#b07e53" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "1", stopColor: "#8d603c" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", { id: dirtRId, x1: "0", y1: "0", x2: "0", y2: "1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "0", stopColor: "#86583b" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { offset: "1", stopColor: "#65402a" })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "154", cy: "80", r: "76", fill: "url(#pclSceneSky)" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "154", cy: "80", r: "76", fill: `url(#${skyId})` }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M28 146c26-16 47-10 69-20 22-10 40-23 69-19 11 2 21 8 27 16l-4 29H24Z", fill: "#497553", opacity: "0.2" }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { stroke: "#253b2c", strokeOpacity: "0.18", strokeWidth: "1.2", children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M20 121h180M32 137h162M66 105h115", strokeDasharray: "2 7" }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M47 95v60M92 88v70M139 82v80M176 96v62", strokeDasharray: "2 8" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(78 33)", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M52 0 104 24 52 48 0 24Z", fill: "url(#pclGrass)" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0 24 52 48v62L0 84Z", fill: "#a5764c" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M104 24 52 48v62l52-26Z", fill: "#805339" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0 24 52 48 104 24l6 10-58 28L6 35Z", fill: "#4f7d47" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0 24 52 48l-4 12-48-23Z", fill: "#6d9d5b" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M52 48 104 24l4 13-56 27Z", fill: "#5b884f" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M16 14 48 29l5-2L20 12Z", fill: "#c5dfaa", opacity: ".75" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M14 14 23 18l2 19-9-4Z", fill: "#86b66b" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M40 25 47 29l2 14-9-4Z", fill: "#6d9e5a" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m14 58 14 7v9l-14-7Zm20 10 9 4v9l-9-5Z", fill: "#8c603f", opacity: ".72" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m73 48 18-9v10l-18 9Z", fill: "#68442e", opacity: ".7" })
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(76 34)", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", { cx: "52", cy: "112", rx: "52", ry: "11", fill: "#0d1912", opacity: ".28" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "52,0 104,26 52,52 0,26", fill: `url(#${grassId})` }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "0,26 52,52 52,108 0,82", fill: `url(#${dirtLId})` }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "104,26 52,52 52,108 104,82", fill: `url(#${dirtRId})` }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "0,26 52,52 52,66 39,59.5 39,67 26,60.5 26,53 13,46.5 13,54 0,47.5", fill: "#689e58" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "52,52 104,26 104,46 91,52.5 91,47 78,53.5 78,61 65,67.5 65,59.5 52,66", fill: "#4f7e46" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "16,24 52,6 64,12 28,30", fill: "#d5ebb9", opacity: ".52" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", { points: "0,26 52,52 104,26", fill: "none", stroke: "#c7e5ab", strokeOpacity: ".38", strokeWidth: "1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "12,59 24,65 24,75 12,69", fill: "#7c5234", opacity: ".68" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "32,74 42,79 42,89 32,84", fill: "#734a2e", opacity: ".6" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "64,72 78,65 78,75 64,82", fill: "#5c3925", opacity: ".65" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "84,58 95,52.5 95,62 84,67.5", fill: "#533320", opacity: ".54" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(29 86)", fill: "#dbe6d2", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0 15 17 5l2 5L2 20Z", opacity: ".42" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m27 0 10 7-7 3-7-5Z", opacity: ".32" })
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(30 78)", opacity: ".75", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "14,0 28,7 14,14 0,7", fill: "#89bc70", opacity: ".7" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "0,7 14,14 14,27 0,20", fill: "#a8794f", opacity: ".6" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "28,7 14,14 14,27 28,20", fill: "#7e5338", opacity: ".6" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(161 39)", fill: "none", stroke: "#e9c680", strokeWidth: "1.4", opacity: ".55", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "0", cy: "0", r: "8" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0-13V-9M0 9v4M-13 0h4M9 0h4M-9-9l3 3M6 6l3 3M9-9 6-6M-6 6-9 9" })
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(161 39)", fill: "none", stroke: "#e9c680", strokeWidth: "1.4", strokeLinecap: "round", opacity: ".58", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "0", cy: "0", r: "7.5" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M0-12.5V-9.5M0 9.5v3M-12.5 0h3M9.5 0h3M-8.8-8.8l2.2 2.2M6.6 6.6l2.2 2.2M8.8-8.8 6.6-6.6M-6.6 6.6-8.8 8.8" })
     ] })
   ] });
 }
 function EmptyBlocks({ label = "" }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { className: "pcl-emptyBlocks", viewBox: "0 0 160 110", role: "img", "aria-label": label, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M18 83 68 56l54 27-50 29Z", fill: "currentColor", opacity: ".06" }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { fill: "none", stroke: "currentColor", strokeWidth: "1.2", opacity: ".38", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m25 58 27-14 27 14-27 14Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M25 58v22l27 14V72M79 58v22L52 94V72" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m88 36 22-11 24 12-24 12Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M88 36v16l22 13V49M134 37v16l-24 12V49" })
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { className: "pcl-emptyBlocks", viewBox: "0 0 160 110", shapeRendering: "geometricPrecision", role: "img", "aria-label": label, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "22,84 74,58 134,88 82,108", fill: "currentColor", opacity: ".06" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(90 24)", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "22,0 44,11 22,22 0,11", fill: "#6f9b60", opacity: ".55" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "0,11 22,22 22,42 0,31", fill: "currentColor", opacity: ".12" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "44,11 22,22 22,42 44,31", fill: "currentColor", opacity: ".2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M22 0 44 11 22 22 0 11ZM0 11v20l22 11V22M44 11v20L22 42V22", fill: "none", stroke: "currentColor", strokeWidth: "1.2", strokeLinejoin: "round", opacity: ".42" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { fill: "#6f9b60", opacity: ".6", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m29 57 23-12 22 11-23 12Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m93 36 17-9 20 10-20 10Z" })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { fill: "currentColor", opacity: ".18", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M25 70 48 57v17L25 88Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m55 73 19-10v14L55 88Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M92 49l18-10v11L92 61Z" })
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { transform: "translate(26 42)", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "28,0 56,14 28,28 0,14", fill: "#77a765", opacity: ".68" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "0,14 28,28 28,54 0,40", fill: "currentColor", opacity: ".1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "56,14 28,28 28,54 56,40", fill: "currentColor", opacity: ".18" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "6,26 18,32 18,41 6,35", fill: "currentColor", opacity: ".14" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "36,34 48,28 48,37 36,43", fill: "currentColor", opacity: ".16" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M28 0 56 14 28 28 0 14ZM0 14v26l28 14V28M56 14v26L28 54V28", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinejoin: "round", opacity: ".45" })
     ] })
   ] });
 }
@@ -5897,12 +5988,12 @@ var THEME_PRESETS = [
   { id: "lightweight-vanilla", key: "studio.pack.theme.vanilla", icon: "cube", hue: "#60a5fa" }
 ];
 var MODIFY_QUICK_CHIPS = [
-  { key: "studio.pack.chip.create", textZh: "增加机械动力", textEn: "add Create" },
-  { key: "studio.pack.chip.farming", textZh: "增加农夫乐事", textEn: "add Farmer's Delight" },
-  { key: "studio.pack.chip.twilight", textZh: "增加暮色森林", textEn: "add Twilight Forest" },
-  { key: "studio.pack.chip.qol", textZh: "增加小地图和JEI", textEn: "add Xaero Minimap and JEI" },
+  { key: "studio.pack.chip.perf", textZh: "太卡了帮我优化帧率并清理冲突", textEn: "optimize FPS and clean conflicts" },
+  { key: "studio.pack.chip.swapOptifine", textZh: "把 OptiFine 换成现代渲染", textEn: "replace OptiFine with Sodium" },
+  { key: "studio.pack.chip.qol", textZh: "补全实用辅助模组", textEn: "add QoL essentials" },
   { key: "studio.pack.chip.shaders", textZh: "增加光影和互补光影", textEn: "add shaders and Complementary" },
-  { key: "studio.pack.chip.conflicts", textZh: "禁用冲突的优化模组", textEn: "disable conflicting optimizers" }
+  { key: "studio.pack.chip.create", textZh: "增加机械动力", textEn: "add Create" },
+  { key: "studio.pack.chip.restoreDisabled", textZh: "恢复已禁用模组", textEn: "re-enable disabled mods" }
 ];
 var SUB_TABS = [
   { id: "tune", index: 0, icon: "sliders", titleKey: "studio.sub.tune", descKey: "studio.sub.tuneDesc", badgeKey: "studio.badge.ready" },
@@ -5956,6 +6047,30 @@ function StudioSkeletonGrid({ count = 4 }) {
     ] })
   ] }, idx)) });
 }
+function InstanceProfileBar({ t, lang, profile }) {
+  if (!profile) return null;
+  const score = Number(profile.healthScore) || 0;
+  const tone = score >= 85 ? "success" : score >= 65 ? "warn" : "danger";
+  const diags = Array.isArray(profile.diagnostics) ? profile.diagnostics : [];
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-instanceAudit", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-instanceAuditTop", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(Pill, { tone, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "activity", size: 12 }),
+        " ",
+        fill(t("studio.audit.health"), { score })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: "neutral", children: fill(t("studio.audit.mods"), { n: profile.modCount ?? 0 }) }),
+      profile.disabledModCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: "warn", children: fill(t("studio.audit.disabled"), { n: profile.disabledModCount }) }) : null
+    ] }),
+    diags.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-auditDiagList", children: diags.map((d, idx) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: `pcl-auditDiagItem is-${d.severity || "info"}`, children: [
+      "• ",
+      lang === "en" ? d.messageEn : d.messageZh
+    ] }, d.code || idx)) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pcl-auditDiagItem", children: [
+      "✓ ",
+      t("studio.audit.clean")
+    ] })
+  ] });
+}
 function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast }) {
   const [subTab, setSubTab] = import_react4.default.useState("tune");
   const [subDir, setSubDir] = import_react4.default.useState("forward");
@@ -5978,6 +6093,8 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
   const [packPlan, setPackPlan] = import_react4.default.useState(null);
   const [packAddSel, setPackAddSel] = import_react4.default.useState(() => /* @__PURE__ */ new Set());
   const [packDisableSel, setPackDisableSel] = import_react4.default.useState(() => /* @__PURE__ */ new Set());
+  const [packEnableSel, setPackEnableSel] = import_react4.default.useState(() => /* @__PURE__ */ new Set());
+  const [packCfgSel, setPackCfgSel] = import_react4.default.useState(() => /* @__PURE__ */ new Set());
   const [locLoading, setLocLoading] = import_react4.default.useState(false);
   const [locReport, setLocReport] = import_react4.default.useState(null);
   const [locIncludeLayer2, setLocIncludeLayer2] = import_react4.default.useState(true);
@@ -6090,6 +6207,8 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
       }
       setPackAddSel(new Set((plan.addItems ?? []).map((item) => `${item.kind}:${item.projectId}`)));
       setPackDisableSel(new Set((plan.disableItems ?? []).map((item) => item.fileName)));
+      setPackEnableSel(new Set((plan.enableItems ?? []).map((item) => item.fileName)));
+      setPackCfgSel(new Set((plan.configTweaks ?? []).map((item) => item.key)));
     } catch (error) {
       onToast?.("error", errorText(t, error));
     } finally {
@@ -6100,6 +6219,8 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
     if (!packPlan) return;
     const addItems = (packPlan.addItems ?? []).filter((item) => packAddSel.has(`${item.kind}:${item.projectId}`));
     const disableFiles = (packPlan.disableItems ?? []).filter((item) => packDisableSel.has(item.fileName)).map((item) => item.fileName);
+    const enableFiles = (packPlan.enableItems ?? []).filter((item) => packEnableSel.has(item.fileName)).map((item) => item.fileName);
+    const configTweaks = (packPlan.configTweaks ?? []).filter((item) => packCfgSel.has(item.key));
     try {
       const started = await api("/studio/pack/apply", {
         method: "POST",
@@ -6109,7 +6230,9 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
           theme: packPlan.theme,
           tier: packPlan.tier,
           addItems,
-          disableFiles
+          disableFiles,
+          enableFiles,
+          configTweaks
         }
       });
       onStartJob?.(started);
@@ -6162,7 +6285,7 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
     });
   };
   const tuneSelectedTotal = tuneAddSel.size + tuneDisableSel.size + tuneCfgSel.size;
-  const packSelectedTotal = packAddSel.size + packDisableSel.size;
+  const packSelectedTotal = packAddSel.size + packDisableSel.size + packEnableSel.size + packCfgSel.size;
   const locOptimizedRatio = locReport?.optimization?.naiveTotalTokens > 0 ? Math.max(4, Math.min(100, Math.round(locReport.tokenEstimate.totalTokens / locReport.optimization.naiveTotalTokens * 100))) : 0;
   return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "pcl-studio", children: [
     /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-hero pcl-studioHero", children: [
@@ -6336,6 +6459,7 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TokenBadge, { t, estimate: tunePlan.tokenEstimate })
         ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(InstanceProfileBar, { t, lang, profile: tunePlan.instanceProfile }),
         !tunePlan.canApply ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-callout", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "check", size: 16 }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("studio.tune.alreadyOptimal") })
@@ -6622,6 +6746,7 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TokenBadge, { t, estimate: packPlan.tokenEstimate })
         ] }),
+        packPlan.mode === "modify" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(InstanceProfileBar, { t, lang, profile: packPlan.instanceProfile }) : null,
         packPlan.skippedNotes?.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-callout", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "info", size: 16 }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: packPlan.skippedNotes.join(" · ") })
@@ -6677,7 +6802,7 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
                         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: "neutral", children: kindLabel(t, item.kind) }),
                         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { tone: "accent", children: item.versionNumber })
                       ] }),
-                      item.description ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "pcl-studioResDesc", children: item.description }) : null,
+                      (lang === "en" ? item.reasonEn : item.reasonZh) || item.description ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "pcl-studioResDesc", children: (lang === "en" ? item.reasonEn : item.reasonZh) || item.description }) : null,
                       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioResMeta", children: [
                         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { children: item.fileName }),
                         item.downloads > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: formatNumber(item.downloads) }) : null,
@@ -6711,6 +6836,61 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
                   /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: lang === "en" ? item.reasonEn : item.reasonZh })
                 ] })
               ] }, item.fileName);
+            }) })
+          ] }) : null,
+          (packPlan.enableItems?.length ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioPlanSection", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("h4", { children: [
+              t("studio.pack.enableSection"),
+              " (",
+              packEnableSel.size,
+              "/",
+              packPlan.enableItems.length,
+              ")"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-studioChecklist", children: packPlan.enableItems.map((item) => {
+              const checked = packEnableSel.has(item.fileName);
+              return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: `pcl-studioRow ${checked ? "is-checked" : ""}`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "checkbox", checked, onChange: () => toggleSet(setPackEnableSel, item.fileName) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRowBody", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRowTitle", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { children: item.restoredName || item.fileName }),
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(Pill, { tone: "success", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "restore", size: 12 }),
+                      " .jar"
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: lang === "en" ? item.reasonEn : item.reasonZh })
+                ] })
+              ] }, item.fileName);
+            }) })
+          ] }) : null,
+          (packPlan.configTweaks?.length ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioPlanSection", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("h4", { children: [
+              t("studio.pack.configSection"),
+              " (",
+              packCfgSel.size,
+              "/",
+              packPlan.configTweaks.length,
+              ")"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pcl-studioChecklist", children: packPlan.configTweaks.map((item) => {
+              const checked = packCfgSel.has(item.key);
+              return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: `pcl-studioRow ${checked ? "is-checked" : ""}`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "checkbox", checked, onChange: () => toggleSet(setPackCfgSel, item.key) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRowBody", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioRowTitle", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: lang === "en" ? item.labelEn : item.labelZh }),
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("code", { children: [
+                      item.key,
+                      ": ",
+                      item.currentValue ?? "default",
+                      " → ",
+                      item.recommendedValue
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: lang === "en" ? item.reasonEn : item.reasonZh })
+                ] })
+              ] }, item.key);
             }) })
           ] }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-studioStickyBar", children: [
