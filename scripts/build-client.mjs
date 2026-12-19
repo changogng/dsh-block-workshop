@@ -8,6 +8,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const require = createRequire(import.meta.url);
+const packageJson = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+const moduleId = String(packageJson.name ?? '').trim();
+if (!moduleId) throw new Error('package.json must declare a non-empty name for the client module id.');
 
 async function loadEsbuild() {
   const candidates = [
@@ -46,7 +49,7 @@ const result = await esbuild.build({
 const code = result.outputFiles[0].text;
 const wrapped = [
   'window.__ModuleLoader__.load({',
-  '  id: "@local/dsh-pclbox",',
+  `  id: ${JSON.stringify(moduleId)},`,
   '  factory(require) {',
   '    var module = { exports: {} };',
   '    var exports = module.exports;',
@@ -58,4 +61,3 @@ const wrapped = [
 ].join('\n');
 await writeFile(join(root, 'client.js'), wrapped, 'utf8');
 console.log(`Built client.js (${(Buffer.byteLength(wrapped) / 1024).toFixed(1)} KiB)`);
-

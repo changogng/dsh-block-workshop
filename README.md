@@ -136,7 +136,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React 前端源码（client.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 113 项全量通过）
+  tests/                    Node 内置测试套件（当前 114 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -149,9 +149,11 @@ dsh-block-workshop/
 
 ## 开发与测试
 
+> 本地以 `link:` 方式安装时，`package.json.name` 必须与 Loader 条目名一致；`scripts/build-client.mjs` 会用包名写入客户端模块 id，因此本地别名与公共包名可以分别构建。
+
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 113 项单元测试与集成/安全回归测试
+npm test               # 运行全部 114 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 

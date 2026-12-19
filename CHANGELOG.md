@@ -2,6 +2,12 @@
 
 本项目按语义化版本记录每次发布的主要变更。
 
+## v1.7.6（修复侧栏入口缺失）
+
+- 修复新版 DSH 客户端模块扫描在“Loader 条目名与包名不一致”时跳过插件的问题：本地开发链接使用 `@local/dsh-pclbox` 作为条目名，但包名此前是 `dsh-block-workshop`，导致服务端插件仍 active、浏览器却收不到客户端入口、侧栏没有「方块工坊」。
+- `scripts/build-client.mjs` 不再写死 `@local/dsh-pclbox`，改为读取 `package.json.name` 作为 `__ModuleLoader__.load` 的模块 id；公共仓库安装时注册为 `dsh-block-workshop`，本地链接安装时注册为 `@local/dsh-pclbox`。
+- 本地开发包的 `package.json.name` 与本地链接别名对齐；公共包名保持 `dsh-block-workshop`。新增回归测试，校验客户端 bundle 的模块 id 与包名一致，防止侧栏入口再次丢失。
+
 ## v1.7.5（英文首页与未来企划）
 
 - 新增完整英文介绍文档 `README.en.md`，中文与英文首页顶部可互相切换。

@@ -149,15 +149,17 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 113 passing tests)
+  tests/                    built-in Node test suite (currently 114 passing tests)
   docs/                     preview and historical incident notes
 ```
 
 ## Development and tests
 
+> For a local `link:` install, `package.json.name` must match the Loader entry name. `scripts/build-client.mjs` stamps the package name into the client module id, so local aliases and the public package name can build separately.
+
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 113 unit, integration and security regression tests
+npm test               # run all 114 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 
