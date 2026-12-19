@@ -111,11 +111,11 @@
 
 ### 整合包搭建与改造
 
-按建筑光影、机械动力、农业烹饪、冒险等主题，或按自然语言补充需求，解析当前 Minecraft 版本与加载器可用的模组、光影和资源包。可以创建独立的 `versions/<name>/` 整合包（自动解析必需依赖），也可以先对当前实例生成“新增/禁用/重新启用/参数调整”的改造方案；支持“把 OptiFine 换成钠”“恢复已禁用的模组”等替换和性能指令。
+按建筑光影、机械动力、农业烹饪、冒险等主题，或按自然语言补充需求，解析当前 Minecraft 版本与加载器可用的模组、光影和资源包。可以创建独立的 `versions/<name>/` 整合包（自动解析必需依赖），也可以先对当前实例生成“新增/禁用/重新启用/参数调整”的改造方案；支持“把 OptiFine 换成钠”“恢复已禁用的模组”等替换和性能指令。也可按“不要禁用模组、通过保活适配解决兼容问题”的偏好规划：优先补齐或恢复缺失前置并给出 AI 兼容性建议，冲突禁用项默认不勾选。
 
 ### 一键全量汉化
 
-扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用扩充到 160+ 条的内置术语库、跨模组去重和本地缓存减少重复翻译。可按模组勾选汉化范围，AI 批处理采用有界并发；确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS / Patchouli 引导书文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。
+扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用扩充到 160+ 条的内置术语库、跨模组去重和本地缓存减少重复翻译。可按模组勾选汉化范围，AI 批处理采用有界并发；确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS / Patchouli 引导书文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。重新扫描会识别已有汉化包的覆盖率并增量合并；大批量翻译会先提炼统一术语表，并为漏译或占位符校验失败的词条自动重试。
 
 对应 Agent 工具动作：`audit_instance`、`preview_smart_tuning` / `apply_smart_tuning`、`preview_pack_builder` / `apply_pack_builder`、`estimate_localization_tokens` / `apply_localization_pack`。
 
@@ -154,7 +154,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React 前端源码（client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 134 项全量通过）
+  tests/                    Node 内置测试套件（当前 137 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -171,7 +171,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 134 项单元测试与集成/安全回归测试
+npm test               # 运行全部 137 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 

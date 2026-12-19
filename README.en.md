@@ -117,11 +117,11 @@ Recommends an `eco`, `balanced`, `high` or `ultra` tier from CPU core count, RAM
 
 ### Pack builder and modifier
 
-Uses themes such as building and shaders, Create technology, farming and cooking, or RPG adventure, or extra natural-language requirements, to resolve available mods, shaders and resource packs for the selected Minecraft version and loader. It can create an isolated `versions/<name>/` modpack (resolving required dependencies automatically), or produce a reviewable add/disable/re-enable/settings plan for the current instance; instructions such as “swap OptiFine for Sodium” and “re-enable disabled mods” are supported.
+Uses themes such as building and shaders, Create technology, farming and cooking, or RPG adventure, or extra natural-language requirements, to resolve available mods, shaders and resource packs for the selected Minecraft version and loader. It can create an isolated `versions/<name>/` modpack (resolving required dependencies automatically), or produce a reviewable add/disable/re-enable/settings plan for the current instance; instructions such as “swap OptiFine for Sodium” and “re-enable disabled mods” are supported. It also supports non-destructive compatibility-adaptation prompts such as “do not disable my mods”: it prefers adding or re-enabling missing prerequisites, shows AI compatibility advice, and leaves conflict-disable suggestions unchecked by default.
 
 ### One-click localization
 
-Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using an expanded 160+ entry glossary, cross-mod deduplication and local cache to reduce repeated work. You can select the mods to localize; AI batches run with bounded concurrency. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS / Patchouli guide text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps.
+Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using an expanded 160+ entry glossary, cross-mod deduplication and local cache to reduce repeated work. You can select the mods to localize; AI batches run with bounded concurrency. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS / Patchouli guide text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps. Re-scans recognize the coverage of an existing localization pack and merge incrementally; large runs extract a shared glossary first and retry dropped or placeholder-mismatched entries.
 
 Agent tool actions: `audit_instance`, `preview_smart_tuning` / `apply_smart_tuning`, `preview_pack_builder` / `apply_pack_builder`, and `estimate_localization_tokens` / `apply_localization_pack`.
 
@@ -167,7 +167,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 134 passing tests)
+  tests/                    built-in Node test suite (currently 137 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -177,7 +177,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 134 unit, integration and security regression tests
+npm test               # run all 137 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 

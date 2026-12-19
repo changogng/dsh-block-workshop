@@ -3769,6 +3769,8 @@ var zh = {
   "studio.pack.disableSection": "计划安全禁用的现有模组（改为 .jar.disabled）",
   "studio.pack.createApplyBtn": "创建独立整合包",
   "studio.pack.modifyApplyBtn": "快照并应用改造",
+  "studio.pack.chip.compatAdapt": "AI 保活适配（不禁用模组）",
+  "studio.pack.compatAdviceTitle": "AI 兼容性保活适配建议",
   "studio.pack.chip.perf": "优化帧率 + 清理冲突",
   "studio.pack.chip.swapOptifine": "OptiFine 换现代渲染",
   "studio.pack.chip.restoreDisabled": "恢复已禁用模组",
@@ -3808,6 +3810,8 @@ var zh = {
   "studio.loc.statNeedZh": "存在缺失汉化模组",
   "studio.loc.statMissingKeys": "待翻译英文词条",
   "studio.loc.statTokens": "预估翻译总 Token",
+  "studio.loc.allCoveredBanner": "已由汉化包 {pack} 覆盖全部 {covered} 条英文词条（覆盖率 100%），当前无需重复翻译。",
+  "studio.loc.existingPackBanner": "检测到已有汉化包 {pack}（已覆盖 {covered} 条，当前总汉化率 {pct}%），剩余 {remaining} 条新增或未覆盖词条可增量补全。",
   "studio.loc.allTranslated": "太棒了！当前实例所有已扫描模组的语言文件均已完整包含简体中文。",
   "studio.loc.modMissingCount": "缺 {missing} / {total} 条",
   "studio.loc.layerSafe": "安全架构",
@@ -4472,6 +4476,8 @@ var en = {
   "studio.pack.disableSection": "Existing mods to safely disable (.jar.disabled)",
   "studio.pack.createApplyBtn": "Create isolated modpack",
   "studio.pack.modifyApplyBtn": "Snapshot & apply changes",
+  "studio.pack.chip.compatAdapt": "AI compat adapt (keep mods)",
+  "studio.pack.compatAdviceTitle": "AI Non-Destructive Compatibility Advice",
   "studio.pack.chip.perf": "Boost FPS + clean conflicts",
   "studio.pack.chip.swapOptifine": "Swap OptiFine → Sodium",
   "studio.pack.chip.restoreDisabled": "Restore disabled mods",
@@ -4511,6 +4517,8 @@ var en = {
   "studio.loc.statNeedZh": "Mods missing zh_cn",
   "studio.loc.statMissingKeys": "Untranslated keys",
   "studio.loc.statTokens": "Estimated total tokens",
+  "studio.loc.allCoveredBanner": "Localization pack {pack} already covers all {covered} English entries (100% coverage). No re-translation needed.",
+  "studio.loc.existingPackBanner": "Detected existing pack {pack} ({covered} covered, {pct}% total coverage); {remaining} new or uncovered entries can be incrementally translated.",
   "studio.loc.allTranslated": "Great news! All scanned mod language files already have complete zh_cn coverage.",
   "studio.loc.modMissingCount": "{missing} / {total} missing",
   "studio.loc.layerSafe": "Safe Architecture",
@@ -6108,6 +6116,7 @@ var THEME_PRESETS = [
   { id: "lightweight-vanilla", key: "studio.pack.theme.vanilla", icon: "cube", hue: "#60a5fa" }
 ];
 var MODIFY_QUICK_CHIPS = [
+  { key: "studio.pack.chip.compatAdapt", textZh: "全面改进当前整合包并修复兼容问题，不要禁用我的模组，通过补前置和适配来解决", textEn: "improve this modpack and fix compatibility without disabling my mods" },
   { key: "studio.pack.chip.perf", textZh: "太卡了帮我优化帧率并清理冲突", textEn: "optimize FPS and clean conflicts" },
   { key: "studio.pack.chip.swapOptifine", textZh: "把 OptiFine 换成现代渲染", textEn: "replace OptiFine with Sodium" },
   { key: "studio.pack.chip.qol", textZh: "补全实用辅助模组", textEn: "add QoL essentials" },
@@ -6392,10 +6401,10 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
       if (packMode === "create" && !packName.trim() && plan.packName) {
         setPackName(plan.packName);
       }
-      setPackAddSel(new Set((plan.addItems ?? []).map((item) => `${item.kind}:${item.projectId}`)));
-      setPackDisableSel(new Set((plan.disableItems ?? []).map((item) => item.fileName)));
-      setPackEnableSel(new Set((plan.enableItems ?? []).map((item) => item.fileName)));
-      setPackCfgSel(new Set((plan.configTweaks ?? []).map((item) => item.key)));
+      setPackAddSel(new Set((plan.addItems ?? []).filter((item) => item.selected !== false).map((item) => `${item.kind}:${item.projectId}`)));
+      setPackDisableSel(new Set((plan.disableItems ?? []).filter((item) => item.selected !== false).map((item) => item.fileName)));
+      setPackEnableSel(new Set((plan.enableItems ?? []).filter((item) => item.selected !== false).map((item) => item.fileName)));
+      setPackCfgSel(new Set((plan.configTweaks ?? []).filter((item) => item.selected !== false).map((item) => item.key)));
     } catch (error) {
       onToast?.("error", errorText(t, error));
     } finally {
@@ -7112,6 +7121,13 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TokenBadge, { t, estimate: packPlan.tokenEstimate })
         ] }),
         packPlan.mode === "modify" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(InstanceProfileBar, { t, lang, profile: packPlan.instanceProfile }) : null,
+        (packPlan.compatAdvice?.length ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-callout pcl-callout--accent", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "spark", size: 16 }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: t("studio.pack.compatAdviceTitle") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: packPlan.compatAdvice.join(" · ") })
+          ] })
+        ] }) : null,
         packPlan.skippedNotes?.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-callout", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "info", size: 16 }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: packPlan.skippedNotes.join(" · ") })
@@ -7324,6 +7340,18 @@ function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onToast })
       ] }) : null,
       locLoading ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(StudioSkeletonGrid, { count: 4 }) : null,
       !locLoading && locReport ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-locReport", children: [
+        locReport.existingPack && locReport.alreadyLocalizedKeys > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `pcl-callout ${locReport.missingKeys === 0 ? "pcl-callout--success" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { name: "check", size: 16 }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: locReport.missingKeys === 0 ? fill(t("studio.loc.allCoveredBanner"), {
+            pack: locReport.existingPack.fileName,
+            covered: locReport.alreadyLocalizedKeys.toLocaleString()
+          }) : fill(t("studio.loc.existingPackBanner"), {
+            pack: locReport.existingPack.fileName,
+            covered: locReport.alreadyLocalizedKeys.toLocaleString(),
+            pct: locReport.coveragePercent ?? 0,
+            remaining: locReport.missingKeys.toLocaleString()
+          }) })
+        ] }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-locStats", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pcl-locStat", children: [
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("studio.loc.statMods") }),

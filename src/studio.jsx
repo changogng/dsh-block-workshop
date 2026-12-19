@@ -20,6 +20,7 @@ const THEME_PRESETS = [
 ];
 
 const MODIFY_QUICK_CHIPS = [
+  { key: 'studio.pack.chip.compatAdapt', textZh: '全面改进当前整合包并修复兼容问题，不要禁用我的模组，通过补前置和适配来解决', textEn: 'improve this modpack and fix compatibility without disabling my mods' },
   { key: 'studio.pack.chip.perf', textZh: '太卡了帮我优化帧率并清理冲突', textEn: 'optimize FPS and clean conflicts' },
   { key: 'studio.pack.chip.swapOptifine', textZh: '把 OptiFine 换成现代渲染', textEn: 'replace OptiFine with Sodium' },
   { key: 'studio.pack.chip.qol', textZh: '补全实用辅助模组', textEn: 'add QoL essentials' },
@@ -357,10 +358,10 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
       if (packMode === 'create' && !packName.trim() && plan.packName) {
         setPackName(plan.packName);
       }
-      setPackAddSel(new Set((plan.addItems ?? []).map((item) => `${item.kind}:${item.projectId}`)));
-      setPackDisableSel(new Set((plan.disableItems ?? []).map((item) => item.fileName)));
-      setPackEnableSel(new Set((plan.enableItems ?? []).map((item) => item.fileName)));
-      setPackCfgSel(new Set((plan.configTweaks ?? []).map((item) => item.key)));
+      setPackAddSel(new Set((plan.addItems ?? []).filter((item) => item.selected !== false).map((item) => `${item.kind}:${item.projectId}`)));
+      setPackDisableSel(new Set((plan.disableItems ?? []).filter((item) => item.selected !== false).map((item) => item.fileName)));
+      setPackEnableSel(new Set((plan.enableItems ?? []).filter((item) => item.selected !== false).map((item) => item.fileName)));
+      setPackCfgSel(new Set((plan.configTweaks ?? []).filter((item) => item.selected !== false).map((item) => item.key)));
     } catch (error) {
       onToast?.('error', errorText(t, error));
     } finally {
@@ -1066,6 +1067,16 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
 
               {packPlan.mode === 'modify' ? <InstanceProfileBar t={t} lang={lang} profile={packPlan.instanceProfile} /> : null}
 
+              {(packPlan.compatAdvice?.length ?? 0) > 0 ? (
+                <div className="pcl-callout pcl-callout--accent">
+                  <Icon name="spark" size={16} />
+                  <div>
+                    <strong>{t('studio.pack.compatAdviceTitle')}</strong>
+                    <div>{packPlan.compatAdvice.join(' · ')}</div>
+                  </div>
+                </div>
+              ) : null}
+
               {packPlan.skippedNotes?.length > 0 ? (
                 <div className="pcl-callout">
                   <Icon name="info" size={16} />
@@ -1269,6 +1280,24 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
 
             {!locLoading && locReport ? (
               <div className="pcl-locReport">
+                {locReport.existingPack && locReport.alreadyLocalizedKeys > 0 ? (
+                  <div className={`pcl-callout ${locReport.missingKeys === 0 ? 'pcl-callout--success' : ''}`}>
+                    <Icon name="check" size={16} />
+                    <span>
+                      {locReport.missingKeys === 0
+                        ? fill(t('studio.loc.allCoveredBanner'), {
+                          pack: locReport.existingPack.fileName,
+                          covered: locReport.alreadyLocalizedKeys.toLocaleString(),
+                        })
+                        : fill(t('studio.loc.existingPackBanner'), {
+                          pack: locReport.existingPack.fileName,
+                          covered: locReport.alreadyLocalizedKeys.toLocaleString(),
+                          pct: locReport.coveragePercent ?? 0,
+                          remaining: locReport.missingKeys.toLocaleString(),
+                        })}
+                    </span>
+                  </div>
+                ) : null}
                 <div className="pcl-locStats">
                   <div className="pcl-locStat"><span>{t('studio.loc.statMods')}</span><strong>{locReport.scannedMods}</strong></div>
                   <div className="pcl-locStat"><span>{t('studio.loc.statNeedZh')}</span><strong>{locReport.modsWithMissing}</strong></div>

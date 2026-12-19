@@ -462,3 +462,227 @@ test('v2.0: expanded Chinese aliases (150+), balanced-brace extractJsonObject, a
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test('v2.0: localizer re-scan recognizes generated pack (100% coverage), merges incremental mods, and runs LLM glossary + placeholder self-correction', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'pclbox-v2-loc-smart-'));
+  try {
+    const { gameDir, verId, verDir } = await createNeoForgeInstance(root);
+    const dataDir = join(root, 'data');
+
+    const lang1 = { 'effect.jjk.domain': 'Domain Expansion Deals %s Cursed Energy' };
+    for (let i = 0; i < 27; i += 1) {
+      lang1[`item.jjk.cursed_tool_${i}`] = `Cursed Energy Tool ${i}`;
+    }
+    await writeFile(join(verDir, 'mods', 'jjk.jar'), makeFabricJar(
+      { id: 'jjk', name: 'JJK', version: '1.0.0' },
+      [{ name: 'assets/jjk/lang/en_us.json', data: JSON.stringify(lang1) }],
+    ));
+
+    let glossaryCalled = false;
+    let firstBatchPass = true;
+    let retryCalled = false;
+    const fakeAi = {
+      isAvailable: () => true,
+      async complete({ system, prompt }) {
+        const parsed = JSON.parse(prompt);
+        if (parsed.mods && parsed.terms) {
+          glossaryCalled = true;
+          return JSON.stringify({ 'Cursed Energy': '咒力', 'Domain Expansion': '领域展开' });
+        }
+        const out = {};
+        if (system.includes('校对专家')) {
+          retryCalled = true;
+          for (const [k, v] of Object.entries(parsed)) {
+            out[k] = v.includes('%s') ? '领域展开造成 %s 点咒力伤害' : `译:${v}`;
+          }
+          return JSON.stringify(out);
+        }
+        if (firstBatchPass) {
+          assert.match(system, /本整合包统一术语表/);
+          assert.match(system, /effect\/jjk/);
+        }
+        for (const [k, v] of Object.entries(parsed)) {
+          if (firstBatchPass && v.includes('%s')) {
+            out[k] = '领域展开造成咒力伤害';
+          } else {
+            out[k] = `译:${v}`;
+          }
+        }
+        firstBatchPass = false;
+        return JSON.stringify(out);
+      },
+    };
+
+    const service = new PclBoxService({ dataDir, ai: fakeAi });
+    await service.setSettings({ gameDir, versionId: verId, isolationMode: 'isolated' });
+
+    const job1 = await service.applyLocalizationPack({ useAi: true, includeLayer2: false, autoEnablePack: true });
+    const done1 = await service.waitForJob(job1.id);
+    assert.equal(done1.status, 'done');
+    assert.equal(glossaryCalled, true);
+    assert.equal(retryCalled, true);
+    assert.equal(done1.result.domainGlossaryCount, 2);
+    assert.equal(done1.result.aiRetriedCount, 1);
+
+    const rescan = await service.estimateLocalizationTokens({ includeLayer2: false });
+    assert.equal(rescan.missingKeys, 0);
+    assert.equal(rescan.alreadyLocalizedKeys, 28);
+    assert.equal(rescan.coveragePercent, 100);
+    assert.ok(rescan.existingPack?.fileName?.includes('DSH-AutoZhCN'));
+
+    await writeFile(join(verDir, 'mods', 'addon.jar'), makeFabricJar(
+      { id: 'addon', name: 'Addon', version: '1.0.0' },
+      [{ name: 'assets/addon/lang/en_us.json', data: JSON.stringify({ 'item.addon.ring': 'Cursed Ring' }) }],
+    ));
+    const incScan = await service.estimateLocalizationTokens({ includeLayer2: false });
+    assert.equal(incScan.missingKeys, 1);
+    assert.equal(incScan.alreadyLocalizedKeys, 28);
+
+    const job2 = await service.applyLocalizationPack({ useAi: true, includeLayer2: false, autoEnablePack: true });
+    const done2 = await service.waitForJob(job2.id);
+    assert.equal(done2.status, 'done');
+    assert.equal(done2.result.preservedExistingKeys, 28);
+    const mergedZip = listZipEntries(await readFile(done2.result.packPath));
+    assert.ok(mergedZip.some((e) => e.name === 'assets/jjk/lang/zh_cn.json'));
+    assert.ok(mergedZip.some((e) => e.name === 'assets/addon/lang/zh_cn.json'));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('v2.0: Crash Intelligence & Instance Audit detect Oculus missing Embeddium (MemoryIntrinsics ClassNotFoundException)', async () => {
+  const log = '[19:35:50] [Render thread/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/api/memory/MemoryIntrinsics (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.api.memory.MemoryIntrinsics)';
+  const parsed = analyzeCrashText('logs/latest.log', log, 70);
+  assert.equal(parsed.findings.length, 1);
+  assert.equal(parsed.findings[0].kind, 'missing-dependency-crash');
+  assert.equal(parsed.findings[0].culpritModId, 'embeddium');
+  assert.match(parsed.findings[0].remediationZh, /Oculus.*Embeddium/u);
+
+  const root = await mkdtemp(join(tmpdir(), 'pclbox-v2-oculus-'));
+  try {
+    const { gameDir, verId, verDir } = await createNeoForgeInstance(root);
+    await writeFile(join(verDir, 'mods', 'oculus-mc1.20.1-1.8.0.jar'), makeNeoForgeJar('[[mods]]\nmodId="oculus"\nversion="1.8.0"\n'));
+    const service = new PclBoxService({ dataDir: join(root, 'data') });
+    await service.setSettings({ gameDir, versionId: verId, isolationMode: 'isolated' });
+    const audit = await service.auditInstance();
+    assert.ok(audit.profile.missingDependencies.some((d) => d.modId === 'embeddium' && d.requiredBy.includes('oculus')));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('v2.0.0: wish-style modify prompt & non-destructive LLM compatibility adaptation never disable mods blindly or search bogus phrases', async () => {
+  const { previewPackPlan } = await import('../lib/pack-builder.js');
+  const tmpRoot = await mkdtemp(join(tmpdir(), 'dsh-wish-adapt-'));
+  try {
+    const versionDir = join(tmpRoot, 'versions', 'zshz');
+    const modsDir = join(versionDir, 'mods');
+    await mkdir(modsDir, { recursive: true });
+    await writeFile(join(modsDir, 'oculus-mc1.20.1-1.8.0.jar'), Buffer.from('PK\x05\x06' + '\0'.repeat(18)));
+    await writeFile(join(modsDir, 'embeddium-0.3.31+mc1.20.1.jar.disabled'), Buffer.from('PK\x05\x06' + '\0'.repeat(18)));
+    await writeFile(join(modsDir, 'OptiFine_1.20.1_HD_U_I6.jar'), Buffer.from('PK\x05\x06' + '\0'.repeat(18)));
+
+    const searchedQueries = [];
+    let capturedSystem = '';
+    let capturedPrompt = '';
+
+    const fakeCatalog = {
+      async getProject(slug) {
+        if (['entityculling', 'immediatelyfast', 'ferrite-core', 'jade', 'appleskin', 'xaeros-minimap', 'jei'].includes(slug)) {
+          return { id: `proj-${slug}`, slug, title: slug, description: `${slug} mod`, project_type: 'mod', downloads: 100000 };
+        }
+        throw new Error('not found');
+      },
+      async getProjectVersions(projectId) {
+        return [{
+          id: `ver-${projectId}`,
+          version_number: '1.0.0',
+          game_versions: ['1.20.1'],
+          loaders: ['forge'],
+          version_type: 'release',
+          files: [{ filename: `${projectId}-1.0.0.jar`, primary: true, size: 12345, url: 'https://example.invalid/mod.jar' }],
+        }];
+      },
+      async search(params) {
+        searchedQueries.push(params.query);
+        return { hits: [] };
+      },
+    };
+
+    const ctx = {
+      async init() {},
+      async resolveTargetFull() {
+        return {
+          valid: true,
+          minecraftVersion: '1.20.1',
+          loader: 'forge',
+          versionId: 'zshz',
+          installRoot: versionDir,
+          modsDir,
+          resourcepacksDir: join(versionDir, 'resourcepacks'),
+          shaderpacksDir: join(versionDir, 'shaderpacks'),
+          minecraftDir: tmpRoot,
+        };
+      },
+      requireValidTarget() {},
+      getBucket: () => ({ entries: [] }),
+      settings: { allowBetaVersions: false },
+      catalog: fakeCatalog,
+      isAiAvailable: () => true,
+      ai: {
+        async complete({ system, prompt }) {
+          capturedSystem = system;
+          capturedPrompt = prompt;
+          return JSON.stringify({
+            detectedThemeZh: '咒术回战动作战斗整合包',
+            summaryZh: '识别为 Forge 1.20.1 动作光影整合包：优先恢复已禁用的 Embeddium 修复 Oculus 崩溃，并补充实体剔除与即时渲染优化。',
+            compatAdviceZh: ['已优先通过恢复 embeddium 来保活 Oculus，未禁用任何核心玩法模组。'],
+            addItems: [
+              { slug: 'entityculling', query: 'entityculling', kind: 'mod', reasonZh: '团战与多特效场景显著提升帧率。' },
+              { slug: 'immediatelyfast', query: 'immediatelyfast', kind: 'mod', reasonZh: '优化 HUD 与技能粒子渲染开销。' },
+            ],
+            enableItems: [
+              { keyword: 'embeddium', reasonZh: 'Oculus 依赖 Embeddium 提供 Sodium 渲染接口。' },
+            ],
+            disableKeywords: [],
+            configTweaks: [],
+          });
+        },
+      },
+      async runPool(items, _limit, fn) {
+        const out = [];
+        for (const item of items) {
+          try {
+            out.push({ ok: true, value: await fn(item) });
+          } catch (error) {
+            out.push({ ok: false, error });
+          }
+        }
+        return out;
+      },
+    };
+
+    const plan = await previewPackPlan(ctx, {
+      mode: 'modify',
+      prompt: '我想要改进当前整合包，包括兼容性，修复，我不想禁用模组，而是通过llm模型帮助我调整适配',
+      useAi: true,
+    });
+
+    assert.equal(plan.canApply, true);
+    assert.equal(plan.preserveMods, true);
+    assert.equal(plan.detectedTheme, '咒术回战动作战斗整合包');
+    assert.ok(plan.compatAdvice.length >= 1, 'should surface LLM compatibility advice');
+    assert.ok(!searchedQueries.some((q) => /要改进当前|改进当前/u.test(q)), `must never search bogus wish phrase, got: ${JSON.stringify(searchedQueries)}`);
+    assert.ok(!plan.skippedNotes.some((n) => /要改进当前/u.test(n)), 'must not show bogus skippedNote');
+    assert.ok(plan.enableItems.some((item) => item.fileName === 'embeddium-0.3.31+mc1.20.1.jar.disabled'), 'should auto-recover disabled embeddium');
+    assert.ok(plan.addItems.some((item) => item.slug === 'entityculling' && /团战/.test(item.reasonZh)), 'should preserve per-item AI reasonZh');
+    // Preserve-mods mode: even if OptiFine conflict is surfaced, it must default to selected=false
+    for (const dis of plan.disableItems) {
+      assert.equal(dis.selected, false, `preserveMods must not pre-select disable item: ${dis.fileName}`);
+    }
+    assert.match(capturedSystem, /保活适配优先/);
+    assert.match(capturedPrompt, /"preserveMods":true/);
+  } finally {
+    await rm(tmpRoot, { recursive: true, force: true });
+  }
+});
