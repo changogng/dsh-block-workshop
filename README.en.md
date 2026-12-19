@@ -98,18 +98,23 @@ Check Block Workshop status, set the game folder to D:\Games\.minecraft, choose 
 | `bind_github_source` / `clear_github_source` | Persist or clear a local mod's GitHub Releases source (never deletes the JAR) |
 | `diagnose_crash` | Read-only diagnosis of recent post-update crash logs |
 | `audit_instance` | Zero-token read-only instance audit: missing dependencies, conflicts, duplicate mod IDs, disabled mods and recent crash clues |
+| `preview_ai_repair` / `apply_ai_repair` | Let the configured DSH model read real logs and instance evidence, build a repair plan, and apply it with an automatic snapshot |
 | `preview_smart_tuning` / `apply_smart_tuning` | Preview or apply tuning mods and settings for a performance tier; hardware is probed locally only with `detect_hardware: true` |
 | `preview_pack_builder` / `apply_pack_builder` | Preview theme- or prompt-based plans, then create an isolated pack or modify the current instance |
 | `estimate_localization_tokens` / `apply_localization_pack` | Estimate localization gaps and token cost, or generate a Chinese resource pack and quest localization |
 | `job` | Read background job progress and results |
 
-## Smart Studio (2.0)
+## Smart Studio (2.1)
 
 Every Smart Studio step is previewed and estimated first, and writes happen only after confirmation; operations that change the game directory create a snapshot first. Hardware information is read locally only after the user clicks **Detect Hardware**; it is never collected in the background or uploaded.
 
 ### Deep instance audit
 
 The **0. Instance Audit** tab has a health-score ring gauge and a zero-token, read-only check of missing required dependencies, incompatible dependencies, duplicate mod IDs, disabled mods and recent crash clues. Findings offer one-click hand-off to Smart Tuning or Pack Modifier. Backed by `POST /api/pclbox/studio/audit` and `audit_instance`.
+
+### AI deep repair (model-driven)
+
+**Ask AI to diagnose & repair** sends real snippets from recent `crash-reports` and `logs/latest.log`, active/disabled mods, missing dependencies, conflicts, `options.txt` and available snapshots to the configured DSH model. The model independently returns a root-cause diagnosis, confidence, strategy and executable actions. Actions are not limited to fixed rules: install missing or compatible mods (with version/loader validation), enable or disable mods, adjust `options.txt`, make exact text replacements in `config/` or `defaultconfigs/` files, or roll back to a named snapshot when the evidence points to a recent update. Issues requiring Java or GPU-driver changes become manual steps rather than invented actions. Proposed actions pass path-boundary, symlink, value-range and exact-text validation; after confirmation they run inside a snapshot-backed job with rollback on failure. Backed by `POST /api/pclbox/studio/repair/preview`, `POST /api/pclbox/studio/repair/apply` and `preview_ai_repair` / `apply_ai_repair`.
 
 ### Smart performance tuning
 
@@ -121,9 +126,9 @@ Uses themes such as building and shaders, Create technology, farming and cooking
 
 ### One-click localization
 
-Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using an expanded 160+ entry glossary, cross-mod deduplication and local cache to reduce repeated work. You can select the mods to localize; AI batches run with bounded concurrency. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS / Patchouli guide text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps. Re-scans recognize the coverage of an existing localization pack and merge incrementally; large runs extract a shared glossary first and retry dropped or placeholder-mismatched entries.
+Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using an expanded 160+ entry glossary, cross-mod deduplication and local cache to reduce repeated work. You can select the mods to localize; AI batches run with bounded concurrency. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS / Patchouli guide text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps. AI batches now use smaller safe chunks and a dynamic output budget; truncated (`max-tokens`) or missing replies are retried in progressively smaller batches. Any remaining gap is explicitly reported as **partial** with a remaining count instead of a false success. Rescans read the existing resource pack language files and `dsh-hardcoded-dictionary.json` and count only genuine gaps; incremental runs preserve the old dictionary.
 
-Agent tool actions: `audit_instance`, `preview_smart_tuning` / `apply_smart_tuning`, `preview_pack_builder` / `apply_pack_builder`, and `estimate_localization_tokens` / `apply_localization_pack`.
+Agent tool actions: `audit_instance`, `preview_ai_repair` / `apply_ai_repair`, `preview_smart_tuning` / `apply_smart_tuning`, `preview_pack_builder` / `apply_pack_builder`, and `estimate_localization_tokens` / `apply_localization_pack`.
 
 ## Security and data boundaries
 
@@ -156,6 +161,7 @@ dsh-block-workshop/
     hardware-tuner.js       local hardware probing and performance tuning plans
     pack-builder.js         themed modpack plans and current-instance modification
     localizer.js            localization gap scanning, translation cache and Chinese resource-pack generation
+    ai-repair.js            model-driven crash repair: real log evidence, repair plans, config edits and snapshot-backed apply
     instance-profile.js     read-only instance health audit (real JAR metadata, disabled mods, duplicate IDs and options)
     downloader.js           bounded download pool, hop-by-hop URL checks and proxy support
     snapshots.js            pre-update snapshots, prevalidation and restoration
@@ -167,7 +173,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 137 passing tests)
+  tests/                    built-in Node test suite (currently 143 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -177,7 +183,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 137 unit, integration and security regression tests
+npm test               # run all 143 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 

@@ -3269,3 +3269,15 @@
     grid-template-columns: 1fr;
   }
 }
+.pcl-aiRepair { border: 1px solid color-mix(in srgb, var(--pcl-accent) 30%, var(--pcl-line)); border-radius: 16px; padding: 16px; background: color-mix(in srgb, var(--pcl-accent) 5%, var(--pcl-surface)); }
+.pcl-aiRepair .pcl-studioSecHead { align-items: flex-start; gap: 16px; }
+.pcl-aiRepair .pcl-studioSecHead > div { min-width: 0; }
+.pcl-aiRepairPlan { display: grid; gap: 14px; margin-top: 14px; }
+.pcl-aiRepairDiagnosis { display: grid; gap: 7px; padding: 13px 14px; border: 1px solid var(--pcl-line); border-radius: 13px; background: var(--pcl-surface-2); }
+.pcl-aiRepairDiagnosis p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.pcl-aiRepairManual { border-left: 3px solid var(--pcl-warn); padding-left: 12px; }
+.pcl-aiRepairManual ul { margin: 7px 0 0; padding-left: 20px; line-height: 1.7; }
+.pcl-aiRepair details ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
+@media (max-width: 720px) {
+  .pcl-aiRepair .pcl-studioSecHead { flex-direction: column; align-items: stretch; }
+}

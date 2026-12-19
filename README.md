@@ -92,18 +92,23 @@
 | `bind_github_source` / `clear_github_source` | 持久化或解除本地模组的 GitHub Releases 来源绑定（不删 JAR） |
 | `diagnose_crash` | 只读诊断最近一次更新后的崩溃日志与关联更新 |
 | `audit_instance` | 0 Token 的只读实例深度体检：缺失前置、冲突、重复 modId、禁用模组与近期崩溃 |
+| `preview_ai_repair` / `apply_ai_repair` | 让当前 DSH 模型读取真实日志与实例证据，生成并执行修复方案；执行前自动快照 |
 | `preview_smart_tuning` / `apply_smart_tuning` | 按性能档位预览或应用优化模组与配置；`detect_hardware: true` 时才在本地探测硬件 |
 | `preview_pack_builder` / `apply_pack_builder` | 按主题或文字需求预览，并创建独立整合包或改造当前实例 |
 | `estimate_localization_tokens` / `apply_localization_pack` | 估算汉化缺口与 Token，或生成中文资源包和任务本地化 |
 | `job` | 查询后台任务进度与结果 |
 
-## 智能工坊（2.0）
+## 智能工坊（2.1）
 
 智能工坊中的每一步都先给出预览与估算，确认后才写入；会修改游戏目录的操作会先创建快照。硬件信息只在用户点击“检测本机硬件”后于本地读取，不会在后台采集或上传。
 
 ### 实例深度体检
 
 新增「0. 实例深度体检」子页签与健康度环形仪表盘，0 Token 只读检查当前实例的缺失必需前置、冲突/不兼容依赖、重复 modId、被禁用的模组以及最近一次崩溃诊断线索，并给出一键跳转到智能调优或改造修复的入口。对应 `POST /api/pclbox/studio/audit` 与 `audit_instance`。
+
+### AI 深度修复（模型实际参与）
+
+「让 AI 分析并修复」会把最近 `crash-reports` 和 `logs/latest.log` 的真实日志片段、已启用/禁用模组、缺失依赖、冲突、`options.txt` 与可用快照交给当前 DSH 模型，由模型独立给出根因诊断、置信度、修复策略和可执行动作。动作不仅限于固定规则：可以安装缺失前置或兼容模组（自动校验版本/加载器）、启用或禁用模组、调整 `options.txt`、对 `config/` 与 `defaultconfigs/` 的文本配置做精确替换，或在证据指向最近更新时回滚到指定快照。不能自动解决的 Java、显卡驱动等问题会列入手动步骤；不会编造动作。方案先接受路径边界、符号链接、参数范围与精确文本匹配校验，用户确认后才执行，执行前自动创建快照，失败回滚。对应 `POST /api/pclbox/studio/repair/preview`、`POST /api/pclbox/studio/repair/apply` 与 `preview_ai_repair` / `apply_ai_repair`。
 
 ### 智能性能调优
 
@@ -115,9 +120,9 @@
 
 ### 一键全量汉化
 
-扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用扩充到 160+ 条的内置术语库、跨模组去重和本地缓存减少重复翻译。可按模组勾选汉化范围，AI 批处理采用有界并发；确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS / Patchouli 引导书文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。重新扫描会识别已有汉化包的覆盖率并增量合并；大批量翻译会先提炼统一术语表，并为漏译或占位符校验失败的词条自动重试。
+扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用扩充到 160+ 条的内置术语库、跨模组去重和本地缓存减少重复翻译。可按模组勾选汉化范围，AI 批处理采用有界并发；确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS / Patchouli 引导书文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。AI 批次现在采用更小的安全批量、动态输出预算，并在截断（`max-tokens`）或漏译时自动拆小重试；若仍有缺口会明确报告“部分完成”和剩余数量，不再误报成功。重新扫描会读取已有资源包的语言文件与 `dsh-hardcoded-dictionary.json`，只统计真实缺口；增量生成会保留旧字典。
 
-对应 Agent 工具动作：`audit_instance`、`preview_smart_tuning` / `apply_smart_tuning`、`preview_pack_builder` / `apply_pack_builder`、`estimate_localization_tokens` / `apply_localization_pack`。
+对应 Agent 工具动作：`audit_instance`、`preview_ai_repair` / `apply_ai_repair`、`preview_smart_tuning` / `apply_smart_tuning`、`preview_pack_builder` / `apply_pack_builder`、`estimate_localization_tokens` / `apply_localization_pack`。
 
 ## 安全与数据边界
 
@@ -143,6 +148,7 @@ dsh-block-workshop/
     hardware-tuner.js       本机硬件探测与性能调优计划
     pack-builder.js         主题整合包方案与当前实例改造
     localizer.js            汉化缺口扫描、翻译缓存与中文资源包生成
+    ai-repair.js             模型驱动的崩溃修复：真实日志证据、修复计划、配置编辑与快照执行
     instance-profile.js     只读实例健康分析（真实 JAR 元数据、禁用模组、重复 ID 与选项）
     downloader.js           有界并发下载池、逐跳 URL 校验与代理支持
     snapshots.js            实例更新前快照创建、预校验与原子恢复
@@ -154,7 +160,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React 前端源码（client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 137 项全量通过）
+  tests/                    Node 内置测试套件（当前 143 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -171,7 +177,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 137 项单元测试与集成/安全回归测试
+npm test               # 运行全部 143 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 

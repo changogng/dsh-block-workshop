@@ -590,3 +590,148 @@ test('Audit & Smart Modify: real {system, prompt} AI contract, swap/re-enable/pe
   assert.equal(existsSync(join(gameDir, 'versions', 'DepResolvedPack', 'mods', 'create-fabric-6.0.0.jar')), true);
   assert.equal(existsSync(join(gameDir, 'versions', 'DepResolvedPack', 'mods', 'fabric-api-0.105.0.jar')), true);
 });
+
+test('v2.1: localization splits max-tokens batches, retries, and reports real completion', async (t) => {
+  const { modrinth, fetchImpl } = makeStudioCatalogFixtures();
+  let attempts = 0;
+  const fakeAi = {
+    isAvailable: () => true,
+    async complete({ prompt }) {
+      attempts += 1;
+      const input = JSON.parse(prompt);
+      if (Object.keys(input).length > 15) throw new Error('模型没有返回正文（结束原因：max-tokens）。');
+      return JSON.stringify(Object.fromEntries(Object.entries(input).map(([index, text]) => [index, `译:${text}`])));
+    },
+  };
+  const { gameDir, service } = await makeService(t, {
+    modrinth,
+    fetchImpl,
+    serviceOptions: { ai: fakeAi },
+  });
+  const versionDir = join(gameDir, 'versions', '1.21.1-fabric');
+  const lang = {};
+  for (let i = 0; i < 30; i += 1) lang[`item.moda.thing_${i}`] = `Arcane Crystal Tier ${i}`;
+  await writeFile(join(versionDir, 'mods', 'moda.jar'), makeZip({
+    'fabric.mod.json': JSON.stringify({ schemaVersion: 1, id: 'moda', version: '1.0.0' }),
+    'assets/moda/lang/en_us.json': JSON.stringify(lang),
+  }));
+  await writeFile(join(versionDir, 'options.txt'), 'lang:en_us\nresourcePacks:["vanilla"]\n');
+
+  const before = await service.estimateLocalizationTokens({ includeLayer2: false, includeLayer3: false });
+  assert.equal(before.missingKeys, 30);
+  assert.ok(before.tokenEstimate.batches >= 2);
+  const job = await service.applyLocalizationPack({ useAi: true, includeLayer2: false, includeLayer3: false });
+  const done = await service.waitForJob(job.id);
+  assert.equal(done.status, 'done');
+  assert.equal(done.result.complete, true);
+  assert.equal(done.result.untranslatedCount, 0);
+  assert.equal(done.result.layer1TranslatedKeys, 30);
+  assert.ok(done.result.aiBatchesRun >= 3);
+  assert.ok(done.result.batchErrors.length >= 1);
+  assert.ok(attempts >= 4);
+
+  const zipBuf = await readFile(done.result.packPath);
+  const entries = listZipEntries(zipBuf);
+  const zh = JSON.parse(readZipEntry(zipBuf, entries.find((entry) => entry.name === 'assets/moda/lang/zh_cn.json')).toString('utf8'));
+  assert.equal(zh['item.moda.thing_0'], '译:Arcane Crystal Tier 0');
+  assert.equal(Object.keys(zh).length, 30);
+
+  const after = await service.estimateLocalizationTokens({ includeLayer2: false, includeLayer3: false });
+  assert.equal(after.missingKeys, 0);
+  assert.equal(after.optimization.uniqueToTranslate, 0);
+});
+
+test('v2.1: localization rescan counts existing hardcoded dictionary and preserves it across incremental runs', async (t) => {
+  let attempts = 0;
+  const fakeAi = {
+    isAvailable: () => true,
+    async complete({ prompt }) {
+      attempts += 1;
+      const input = JSON.parse(prompt);
+      return JSON.stringify(Object.fromEntries(Object.entries(input).map(([index, text]) => [index, `译:${text}`])));
+    },
+  };
+  const { gameDir, service } = await makeService(t, { serviceOptions: { ai: fakeAi } });
+  const versionDir = join(gameDir, 'versions', '1.21.1-fabric');
+  const modA = makeZip({
+    'fabric.mod.json': JSON.stringify({ schemaVersion: 1, id: 'mod_a', version: '1.0.0' }),
+    'com/example/client/ArcaneGuiScreen.class': makeFakeClassWithUtf8(['Open Arcane Crafting']),
+    'assets/mod_a/lang/en_us.json': JSON.stringify({ 'item.mod_a.altar': 'Arcane Altar' }),
+  });
+  await writeFile(join(versionDir, 'mods', 'mod-a.jar'), modA);
+  await writeFile(join(versionDir, 'options.txt'), 'lang:en_us\n');
+
+  const before = await service.estimateLocalizationTokens({ includeLayer2: false, includeLayer3: true });
+  assert.equal(before.layer3Detected.hardcodedStrings, 1);
+  const firstJob = await service.applyLocalizationPack({
+    useAi: true,
+    includeLayer2: false,
+    includeLayer3: true,
+    autoEnablePack: false,
+  });
+  const firstDone = await service.waitForJob(firstJob.id);
+  assert.equal(firstDone.status, 'done');
+  assert.equal(firstDone.result.layer3HardcodedEntries, 1);
+
+  const rescan = await service.estimateLocalizationTokens({ includeLayer2: false, includeLayer3: true });
+  assert.equal(rescan.layer3Detected.hardcodedStrings, 0);
+  assert.ok(rescan.layer3Detected.coveredHardcodedStrings >= 1);
+  assert.equal(rescan.optimization.uniqueToTranslate, 0);
+  assert.equal(rescan.optimization.totalCandidates, 0);
+
+  await writeFile(join(versionDir, 'mods', 'mod-b.jar'), makeZip({
+    'fabric.mod.json': JSON.stringify({ schemaVersion: 1, id: 'mod_b', version: '1.0.0' }),
+    'com/example/client/AnotherGuiScreen.class': makeFakeClassWithUtf8(['Another Arcane Panel']),
+    'assets/mod_b/lang/en_us.json': JSON.stringify({ 'item.mod_b.ingot': 'Mystic Ingot' }),
+  }));
+  const incremental = await service.estimateLocalizationTokens({ includeLayer2: false, includeLayer3: true });
+  assert.equal(incremental.layer3Detected.hardcodedStrings, 1);
+  const secondJob = await service.applyLocalizationPack({
+    useAi: true,
+    includeLayer2: false,
+    includeLayer3: true,
+    autoEnablePack: false,
+  });
+  const secondDone = await service.waitForJob(secondJob.id);
+  assert.equal(secondDone.status, 'done');
+  assert.equal(secondDone.result.untranslatedCount, 0);
+  assert.equal(secondDone.result.layer3HardcodedEntries, 1);
+
+  const zipBuf = await readFile(secondDone.result.packPath);
+  const entries = listZipEntries(zipBuf);
+  const dict = JSON.parse(readZipEntry(zipBuf, entries.find((entry) => entry.name === 'dsh-hardcoded-dictionary.json')).toString('utf8'));
+  assert.equal(Object.keys(dict).length, 2);
+  assert.equal(dict['Open Arcane Crafting'], '译:Open Arcane Crafting');
+  assert.equal(dict['Another Arcane Panel'], '译:Another Arcane Panel');
+  assert.ok(attempts >= 2);
+
+  const finalScan = await service.estimateLocalizationTokens({ includeLayer2: false, includeLayer3: true });
+  assert.equal(finalScan.layer3Detected.hardcodedStrings, 0);
+  assert.equal(finalScan.layer3Detected.coveredHardcodedStrings, 2);
+  assert.equal(finalScan.optimization.uniqueToTranslate, 0);
+});
+
+test('v2.1: localization does not report AI-kept proper nouns as missing after packing', async (t) => {
+  const fakeAi = {
+    isAvailable: () => true,
+    async complete({ prompt }) {
+      return prompt;
+    },
+  };
+  const { gameDir, service } = await makeService(t, { serviceOptions: { ai: fakeAi } });
+  const versionDir = join(gameDir, 'versions', '1.21.1-fabric');
+  await writeFile(join(versionDir, 'mods', 'mod-names.jar'), makeZip({
+    'fabric.mod.json': JSON.stringify({ schemaVersion: 1, id: 'mod_names', version: '1.0.0' }),
+    'assets/mod_names/lang/en_us.json': JSON.stringify({ 'item.mod_names.minecraft': 'Minecraft' }),
+  }));
+  await writeFile(join(versionDir, 'options.txt'), 'lang:en_us\n');
+  const before = await service.estimateLocalizationTokens({ includeLayer2: false });
+  assert.equal(before.missingKeys, 1);
+  const job = await service.applyLocalizationPack({ useAi: true, includeLayer2: false, autoEnablePack: false });
+  const done = await service.waitForJob(job.id);
+  assert.equal(done.status, 'done');
+  assert.equal(done.result.complete, true);
+  const after = await service.estimateLocalizationTokens({ includeLayer2: false });
+  assert.equal(after.missingKeys, 0);
+  assert.equal(after.optimization.totalCandidates, 0);
+});

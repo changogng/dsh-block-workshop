@@ -186,6 +186,9 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
   // Increment 0 (v2.0): Deep Instance Health Audit state
   const [auditLoading, setAuditLoading] = React.useState(false);
   const [auditData, setAuditData] = React.useState(null);
+  const [aiRepairLoading, setAiRepairLoading] = React.useState(false);
+  const [aiRepairApplying, setAiRepairApplying] = React.useState(false);
+  const [aiRepairPlan, setAiRepairPlan] = React.useState(null);
 
   // Increment 1: Smart Tuning state
   const [hardware, setHardware] = React.useState(null);
@@ -224,6 +227,7 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
   // Clear instance-scoped plans when switching Minecraft instance
   React.useEffect(() => {
     setAuditData(null);
+    setAiRepairPlan(null);
     setTunePlan(null);
     setPackPlan(null);
     setLocReport(null);
@@ -270,6 +274,36 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
       onToast?.('error', errorText(t, error));
     } finally {
       setAuditLoading(false);
+    }
+  }
+
+  async function planAiRepair() {
+    if (!target.valid) return;
+    setAiRepairLoading(true);
+    setAiRepairPlan(null);
+    try {
+      const plan = await api('/studio/repair/preview', { method: 'POST', body: {} });
+      setAiRepairPlan(plan);
+      onToast?.('success', t('studio.repair.ready'));
+    } catch (error) {
+      onToast?.('error', errorText(t, error));
+    } finally {
+      setAiRepairLoading(false);
+    }
+  }
+
+  async function applyAiRepair() {
+    if (!aiRepairPlan?.planId) return;
+    setAiRepairApplying(true);
+    try {
+      const started = await api('/studio/repair/apply', { method: 'POST', body: { planId: aiRepairPlan.planId } });
+      onStartJob?.(started);
+      setAiRepairPlan(null);
+      onToast?.('success', t('studio.repair.started'));
+    } catch (error) {
+      onToast?.('error', errorText(t, error));
+    } finally {
+      setAiRepairApplying(false);
     }
   }
 
@@ -553,6 +587,104 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                 </div>
 
                 <InstanceProfileBar t={t} lang={lang} profile={auditData.profile} />
+
+                <div className="pcl-studioPlanSection pcl-aiRepair">
+                  <div className="pcl-studioSecHead">
+                    <div>
+                      <h4><Icon name="spark" size={15} /> {t('studio.repair.title')}</h4>
+                      <p className="pcl-studioMuted">{t('studio.repair.desc')}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="pcl-button pcl-button--ink"
+                      disabled={!target.valid || aiRepairLoading || !aiAvailable}
+                      onClick={() => void planAiRepair()}
+                    >
+                      {aiRepairLoading ? <Spinner /> : <Icon name="spark" size={14} />}
+                      {aiRepairLoading ? t('studio.repair.planning') : t('studio.repair.planBtn')}
+                    </button>
+                  </div>
+                  {!aiAvailable ? <small className="pcl-studioMuted">{t('studio.repair.noAi')}</small> : null}
+                  {aiRepairLoading ? <StudioSkeletonGrid count={2} /> : null}
+                  {!aiRepairLoading && aiRepairPlan ? (
+                    <div className="pcl-aiRepairPlan">
+                      <div className="pcl-aiRepairDiagnosis">
+                        <Pill tone={(aiRepairPlan.confidence ?? 0) >= 0.7 ? 'success' : 'warn'}>
+                          {fill(t('studio.repair.confidence'), { pct: Math.round((aiRepairPlan.confidence ?? 0) * 100) })}
+                        </Pill>
+                        <strong>{t('studio.repair.diagnosis')}</strong>
+                        <p>{lang === 'en' ? aiRepairPlan.diagnosisEn : aiRepairPlan.diagnosisZh}</p>
+                        {aiRepairPlan.strategyZh ? <p className="pcl-studioMuted">{lang === 'en' ? aiRepairPlan.strategyEn : aiRepairPlan.strategyZh}</p> : null}
+                      </div>
+                      {aiRepairPlan.rollbackSnapshotId ? (
+                        <div className="pcl-callout pcl-callout--warn">
+                          <Icon name="restore" size={16} />
+                          <span>{fill(t('studio.repair.rollbackPlan'), { id: aiRepairPlan.rollbackSnapshotId })}</span>
+                        </div>
+                      ) : null}
+                      {aiRepairPlan.actions.length > 0 ? (
+                        <div>
+                          <div className="pcl-studioSecHead">
+                            <h4>{fill(t('studio.repair.actionsCount'), { n: aiRepairPlan.actions.length })}</h4>
+                          </div>
+                          <div className="pcl-studioChecklist">
+                            {aiRepairPlan.actions.map((action) => (
+                              <div key={action.id} className="pcl-studioRow">
+                                <div className="pcl-studioRowBody">
+                                  <div className="pcl-studioRowTitle">
+                                    <Pill tone="neutral">{action.type}</Pill>
+                                    <strong>{action.labelZh}</strong>
+                                  </div>
+                                  <small>{action.reasonZh}</small>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+                      {aiRepairPlan.manualSteps?.length > 0 ? (
+                        <div className="pcl-aiRepairManual">
+                          <strong>{t('studio.repair.manualSteps')}</strong>
+                          <ul>
+                            {aiRepairPlan.manualSteps.map((step, idx) => <li key={idx}>{step}</li>)}
+                          </ul>
+                        </div>
+                      ) : null}
+                      {aiRepairPlan.rejected?.length > 0 ? (
+                        <details className="pcl-studioMuted">
+                          <summary>{fill(t('studio.repair.rejectedCount'), { n: aiRepairPlan.rejected.length })}</summary>
+                          <ul>{aiRepairPlan.rejected.map((item, idx) => <li key={idx}>{item}</li>)}</ul>
+                        </details>
+                      ) : null}
+                      <div className="pcl-studioActionRow">
+                        <button
+                          type="button"
+                          className="pcl-button pcl-button--ink"
+                          disabled={!aiRepairPlan.canApply || aiRepairApplying}
+                          onClick={() => void applyAiRepair()}
+                        >
+                          {aiRepairApplying ? <Spinner /> : <Icon name="shield" size={14} />}
+                          {t('studio.repair.applyBtn')}
+                        </button>
+                        <button
+                          type="button"
+                          className="pcl-button pcl-button--subtle"
+                          disabled={aiRepairApplying}
+                          onClick={() => setAiRepairPlan(null)}
+                        >
+                          {t('studio.repair.cancelBtn')}
+                        </button>
+                      </div>
+                      <small className="pcl-studioMuted">
+                        {fill(t('studio.repair.evidence'), {
+                          files: aiRepairPlan.evidence?.crashFiles?.length ?? 0,
+                          findings: aiRepairPlan.evidence?.ruleFindings ?? 0,
+                          tokens: aiRepairPlan.tokenEstimate?.totalTokens ?? 0,
+                        })}
+                      </small>
+                    </div>
+                  ) : null}
+                </div>
 
                 {(auditData.profile.missingDependencies?.length ?? 0) > 0 ? (
                   <div className="pcl-studioPlanSection">

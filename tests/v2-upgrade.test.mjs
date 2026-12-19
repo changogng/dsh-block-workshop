@@ -246,7 +246,7 @@ test('v2.0: localizer concurrent batches, selectedMods filter, Patchouli detecti
     const { gameDir, verId, verDir } = await createNeoForgeInstance(root);
     const dataDir = join(root, 'data');
 
-    // Create 2 mods with untranslated keys (modA has 65 unique strings -> 2 concurrent batches)
+    // Create 2 mods with untranslated keys (modA has 65 unique strings -> 3 safe-sized batches)
     const modALang = {};
     for (let i = 0; i < 65; i += 1) {
       modALang[`item.moda.thing_${i}`] = `Arcane Crystal Tier ${i}`;
@@ -291,7 +291,7 @@ test('v2.0: localizer concurrent batches, selectedMods filter, Patchouli detecti
     assert.equal(est.layer2Detected.patchouliFiles, 1);
     assert.equal(est.scannedMods, 2);
 
-    // Apply with selectedMods = ['moda.jar'] -> only moda translated, and runs 2 batches concurrently
+    // Apply with selectedMods = ['moda.jar'] -> only moda translated, and runs 3 batches concurrently
     const job = await service.applyLocalizationPack({
       selectedMods: ['moda.jar'],
       useAi: true,
@@ -300,9 +300,9 @@ test('v2.0: localizer concurrent batches, selectedMods filter, Patchouli detecti
     });
     const finished = await service.waitForJob(job.id);
     assert.equal(finished.status, 'done');
-    assert.equal(finished.result.aiBatchesRun, 2);
+    assert.equal(finished.result.aiBatchesRun, 3);
     assert.equal(finished.result.layer1TranslatedKeys, 65);
-    assert.equal(maxConcurrent, 2);
+    assert.equal(maxConcurrent, 3);
 
     // Verify modb was excluded from generated zip
     const zipBuf = await readFile(finished.result.packPath);
