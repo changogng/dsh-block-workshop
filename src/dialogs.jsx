@@ -362,7 +362,190 @@ function GalleryStrip({ urls }) {
   );
 }
 
-export function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry = null, aiAvailable = false, onClose, onPlan }) {
+function RelatedAddonsView({
+  t,
+  lang,
+  target,
+  project,
+  related,
+  loading,
+  error,
+  aiAvailable,
+  selected,
+  onToggle,
+  onSelectAll,
+  onClear,
+  onRefresh,
+  onRetry,
+  onInstall,
+  onOpenAddon,
+  installing,
+}) {
+  const addons = related?.addons ?? [];
+  const cachedTime = related?.generatedAt ? formatDate(related.generatedAt, lang) : '';
+  const allSelected = addons.length > 0 && selected.size === addons.length;
+  return (
+    <div className={`pcl-related ${loading ? 'is-loading' : ''}`}>
+      <div className="pcl-relatedHero">
+        <span className="pcl-relatedGlow" aria-hidden="true" />
+        <div className="pcl-relatedHeroMain">
+          <ProjectIcon title={project.title} iconUrl={project.iconUrl} kind="mod" size="lg" />
+          <div className="pcl-relatedHeroCopy">
+            <p className="pcl-relatedEyebrow"><Icon name="spark" size={12} />{t('related.eyebrow')}</p>
+            <h3>{fill(t('related.heroTitle'), { title: project.title })}</h3>
+            <p>{related?.summaryZh || (loading ? t('related.generatingHint') : t('related.heroDesc'))}</p>
+            <div className="pcl-relatedChips">
+              {target?.valid ? (
+                <span className="pcl-filterChip"><span className="pcl-liveDot is-on" aria-hidden="true" />{target.minecraftVersion} · {loaderLabel(target.loader)}</span>
+              ) : null}
+              {related?.cached ? (
+                <span className="pcl-relatedCacheTag"><Icon name="clock" size={12} />{fill(t('related.cached'), { time: cachedTime })}</span>
+              ) : related ? (
+                <span className="pcl-relatedCacheTag is-fresh"><Icon name="spark" size={12} />{t('related.fresh')}</span>
+              ) : null}
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          className="pcl-button pcl-button--subtle pcl-button--sm pcl-relatedRefresh"
+          onClick={onRefresh}
+          disabled={loading || installing || !aiAvailable}
+          title={!aiAvailable ? t('related.noAi') : t('related.refresh')}
+        >
+          {loading ? <Spinner /> : <Icon name="refresh" size={14} />}
+          {loading ? t('related.refreshing') : t('related.refresh')}
+        </button>
+      </div>
+
+      {loading && addons.length === 0 ? (
+        <div className="pcl-relatedLoading" role="status" aria-live="polite">
+          <div className="pcl-relatedSkeletonGrid">
+            {[0, 1, 2, 3].map((idx) => (
+              <div key={idx} className="pcl-relatedSkeleton" style={{ '--pcl-stagger': idx }}>
+                <span className="pcl-relatedSkeletonIcon" />
+                <span className="pcl-relatedSkeletonLine is-title" />
+                <span className="pcl-relatedSkeletonLine" />
+                <span className="pcl-relatedSkeletonLine is-short" />
+              </div>
+            ))}
+          </div>
+          <p><Spinner />{t('related.generatingHint')}</p>
+        </div>
+      ) : null}
+
+      {error && addons.length === 0 ? (
+        <div className="pcl-relatedError" role="alert">
+          <span className="pcl-relatedErrorGlyph"><Icon name="warning" size={18} /></span>
+          <div>
+            <strong>{t('related.errorTitle')}</strong>
+            <p>{!aiAvailable ? t('related.noAi') : error}</p>
+          </div>
+          <button type="button" className="pcl-button pcl-button--subtle pcl-button--sm" onClick={onRetry}>
+            <Icon name="refresh" size={14} />{t('related.retry')}
+          </button>
+        </div>
+      ) : null}
+
+      {related?.refreshError ? (
+        <p className="pcl-aiError pcl-relatedStale">{fill(t('related.stale'), { message: related.refreshError })}</p>
+      ) : null}
+
+      {related && addons.length === 0 && !loading ? (
+        <div className="pcl-relatedEmpty">
+          <div>
+            <strong>{t('related.emptyTitle')}</strong>
+            <p>{t('related.emptyBody')}</p>
+          </div>
+          <button type="button" className="pcl-button pcl-button--subtle pcl-button--sm" onClick={onRefresh} disabled={!aiAvailable}>
+            <Icon name="refresh" size={14} />{t('related.refresh')}
+          </button>
+        </div>
+      ) : null}
+
+      {related && addons.length > 0 ? (
+        <>
+          <div className="pcl-relatedToolbar">
+            <span>{fill(t('related.selected'), { n: selected.size })} / {addons.length}</span>
+            <div className="pcl-relatedToolbarActions">
+              <button type="button" className="pcl-textButton" onClick={onSelectAll} disabled={allSelected || installing}>{t('related.selectAll')}</button>
+              <button type="button" className="pcl-textButton" onClick={onClear} disabled={selected.size === 0 || installing}>{t('related.clear')}</button>
+            </div>
+          </div>
+          <div className="pcl-relatedGrid" role="group" aria-label={fill(t('related.gridLabel'), { count: addons.length })}>
+            {addons.map((addon, index) => {
+              const checked = selected.has(addon.id);
+              return (
+                <article
+                  key={addon.id}
+                  className={`pcl-relatedCard ${checked ? 'is-checked' : ''}`}
+                  style={{ '--pcl-stagger': Math.min(index, 12) }}
+                >
+                  <div className="pcl-relatedCardTop">
+                    <label className="pcl-relatedCheck">
+                      <input type="checkbox" checked={checked} onChange={() => onToggle(addon.id)} aria-label={addon.title} disabled={installing} />
+                      <ProjectIcon title={addon.title} iconUrl={addon.iconUrl} kind="mod" />
+                    </label>
+                    <div className="pcl-relatedCardHeading">
+                      <button type="button" className="pcl-relatedTitle" onClick={() => onOpenAddon?.({ projectId: addon.id, kind: 'mod', seed: { ...addon, projectType: 'mod' } })}>
+                        {addon.title}
+                      </button>
+                      <small>
+                        {fill(t('detail.by'), { author: addon.author || '—' })}
+                        <span aria-hidden="true">·</span>
+                        <Icon name="download" size={11} />{formatNumber(addon.downloads)}
+                      </small>
+                    </div>
+                  </div>
+                  <div className="pcl-relatedCardBadges">
+                    {target?.valid ? <Pill tone="success"><Icon name="check" size={12} />{fill(t('related.compatible'), { mc: target.minecraftVersion, loader: loaderLabel(target.loader) })}</Pill> : null}
+                    {addon.versionNumber ? <Pill tone="neutral">{addon.versionNumber}</Pill> : null}
+                    <span className="pcl-tag">{addon.sourceLabel}</span>
+                  </div>
+                  <div className="pcl-relatedBlock">
+                    <strong className="pcl-relatedLabel">{t('related.takeaway')}</strong>
+                    <p>{addon.summaryZh}</p>
+                  </div>
+                  {addon.highlightsZh?.length ? (
+                    <div className="pcl-relatedBlock">
+                      <strong className="pcl-relatedLabel">{t('related.highlights')}</strong>
+                      <ul className="pcl-relatedHighlights">
+                        {addon.highlightsZh.map((line, i) => <li key={i}>{line}</li>)}
+                      </ul>
+                    </div>
+                  ) : null}
+                  <div className="pcl-relatedBlock">
+                    <strong className="pcl-relatedLabel">{t('related.compat')}</strong>
+                    <p>{addon.compatibilityNoteZh}</p>
+                  </div>
+                  <div className="pcl-relatedDeps">
+                    {addon.requires?.length
+                      ? fill(t('related.deps'), { deps: addon.requires.map((dep) => dep.title).join('、') })
+                      : t('related.noDeps')}
+                  </div>
+                  <span className="pcl-relatedCardIndex" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                </article>
+              );
+            })}
+          </div>
+          {related.excludedMismatches?.length ? (
+            <details className="pcl-relatedExcluded">
+              <summary>{fill(t('related.excludedCount'), { n: related.excludedMismatches.length })}</summary>
+              <ul>
+                {related.excludedMismatches.map((item) => (
+                  <li key={item.id}><strong>{item.title}</strong><span>{item.reasonZh}</span></li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+          <p className="pcl-relatedNote"><Icon name="shield" size={13} />{t('related.installNote')}</p>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+export function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry = null, aiAvailable = false, onClose, onPlan, onJobStarted, onOpenAddon }) {
   const [detail, setDetail] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState(null);
@@ -374,6 +557,15 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
   const [translation, setTranslation] = React.useState(null);
   const [translationBusy, setTranslationBusy] = React.useState(false);
   const [translationError, setTranslationError] = React.useState(null);
+  const [detailTab, setDetailTab] = React.useState('overview');
+  const [related, setRelated] = React.useState(null);
+  const [relatedLoading, setRelatedLoading] = React.useState(false);
+  const [relatedError, setRelatedError] = React.useState(null);
+  const [relatedSelected, setRelatedSelected] = React.useState(() => new Set());
+  const [relatedInstalling, setRelatedInstalling] = React.useState(false);
+  const relatedEpoch = React.useRef(0);
+  const relatedAbortRef = React.useRef(null);
+  const relatedLoadedKey = React.useRef(null);
   const translationEpoch = React.useRef(0);
   const detailAbortRef = React.useRef(null);
   const titleId = React.useId();
@@ -395,6 +587,14 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
       setPlanError(null);
       setTranslation(null);
       setTranslationError(null);
+      setDetailTab('overview');
+      setRelated(null);
+      setRelatedError(null);
+      setRelatedSelected(new Set());
+      setRelatedLoading(false);
+      relatedLoadedKey.current = null;
+      relatedEpoch.current += 1;
+      relatedAbortRef.current?.abort();
       if (lang === 'zh' && aiAvailable) {
         setTranslationBusy(true);
         api('/translate', { method: 'POST', body: { projectId }, signal: controller.signal })
@@ -424,6 +624,70 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
     void load();
     return () => detailAbortRef.current?.abort();
   }, [load]);
+
+  const loadRelated = React.useCallback(async ({ refresh = false, force = false } = {}) => {
+    if (!detail?.project || detail.kind !== 'mod') return;
+    const key = `${detail.project.id}|${target?.gameDir ?? ''}|${target?.versionId ?? ''}|${lang}`;
+    if (!force && !refresh && relatedLoadedKey.current === key) return;
+    relatedAbortRef.current?.abort();
+    const controller = new AbortController();
+    relatedAbortRef.current = controller;
+    const epoch = ++relatedEpoch.current;
+    setRelatedLoading(true);
+    setRelatedError(null);
+    try {
+      const result = await api('/addons/related', {
+        method: 'POST',
+        body: { projectId: detail.project.id, refresh },
+        signal: controller.signal,
+      });
+      if (controller.signal.aborted || epoch !== relatedEpoch.current) return;
+      setRelated(result);
+      setRelatedSelected(new Set());
+      relatedLoadedKey.current = key;
+    } catch (cause) {
+      if (cause?.name === 'AbortError' || controller.signal.aborted || epoch !== relatedEpoch.current) return;
+      setRelatedError(errorText(t, cause));
+    } finally {
+      if (epoch === relatedEpoch.current) setRelatedLoading(false);
+    }
+  }, [detail?.project?.id, detail?.kind, target?.gameDir, target?.versionId, lang]);
+
+  React.useEffect(() => {
+    if (detail?.kind !== 'mod' || !detail?.project) return undefined;
+    void loadRelated();
+    return () => {
+      relatedAbortRef.current?.abort();
+      relatedAbortRef.current = null;
+    };
+  }, [detail?.kind, detail?.project?.id, target?.gameDir, target?.versionId, lang, loadRelated]);
+
+  function toggleRelated(id) {
+    setRelatedSelected((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  async function installRelated() {
+    if (!related?.searchId || relatedSelected.size === 0 || relatedInstalling) return;
+    setRelatedInstalling(true);
+    setRelatedError(null);
+    try {
+      const started = await api('/addons/install', {
+        method: 'POST',
+        body: { searchId: related.searchId, projectIds: [...relatedSelected] },
+      });
+      if (onJobStarted) onJobStarted(started);
+      else onClose?.();
+    } catch (cause) {
+      setRelatedError(errorText(t, cause));
+    } finally {
+      setRelatedInstalling(false);
+    }
+  }
 
   async function planSelected() {
     if (!detail || !selectedVersionId) return;
@@ -456,7 +720,7 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
   const shownBody = translatedActive && translation.bodyZh ? translation.bodyZh : project?.body ?? '';
 
   return (
-    <Modal titleId={titleId} onClose={onClose} size="lg" closeLabel={t('common.close')} closeDisabled={planning}>
+    <Modal titleId={titleId} onClose={onClose} size={detail?.kind === 'mod' ? 'xl' : 'lg'} closeLabel={t('common.close')} closeDisabled={planning}>
       {loading ? (
         <div className="pcl-modalLoading" role="status">
           <h2 id={titleId} className="pcl-srOnly">{seed?.title ?? t('detail.eyebrow')}</h2>
@@ -507,6 +771,54 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
                 <span className="pcl-detailStat"><Icon name="spark" size={14} />{formatNumber(project.followers)}</span>
               </div>
             </header>
+            <div className="pcl-detailTabBar">
+              <div
+                className="pcl-detailTabs"
+                role="tablist"
+                aria-label={t('detail.tabsLabel')}
+                onKeyDown={(event) => {
+                  if (detail.kind !== 'mod' || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                  event.preventDefault();
+                  const next = event.key === 'ArrowLeft' || event.key === 'Home' ? 'overview' : 'addons';
+                  setDetailTab(next);
+                  event.currentTarget.querySelector(`[data-detail-tab="${next}"]`)?.focus();
+                }}
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  data-detail-tab="overview"
+                  id="pcl-detail-tab-overview"
+                  aria-selected={detailTab === 'overview'}
+                  aria-controls="pcl-detail-panel-overview"
+                  tabIndex={detailTab === 'overview' ? 0 : -1}
+                  className={`pcl-detailTab ${detailTab === 'overview' ? 'is-active' : ''}`}
+                  onClick={() => setDetailTab('overview')}
+                >
+                  <Icon name="cube" size={15} /><span>{t('detail.tabOverview')}</span>
+                </button>
+                {detail.kind === 'mod' ? (
+                  <button
+                    type="button"
+                    role="tab"
+                    data-detail-tab="addons"
+                    id="pcl-detail-tab-addons"
+                    aria-selected={detailTab === 'addons'}
+                    aria-controls="pcl-detail-panel-addons"
+                    tabIndex={detailTab === 'addons' ? 0 : -1}
+                    className={`pcl-detailTab pcl-detailTab--addons ${detailTab === 'addons' ? 'is-active' : ''}`}
+                    onClick={() => setDetailTab('addons')}
+                  >
+                    <span className="pcl-detailTabSpark"><Icon name="spark" size={15} /></span>
+                    <span>{t('detail.tabAddons')}</span>
+                    {relatedLoading && !related ? <span className="pcl-detailTabLoading" aria-hidden="true" /> : related?.addons?.length ? <span className="pcl-detailTabCount">{related.addons.length}</span> : null}
+                  </button>
+                ) : null}
+              </div>
+              <span className="pcl-detailTabHint">{detail.kind === 'mod' ? t('detail.tabsHint') : ''}</span>
+            </div>
+            {detailTab === 'overview' ? (
+              <div className="pcl-detailTabPanel" key="overview" id="pcl-detail-panel-overview" role="tabpanel" aria-labelledby="pcl-detail-tab-overview">
             {project.gallery?.length ? <GalleryStrip urls={project.gallery} /> : null}
             {shownBody ? (
               <section className="pcl-detailAbout">
@@ -584,8 +896,32 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
                 </span>
               </label>
             ) : null}
+              </div>
+            ) : (
+              <div className="pcl-detailTabPanel pcl-detailTabPanel--addons" key="addons" id="pcl-detail-panel-addons" role="tabpanel" aria-labelledby="pcl-detail-tab-addons">
+                <RelatedAddonsView
+                  t={t}
+                  lang={lang}
+                  target={target}
+                  project={project}
+                  related={related}
+                  loading={relatedLoading}
+                  error={relatedError}
+                  aiAvailable={aiAvailable}
+                  selected={relatedSelected}
+                  onToggle={toggleRelated}
+                  onSelectAll={() => setRelatedSelected(new Set((related?.addons ?? []).map((item) => item.id)))}
+                  onClear={() => setRelatedSelected(new Set())}
+                  onRefresh={() => void loadRelated({ refresh: true, force: true })}
+                  onRetry={() => void loadRelated({ force: true })}
+                  onInstall={() => void installRelated()}
+                  onOpenAddon={onOpenAddon}
+                  installing={relatedInstalling}
+                />
+              </div>
+            )}
           </div>
-          {planError ? (
+          {planError && detailTab === 'overview' ? (
             <div className="pcl-modalErrorBar" role="alert">
               <Icon name="warning" size={15} /><span>{planError}</span>
             </div>
@@ -598,6 +934,7 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
             ) : <span />}
             <div className="pcl-modalActions">
               <button type="button" className="pcl-button pcl-button--quiet" onClick={onClose}>{t('common.cancel')}</button>
+              {detailTab === 'overview' ? (
               <button type="button" className="pcl-button pcl-button--ink" onClick={() => void planSelected()} disabled={!canInstall || planning}>
                 {planning ? <Spinner /> : <Icon name="download" size={16} />}
                 {planning
@@ -608,9 +945,15 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
                       ? t('detail.planWithRecs')
                       : t('detail.installSelected')}
               </button>
+              ) : (
+                <button type="button" className="pcl-button pcl-button--ink" onClick={() => void installRelated()} disabled={relatedSelected.size === 0 || relatedInstalling || relatedLoading || !related?.searchId}>
+                  {relatedInstalling ? <Spinner /> : <Icon name="download" size={16} />}
+                  {relatedInstalling ? t('related.installing') : fill(t('related.install'), { n: relatedSelected.size })}
+                </button>
+              )}
             </div>
           </footer>
-          {!canInstall && !planning ? <p className="pcl-modalFootnote">{t('detail.requiresTarget')}</p> : null}
+          {detailTab === 'overview' && !canInstall && !planning ? <p className="pcl-modalFootnote">{t('detail.requiresTarget')}</p> : null}
         </>
       )}
     </Modal>

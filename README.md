@@ -37,7 +37,7 @@
 ### 多源发现与 AI 辅助
 - **Modrinth + CurseForge 双源检索**：默认接入 Modrinth 官方 API；CurseForge 支持通过环境变量 `CURSEFORGE_API_KEY` 使用官方 API，或在配置页显式切换至免 Key 的 MCIM 镜像（`config.curseForgeMode`），跨源结果自动按项目去重并标注来源徽标。
 - **零 Token 中文别名 + AI 检索翻译**：内置常见模组中文别名表（如「钠」「机械动力」「高清修复」），命中时零 Token 直接转英文查询；复杂中文需求自动调用 DSH 默认模型转译，并在详情页按需生成并缓存中文简介（保留原文）。
-- **AI 附属模组智能搜索**：在模组发现/安装界面，可直接用中文描述需求（如「找咒术回战的附属」），或点击已安装模组快速搜索；AI 会规划附属查询词、从真实目录检索可安装候选，并阅读项目资料给出中文用途说明、新增内容要点与兼容提示。结果已过滤已安装、不兼容候选，勾选后可确认安装（自动解析必需前置并创建快照）。对应 `POST /api/pclbox/addons/search`、`POST /api/pclbox/addons/install` 与 `search_addons` / `install_addons`。
+- **模组详情页「关联附属」标签**：点开任意模组卡片，详情页顶部可在「模组详情 / 关联附属」之间切换。关联附属是已由 AI 基于真实目录检索整理好的候选，不是实时搜索框；首次打开某个模组时由当前 DSH 模型生成中文用途说明、新增 / 改动内容与兼容提示，并缓存到 `$DSH_HOME/pclbox/addon-links.json`，再次打开同项目/版本/加载器直接秒开且不再消耗 Token；可手动「刷新关联」。会过滤已安装 / 已禁用、不兼容当前实例以及不属于该基础模组的候选（例如 Cursed Fate 的附属不会混入 Jujutsu Craft），勾选后可批量安装（自动解析必需前置、创建快照）。对应 `POST /api/pclbox/addons/related`、`addons/install` 与 `search_addons(project_id)` / `install_addons`。
 - **依赖递归与可选扩展推荐**：安装模组时自动递归解析 `required` 必需前置并跳过已装项；可在详情页勾选解析作者标注的 `optional` 联动与 AI 推荐扩展（结合公开网络兼容性线索与发布时间过滤），所有节点在确认计划前完全透明。
 
 ### 实例识别与原子安装
@@ -97,7 +97,7 @@
 | `preview_smart_tuning` / `apply_smart_tuning` | 按性能档位预览或应用优化模组与配置；`detect_hardware: true` 时才在本地探测硬件 |
 | `preview_pack_builder` / `apply_pack_builder` | 按主题或文字需求预览，并创建独立整合包或改造当前实例 |
 | `estimate_localization_tokens` / `apply_localization_pack` | 估算汉化缺口与 Token，或生成中文资源包和任务本地化 |
-| `search_addons` / `install_addons` | 用 AI 搜索某个模组的附属候选并解读内容，再按 `search_id` + 所选项目 ID 安装（自动解析前置、创建快照） |
+| `search_addons` / `install_addons` | `search_addons(project_id, refresh?)` 读取或重新生成某模组的关联附属缓存；`install_addons` 按 `search_id` + 所选项目 ID 安装（自动解析前置、创建快照） |
 | `job` | 查询后台任务进度与结果 |
 
 ## 智能工坊（2.1）
@@ -151,7 +151,7 @@ dsh-block-workshop/
     pack-builder.js         主题整合包方案与当前实例改造
     localizer.js            汉化缺口扫描、翻译缓存与中文资源包生成
     ai-repair.js             模型驱动的崩溃修复：真实日志证据、修复计划、配置编辑与快照执行
-    addon-discovery.js       AI 附属模组发现：规划查询、真实候选过滤、内容解读与安装缓存
+    addon-discovery.js       AI 附属模组发现：查询规划、候选过滤、内容解读与关联缓存
     instance-profile.js     只读实例健康分析（真实 JAR 元数据、禁用模组、重复 ID 与选项）
     downloader.js           有界并发下载池、逐跳 URL 校验与代理支持
     snapshots.js            实例更新前快照创建、预校验与原子恢复
@@ -163,7 +163,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React 前端源码（client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 147 项全量通过）
+  tests/                    Node 内置测试套件（当前 148 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -180,7 +180,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 147 项单元测试与集成/安全回归测试
+npm test               # 运行全部 148 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 

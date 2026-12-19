@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: "dsh-block-workshop",
+  id: "@local/dsh-pclbox",
   factory(require) {
     var module = { exports: {} };
     var exports = module.exports;
@@ -3324,46 +3324,127 @@ var client_default = `:where(.pcl-root, .pcl-overlay) {\r
 .pcl-aiRepair details ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }\r
 @media (max-width: 720px) {\r
   .pcl-aiRepair .pcl-studioSecHead { flex-direction: column; align-items: stretch; }\r
-}\r
+}
 
-/* AI addon search (Discover / install screen) */
-.pcl-addonPanel { margin-top: 4px; }
-.pcl-addonQuick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.pcl-addonQuick > span { color: var(--pcl-muted); font-size: 11px; }
-.pcl-addonQuickLabel { color: var(--pcl-muted); font-size: 11px; align-self: center; margin-right: 2px; }
-.pcl-addonChip { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 9px; border: 1px solid var(--pcl-line); border-radius: 999px; background: var(--pcl-bg); color: var(--pcl-muted); font: inherit; font-size: 11px; line-height: 1.5; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; }
-.pcl-addonChip:hover:not(:disabled) { border-color: color-mix(in srgb, var(--pcl-accent) 45%, var(--pcl-line)); color: var(--pcl-text); }
-.pcl-addonChip:disabled { opacity: 0.5; cursor: not-allowed; }
-.pcl-addonResults { display: flex; flex-direction: column; gap: 11px; margin-top: 2px; }
-.pcl-addonResultHead { display: flex; flex-direction: column; gap: 4px; }
-.pcl-addonResultHead strong { font-size: 13px; }
-.pcl-addonResultHead p { margin: 0; color: var(--pcl-muted); font-size: 12px; line-height: 1.6; }
-.pcl-addonToolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pcl-muted); font-size: 11.5px; }
-.pcl-addonToolbar > div { display: flex; flex-wrap: wrap; gap: 6px; }
-.pcl-addonToolbar--bottom { padding-top: 2px; }
-.pcl-addonGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 11px; }
-.pcl-addonCard { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 12px; border: 1px solid var(--pcl-line); border-radius: 13px; background: var(--pcl-surface-2); transition: border-color 0.15s ease, box-shadow 0.15s ease; }
-.pcl-addonCard.is-checked { border-color: color-mix(in srgb, var(--pcl-accent) 55%, var(--pcl-line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pcl-accent) 28%, transparent); }
-.pcl-addonCardTop { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
-.pcl-addonCheck { display: flex; align-items: center; gap: 7px; cursor: pointer; flex-shrink: 0; }
-.pcl-addonCheck input { width: 15px; height: 15px; cursor: pointer; accent-color: var(--pcl-accent); }
-.pcl-addonCardHeading { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.pcl-addonCardHeading .pcl-cardTitle { text-align: left; white-space: normal; overflow-wrap: anywhere; font-size: 13px; line-height: 1.35; }
-.pcl-addonCardHeading small { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; color: var(--pcl-muted); font-size: 10.5px; }
-.pcl-addonBadges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.pcl-addonBlock { display: flex; flex-direction: column; gap: 3px; }
-.pcl-addonBlock strong { color: var(--pcl-muted); font-size: 10px; font-weight: 650; letter-spacing: 0.02em; }
-.pcl-addonBlock p { margin: 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
-.pcl-addonList { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.55; }
-.pcl-addonDeps { padding-top: 7px; border-top: 1px dashed var(--pcl-line); color: var(--pcl-muted); font-size: 10.5px; line-height: 1.5; overflow-wrap: anywhere; }
-.pcl-addonCardFooter { display: flex; justify-content: flex-end; margin-top: auto; }
-.pcl-addonConfirm { display: flex; flex-direction: column; gap: 7px; padding: 12px; border: 1px solid color-mix(in srgb, var(--pcl-accent) 45%, var(--pcl-line)); border-radius: 13px; background: color-mix(in srgb, var(--pcl-accent) 7%, var(--pcl-surface)); }
-.pcl-addonConfirm strong { font-size: 12.5px; }
-.pcl-addonConfirm p { margin: 0; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.6; }
-@media (max-width: 720px) {
-  .pcl-addonGrid { grid-template-columns: 1fr; }
-}\r
-`;
+/* === 2.1.3 Detail tabs, related add-ons and motion refinement === */
+@keyframes pcl-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+.pcl-overlay { animation: pcl-overlay-in 180ms ease both; }
+.pcl-modal--xl { width: min(100%, 1040px); }
+@keyframes pcl-detail-tab-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.995); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pcl-spark-pop {
+  0% { transform: scale(0.7) rotate(-18deg); opacity: 0.3; }
+  60% { transform: scale(1.16) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes pcl-count-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes pcl-dot-pulse { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes pcl-glow-drift {
+  from { transform: translate3d(-20px, -10px, 0) scale(0.92); opacity: 0.35; }
+  to { transform: translate3d(90px, 26px, 0) scale(1.08); opacity: 0.55; }
+}
+@keyframes pcl-related-card-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.pcl-detailTabBar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 2px 0; }
+.pcl-detailTabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--pcl-line); border-radius: 14px; background: color-mix(in srgb, var(--pcl-surface-2) 75%, var(--pcl-bg)); box-shadow: var(--pcl-highlight); }
+.pcl-detailTab { display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border: 0; border-radius: 10px; background: transparent; color: var(--pcl-muted); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: color 180ms ease, background 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pcl-detailTab:hover { color: var(--pcl-text); transform: translateY(-1px); }
+.pcl-detailTab.is-active { color: var(--pcl-text); background: linear-gradient(135deg, color-mix(in srgb, var(--pcl-accent) 20%, var(--pcl-surface)), var(--pcl-surface)); box-shadow: 0 6px 16px -12px color-mix(in srgb, var(--pcl-accent) 70%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--pcl-accent) 30%, var(--pcl-line)); }
+.pcl-detailTab--addons .pcl-detailTabSpark { display: inline-grid; place-items: center; color: var(--pcl-accent); }
+.pcl-detailTab--addons.is-active .pcl-detailTabSpark { animation: pcl-spark-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.pcl-detailTabCount { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: color-mix(in srgb, var(--pcl-accent) 22%, transparent); color: var(--pcl-text); font-family: var(--pcl-mono); font-size: 10px; font-weight: 700; animation: pcl-count-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.pcl-detailTabLoading { width: 7px; height: 7px; border-radius: 50%; background: var(--pcl-accent); animation: pcl-dot-pulse 1.1s ease-in-out infinite; }
+.pcl-detailTabHint { color: var(--pcl-muted); font-size: 10.5px; line-height: 1.4; }
+.pcl-detailTabPanel { display: flex; flex-direction: column; gap: 15px; animation: pcl-detail-tab-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pcl-detailTabPanel--addons { gap: 14px; }
+.pcl-related { display: flex; flex-direction: column; gap: 14px; position: relative; }
+.pcl-relatedHero { position: relative; overflow: hidden; display: flex; align-items: flex-start; gap: 14px; padding: 18px; border: 1px solid color-mix(in srgb, var(--pcl-accent) 34%, var(--pcl-line)); border-radius: 20px; background: radial-gradient(120% 160% at 0% 0%, color-mix(in srgb, var(--pcl-accent) 22%, transparent), transparent 58%), linear-gradient(135deg, color-mix(in srgb, var(--pcl-accent) 8%, var(--pcl-surface-2)), var(--pcl-surface)); box-shadow: var(--pcl-highlight); }
+.pcl-relatedGlow { position: absolute; inset: -40% auto auto 15%; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--pcl-accent) 28%, transparent), transparent 65%); filter: blur(18px); opacity: 0.5; pointer-events: none; animation: pcl-glow-drift 9s ease-in-out infinite alternate; }
+.pcl-relatedHeroMain { display: flex; align-items: flex-start; gap: 14px; min-width: 0; flex: 1; position: relative; z-index: 1; }
+.pcl-relatedHeroCopy { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pcl-relatedEyebrow { display: inline-flex; align-items: center; gap: 5px; margin: 0; color: var(--pcl-accent); font-family: var(--pcl-mono); font-size: 10px; letter-spacing: 0.09em; font-weight: 700; }
+.pcl-relatedHeroCopy h3 { margin: 0; font-size: clamp(18px, 2.4vw, 23px); line-height: 1.25; letter-spacing: -0.01em; }
+.pcl-relatedHeroCopy p { margin: 0; color: var(--pcl-muted); font-size: 12px; line-height: 1.65; }
+.pcl-relatedChips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.pcl-relatedCacheTag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid var(--pcl-line); border-radius: 999px; background: color-mix(in srgb, var(--pcl-surface) 70%, transparent); color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; }
+.pcl-relatedCacheTag.is-fresh { border-color: color-mix(in srgb, var(--pcl-success) 34%, var(--pcl-line)); color: var(--pcl-success); }
+.pcl-relatedRefresh { position: relative; z-index: 1; flex-shrink: 0; }
+.pcl-relatedRefresh .pcl-icon { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pcl-relatedRefresh:hover .pcl-icon { transform: rotate(-70deg); }
+.pcl-relatedLoading { display: flex; flex-direction: column; gap: 10px; }
+.pcl-relatedLoading > p { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; color: var(--pcl-muted); font-size: 11.5px; }
+.pcl-relatedSkeletonGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.pcl-relatedSkeleton { display: flex; flex-direction: column; gap: 9px; padding: 14px; border: 1px solid var(--pcl-line); border-radius: 16px; background: var(--pcl-surface-2); animation: pcl-detail-tab-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--pcl-stagger, 0) * 60ms); }
+.pcl-relatedSkeletonIcon { width: 42px; height: 42px; border-radius: 12px; }
+.pcl-relatedSkeletonLine { height: 10px; width: 100%; border-radius: 6px; }
+.pcl-relatedSkeletonLine.is-title { width: 55%; height: 13px; }
+.pcl-relatedSkeletonLine.is-short { width: 72%; }
+.pcl-relatedSkeletonIcon, .pcl-relatedSkeletonLine { background: linear-gradient(100deg, var(--pcl-surface-2) 20%, color-mix(in srgb, var(--pcl-line) 45%, var(--pcl-surface)) 40%, var(--pcl-surface-2) 60%); background-size: 240% 100%; animation: pcl-shimmer 1.5s linear infinite; }
+.pcl-relatedError, .pcl-relatedEmpty { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--pcl-line); border-radius: 16px; background: var(--pcl-surface-2); }
+.pcl-relatedError { border-color: color-mix(in srgb, var(--pcl-warn) 30%, var(--pcl-line)); }
+.pcl-relatedErrorGlyph { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0; background: color-mix(in srgb, var(--pcl-warn) 12%, transparent); color: var(--pcl-warn); }
+.pcl-relatedError > div, .pcl-relatedEmpty > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pcl-relatedError strong, .pcl-relatedEmpty strong { font-size: 12.5px; }
+.pcl-relatedError p, .pcl-relatedEmpty p { margin: 0; color: var(--pcl-muted); font-size: 11.5px; line-height: 1.6; }
+.pcl-relatedStale { padding: 0 2px; }
+.pcl-relatedToolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--pcl-muted); font-size: 11.5px; }
+.pcl-relatedToolbarActions { display: flex; align-items: center; gap: 12px; }
+.pcl-relatedToolbar .pcl-textButton { font-size: 11.5px; }
+.pcl-relatedToolbar .pcl-textButton:disabled { opacity: 0.4; cursor: not-allowed; }
+.pcl-relatedGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.pcl-relatedCard { position: relative; display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 14px 14px 12px; border: 1px solid var(--pcl-line); border-radius: 16px; background: linear-gradient(155deg, color-mix(in srgb, var(--pcl-surface-2) 85%, var(--pcl-surface)), var(--pcl-surface)); overflow: hidden; animation: pcl-related-card-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--pcl-stagger, 0) * 45ms); transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 220ms ease, background-color 180ms ease; }
+.pcl-relatedCard:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--pcl-accent) 34%, var(--pcl-line)); box-shadow: 0 18px 34px -26px color-mix(in srgb, #000 30%, transparent); }
+.pcl-relatedCard.is-checked { border-color: color-mix(in srgb, var(--pcl-accent) 62%, var(--pcl-line)); background: linear-gradient(155deg, color-mix(in srgb, var(--pcl-accent) 9%, var(--pcl-surface-2)), var(--pcl-surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pcl-accent) 22%, transparent), 0 14px 30px -26px color-mix(in srgb, var(--pcl-accent) 70%, transparent); }
+.pcl-relatedCardTop { display: flex; gap: 9px; align-items: flex-start; }
+.pcl-relatedCheck { display: flex; align-items: center; gap: 8px; cursor: pointer; flex-shrink: 0; }
+.pcl-relatedCheck input { width: 15px; height: 15px; accent-color: var(--pcl-accent); cursor: pointer; }
+.pcl-relatedCardHeading { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.pcl-relatedTitle { border: 0; padding: 0; background: transparent; color: var(--pcl-text); font: inherit; font-size: 13.5px; font-weight: 650; text-align: left; line-height: 1.35; cursor: pointer; overflow-wrap: anywhere; }
+.pcl-relatedTitle:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pcl-relatedCardHeading small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--pcl-muted); font-size: 10.5px; }
+.pcl-relatedCardBadges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.pcl-relatedBlock { display: flex; flex-direction: column; gap: 4px; }
+.pcl-relatedLabel { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.pcl-relatedBlock p { margin: 0; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+.pcl-relatedHighlights { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.pcl-relatedHighlights li { position: relative; padding-left: 14px; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.pcl-relatedHighlights li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 5px; height: 5px; border-radius: 2px; background: var(--pcl-accent); transform: rotate(45deg); }
+.pcl-relatedDeps { padding-top: 8px; margin-top: auto; border-top: 1px dashed var(--pcl-line); color: var(--pcl-muted); font-size: 10.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.pcl-relatedCardIndex { position: absolute; right: 12px; top: 10px; font-family: var(--pcl-mono); font-size: 9.5px; color: color-mix(in srgb, var(--pcl-muted) 55%, transparent); pointer-events: none; }
+.pcl-relatedExcluded { color: var(--pcl-muted); font-size: 11px; }
+.pcl-relatedExcluded summary { cursor: pointer; width: max-content; max-width: 100%; }
+.pcl-relatedExcluded ul { margin: 7px 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.pcl-relatedExcluded li { display: flex; flex-wrap: wrap; gap: 6px; line-height: 1.5; }
+.pcl-relatedExcluded li strong { color: var(--pcl-text); font-weight: 600; }
+.pcl-relatedNote { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--pcl-muted); font-size: 10.5px; line-height: 1.5; }
+.pcl-related.is-loading .pcl-relatedGrid { opacity: 0.6; transition: opacity 180ms ease; }
+@media (max-width: 820px) {
+  .pcl-relatedGrid, .pcl-relatedSkeletonGrid { grid-template-columns: 1fr; }
+  .pcl-relatedHero { flex-wrap: wrap; }
+  .pcl-relatedHeroMain { flex: 1 1 100%; }
+}
+@media (max-width: 680px) {
+  .pcl-detailTabBar { align-items: flex-start; }
+  .pcl-detailTabHint { display: none; }
+  .pcl-detailTab { padding: 7px 11px; font-size: 12px; }
+  .pcl-relatedHeroMain { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcl-overlay,
+  .pcl-detailTabPanel,
+  .pcl-relatedCard,
+  .pcl-relatedSkeleton,
+  .pcl-relatedSkeletonIcon,
+  .pcl-relatedSkeletonLine,
+  .pcl-relatedGlow,
+  .pcl-detailTabLoading,
+  .pcl-detailTab--addons.is-active .pcl-detailTabSpark { animation: none !important; }
+  .pcl-relatedCard:hover { transform: none; }
+}`;
 
 // src/i18n.js
 var NS = "pclbox";
@@ -3969,6 +4050,38 @@ var zh = {
   "ai.addonSearchErrors": "{n} 个查询失败，结果可能不完整。",
   "ai.addonSafety": "候选均来自真实目录检索，并已确认存在适配当前实例的版本；安装前仍会逐项校验并自动快照。",
   "detail.translating": "AI 正在生成中文简介…",
+  "detail.tabsLabel": "模组详情视图",
+  "detail.tabOverview": "模组详情",
+  "detail.tabAddons": "关联附属",
+  "detail.tabsHint": "打开卡片就会自动关联附属，已缓存的会直接显示",
+  "related.eyebrow": "RELATED ADDONS",
+  "related.heroTitle": "为 {title} 拓展",
+  "related.heroDesc": "AI 已整理的关联附属，适配当前实例。",
+  "related.cached": "已缓存 · {time} 更新",
+  "related.fresh": "由 AI 刚刚整理",
+  "related.refresh": "刷新关联",
+  "related.refreshing": "AI 正在重新整理…",
+  "related.generatingHint": "首次打开需要一点时间，AI 正在整理关联附属；结果会被缓存，下次直接秒开。",
+  "related.errorTitle": "关联附属暂时没有加载出来",
+  "related.retry": "重试",
+  "related.emptyTitle": "暂时没有找到可安装的关联附属",
+  "related.emptyBody": "可能已装齐或当前版本暂无可用附属，可以尝试刷新关联。",
+  "related.noAi": "需先在 DSH 配置可用模型，才能生成关联附属。",
+  "related.selected": "已选 {n} 项",
+  "related.selectAll": "全选",
+  "related.clear": "清空",
+  "related.install": "安装所选附属（{n}）",
+  "related.installing": "正在创建安装任务…",
+  "related.installNote": "安装前自动创建快照 · 自动解析必需前置 · 可在更新页回退",
+  "related.stale": "刷新失败，正在显示上次缓存：{message}",
+  "related.compatible": "适配 {mc} · {loader}",
+  "related.highlights": "新增 / 改动内容",
+  "related.takeaway": "它是什么",
+  "related.compat": "兼容提示",
+  "related.deps": "必需前置：{deps}",
+  "related.noDeps": "无必需前置",
+  "related.excludedCount": "已排除 {n} 个不属于本模组的候选，点击查看",
+  "related.gridLabel": "{count} 个可安装的关联附属候选",
   "detail.aiTranslatedNote": "中文简介由当前 DSH 模型机器翻译（原文来自 {source}）；以原文为准。",
   "detail.translateError": "中文简介暂时不可用，已显示原文：{message}",
   "detail.aiTranslated": "AI 中文简介",
@@ -4736,6 +4849,38 @@ var en = {
   "ai.addonSearchErrors": "{n} query(ies) failed; results may be incomplete.",
   "ai.addonSafety": "Candidates come from real catalog searches and were checked for a version compatible with the current instance; every install is validated and snapshotted.",
   "detail.translating": "AI is generating a Chinese introduction…",
+  "detail.tabsLabel": "Mod detail views",
+  "detail.tabOverview": "Overview",
+  "detail.tabAddons": "Related add-ons",
+  "detail.tabsHint": "Related add-ons are linked automatically when you open a mod; cached results appear instantly",
+  "related.eyebrow": "RELATED ADDONS",
+  "related.heroTitle": "Expand {title}",
+  "related.heroDesc": "AI-curated related add-ons matched to the current instance.",
+  "related.cached": "Cached · updated {time}",
+  "related.fresh": "Freshly curated by AI",
+  "related.refresh": "Refresh links",
+  "related.refreshing": "AI is re-curating…",
+  "related.generatingHint": "The first open takes a moment while AI curates related add-ons. The result is cached, so later opens are instant.",
+  "related.errorTitle": "Related add-ons could not be loaded",
+  "related.retry": "Retry",
+  "related.emptyTitle": "No installable related add-ons found",
+  "related.emptyBody": "They may all be installed, or none is available for this version. Try refreshing the links.",
+  "related.noAi": "Configure an available DSH model to generate related add-ons.",
+  "related.selected": "{n} selected",
+  "related.selectAll": "Select all",
+  "related.clear": "Clear",
+  "related.install": "Install selected add-ons ({n})",
+  "related.installing": "Creating the install job…",
+  "related.installNote": "Automatic snapshot · required dependencies resolved · roll back from Updates",
+  "related.stale": "Refresh failed; showing the last cached result: {message}",
+  "related.compatible": "Matches {mc} · {loader}",
+  "related.highlights": "Added / changed content",
+  "related.takeaway": "What it is",
+  "related.compat": "Compatibility notes",
+  "related.deps": "Required dependencies: {deps}",
+  "related.noDeps": "No required dependencies",
+  "related.excludedCount": "{n} unrelated candidate(s) excluded — click to inspect",
+  "related.gridLabel": "{count} installable related add-on candidates",
   "detail.aiTranslatedNote": "Chinese introduction machine-translated by the current DSH model from {source}; the original remains authoritative.",
   "detail.translateError": "The Chinese introduction is unavailable; showing the original: {message}",
   "detail.aiTranslated": "AI Chinese intro",
@@ -5568,7 +5713,6 @@ function DiscoverView({
   aiAvailable = false,
   aiBusy = false,
   onAiSearch,
-  onJobStarted,
   appVersion = "1.1.0",
   onImportMap,
   onRequestRemove,
@@ -5674,18 +5818,6 @@ function DiscoverView({
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiNote", children: aiAvailable ? t("ai.privacy") : t("ai.offlineNote") })
       ] }),
-      kind === "mod" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-        AddonSearchPanel,
-        {
-          t,
-          lang,
-          target,
-          installed,
-          aiAvailable,
-          onOpenProject,
-          onJobStarted
-        }
-      ) : null,
       search.queryPlan && (search.queryPlan.aiMode !== "off" || search.queryPlan.summaryZh || search.queryPlan.summaryEn) ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pcl-aiInterpret is-${search.queryPlan.aiMode ?? "off"}`, children: [
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiInterpretHead", children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pcl-aiBadge", children: [
@@ -5729,225 +5861,6 @@ function DiscoverView({
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-endMark", children: fill(t("footer.version"), { version: appVersion }) }) })
       ] })
     ] })
-  ] });
-}
-function AddonSearchPanel({ t, lang, target, installed, aiAvailable, onOpenProject, onJobStarted }) {
-  const [draft, setDraft] = import_react3.default.useState("");
-  const [busy, setBusy] = import_react3.default.useState(false);
-  const [error, setError] = import_react3.default.useState(null);
-  const [result, setResult] = import_react3.default.useState(null);
-  const [selected, setSelected] = import_react3.default.useState(() => /* @__PURE__ */ new Set());
-  const [installing, setInstalling] = import_react3.default.useState(false);
-  const [confirming, setConfirming] = import_react3.default.useState(false);
-  const quickMods = import_react3.default.useMemo(() => {
-    const seen = /* @__PURE__ */ new Set();
-    const list = [];
-    for (const entry of installed ?? []) {
-      if (entry.kind !== "mod") continue;
-      const name = String(entry.title ?? "").trim();
-      if (!name) continue;
-      const keyName = name.toLowerCase();
-      if (seen.has(keyName)) continue;
-      seen.add(keyName);
-      list.push(name);
-      if (list.length >= 8) break;
-    }
-    return list;
-  }, [installed]);
-  import_react3.default.useEffect(() => {
-    setResult(null);
-    setSelected(/* @__PURE__ */ new Set());
-    setError(null);
-    setConfirming(false);
-    setBusy(false);
-  }, [target?.gameDir, target?.versionId]);
-  async function runSearch(rawText) {
-    const value = String(rawText ?? "").trim();
-    if (!value || busy || !aiAvailable) return;
-    setBusy(true);
-    setError(null);
-    setConfirming(false);
-    setResult(null);
-    setSelected(/* @__PURE__ */ new Set());
-    try {
-      const data = await api("/addons/search", { method: "POST", body: { query: value } });
-      setResult(data);
-    } catch (cause) {
-      setError(errorText(t, cause));
-    } finally {
-      setBusy(false);
-    }
-  }
-  async function installSelected() {
-    if (!result?.searchId || selected.size === 0 || installing) return;
-    setInstalling(true);
-    setError(null);
-    try {
-      const started = await api("/addons/install", {
-        method: "POST",
-        body: { searchId: result.searchId, projectIds: [...selected] }
-      });
-      onJobStarted?.(started);
-      setResult(null);
-      setSelected(/* @__PURE__ */ new Set());
-      setConfirming(false);
-    } catch (cause) {
-      setError(errorText(t, cause));
-      setConfirming(false);
-    } finally {
-      setInstalling(false);
-    }
-  }
-  function toggle(id) {
-    setSelected((previous) => {
-      const next = new Set(previous);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pcl-aiPanel pcl-addonPanel ${aiAvailable ? "is-ready" : "is-local"}`, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiHead", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-aiGlyph", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 16 }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiHeadCopy", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("ai.addonTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: aiAvailable ? t("ai.addonSubtitle") : t("ai.addonOffline") })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-aiStatus", children: aiAvailable ? t("ai.online") : t("ai.localOnly") })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("form", { className: "pcl-aiForm", onSubmit: (event) => {
-      event.preventDefault();
-      void runSearch(draft);
-    }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pcl-aiField", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-srOnly", children: t("ai.addonPlaceholder") }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "search", size: 15 }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-          "input",
-          {
-            value: draft,
-            onChange: (event) => setDraft(event.target.value),
-            placeholder: t("ai.addonPlaceholder"),
-            disabled: !aiAvailable || busy,
-            maxLength: 300,
-            autoComplete: "off"
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "submit", className: "pcl-button pcl-button--ink pcl-button--sm", disabled: !aiAvailable || busy || !draft.trim(), children: [
-        busy ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 15 }),
-        busy ? t("ai.addonSearching") : t("ai.addonButton")
-      ] })
-    ] }),
-    aiAvailable && quickMods.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonQuick", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: t("ai.addonQuick") }),
-      quickMods.map((name) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-        "button",
-        {
-          type: "button",
-          className: "pcl-addonChip",
-          disabled: busy,
-          onClick: () => {
-            const text = fill(t("ai.addonQuickSuffix"), { name });
-            setDraft(text);
-            void runSearch(text);
-          },
-          children: name
-        },
-        name
-      ))
-    ] }) : null,
-    error ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiError", role: "alert", children: fill(t("ai.addonError"), { message: error }) }) : null,
-    busy ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { "aria-label": t("ai.addonSearching"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SkeletonCards, { count: 3 }) }) : null,
-    !busy && result ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonResults", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonResultHead", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: fill(t("ai.addonFound"), { name: result.baseMod?.name ?? "", n: result.addons?.length ?? 0 }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: fill(t("ai.addonSummary"), { summary: result.summaryZh ?? "" }) })
-      ] }),
-      result.searchQueries?.length ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-aiKeywords", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-addonQuickLabel", children: t("ai.addonQueries") }),
-        result.searchQueries.map((keyword) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("code", { children: keyword }, keyword))
-      ] }) : null,
-      result.planError ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiError", children: fill(t("ai.addonPlanError"), { message: result.planError }) }) : null,
-      result.summarizeError ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiError", children: fill(t("ai.addonSummarizeError"), { message: result.summarizeError }) }) : null,
-      result.searchErrors?.length ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiError", children: fill(t("ai.addonSearchErrors"), { n: result.searchErrors.length }) }) : null,
-      (result.addons?.length ?? 0) === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(EmptyState, { title: t("ai.addonNoResult"), body: t("ai.addonSafety"), label: t("ai.addonTitle") }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonToolbar", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: fill(t("ai.addonSelected"), { n: selected.size }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-button pcl-button--subtle pcl-button--sm", onClick: () => setSelected(new Set(result.addons.map((item) => item.id))), children: t("ai.addonSelectAll") }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-button pcl-button--subtle pcl-button--sm", onClick: () => setSelected(/* @__PURE__ */ new Set()), children: t("ai.addonClear") })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-addonGrid", children: result.addons.map((addon) => {
-          const checked = selected.has(addon.id);
-          const openDetail = () => onOpenProject?.({ projectId: addon.id, kind: "mod", seed: { ...addon, projectType: "mod" } });
-          return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { className: `pcl-addonCard ${checked ? "is-checked" : ""}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonCardTop", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pcl-addonCheck", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { type: "checkbox", checked, onChange: () => toggle(addon.id), "aria-label": addon.title }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ProjectIcon, { title: addon.title, iconUrl: addon.iconUrl, kind: "mod" })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonCardHeading", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-cardTitle", onClick: openDetail, children: addon.title }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { children: [
-                  fill(t("detail.by"), { author: addon.author || "—" }),
-                  " · ",
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "download", size: 11 }),
-                  " ",
-                  formatNumber(addon.downloads)
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonBadges", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(Pill, { tone: "success", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "check", size: 12 }),
-                " ",
-                fill(t("ai.addonCompatible"), { mc: result.minecraftVersion, loader: loaderLabel(result.loader) })
-              ] }),
-              addon.versionNumber ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Pill, { tone: "neutral", children: fill(t("ai.addonVersion"), { version: addon.versionNumber }) }) : null,
-              addon.sourceLabel ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pcl-tag", children: addon.sourceLabel }) : null
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonBlock", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("ai.addonTakeaway") }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: addon.summaryZh })
-            ] }),
-            addon.highlightsZh?.length ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonBlock", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("ai.addonHighlights") }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ul", { className: "pcl-addonList", children: addon.highlightsZh.map((line, idx) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("li", { children: line }, idx)) })
-            ] }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonBlock", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t("ai.addonCompat") }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: addon.compatibilityNoteZh })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-addonDeps", children: addon.requires?.length ? fill(t("ai.addonDepends"), { deps: addon.requires.map((dep) => dep.title).join("、") }) : t("ai.addonNoDepends") }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pcl-addonCardFooter", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-cardAction", onClick: openDetail, children: [
-              t("ai.addonDetail"),
-              " ",
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "arrow", size: 15 })
-            ] }) })
-          ] }, addon.id);
-        }) }),
-        confirming ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonConfirm", role: "alertdialog", "aria-label": fill(t("ai.addonConfirmTitle"), { n: selected.size }), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: fill(t("ai.addonConfirmTitle"), { n: selected.size }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: fill(t("ai.addonConfirmBody"), { mc: result.minecraftVersion, loader: loaderLabel(result.loader) }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonToolbar", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink pcl-button--sm", disabled: installing, onClick: () => void installSelected(), children: [
-              installing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "download", size: 14 }),
-              t("ai.addonConfirm")
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pcl-button pcl-button--subtle pcl-button--sm", disabled: installing, onClick: () => setConfirming(false), children: t("ai.addonCancel") })
-          ] })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-addonToolbar pcl-addonToolbar--bottom", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: fill(t("ai.addonSelected"), { n: selected.size }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink pcl-button--sm", disabled: selected.size === 0, onClick: () => setConfirming(true), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "download", size: 15 }),
-            fill(t("ai.addonInstall"), { n: selected.size })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-aiNote", children: t("ai.addonSafety") })
-      ] })
-    ] }) : null
   ] });
 }
 function WorldImportPanel({ t, target, installed, onImport, onRequestRemove, jobBusy }) {
@@ -8323,7 +8236,183 @@ function GalleryStrip({ urls }) {
   if (visible.length === 0) return null;
   return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: `pcl-gallery ${visible.length === 1 ? "is-single" : ""}`, children: visible.map((url) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { src: proxyImage(url), alt: "", loading: "lazy", onError: () => setFailed((previous) => new Set(previous).add(url)) }, url)) });
 }
-function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry = null, aiAvailable = false, onClose, onPlan }) {
+function RelatedAddonsView({
+  t,
+  lang,
+  target,
+  project,
+  related,
+  loading,
+  error,
+  aiAvailable,
+  selected,
+  onToggle,
+  onSelectAll,
+  onClear,
+  onRefresh,
+  onRetry,
+  onInstall,
+  onOpenAddon,
+  installing
+}) {
+  const addons = related?.addons ?? [];
+  const cachedTime = related?.generatedAt ? formatDate(related.generatedAt, lang) : "";
+  const allSelected = addons.length > 0 && selected.size === addons.length;
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `pcl-related ${loading ? "is-loading" : ""}`, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedHero", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-relatedGlow", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedHeroMain", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ProjectIcon, { title: project.title, iconUrl: project.iconUrl, kind: "mod", size: "lg" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedHeroCopy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "pcl-relatedEyebrow", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "spark", size: 12 }),
+            t("related.eyebrow")
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: fill(t("related.heroTitle"), { title: project.title }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: related?.summaryZh || (loading ? t("related.generatingHint") : t("related.heroDesc")) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedChips", children: [
+            target?.valid ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-filterChip", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-liveDot is-on", "aria-hidden": "true" }),
+              target.minecraftVersion,
+              " · ",
+              loaderLabel(target.loader)
+            ] }) : null,
+            related?.cached ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-relatedCacheTag", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "clock", size: 12 }),
+              fill(t("related.cached"), { time: cachedTime })
+            ] }) : related ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-relatedCacheTag is-fresh", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "spark", size: 12 }),
+              t("related.fresh")
+            ] }) : null
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+        "button",
+        {
+          type: "button",
+          className: "pcl-button pcl-button--subtle pcl-button--sm pcl-relatedRefresh",
+          onClick: onRefresh,
+          disabled: loading || installing || !aiAvailable,
+          title: !aiAvailable ? t("related.noAi") : t("related.refresh"),
+          children: [
+            loading ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "refresh", size: 14 }),
+            loading ? t("related.refreshing") : t("related.refresh")
+          ]
+        }
+      )
+    ] }),
+    loading && addons.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedLoading", role: "status", "aria-live": "polite", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-relatedSkeletonGrid", children: [0, 1, 2, 3].map((idx) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedSkeleton", style: { "--pcl-stagger": idx }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-relatedSkeletonIcon" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-relatedSkeletonLine is-title" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-relatedSkeletonLine" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-relatedSkeletonLine is-short" })
+      ] }, idx)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, {}),
+        t("related.generatingHint")
+      ] })
+    ] }) : null,
+    error && addons.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedError", role: "alert", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-relatedErrorGlyph", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "warning", size: 18 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: t("related.errorTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: !aiAvailable ? t("related.noAi") : error })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-button pcl-button--subtle pcl-button--sm", onClick: onRetry, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "refresh", size: 14 }),
+        t("related.retry")
+      ] })
+    ] }) : null,
+    related?.refreshError ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pcl-aiError pcl-relatedStale", children: fill(t("related.stale"), { message: related.refreshError }) }) : null,
+    related && addons.length === 0 && !loading ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedEmpty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: t("related.emptyTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: t("related.emptyBody") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-button pcl-button--subtle pcl-button--sm", onClick: onRefresh, disabled: !aiAvailable, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "refresh", size: 14 }),
+        t("related.refresh")
+      ] })
+    ] }) : null,
+    related && addons.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedToolbar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+          fill(t("related.selected"), { n: selected.size }),
+          " / ",
+          addons.length
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedToolbarActions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-textButton", onClick: onSelectAll, disabled: allSelected || installing, children: t("related.selectAll") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-textButton", onClick: onClear, disabled: selected.size === 0 || installing, children: t("related.clear") })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-relatedGrid", role: "group", "aria-label": fill(t("related.gridLabel"), { count: addons.length }), children: addons.map((addon, index) => {
+        const checked = selected.has(addon.id);
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+          "article",
+          {
+            className: `pcl-relatedCard ${checked ? "is-checked" : ""}`,
+            style: { "--pcl-stagger": Math.min(index, 12) },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedCardTop", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pcl-relatedCheck", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "checkbox", checked, onChange: () => onToggle(addon.id), "aria-label": addon.title, disabled: installing }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ProjectIcon, { title: addon.title, iconUrl: addon.iconUrl, kind: "mod" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedCardHeading", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-relatedTitle", onClick: () => onOpenAddon?.({ projectId: addon.id, kind: "mod", seed: { ...addon, projectType: "mod" } }), children: addon.title }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("small", { children: [
+                    fill(t("detail.by"), { author: addon.author || "—" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { "aria-hidden": "true", children: "·" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "download", size: 11 }),
+                    formatNumber(addon.downloads)
+                  ] })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedCardBadges", children: [
+                target?.valid ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Pill, { tone: "success", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "check", size: 12 }),
+                  fill(t("related.compatible"), { mc: target.minecraftVersion, loader: loaderLabel(target.loader) })
+                ] }) : null,
+                addon.versionNumber ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { tone: "neutral", children: addon.versionNumber }) : null,
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-tag", children: addon.sourceLabel })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedBlock", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "pcl-relatedLabel", children: t("related.takeaway") }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: addon.summaryZh })
+              ] }),
+              addon.highlightsZh?.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedBlock", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "pcl-relatedLabel", children: t("related.highlights") }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "pcl-relatedHighlights", children: addon.highlightsZh.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { children: line }, i)) })
+              ] }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-relatedBlock", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "pcl-relatedLabel", children: t("related.compat") }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: addon.compatibilityNoteZh })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-relatedDeps", children: addon.requires?.length ? fill(t("related.deps"), { deps: addon.requires.map((dep) => dep.title).join("、") }) : t("related.noDeps") }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-relatedCardIndex", "aria-hidden": "true", children: String(index + 1).padStart(2, "0") })
+            ]
+          },
+          addon.id
+        );
+      }) }),
+      related.excludedMismatches?.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("details", { className: "pcl-relatedExcluded", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("summary", { children: fill(t("related.excludedCount"), { n: related.excludedMismatches.length }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { children: related.excludedMismatches.map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: item.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: item.reasonZh })
+        ] }, item.id)) })
+      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "pcl-relatedNote", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "shield", size: 13 }),
+        t("related.installNote")
+      ] })
+    ] }) : null
+  ] });
+}
+function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry = null, aiAvailable = false, onClose, onPlan, onJobStarted, onOpenAddon }) {
   const [detail, setDetail] = import_react5.default.useState(null);
   const [loading, setLoading] = import_react5.default.useState(true);
   const [error, setError] = import_react5.default.useState(null);
@@ -8335,6 +8424,15 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
   const [translation, setTranslation] = import_react5.default.useState(null);
   const [translationBusy, setTranslationBusy] = import_react5.default.useState(false);
   const [translationError, setTranslationError] = import_react5.default.useState(null);
+  const [detailTab, setDetailTab] = import_react5.default.useState("overview");
+  const [related, setRelated] = import_react5.default.useState(null);
+  const [relatedLoading, setRelatedLoading] = import_react5.default.useState(false);
+  const [relatedError, setRelatedError] = import_react5.default.useState(null);
+  const [relatedSelected, setRelatedSelected] = import_react5.default.useState(() => /* @__PURE__ */ new Set());
+  const [relatedInstalling, setRelatedInstalling] = import_react5.default.useState(false);
+  const relatedEpoch = import_react5.default.useRef(0);
+  const relatedAbortRef = import_react5.default.useRef(null);
+  const relatedLoadedKey = import_react5.default.useRef(null);
   const translationEpoch = import_react5.default.useRef(0);
   const detailAbortRef = import_react5.default.useRef(null);
   const titleId = import_react5.default.useId();
@@ -8355,6 +8453,14 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
       setPlanError(null);
       setTranslation(null);
       setTranslationError(null);
+      setDetailTab("overview");
+      setRelated(null);
+      setRelatedError(null);
+      setRelatedSelected(/* @__PURE__ */ new Set());
+      setRelatedLoading(false);
+      relatedLoadedKey.current = null;
+      relatedEpoch.current += 1;
+      relatedAbortRef.current?.abort();
       if (lang === "zh" && aiAvailable) {
         setTranslationBusy(true);
         api("/translate", { method: "POST", body: { projectId }, signal: controller.signal }).then((translated) => {
@@ -8380,6 +8486,66 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
     void load();
     return () => detailAbortRef.current?.abort();
   }, [load]);
+  const loadRelated = import_react5.default.useCallback(async ({ refresh = false, force = false } = {}) => {
+    if (!detail?.project || detail.kind !== "mod") return;
+    const key = `${detail.project.id}|${target?.gameDir ?? ""}|${target?.versionId ?? ""}|${lang}`;
+    if (!force && !refresh && relatedLoadedKey.current === key) return;
+    relatedAbortRef.current?.abort();
+    const controller = new AbortController();
+    relatedAbortRef.current = controller;
+    const epoch = ++relatedEpoch.current;
+    setRelatedLoading(true);
+    setRelatedError(null);
+    try {
+      const result = await api("/addons/related", {
+        method: "POST",
+        body: { projectId: detail.project.id, refresh },
+        signal: controller.signal
+      });
+      if (controller.signal.aborted || epoch !== relatedEpoch.current) return;
+      setRelated(result);
+      setRelatedSelected(/* @__PURE__ */ new Set());
+      relatedLoadedKey.current = key;
+    } catch (cause) {
+      if (cause?.name === "AbortError" || controller.signal.aborted || epoch !== relatedEpoch.current) return;
+      setRelatedError(errorText(t, cause));
+    } finally {
+      if (epoch === relatedEpoch.current) setRelatedLoading(false);
+    }
+  }, [detail?.project?.id, detail?.kind, target?.gameDir, target?.versionId, lang]);
+  import_react5.default.useEffect(() => {
+    if (detail?.kind !== "mod" || !detail?.project) return void 0;
+    void loadRelated();
+    return () => {
+      relatedAbortRef.current?.abort();
+      relatedAbortRef.current = null;
+    };
+  }, [detail?.kind, detail?.project?.id, target?.gameDir, target?.versionId, lang, loadRelated]);
+  function toggleRelated(id) {
+    setRelatedSelected((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+  async function installRelated() {
+    if (!related?.searchId || relatedSelected.size === 0 || relatedInstalling) return;
+    setRelatedInstalling(true);
+    setRelatedError(null);
+    try {
+      const started = await api("/addons/install", {
+        method: "POST",
+        body: { searchId: related.searchId, projectIds: [...relatedSelected] }
+      });
+      if (onJobStarted) onJobStarted(started);
+      else onClose?.();
+    } catch (cause) {
+      setRelatedError(errorText(t, cause));
+    } finally {
+      setRelatedInstalling(false);
+    }
+  }
   async function planSelected() {
     if (!detail || !selectedVersionId) return;
     setPlanning(true);
@@ -8408,7 +8574,7 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
   const translatedActive = Boolean(translation?.translated);
   const shownDescription = translatedActive && translation.descriptionZh ? translation.descriptionZh : project?.description ?? "";
   const shownBody = translatedActive && translation.bodyZh ? translation.bodyZh : project?.body ?? "";
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Modal, { titleId, onClose, size: "lg", closeLabel: t("common.close"), closeDisabled: planning, children: loading ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-modalLoading", role: "status", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Modal, { titleId, onClose, size: detail?.kind === "mod" ? "xl" : "lg", closeLabel: t("common.close"), closeDisabled: planning, children: loading ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-modalLoading", role: "status", children: [
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { id: titleId, className: "pcl-srOnly", children: seed?.title ?? t("detail.eyebrow") }),
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, { label: t("common.loading") }),
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: t("common.loading") })
@@ -8453,90 +8619,170 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
           ] })
         ] })
       ] }),
-      project.gallery?.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(GalleryStrip, { urls: project.gallery }) : null,
-      shownBody ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pcl-detailAbout", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-detailAboutHead", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "pcl-subLabel", children: t("detail.about") }),
-          translatedActive ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-translatedTag", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "spark", size: 12 }),
-            t("detail.aiTranslated")
-          ] }) : null
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: shownBody })
-      ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pcl-versionSection", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionHead", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "pcl-subLabel", children: t("detail.versions") }),
-          detail.target.valid ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-filterChip", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-liveDot is-on", "aria-hidden": "true" }),
-            detail.target.minecraftVersion,
-            " · ",
-            loaderLabel(detail.target.loader)
-          ] }) : null
-        ] }),
-        versions.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-callout pcl-callout--warn", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "info", size: 17 }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("detail.noVersions") })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionList", role: "radiogroup", "aria-labelledby": `${versionGroup}-label`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { id: `${versionGroup}-label`, className: "pcl-srOnly", children: t("detail.versions") }),
-          versions.slice(0, versionLimit).map((version) => {
-            const disabled = Boolean(detail.target.valid && !version.compatible);
-            const checked = selectedVersionId === version.id;
-            const primaryFile = version.files.find((file) => file.primary) ?? version.files[0];
-            return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: `pcl-versionRow ${checked ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-                "input",
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-detailTabBar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+          "div",
+          {
+            className: "pcl-detailTabs",
+            role: "tablist",
+            "aria-label": t("detail.tabsLabel"),
+            onKeyDown: (event) => {
+              if (detail.kind !== "mod" || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+              event.preventDefault();
+              const next = event.key === "ArrowLeft" || event.key === "Home" ? "overview" : "addons";
+              setDetailTab(next);
+              event.currentTarget.querySelector(`[data-detail-tab="${next}"]`)?.focus();
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+                "button",
                 {
-                  type: "radio",
-                  name: `pcl-version-${versionGroup}`,
-                  value: version.id,
-                  checked,
-                  disabled,
-                  onChange: () => setSelectedVersionId(version.id)
+                  type: "button",
+                  role: "tab",
+                  "data-detail-tab": "overview",
+                  id: "pcl-detail-tab-overview",
+                  "aria-selected": detailTab === "overview",
+                  "aria-controls": "pcl-detail-panel-overview",
+                  tabIndex: detailTab === "overview" ? 0 : -1,
+                  className: `pcl-detailTab ${detailTab === "overview" ? "is-active" : ""}`,
+                  onClick: () => setDetailTab("overview"),
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "cube", size: 15 }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("detail.tabOverview") })
+                  ]
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-radioDot", "aria-hidden": "true" }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-versionMain", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-versionTitleLine", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: version.versionNumber ?? version.name }),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { tone: version.versionType === "release" ? "success" : "warn", children: channelLabel(t, version.versionType) }),
-                  detail.target.valid && version.compatible ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { tone: "neutral", children: t("detail.compatible") }) : null
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-versionMeta", children: [
-                  version.gameVersions.slice(0, 3).join(", "),
-                  version.gameVersions.length > 3 ? ` +${version.gameVersions.length - 3}` : "",
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "·" }),
-                  version.loaders.map(loaderLabel).join(", "),
-                  version.datePublished ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "·" }),
-                    formatDate(version.datePublished, lang)
-                  ] }) : null
-                ] })
-              ] }),
-              primaryFile ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-versionSize", children: formatBytes(primaryFile.size) }) : null
-            ] }, version.id);
-          })
-        ] }),
-        versions.length > versionLimit ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-textButton", onClick: () => setVersionLimit((limit) => limit + 12), children: fill(t("detail.showMoreVersions"), { n: versions.length - versionLimit }) }) : null
-      ] }),
-      detail.kind === "mod" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pcl-recommendToggle", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-          "input",
-          {
-            type: "checkbox",
-            checked: withRecommendations,
-            onChange: (event) => setWithRecommendations(event.target.checked),
-            disabled: planning
+              detail.kind === "mod" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  role: "tab",
+                  "data-detail-tab": "addons",
+                  id: "pcl-detail-tab-addons",
+                  "aria-selected": detailTab === "addons",
+                  "aria-controls": "pcl-detail-panel-addons",
+                  tabIndex: detailTab === "addons" ? 0 : -1,
+                  className: `pcl-detailTab pcl-detailTab--addons ${detailTab === "addons" ? "is-active" : ""}`,
+                  onClick: () => setDetailTab("addons"),
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-detailTabSpark", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "spark", size: 15 }) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("detail.tabAddons") }),
+                    relatedLoading && !related ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-detailTabLoading", "aria-hidden": "true" }) : related?.addons?.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-detailTabCount", children: related.addons.length }) : null
+                  ]
+                }
+              ) : null
+            ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-checkBox", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "check", size: 13 }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-recommendCopy", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: t("detail.recommendTitle") }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: aiAvailable ? t("detail.recommendDesc") : t("detail.recommendDescLocal") })
-        ] })
-      ] }) : null
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-detailTabHint", children: detail.kind === "mod" ? t("detail.tabsHint") : "" })
+      ] }),
+      detailTab === "overview" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-detailTabPanel", id: "pcl-detail-panel-overview", role: "tabpanel", "aria-labelledby": "pcl-detail-tab-overview", children: [
+        project.gallery?.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(GalleryStrip, { urls: project.gallery }) : null,
+        shownBody ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pcl-detailAbout", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-detailAboutHead", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "pcl-subLabel", children: t("detail.about") }),
+            translatedActive ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-translatedTag", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "spark", size: 12 }),
+              t("detail.aiTranslated")
+            ] }) : null
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: shownBody })
+        ] }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pcl-versionSection", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionHead", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "pcl-subLabel", children: t("detail.versions") }),
+            detail.target.valid ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-filterChip", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-liveDot is-on", "aria-hidden": "true" }),
+              detail.target.minecraftVersion,
+              " · ",
+              loaderLabel(detail.target.loader)
+            ] }) : null
+          ] }),
+          versions.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-callout pcl-callout--warn", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "info", size: 17 }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("detail.noVersions") })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionList", role: "radiogroup", "aria-labelledby": `${versionGroup}-label`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { id: `${versionGroup}-label`, className: "pcl-srOnly", children: t("detail.versions") }),
+            versions.slice(0, versionLimit).map((version) => {
+              const disabled = Boolean(detail.target.valid && !version.compatible);
+              const checked = selectedVersionId === version.id;
+              const primaryFile = version.files.find((file) => file.primary) ?? version.files[0];
+              return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: `pcl-versionRow ${checked ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  "input",
+                  {
+                    type: "radio",
+                    name: `pcl-version-${versionGroup}`,
+                    value: version.id,
+                    checked,
+                    disabled,
+                    onChange: () => setSelectedVersionId(version.id)
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-radioDot", "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-versionMain", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-versionTitleLine", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: version.versionNumber ?? version.name }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { tone: version.versionType === "release" ? "success" : "warn", children: channelLabel(t, version.versionType) }),
+                    detail.target.valid && version.compatible ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { tone: "neutral", children: t("detail.compatible") }) : null
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-versionMeta", children: [
+                    version.gameVersions.slice(0, 3).join(", "),
+                    version.gameVersions.length > 3 ? ` +${version.gameVersions.length - 3}` : "",
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "·" }),
+                    version.loaders.map(loaderLabel).join(", "),
+                    version.datePublished ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "·" }),
+                      formatDate(version.datePublished, lang)
+                    ] }) : null
+                  ] })
+                ] }),
+                primaryFile ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-versionSize", children: formatBytes(primaryFile.size) }) : null
+              ] }, version.id);
+            })
+          ] }),
+          versions.length > versionLimit ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-textButton", onClick: () => setVersionLimit((limit) => limit + 12), children: fill(t("detail.showMoreVersions"), { n: versions.length - versionLimit }) }) : null
+        ] }),
+        detail.kind === "mod" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pcl-recommendToggle", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "input",
+            {
+              type: "checkbox",
+              checked: withRecommendations,
+              onChange: (event) => setWithRecommendations(event.target.checked),
+              disabled: planning
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-checkBox", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "check", size: 13 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-recommendCopy", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: t("detail.recommendTitle") }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: aiAvailable ? t("detail.recommendDesc") : t("detail.recommendDescLocal") })
+          ] })
+        ] }) : null
+      ] }, "overview") : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-detailTabPanel pcl-detailTabPanel--addons", id: "pcl-detail-panel-addons", role: "tabpanel", "aria-labelledby": "pcl-detail-tab-addons", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        RelatedAddonsView,
+        {
+          t,
+          lang,
+          target,
+          project,
+          related,
+          loading: relatedLoading,
+          error: relatedError,
+          aiAvailable,
+          selected: relatedSelected,
+          onToggle: toggleRelated,
+          onSelectAll: () => setRelatedSelected(new Set((related?.addons ?? []).map((item) => item.id))),
+          onClear: () => setRelatedSelected(/* @__PURE__ */ new Set()),
+          onRefresh: () => void loadRelated({ refresh: true, force: true }),
+          onRetry: () => void loadRelated({ force: true }),
+          onInstall: () => void installRelated(),
+          onOpenAddon,
+          installing: relatedInstalling
+        }
+      ) }, "addons")
     ] }),
-    planError ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-modalErrorBar", role: "alert", children: [
+    planError && detailTab === "overview" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-modalErrorBar", role: "alert", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "warning", size: 15 }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: planError })
     ] }) : null,
@@ -8547,13 +8793,16 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", {}),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-modalActions", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: onClose, children: t("common.cancel") }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: () => void planSelected(), disabled: !canInstall || planning, children: [
+        detailTab === "overview" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: () => void planSelected(), disabled: !canInstall || planning, children: [
           planning ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "download", size: 16 }),
           planning ? t("detail.planning") : installedEntry && selectedVersionId === installedEntry.versionId ? t("detail.reinstall") : detail.kind === "mod" && withRecommendations ? t("detail.planWithRecs") : t("detail.installSelected")
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: () => void installRelated(), disabled: relatedSelected.size === 0 || relatedInstalling || relatedLoading || !related?.searchId, children: [
+          relatedInstalling ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "download", size: 16 }),
+          relatedInstalling ? t("related.installing") : fill(t("related.install"), { n: relatedSelected.size })
         ] })
       ] })
     ] }),
-    !canInstall && !planning ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pcl-modalFootnote", children: t("detail.requiresTarget") }) : null
+    detailTab === "overview" && !canInstall && !planning ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pcl-modalFootnote", children: t("detail.requiresTarget") }) : null
   ] }) });
 }
 function PlanDialog({ t, lang = "zh", plan, onClose, onConfirm, submitting }) {
@@ -9879,7 +10128,6 @@ function WorkshopApp({ t, lang }) {
             aiAvailable: Boolean(data.ai?.available),
             aiBusy,
             onAiSearch: (text) => void runAiSearch(text),
-            onJobStarted: acceptJob,
             appVersion: data.app.version,
             onImportMap: importMap,
             onRequestRemove: requestRemove,
@@ -9968,11 +10216,16 @@ function WorkshopApp({ t, lang }) {
         seed: detailTarget.seed,
         installedEntry: installed.find((entry) => entry.projectId === detailTarget.projectId) ?? null,
         aiAvailable: Boolean(data.ai?.available),
+        onJobStarted: (started) => {
+          setDetailTarget(null);
+          acceptJob(started);
+        },
         onClose: () => setDetailTarget(null),
         onPlan: (chosen) => {
           setPlan(chosen);
           setDetailTarget(null);
-        }
+        },
+        onOpenAddon: (next) => setDetailTarget(next)
       }
     ) : null,
     plan ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PlanDialog, { t, lang, plan, onClose: () => setPlan(null), onConfirm: (chosen) => void confirmPlan(chosen), submitting: planSubmitting }) : null,

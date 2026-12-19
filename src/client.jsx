@@ -924,7 +924,6 @@ function WorkshopApp({ t, lang }) {
             aiAvailable={Boolean(data.ai?.available)}
             aiBusy={aiBusy}
             onAiSearch={(text) => void runAiSearch(text)}
-            onJobStarted={acceptJob}
             appVersion={data.app.version}
             onImportMap={importMap}
             onRequestRemove={requestRemove}
@@ -1009,8 +1008,10 @@ function WorkshopApp({ t, lang }) {
           seed={detailTarget.seed}
           installedEntry={installed.find((entry) => entry.projectId === detailTarget.projectId) ?? null}
           aiAvailable={Boolean(data.ai?.available)}
+          onJobStarted={(started) => { setDetailTarget(null); acceptJob(started); }}
           onClose={() => setDetailTarget(null)}
           onPlan={(chosen) => { setPlan(chosen); setDetailTarget(null); }}
+          onOpenAddon={(next) => setDetailTarget(next)}
         />
       ) : null}
       {plan ? <PlanDialog t={t} lang={lang} plan={plan} onClose={() => setPlan(null)} onConfirm={(chosen) => void confirmPlan(chosen)} submitting={planSubmitting} /> : null}

@@ -215,3 +215,70 @@ test('AI addon search: requires AI and rejects empty query; model planning fallb
   assert.ok(result.addons.some((item) => item.id === 'ADDONJJ1'));
   assert.equal(result.addons[0].summaryZh, '原样简介不可用时的兜底');
 });
+
+test('related addons: persistent cache per instance, refresh and live filtering after install', async (t) => {
+  const { modrinth, fetchImpl } = buildAddonCatalog();
+  let aiCalls = 0;
+  const fakeAi = {
+    isAvailable: () => true,
+    async complete({ system, prompt }) {
+      aiCalls += 1;
+      if (system.includes('附属模组（addon')) {
+        return JSON.stringify({
+          baseModName: 'Wrong Name',
+          baseModSlug: 'wrong-slug',
+          summaryZh: '围绕 Jujutsu Craft 找附属。',
+          searchQueries: ['jujutsu craft addon'],
+        });
+      }
+      const input = JSON.parse(prompt);
+      return JSON.stringify({
+        items: input.candidates.map((item) => ({
+          id: item.id,
+          matchesBaseMod: true,
+          summaryZh: `${item.title} 的中文解读`,
+          highlightsZh: [`${item.title} 新内容`],
+          compatibilityNoteZh: '适配当前实例。',
+        })),
+      });
+    },
+  };
+  const { gameDir, service } = await makeService(t, { modrinth, fetchImpl, serviceOptions: { ai: fakeAi } });
+  const versionDir = join(gameDir, 'versions', '1.21.1-fabric');
+  await writeFile(join(versionDir, 'mods', 'jujutsucraft-1.0.0.jar'), makeZip({
+    'fabric.mod.json': JSON.stringify({ schemaVersion: 1, id: 'jujutsucraft', name: 'Jujutsu Craft', version: '1.0.0' }),
+  }));
+
+  const first = await service.relatedAddons('BASEJJC1');
+  assert.equal(first.cached, false);
+  assert.equal(first.baseMod.name, 'Jujutsu Craft', 'baseHint must override model name');
+  assert.equal(first.baseMod.slug, 'jujutsucraft');
+  assert.ok(first.addons.some((item) => item.id === 'ADDONJJ1'));
+  assert.ok(!first.addons.some((item) => item.id === 'BASEJJC1'), 'base mod must never appear as addon');
+  assert.ok(first.generatedAt);
+  const callsAfterFirst = aiCalls;
+  assert.equal(callsAfterFirst, 2);
+
+  const second = await service.relatedAddons('BASEJJC1');
+  assert.equal(second.cached, true);
+  assert.equal(aiCalls, callsAfterFirst, 'cached related addons must not call AI');
+  assert.equal(second.generatedAt, first.generatedAt);
+  assert.ok(second.searchId && second.searchId !== first.searchId);
+
+  const started = await service.installAddons({ searchId: second.searchId, projectIds: ['ADDONJJ1'] });
+  const done = await service.waitForJob(started.id);
+  assert.equal(done.status, 'done');
+  assert.equal(done.result.failures.length, 0);
+  assert.equal(existsSync(join(versionDir, 'mods', 'jujutsu-expansion-3.2.0.jar')), true);
+
+  const afterInstall = await service.relatedAddons('BASEJJC1');
+  assert.equal(afterInstall.cached, true);
+  assert.ok(!afterInstall.addons.some((item) => item.id === 'ADDONJJ1'), 'installed addon must be hidden from cached related list');
+  assert.ok(afterInstall.addons.length >= 1);
+  assert.equal(aiCalls, callsAfterFirst, 'live filtering must not require regeneration');
+
+  const refreshed = await service.relatedAddons('BASEJJC1', { refresh: true });
+  assert.equal(refreshed.cached, false);
+  assert.equal(aiCalls, callsAfterFirst + 2);
+  assert.ok(!refreshed.addons.some((item) => item.id === 'ADDONJJ1'), 'regenerated list also excludes installed addon');
+});
