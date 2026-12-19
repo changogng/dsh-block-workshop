@@ -1614,3 +1614,91 @@ export function GitHubBindingDialog({ t, entry, onClose, onSaved, autoAiMatch = 
     </Modal>
   );
 }
+
+export function SourceMatchDialog({ t, lang, result, onClose, onApply, applying = false }) {
+  const matchedResults = (result?.results ?? []).filter((item) => item.matched);
+  const [selected, setSelected] = React.useState(() => new Set(matchedResults.map((item) => item.entryId)));
+  const titleId = React.useId();
+  if (!result) return null;
+  const toggle = (entryId) => setSelected((previous) => {
+    const next = new Set(previous);
+    if (next.has(entryId)) next.delete(entryId); else next.add(entryId);
+    return next;
+  });
+  const applySelected = () => {
+    const matches = matchedResults.filter((item) => selected.has(item.entryId)).map((item) => ({ entryId: item.entryId, proposal: item.proposal }));
+    onApply?.(matches);
+  };
+  return (
+    <Modal titleId={titleId} onClose={onClose} size="lg" closeLabel={t('common.close')} closeDisabled={applying}>
+      <div className="pcl-modalBody pcl-sourceMatchBody">
+        <header className="pcl-modalHead">
+          <p className="pcl-microEyebrow">AI SOURCE MATCH</p>
+          <h2 id={titleId}>{t('sourceMatch.title')}</h2>
+          <p>{fill(t('sourceMatch.subtitle'), { n: result.candidateTotal ?? 0, matched: result.matchedCount ?? matchedResults.length })}</p>
+        </header>
+        {result.remaining > 0 ? (
+          <div className="pcl-callout pcl-callout--warn"><Icon name="info" size={16} /><span>{fill(t('sourceMatch.remaining'), { n: result.remaining })}</span></div>
+        ) : null}
+        {matchedResults.length > 0 ? (
+          <div className="pcl-sourceMatchToolbar">
+            <span>{fill(t('sourceMatch.selected'), { n: selected.size })} / {matchedResults.length}</span>
+            <div>
+              <button type="button" className="pcl-textButton" onClick={() => setSelected(new Set(matchedResults.map((item) => item.entryId)))} disabled={applying}>{t('sourceMatch.selectAll')}</button>
+              <button type="button" className="pcl-textButton" onClick={() => setSelected(new Set())} disabled={applying || selected.size === 0}>{t('sourceMatch.clear')}</button>
+            </div>
+          </div>
+        ) : null}
+        <div className="pcl-sourceMatchList">
+          {(result.results ?? []).map((item) => {
+            const matched = Boolean(item.matched && item.proposal);
+            const checked = matched && selected.has(item.entryId);
+            return (
+              <article key={item.entryId} className={`pcl-sourceMatchRow ${matched ? 'is-matched' : 'is-unmatched'} ${checked ? 'is-checked' : ''}`}>
+                <label className="pcl-sourceMatchCheck">
+                  <input type="checkbox" checked={checked} disabled={!matched || applying} onChange={() => toggle(item.entryId)} aria-label={item.title} />
+                </label>
+                <div className="pcl-sourceMatchMain">
+                  <div className="pcl-sourceMatchTitle">
+                    <strong>{item.title}</strong>
+                    {matched ? (
+                      <Pill tone={item.proposal.type === 'github' ? 'success' : 'ai'}>{t(`sourceMatch.type.${item.proposal.type}`)}</Pill>
+                    ) : (
+                      <Pill tone="warn">{t('sourceMatch.unmatched')}</Pill>
+                    )}
+                  </div>
+                  <code>{item.fileName}</code>
+                  {matched ? (
+                    <>
+                      <p>
+                        {item.proposal.type === 'github'
+                          ? fill(t('sourceMatch.note.github'), { repo: `${item.proposal.owner}/${item.proposal.repo}`, glob: item.proposal.binding?.assetGlob ?? '*.jar' })
+                          : fill(t('sourceMatch.note.catalog'), { source: item.proposal.source === 'curseforge' ? 'CurseForge' : 'Modrinth', project: item.proposal.title ?? item.proposal.projectSlug ?? item.proposal.projectId })}
+                      </p>
+                      <small>
+                        {fill(t('sourceMatch.confidence'), { level: t(`sourceMatch.confidence.${item.proposal.confidence ?? 'low'}`) })}
+                        {item.proposal.reasonZh ? ` · ${item.proposal.reasonZh}` : ''}
+                      </small>
+                    </>
+                  ) : (
+                    <p>{item.reasonZh ?? t('sourceMatch.unmatchedReason')}</p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p className="pcl-aiNote">{t('sourceMatch.safety')}</p>
+      </div>
+      <footer className="pcl-modalFooter">
+        <div className="pcl-modalActions pcl-modalActions--right">
+          <button type="button" className="pcl-button pcl-button--quiet" onClick={onClose} disabled={applying}>{t('sourceMatch.cancel')}</button>
+          <button type="button" className="pcl-button pcl-button--ink" onClick={applySelected} disabled={applying || selected.size === 0}>
+            {applying ? <Spinner /> : <Icon name="spark" size={15} />}
+            {applying ? t('sourceMatch.applying') : fill(t('sourceMatch.apply'), { n: selected.size })}
+          </button>
+        </div>
+      </footer>
+    </Modal>
+  );
+}

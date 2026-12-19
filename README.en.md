@@ -57,7 +57,7 @@ Once enabled, **Block Workshop** appears in the left sidebar and the `minecraft_
 ### Local mods and GitHub Releases sources
 
 - **Local adoption**: existing untracked files can be matched by SHA-1; mods not present on Modrinth are still added as `source: local` with metadata read from the JAR for dependency checks.
-- **Explicit GitHub Releases binding**: a local mod can be bound to an `owner/repo`, a bounded filename glob (`assetGlob`), an optional tag prefix and a prerelease option. The manual **AI Match Source** button can fill the fields and candidate preview for review, but it never binds or installs by itself. On the Installed page, local mods of unknown origin also get a one-click **AI match source** button that directly uses the LLM to match a GitHub repository and release asset rule, still requiring user confirmation. GitHub update downloads validate every redirect, verify a release digest or `.sha256`/`.sha1` sidecar (or mark the hash as unverified), check the top-level JAR `modId`, run compatibility preflight and participate in snapshots and automatic rollback.
+- **Explicit GitHub Releases binding**: a local mod can be bound to an `owner/repo`, a bounded filename glob (`assetGlob`), an optional tag prefix and a prerelease option. The manual **AI Match Source** button can fill the fields and candidate preview for review, but it never binds or installs by itself. On the Installed page, local mods of unknown origin also get a one-click **AI match source** button that directly uses the LLM to match a GitHub repository and release asset rule, still requiring user confirmation. The Installed page header also offers **AI match all sources (N)**: it detects every local mod with unknown origin, first searches Modrinth / CurseForge by title and modId and verifies a compatible version, then asks the model to infer a Modrinth slug / CurseForge ID / GitHub repository when the catalog misses and verifies the guess against real catalogs or GitHub release assets. Results are applied in a batch (Modrinth / CurseForge become trackable projects, GitHub gets a validated release rule); up to 24 entries per run, click again to continue. GitHub update downloads validate every redirect, verify a release digest or `.sha256`/`.sha1` sidecar (or mark the hash as unverified), check the top-level JAR `modId`, run compatibility preflight and participate in snapshots and automatic rollback.
 
 ### Read-only post-update crash diagnosis
 
@@ -178,7 +178,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 154 passing tests)
+  tests/                    built-in Node test suite (currently 155 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -188,7 +188,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 154 unit, integration and security regression tests
+npm test               # run all 155 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 

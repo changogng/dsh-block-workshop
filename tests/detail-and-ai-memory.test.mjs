@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Catalog, CurseForgeSource } from '../lib/catalog.js';
 import { normalizeProject } from '../lib/modrinth.js';
 import { PclBoxService } from '../lib/service.js';
-import { FakeModrinth, makeService } from './helpers.mjs';
+import { FakeModrinth, makeJar, makeProject, makeService, makeVersion, makeZip } from './helpers.mjs';
+import { applySourceMatches, previewSourceMatches } from '../lib/source-match.js';
 
 function jsonResponse(data, extra = {}) {
   return new Response(JSON.stringify({ data, ...extra }), { status: 200, headers: { 'content-type': 'application/json' } });
@@ -205,4 +206,60 @@ test('AI result cache makes identical pack-plan requests free (fresh prompts sti
   const cached = JSON.parse(await readFile(join(dataDir, 'ai-cache.json'), 'utf8'));
   assert.ok(Object.keys(cached.entries).length >= 2);
   assert.ok(Object.values(cached.entries).some((entry) => entry.label === 'pack-modify-plan'));
+});
+
+test('bulk source matching detects unmatched local mods, verifies catalog match and applies tracked identity', async (t) => {
+  const project = makeProject({ id: 'AANobbMI', slug: 'sodium', title: 'Sodium', projectType: 'mod' });
+  const version = makeVersion(project, 'v-sodium', {
+    versionNumber: '0.6.0',
+    loaders: ['fabric'],
+    gameVersions: ['1.21.1'],
+    file: { filename: 'sodium-0.6.0.jar', url: 'https://cdn.modrinth.com/data/AANobbMI/sodium-0.6.0.jar', bytes: makeJar('sodium') },
+  });
+  const hits = [{
+    project_id: 'AANobbMI', project_type: 'mod', slug: 'sodium', title: 'Sodium', description: 'Sodium description',
+    author: 'x', categories: ['fabric'], downloads: 1000, follows: 5, icon_url: null,
+    date_modified: null, latest_version: '1.21.1', color: null,
+  }];
+  const modrinth = new FakeModrinth({ projects: [project], versions: [version], hits });
+  const { service } = await makeService(t, { modrinth });
+  const target = await service._resolveTargetFull();
+  const bucket = service._bucket(target.gameDir, true);
+  const modsDir = join(target.installRoot, 'mods');
+  await mkdir(modsDir, { recursive: true });
+  await writeFile(join(modsDir, 'sodium-test.jar'), makeZip({
+    'fabric.mod.json': JSON.stringify({ schemaVersion: 1, id: 'sodium', name: 'Sodium', version: '0.6.0' }),
+  }));
+  bucket.entries.push({
+    id: 'local-sodium',
+    kind: 'mod',
+    source: 'local',
+    title: 'Sodium',
+    fileName: 'sodium-test.jar',
+    relPath: 'versions/1.21.1-fabric/mods/sodium-test.jar',
+    versionNumber: '0.6.0',
+    adopted: true,
+  });
+  const preview = await previewSourceMatches(service._updaterContext(), {});
+  assert.equal(preview.candidateTotal, 1);
+  assert.equal(preview.considered, 1);
+  assert.equal(preview.matchedCount, 1);
+  const item = preview.results[0];
+  assert.equal(item.entryId, 'local-sodium');
+  assert.equal(item.matched, true);
+  assert.equal(item.proposal.type, 'catalog');
+  assert.equal(item.proposal.source, 'modrinth');
+  assert.equal(item.proposal.projectId, 'AANobbMI');
+  assert.equal(item.proposal.versionId, 'v-sodium');
+  const applied = await applySourceMatches(service._updaterContext(), [{ entryId: 'local-sodium', proposal: item.proposal }]);
+  assert.equal(applied.applied.length, 1);
+  assert.equal(applied.skipped.length, 0);
+  const entry = bucket.entries.find((candidate) => candidate.id === 'local-sodium');
+  assert.equal(entry.source, 'modrinth');
+  assert.equal(entry.projectId, 'AANobbMI');
+  assert.equal(entry.versionId, 'v-sodium');
+  assert.equal(entry.projectSlug, 'sodium');
+  // A second preview no longer considers the now-tracked entry.
+  const again = await previewSourceMatches(service._updaterContext(), {});
+  assert.equal(again.candidateTotal, 0);
 });

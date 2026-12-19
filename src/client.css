@@ -3522,3 +3522,21 @@
   .pcl-galleryItem img, .pcl-detailRefChip { transition: none !important; }
   .pcl-galleryItem:hover img, .pcl-detailRefChip:hover { transform: none; }
 }
+/* === 2.1.6 Bulk AI source matching dialog === */
+.pcl-sourceMatchBody { gap: 13px; }
+.pcl-sourceMatchToolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--pcl-muted); font-size: 11.5px; }
+.pcl-sourceMatchToolbar > div { display: flex; gap: 12px; }
+.pcl-sourceMatchToolbar .pcl-textButton { margin-top: 0; }
+.pcl-sourceMatchList { display: flex; flex-direction: column; gap: 8px; }
+.pcl-sourceMatchRow { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border: 1px solid var(--pcl-line); border-radius: 13px; background: color-mix(in srgb, var(--pcl-surface-2) 65%, var(--pcl-surface)); }
+.pcl-sourceMatchRow.is-checked { border-color: color-mix(in srgb, var(--pcl-accent) 40%, var(--pcl-line)); }
+.pcl-sourceMatchRow.is-unmatched { opacity: 0.72; }
+.pcl-sourceMatchCheck { display: flex; align-items: center; padding-top: 2px; }
+.pcl-sourceMatchCheck input { width: 16px; height: 16px; accent-color: var(--pcl-accent); cursor: pointer; }
+.pcl-sourceMatchCheck input:disabled { cursor: not-allowed; }
+.pcl-sourceMatchMain { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.pcl-sourceMatchTitle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pcl-sourceMatchTitle strong { font-size: 13px; }
+.pcl-sourceMatchMain code { font-family: var(--pcl-mono); font-size: 10.5px; color: var(--pcl-muted); overflow-wrap: anywhere; }
+.pcl-sourceMatchMain p { margin: 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.pcl-sourceMatchMain small { color: var(--pcl-muted); font-size: 10.5px; line-height: 1.5; }

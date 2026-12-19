@@ -501,13 +501,14 @@ const INVENTORY_KEYS = [
   ['worlds', 'world', 'worlds'],
 ];
 
-function InstalledView({ t, lang, installed, inventory, target, onRemove, onEditGitHub, onAiMatchSource, onGoDiscover, busy, adopting, onAdopt }) {
+function InstalledView({ t, lang, installed, inventory, target, onRemove, onEditGitHub, onAiMatchSource, onMatchAllSources, matchingSources = false, onGoDiscover, busy, adopting, onAdopt }) {
   const [filter, setFilter] = React.useState('all');
   const filtered = filter === 'all' ? installed : installed.filter((entry) => entry.kind === filter);
   const kindsPresent = KINDS.filter((kind) => kind !== 'world' || installed.some((entry) => entry.kind === 'world') || target.valid);
   const totalFiles = INVENTORY_KEYS.reduce((sum, [key]) => sum + (inventory?.[key]?.total ?? 0), 0);
   const trackedFiles = INVENTORY_KEYS.reduce((sum, [key]) => sum + (inventory?.[key]?.tracked ?? 0), 0);
   const packCount = installed.filter((entry) => entry.kind === 'modpack').length;
+  const unmatchedLocalCount = installed.filter((entry) => entry.kind === 'mod' && entry.source === 'local' && !entry.externalSource).length;
   return (
     <section className="pcl-section" aria-labelledby="pcl-installed-heading">
       <div className="pcl-panelHead">
@@ -517,6 +518,12 @@ function InstalledView({ t, lang, installed, inventory, target, onRemove, onEdit
           <p className="pcl-panelLead">{fill(t('installed.summary'), { count: installed.length })}</p>
         </div>
         <div className="pcl-panelHeadActions">
+          {target.valid && onMatchAllSources && unmatchedLocalCount > 0 ? (
+            <button type="button" className="pcl-button pcl-button--ink pcl-aiSourceBtn" onClick={onMatchAllSources} disabled={busy || matchingSources} title={t('installed.matchAllSourcesHint')}>
+              {matchingSources ? <Spinner /> : <Icon name="spark" size={16} />}
+              <span>{matchingSources ? t('installed.matchingAllSources') : fill(t('installed.matchAllSources'), { n: unmatchedLocalCount })}</span>
+            </button>
+          ) : null}
           {target.valid ? (
             <button type="button" className="pcl-button pcl-button--outline" onClick={onAdopt} disabled={busy || adopting} title={t('installed.adoptHint')}>
               {adopting ? <Spinner /> : <Icon name="search" size={16} />}

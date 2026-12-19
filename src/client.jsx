@@ -6,7 +6,7 @@ import { BrandMark, BlockScene, Icon } from './icons.jsx';
 import { Spinner, Pill, Toast, handleTabArrowKeys } from './components.jsx';
 import { DiscoverView, DownloadsView, InstalledView, UpdatesView } from './panels.jsx';
 import { StudioView } from './studio.jsx';
-import { ConfigDialog, DetailDialog, PlanDialog, ConfirmDialog, GitHubBindingDialog } from './dialogs.jsx';
+import { ConfigDialog, DetailDialog, PlanDialog, ConfirmDialog, GitHubBindingDialog, SourceMatchDialog } from './dialogs.jsx';
 
 const STYLE_ID = 'dsh-pclbox-style';
 const EMPTY_SEARCH = {
@@ -226,6 +226,9 @@ function WorkshopApp({ t, lang }) {
   const [tabIndicator, setTabIndicator] = React.useState({ left: 0, width: 0, ready: false });
   const [githubTarget, setGithubTarget] = React.useState(null);
   const [githubAutoMatch, setGithubAutoMatch] = React.useState(false);
+  const [sourceMatchResult, setSourceMatchResult] = React.useState(null);
+  const [sourceMatching, setSourceMatching] = React.useState(false);
+  const [sourceMatchApplying, setSourceMatchApplying] = React.useState(false);
   const [crashDiagnosis, setCrashDiagnosis] = React.useState(null);
   const [diagnosingCrash, setDiagnosingCrash] = React.useState(false);
   const diagnosisEpochRef = React.useRef(0);
@@ -720,6 +723,39 @@ function WorkshopApp({ t, lang }) {
     }
   }
 
+  async function matchAllSources() {
+    if (sourceMatching) return;
+    setSourceMatching(true);
+    try {
+      const result = await api('/sources/preview', { method: 'POST', body: {} });
+      setSourceMatchResult(result);
+      if ((result.matchedCount ?? 0) === 0) showToast('info', tRef.current('sourceMatch.noMatch'));
+    } catch (error) {
+      showToast('error', fill(tRef.current('toast.actionError'), { message: errorText(tRef.current, error) }));
+    } finally {
+      setSourceMatching(false);
+    }
+  }
+
+  async function applySourceMatches(matches) {
+    if (!Array.isArray(matches) || matches.length === 0 || sourceMatchApplying) return;
+    setSourceMatchApplying(true);
+    try {
+      const result = await api('/sources/apply', { method: 'POST', body: { matches } });
+      setSourceMatchResult(null);
+      await loadBootstrap({ resetUpdates: true });
+      const applied = result.applied?.length ?? 0;
+      const skipped = result.skipped?.length ?? 0;
+      showToast(skipped > 0 ? 'warning' : 'success', skipped > 0
+        ? fill(tRef.current('sourceMatch.appliedWithSkipped'), { applied, skipped })
+        : fill(tRef.current('sourceMatch.applied'), { n: applied }));
+    } catch (error) {
+      showToast('error', fill(tRef.current('toast.actionError'), { message: errorText(tRef.current, error) }));
+    } finally {
+      setSourceMatchApplying(false);
+    }
+  }
+
   async function copyBackupPath(value) {
     try {
       if (navigator.clipboard?.writeText) {
@@ -942,6 +978,8 @@ function WorkshopApp({ t, lang }) {
             onRemove={requestRemove}
             onEditGitHub={setGithubTarget}
             onAiMatchSource={(entry) => { setGithubAutoMatch(true); setGithubTarget(entry); }}
+            onMatchAllSources={() => void matchAllSources()}
+            matchingSources={sourceMatching}
             onGoDiscover={() => { switchTab('discover'); setKind('mod'); }}
             busy={jobBusy || adopting}
             adopting={adopting}
@@ -1025,6 +1063,16 @@ function WorkshopApp({ t, lang }) {
           autoAiMatch={githubAutoMatch}
           onClose={() => { setGithubAutoMatch(false); setGithubTarget(null); }}
           onSaved={(mode, result) => void handleGitHubSaved(mode, result)}
+        />
+      ) : null}
+      {sourceMatchResult ? (
+        <SourceMatchDialog
+          t={t}
+          lang={lang}
+          result={sourceMatchResult}
+          onClose={() => setSourceMatchResult(null)}
+          onApply={(matches) => void applySourceMatches(matches)}
+          applying={sourceMatchApplying}
         />
       ) : null}
       {confirm ? (

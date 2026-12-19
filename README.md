@@ -53,7 +53,7 @@
 
 ### 本地模组与 GitHub Releases 来源
 - **本地纳管**：通过 SHA-1 批量反查把未纳管文件纳入管理；Modrinth 未收录的本地模组也会以 `source: local` 写入台账，读取 JAR 真实名称与版本参与依赖检查。
-- **显式 GitHub Releases 绑定**：可为本地模组绑定固定 `owner/repo`、有界通配符（`assetGlob`）、版本前缀与预发布通道，支持在弹窗中手动点击 **AI 匹配来源** 辅助回填候选规则（严格只读、绝不自动绑定）。在「已安装」页，来历不明的本地模组还有一键「AI 匹配来源」按钮：直接由大语言模型匹配 GitHub 仓库与 Release 资产规则，仍由用户核对确认。更新前逐跳校验 GitHub 重定向、验证 Release Digest / `.sha256` / `.sha1` 完整性与 JAR 顶层 `modId`、执行兼容性预检，并纳入快照与自动回滚保护。
+- **显式 GitHub Releases 绑定**：可为本地模组绑定固定 `owner/repo`、有界通配符（`assetGlob`）、版本前缀与预发布通道，支持在弹窗中手动点击 **AI 匹配来源** 辅助回填候选规则（严格只读、绝不自动绑定）。在「已安装」页，来历不明的本地模组还有一键「AI 匹配来源」按钮：直接由大语言模型匹配 GitHub 仓库与 Release 资产规则，仍由用户核对确认。此外，已安装页顶部提供「AI 匹配全部来源（N）」：自动检测所有未识别来源的本地模组，先用 JAR 元数据在 Modrinth / CurseForge 目录按标题与 modId 匹配并校验兼容版本，未命中时由模型推断 Modrinth slug / CurseForge ID / GitHub 仓库，再经真实目录或 GitHub Release 验证；结果可批量勾选应用（Modrinth / CurseForge 转为可跟踪项目，GitHub 写入已验证 Release 规则），每次最多处理 24 个并可再次点击继续。更新前逐跳校验 GitHub 重定向、验证 Release Digest / `.sha256` / `.sha1` 完整性与 JAR 顶层 `modId`、执行兼容性预检，并纳入快照与自动回滚保护。
 
 ### 只读更新后崩溃诊断
 - 在更新页点击 **诊断最近崩溃**，按最近一次 `update` 快照时间戳只读扫描之后的 `crash-reports/` 与 `logs/latest.log`（严格拒绝符号链接），识别 Mixin 冲突、ABI 变更、Java 版本不匹配（解码 class 主版本）、内存溢出、缺失必需前置、重复 modId 与 GPU/OpenGL 驱动崩溃 7 类线索。每条结果附文件行号、置信度、原文片段、近期更新关联、中英文修复建议与手动回退快照提示。
@@ -165,7 +165,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React 前端源码（client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 154 项全量通过）
+  tests/                    Node 内置测试套件（当前 155 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -182,7 +182,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 154 项单元测试与集成/安全回归测试
+npm test               # 运行全部 155 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 

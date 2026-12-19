@@ -3565,7 +3565,25 @@ var client_default = `:where(.pcl-root, .pcl-overlay) {\r
 @media (prefers-reduced-motion: reduce) {
   .pcl-galleryItem img, .pcl-detailRefChip { transition: none !important; }
   .pcl-galleryItem:hover img, .pcl-detailRefChip:hover { transform: none; }
-}`;
+}
+/* === 2.1.6 Bulk AI source matching dialog === */
+.pcl-sourceMatchBody { gap: 13px; }
+.pcl-sourceMatchToolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--pcl-muted); font-size: 11.5px; }
+.pcl-sourceMatchToolbar > div { display: flex; gap: 12px; }
+.pcl-sourceMatchToolbar .pcl-textButton { margin-top: 0; }
+.pcl-sourceMatchList { display: flex; flex-direction: column; gap: 8px; }
+.pcl-sourceMatchRow { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border: 1px solid var(--pcl-line); border-radius: 13px; background: color-mix(in srgb, var(--pcl-surface-2) 65%, var(--pcl-surface)); }
+.pcl-sourceMatchRow.is-checked { border-color: color-mix(in srgb, var(--pcl-accent) 40%, var(--pcl-line)); }
+.pcl-sourceMatchRow.is-unmatched { opacity: 0.72; }
+.pcl-sourceMatchCheck { display: flex; align-items: center; padding-top: 2px; }
+.pcl-sourceMatchCheck input { width: 16px; height: 16px; accent-color: var(--pcl-accent); cursor: pointer; }
+.pcl-sourceMatchCheck input:disabled { cursor: not-allowed; }
+.pcl-sourceMatchMain { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.pcl-sourceMatchTitle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pcl-sourceMatchTitle strong { font-size: 13px; }
+.pcl-sourceMatchMain code { font-family: var(--pcl-mono); font-size: 10.5px; color: var(--pcl-muted); overflow-wrap: anywhere; }
+.pcl-sourceMatchMain p { margin: 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.pcl-sourceMatchMain small { color: var(--pcl-muted); font-size: 10.5px; line-height: 1.5; }`;
 
 // src/i18n.js
 var NS = "pclbox";
@@ -4178,6 +4196,32 @@ var zh = {
   "detail.translating": "AI 正在生成中文简介…",
   "ai.learned": "已从学习库命中（0 Token）",
   "installed.aiMatchSource": "AI 匹配来源",
+  "installed.matchAllSources": "AI 匹配全部来源（{n}）",
+  "installed.matchAllSourcesHint": "自动分析尚未识别来源的本地模组，并尝试匹配 Modrinth / CurseForge / GitHub",
+  "installed.matchingAllSources": "AI 正在匹配全部来源…",
+  "sourceMatch.title": "AI 全部来源匹配结果",
+  "sourceMatch.subtitle": "检测到 {n} 个尚未识别来源的本地模组，AI 结合 JAR 元数据、真实目录和 GitHub 发布资产验证后匹配成功 {matched} 个。",
+  "sourceMatch.remaining": "还有 {n} 个本地模组未处理，可稍后再次点击「AI 匹配全部来源」继续。",
+  "sourceMatch.unmatched": "未找到可靠来源",
+  "sourceMatch.unmatchedReason": "真实目录与 GitHub 验证后未找到可靠来源。",
+  "sourceMatch.selected": "已选 {n} 个",
+  "sourceMatch.selectAll": "全选",
+  "sourceMatch.clear": "清空",
+  "sourceMatch.type.catalog": "项目关联",
+  "sourceMatch.type.github": "GitHub Releases",
+  "sourceMatch.note.catalog": "关联到 {source} 项目「{project}」后，可使用原页面信息与后续更新检查。",
+  "sourceMatch.note.github": "绑定 {repo} 的 Release 资产规则（{glob}）用于更新检查。",
+  "sourceMatch.confidence": "置信度：{level}",
+  "sourceMatch.confidence.high": "高",
+  "sourceMatch.confidence.medium": "中",
+  "sourceMatch.confidence.low": "低",
+  "sourceMatch.safety": "仅预览，不会删除或修改模组文件；应用后会更新台账与来源关联，可在之后手动解除 GitHub 绑定或重新识别。",
+  "sourceMatch.apply": "应用所选匹配（{n}）",
+  "sourceMatch.applying": "正在应用匹配…",
+  "sourceMatch.cancel": "取消",
+  "sourceMatch.noMatch": "这次没有找到可靠的来源匹配，可稍后重试或手动填写。",
+  "sourceMatch.applied": "已应用 {n} 个来源匹配。",
+  "sourceMatch.appliedWithSkipped": "已应用 {applied} 个来源匹配，{skipped} 个未能应用。",
   "detail.openSourcePage": "打开原页面",
   "detail.aboutExpand": "展开完整简介",
   "detail.aboutCollapse": "收起简介",
@@ -5022,6 +5066,32 @@ var en = {
   "detail.translating": "AI is generating a Chinese introduction…",
   "ai.learned": "Reused from learned library (0 tokens)",
   "installed.aiMatchSource": "AI match source",
+  "installed.matchAllSources": "AI match all sources ({n})",
+  "installed.matchAllSourcesHint": "Automatically analyse local mods with unknown origin and try to match Modrinth / CurseForge / GitHub",
+  "installed.matchingAllSources": "AI is matching all sources…",
+  "sourceMatch.title": "AI source match results",
+  "sourceMatch.subtitle": "Detected {n} local mods with unknown origin; AI verified JAR metadata, real catalogs and GitHub release assets and matched {matched}.",
+  "sourceMatch.remaining": "{n} local mods were not processed yet; click “AI match all sources” again later to continue.",
+  "sourceMatch.unmatched": "No reliable source found",
+  "sourceMatch.unmatchedReason": "No reliable source was verified against catalogs and GitHub.",
+  "sourceMatch.selected": "{n} selected",
+  "sourceMatch.selectAll": "Select all",
+  "sourceMatch.clear": "Clear",
+  "sourceMatch.type.catalog": "Project link",
+  "sourceMatch.type.github": "GitHub Releases",
+  "sourceMatch.note.catalog": "Linked to {source} project “{project}” — original page and future update checks become available.",
+  "sourceMatch.note.github": "Binds the release asset rule ({glob}) of {repo} for update checks.",
+  "sourceMatch.confidence": "Confidence: {level}",
+  "sourceMatch.confidence.high": "high",
+  "sourceMatch.confidence.medium": "medium",
+  "sourceMatch.confidence.low": "low",
+  "sourceMatch.safety": "Preview only — no mod files are deleted or modified. Applying updates the ledger and source links; GitHub bindings can be removed later.",
+  "sourceMatch.apply": "Apply selected matches ({n})",
+  "sourceMatch.applying": "Applying matches…",
+  "sourceMatch.cancel": "Cancel",
+  "sourceMatch.noMatch": "No reliable source match was found this time. Try again later or fill it in manually.",
+  "sourceMatch.applied": "Applied {n} source matches.",
+  "sourceMatch.appliedWithSkipped": "Applied {applied} source matches; {skipped} could not be applied.",
   "detail.openSourcePage": "Open original page",
   "detail.aboutExpand": "Show full description",
   "detail.aboutCollapse": "Collapse description",
@@ -6213,13 +6283,14 @@ var INVENTORY_KEYS = [
   ["resourcepacks", "resourcepack", "resourcepacks"],
   ["worlds", "world", "worlds"]
 ];
-function InstalledView({ t, lang, installed, inventory, target, onRemove, onEditGitHub, onAiMatchSource, onGoDiscover, busy, adopting, onAdopt }) {
+function InstalledView({ t, lang, installed, inventory, target, onRemove, onEditGitHub, onAiMatchSource, onMatchAllSources, matchingSources = false, onGoDiscover, busy, adopting, onAdopt }) {
   const [filter, setFilter] = import_react3.default.useState("all");
   const filtered = filter === "all" ? installed : installed.filter((entry) => entry.kind === filter);
   const kindsPresent = KINDS.filter((kind) => kind !== "world" || installed.some((entry) => entry.kind === "world") || target.valid);
   const totalFiles = INVENTORY_KEYS.reduce((sum, [key]) => sum + (inventory?.[key]?.total ?? 0), 0);
   const trackedFiles = INVENTORY_KEYS.reduce((sum, [key]) => sum + (inventory?.[key]?.tracked ?? 0), 0);
   const packCount = installed.filter((entry) => entry.kind === "modpack").length;
+  const unmatchedLocalCount = installed.filter((entry) => entry.kind === "mod" && entry.source === "local" && !entry.externalSource).length;
   return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "pcl-section", "aria-labelledby": "pcl-installed-heading", children: [
     /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-panelHead", children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
@@ -6228,6 +6299,10 @@ function InstalledView({ t, lang, installed, inventory, target, onRemove, onEdit
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pcl-panelLead", children: fill(t("installed.summary"), { count: installed.length }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pcl-panelHeadActions", children: [
+        target.valid && onMatchAllSources && unmatchedLocalCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink pcl-aiSourceBtn", onClick: onMatchAllSources, disabled: busy || matchingSources, title: t("installed.matchAllSourcesHint"), children: [
+          matchingSources ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "spark", size: 16 }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: matchingSources ? t("installed.matchingAllSources") : fill(t("installed.matchAllSources"), { n: unmatchedLocalCount }) })
+        ] }) : null,
         target.valid ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pcl-button pcl-button--outline", onClick: onAdopt, disabled: busy || adopting, title: t("installed.adoptHint"), children: [
           adopting ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { name: "search", size: 16 }),
           adopting ? t("installed.adopting") : t("installed.adopt")
@@ -9644,6 +9719,75 @@ function GitHubBindingDialog({ t, entry, onClose, onSaved, autoAiMatch = false }
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pcl-modalFootnote", children: t("github.noticeNoInstall") })
   ] });
 }
+function SourceMatchDialog({ t, lang, result, onClose, onApply, applying = false }) {
+  const matchedResults = (result?.results ?? []).filter((item) => item.matched);
+  const [selected, setSelected] = import_react5.default.useState(() => new Set(matchedResults.map((item) => item.entryId)));
+  const titleId = import_react5.default.useId();
+  if (!result) return null;
+  const toggle = (entryId) => setSelected((previous) => {
+    const next = new Set(previous);
+    if (next.has(entryId)) next.delete(entryId);
+    else next.add(entryId);
+    return next;
+  });
+  const applySelected = () => {
+    const matches = matchedResults.filter((item) => selected.has(item.entryId)).map((item) => ({ entryId: item.entryId, proposal: item.proposal }));
+    onApply?.(matches);
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Modal, { titleId, onClose, size: "lg", closeLabel: t("common.close"), closeDisabled: applying, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-modalBody pcl-sourceMatchBody", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { className: "pcl-modalHead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pcl-microEyebrow", children: "AI SOURCE MATCH" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { id: titleId, children: t("sourceMatch.title") }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: fill(t("sourceMatch.subtitle"), { n: result.candidateTotal ?? 0, matched: result.matchedCount ?? matchedResults.length }) })
+      ] }),
+      result.remaining > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-callout pcl-callout--warn", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "info", size: 16 }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: fill(t("sourceMatch.remaining"), { n: result.remaining }) })
+      ] }) : null,
+      matchedResults.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-sourceMatchToolbar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+          fill(t("sourceMatch.selected"), { n: selected.size }),
+          " / ",
+          matchedResults.length
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-textButton", onClick: () => setSelected(new Set(matchedResults.map((item) => item.entryId))), disabled: applying, children: t("sourceMatch.selectAll") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-textButton", onClick: () => setSelected(/* @__PURE__ */ new Set()), disabled: applying || selected.size === 0, children: t("sourceMatch.clear") })
+        ] })
+      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pcl-sourceMatchList", children: (result.results ?? []).map((item) => {
+        const matched = Boolean(item.matched && item.proposal);
+        const checked = matched && selected.has(item.entryId);
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("article", { className: `pcl-sourceMatchRow ${matched ? "is-matched" : "is-unmatched"} ${checked ? "is-checked" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "pcl-sourceMatchCheck", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "checkbox", checked, disabled: !matched || applying, onChange: () => toggle(item.entryId), "aria-label": item.title }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-sourceMatchMain", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-sourceMatchTitle", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: item.title }),
+              matched ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { tone: item.proposal.type === "github" ? "success" : "ai", children: t(`sourceMatch.type.${item.proposal.type}`) }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { tone: "warn", children: t("sourceMatch.unmatched") })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("code", { children: item.fileName }),
+            matched ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: item.proposal.type === "github" ? fill(t("sourceMatch.note.github"), { repo: `${item.proposal.owner}/${item.proposal.repo}`, glob: item.proposal.binding?.assetGlob ?? "*.jar" }) : fill(t("sourceMatch.note.catalog"), { source: item.proposal.source === "curseforge" ? "CurseForge" : "Modrinth", project: item.proposal.title ?? item.proposal.projectSlug ?? item.proposal.projectId }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("small", { children: [
+                fill(t("sourceMatch.confidence"), { level: t(`sourceMatch.confidence.${item.proposal.confidence ?? "low"}`) }),
+                item.proposal.reasonZh ? ` · ${item.proposal.reasonZh}` : ""
+              ] })
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: item.reasonZh ?? t("sourceMatch.unmatchedReason") })
+          ] })
+        ] }, item.entryId);
+      }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pcl-aiNote", children: t("sourceMatch.safety") })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("footer", { className: "pcl-modalFooter", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-modalActions pcl-modalActions--right", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-button pcl-button--quiet", onClick: onClose, disabled: applying, children: t("sourceMatch.cancel") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pcl-button pcl-button--ink", onClick: applySelected, disabled: applying || selected.size === 0, children: [
+        applying ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Spinner, {}) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "spark", size: 15 }),
+        applying ? t("sourceMatch.applying") : fill(t("sourceMatch.apply"), { n: selected.size })
+      ] })
+    ] }) })
+  ] });
+}
 
 // src/client.jsx
 var import_jsx_runtime6 = require("react/jsx-runtime");
@@ -9833,6 +9977,9 @@ function WorkshopApp({ t, lang }) {
   const [tabIndicator, setTabIndicator] = import_react6.default.useState({ left: 0, width: 0, ready: false });
   const [githubTarget, setGithubTarget] = import_react6.default.useState(null);
   const [githubAutoMatch, setGithubAutoMatch] = import_react6.default.useState(false);
+  const [sourceMatchResult, setSourceMatchResult] = import_react6.default.useState(null);
+  const [sourceMatching, setSourceMatching] = import_react6.default.useState(false);
+  const [sourceMatchApplying, setSourceMatchApplying] = import_react6.default.useState(false);
   const [crashDiagnosis, setCrashDiagnosis] = import_react6.default.useState(null);
   const [diagnosingCrash, setDiagnosingCrash] = import_react6.default.useState(false);
   const diagnosisEpochRef = import_react6.default.useRef(0);
@@ -10288,6 +10435,35 @@ function WorkshopApp({ t, lang }) {
       setAdopting(false);
     }
   }
+  async function matchAllSources() {
+    if (sourceMatching) return;
+    setSourceMatching(true);
+    try {
+      const result = await api("/sources/preview", { method: "POST", body: {} });
+      setSourceMatchResult(result);
+      if ((result.matchedCount ?? 0) === 0) showToast("info", tRef.current("sourceMatch.noMatch"));
+    } catch (error) {
+      showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+    } finally {
+      setSourceMatching(false);
+    }
+  }
+  async function applySourceMatches(matches) {
+    if (!Array.isArray(matches) || matches.length === 0 || sourceMatchApplying) return;
+    setSourceMatchApplying(true);
+    try {
+      const result = await api("/sources/apply", { method: "POST", body: { matches } });
+      setSourceMatchResult(null);
+      await loadBootstrap({ resetUpdates: true });
+      const applied = result.applied?.length ?? 0;
+      const skipped = result.skipped?.length ?? 0;
+      showToast(skipped > 0 ? "warning" : "success", skipped > 0 ? fill(tRef.current("sourceMatch.appliedWithSkipped"), { applied, skipped }) : fill(tRef.current("sourceMatch.applied"), { n: applied }));
+    } catch (error) {
+      showToast("error", fill(tRef.current("toast.actionError"), { message: errorText(tRef.current, error) }));
+    } finally {
+      setSourceMatchApplying(false);
+    }
+  }
   async function copyBackupPath(value) {
     try {
       if (navigator.clipboard?.writeText) {
@@ -10524,6 +10700,8 @@ function WorkshopApp({ t, lang }) {
               setGithubAutoMatch(true);
               setGithubTarget(entry);
             },
+            onMatchAllSources: () => void matchAllSources(),
+            matchingSources: sourceMatching,
             onGoDiscover: () => {
               switchTab("discover");
               setKind("mod");
@@ -10620,6 +10798,17 @@ function WorkshopApp({ t, lang }) {
           setGithubTarget(null);
         },
         onSaved: (mode, result) => void handleGitHubSaved(mode, result)
+      }
+    ) : null,
+    sourceMatchResult ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      SourceMatchDialog,
+      {
+        t,
+        lang,
+        result: sourceMatchResult,
+        onClose: () => setSourceMatchResult(null),
+        onApply: (matches) => void applySourceMatches(matches),
+        applying: sourceMatchApplying
       }
     ) : null,
     confirm ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
