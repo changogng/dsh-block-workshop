@@ -2158,3 +2158,437 @@
     transform: none !important;
   }
 }
+
+
+/* ── Smart Studio (Increments 1, 2, 3) ───────────────────────────────── */
+.pcl-studio {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pcl-studioSafety {
+  margin-top: 10px;
+}
+
+.pcl-studioNav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pcl-studioNavCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), background 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.pcl-studioNavCard:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.pcl-studioNavCard.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent-glow);
+}
+
+.pcl-studioNavTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.pcl-studioNavCard strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pcl-studioNavCard small {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.pcl-studioBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: pcl-fadeSlide 220ms var(--ease-out);
+}
+
+.pcl-studioCard {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pcl-studioCard--plan {
+  border-color: var(--accent);
+}
+
+.pcl-studioCardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pcl-studioCardHead h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pcl-studioCardHead p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.pcl-hwSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+
+.pcl-hwPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pcl-hwNote {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.pcl-tierGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pcl-tierCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.pcl-tierCard:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.pcl-tierCard.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pcl-tierCard strong {
+  font-size: 13.5px;
+}
+
+.pcl-tierCard small {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.pcl-themeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pcl-studioActionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pcl-studioCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.pcl-tokenBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--ink-muted);
+}
+
+.pcl-tokenBadge.is-ai {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.pcl-tokenMain {
+  white-space: nowrap;
+}
+
+.pcl-studioPlanSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pcl-studioPlanSection h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.pcl-studioChecklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pcl-studioRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out);
+}
+
+.pcl-studioRow:hover {
+  border-color: var(--border-strong);
+}
+
+.pcl-studioRowBody {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pcl-studioRowTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pcl-studioRowBody small {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.pcl-studioApplyBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.pcl-studioModeRow {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pcl-studioField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pcl-studioField label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.pcl-studioTextarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 68px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.pcl-studioTextarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.pcl-locStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pcl-locStat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+
+.pcl-locStat strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pcl-locStat span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.pcl-locLayers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pcl-locLayer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+
+.pcl-locLayer p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.pcl-locModList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pcl-locModRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+@media (max-width: 820px) {
+  .pcl-studioNav,
+  .pcl-tierGrid,
+  .pcl-themeGrid,
+  .pcl-locStats,
+  .pcl-locLayers {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcl-studioNavCard,
+  .pcl-tierCard,
+  .pcl-studioBody {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.pcl-locOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+
+.pcl-locSavings {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-1);
+  border: 1px dashed var(--border-strong);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.pcl-locReport {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 820px) {
+  .pcl-locOptions {
+    grid-template-columns: 1fr;
+  }
+}

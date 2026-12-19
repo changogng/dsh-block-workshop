@@ -2,6 +2,15 @@
 
 本项目按语义化版本记录每次发布的主要变更。
 
+## v1.8.0（智能工坊 / Smart Studio）
+
+- **智能性能调优**：用户手动点击“检测本机硬件”后，在本地读取 CPU 核心数、内存与显卡信息，推荐 `eco` / `balanced` / `high` / `ultra` 性能档位；生成包含优化模组、安全禁用（`.jar.disabled`）和 `options.txt` 参数的可审查方案，确认后应用。
+- **整合包搭建与改造**：新增建筑光影、机械动力、农业烹饪、冒险等主题与自然语言补充需求，按当前 Minecraft 版本与加载器解析模组/光影/资源包；支持新建独立 `versions/<name>/` 整合包，或对当前实例生成新增/禁用改造 Diff。
+- **一键全量汉化**：扫描模组 `en_us.json` / `zh_cn.json` 差异并估算 Token，使用术语库、去重、持久缓存与格式占位符校验生成独立中文资源包；可处理 FTB Quests / KubeJS 任务文本，并只读扫描 `.class` 硬编码英文导出字典，不修改或重打包任何模组 JAR。
+- **入口与工具**：新增「智能工坊」主标签页；新增 `/api/pclbox/studio/*` 路由与 `preview_smart_tuning`、`apply_smart_tuning`、`preview_pack_builder`、`apply_pack_builder`、`estimate_localization_tokens`、`apply_localization_pack` 等 Agent 工具动作。
+- **文档**：README 中英双语同步，将原先“未来企划”的硬件调优和一键整合包升级为已上线能力并补充汉化说明。
+- **测试**：125/125 通过（新增 8 项智能工坊端到端与单元测试）。
+
 ## v1.7.7.5（更新检查性能与界面打磨）
 
 - **Modrinth 批量更新检查**：对稳定版通道使用 `/v2/version_files/update` 按一组筛选条件批量查询最新版本；测试通道或批量接口不可用时并发回退到逐项目版本查询。项目版本查询增加进行中去重，重复项目只请求一次。

@@ -5,6 +5,7 @@ import { api, formatBytes, loaderLabel } from './api.js';
 import { BrandMark, BlockScene, Icon } from './icons.jsx';
 import { Spinner, Pill, Toast, handleTabArrowKeys } from './components.jsx';
 import { DiscoverView, DownloadsView, InstalledView, UpdatesView } from './panels.jsx';
+import { StudioView } from './studio.jsx';
 import { ConfigDialog, DetailDialog, PlanDialog, ConfirmDialog, GitHubBindingDialog } from './dialogs.jsx';
 
 const STYLE_ID = 'dsh-pclbox-style';
@@ -217,7 +218,7 @@ function WorkshopApp({ t, lang }) {
   const [bootLoading, setBootLoading] = React.useState(true);
   const [bootError, setBootError] = React.useState(null);
   const [refreshing, setRefreshing] = React.useState(false);
-  const TAB_ORDER = React.useMemo(() => ['discover', 'installed', 'updates', 'downloads'], []);
+  const TAB_ORDER = React.useMemo(() => ['discover', 'installed', 'updates', 'studio', 'downloads'], []);
   const [tab, setTab] = React.useState('discover');
   const [tabMotionActive, setTabMotionActive] = React.useState(false);
   const [tabDirection, setTabDirection] = React.useState('forward');
@@ -852,6 +853,7 @@ function WorkshopApp({ t, lang }) {
               ['discover', 'tabs.discover', null],
               ['installed', 'tabs.installed', installed.length],
               ['updates', 'tabs.updates', hasUpdateBadge ? updateCount : null],
+              ['studio', 'tabs.studio', null],
               ['downloads', 'tabs.downloads', jobBusy ? 1 : null],
             ].map(([id, labelKey, count]) => (
               <button
@@ -950,6 +952,20 @@ function WorkshopApp({ t, lang }) {
             diagnosingCrash={diagnosingCrash}
             onDiagnoseCrash={() => void runCrashDiagnosis()}
             busy={jobBusy}
+          />
+        ) : null}
+        {tab === 'studio' ? (
+          <StudioView
+            t={t}
+            lang={lang}
+            target={target}
+            aiAvailable={Boolean(data.ai?.available)}
+            busy={jobBusy}
+            onStartJob={(started) => {
+              setJob(started);
+              if (started?.id) void refreshJobsList();
+            }}
+            onToast={showToast}
           />
         ) : null}
         {tab === 'downloads' ? (

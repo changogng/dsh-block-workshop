@@ -21,6 +21,7 @@ Block Workshop is independently developed. It is not affiliated with, sponsored 
 - **A path for local files too**: local mods can be explicitly bound to GitHub Releases sources, with candidate previews, integrity checks and a manual AI source-matching button.
 - **AI is an optional assistant, not the default decision maker**: AI features such as search translation, recommendation research and source matching have explicit entry points or fallbacks; downloads, replacements and rollbacks still require user confirmation.
 - **Bilingual interface and documentation**: the Web UI, job messages and this documentation are available in Chinese and English.
+- **Smart Studio**: opt-in local hardware detection for performance tuning, theme-based modpack creation or modification, and localization scanning that builds Chinese resource packs, quest localization and a hardcoded-text dictionary.
 
 ## Installation
 
@@ -96,21 +97,28 @@ Check Block Workshop status, set the game folder to D:\Games\.minecraft, choose 
 | `preview_github_binding` | Preview GitHub Releases candidates and hash status without writing |
 | `bind_github_source` / `clear_github_source` | Persist or clear a local mod's GitHub Releases source (never deletes the JAR) |
 | `diagnose_crash` | Read-only diagnosis of recent post-update crash logs |
+| `preview_smart_tuning` / `apply_smart_tuning` | Preview or apply tuning mods and settings for a performance tier; hardware is probed locally only with `detect_hardware: true` |
+| `preview_pack_builder` / `apply_pack_builder` | Preview theme- or prompt-based plans, then create an isolated pack or modify the current instance |
+| `estimate_localization_tokens` / `apply_localization_pack` | Estimate localization gaps and token cost, or generate a Chinese resource pack and quest localization |
 | `job` | Read background job progress and results |
 
-## Future plans
+## Smart Studio (1.8)
 
-> These are planned directions. They are **not implemented yet** and have no delivery date; the current version does not include them.
+Every Smart Studio step is previewed and estimated first, and writes happen only after confirmation; operations that change the game directory create a snapshot first. Hardware information is read locally only after the user clicks **Detect Hardware**; it is never collected in the background or uploaded.
 
-### One-click beautiful modpack generation
+### Smart performance tuning
 
-We want to turn choosing a theme, selecting mods, configuring shaders and resource packs, and arranging settings into one reviewable flow. Based on a chosen play style, Minecraft version and loader, it would resolve a mutually compatible set, present a clear installation plan and trade-offs, and after confirmation create a separate modpack version directory. It would reuse the existing compatibility preflight, source validation and snapshot system rather than bypass them. Aesthetics and play style remain adjustable by the user; the recommendation would not be the only answer.
+Recommends an `eco`, `balanced`, `high` or `ultra` tier from CPU core count, RAM and GPU information, with manual override. The preview lists compatible optimization mods for the current loader, safe-disable suggestions (renamed to `.jar.disabled`), and performance values for `options.txt`; the selected plan is applied together after confirmation.
 
-### Automatic hardware-aware mod tuning
+### Pack builder and modifier
 
-The plan is to read user-authorized local hardware information (CPU, GPU, VRAM, RAM and so on), then suggest a more suitable mod set, shader/resource-pack tier and related settings with a reason for each adjustment. Performance profiles, manual overrides and whether local information may be read must stay under user control. Hardware details would not be uploaded in the background, and existing mods would not be deleted or replaced without confirmation. Exact support and detection methods will be evaluated before implementation.
+Uses themes such as building and shaders, Create technology, farming and cooking, or RPG adventure, or extra natural-language requirements, to resolve available mods, shaders and resource packs for the selected Minecraft version and loader. It can create an isolated `versions/<name>/` modpack, or produce a reviewable add/disable diff for the current instance before applying it.
 
-Both directions will keep the project's safety rules: preview first, confirm before changes, snapshot before modifying, and allow rollback after a failure.
+### One-click localization
+
+Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using a built-in glossary, deduplication and local cache to reduce repeated work. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps.
+
+Agent tool actions: `preview_smart_tuning` / `apply_smart_tuning`, `preview_pack_builder` / `apply_pack_builder`, and `estimate_localization_tokens` / `apply_localization_pack`.
 
 ## Security and data boundaries
 
@@ -140,6 +148,9 @@ dsh-block-workshop/
     mod-compat.js           mods.toml / fabric.mod.json / JarJar / @Mod compatibility checks
     github-releases.js      GitHub allowlist, bounded globs and integrity metadata
     crash-diagnose.js       read-only post-update crash attribution
+    hardware-tuner.js       local hardware probing and performance tuning plans
+    pack-builder.js         themed modpack plans and current-instance modification
+    localizer.js            localization gap scanning, translation cache and Chinese resource-pack generation
     downloader.js           bounded download pool, hop-by-hop URL checks and proxy support
     snapshots.js            pre-update snapshots, prevalidation and restoration
     catalog.js / modrinth.js  source catalog and Modrinth / CurseForge clients
@@ -148,9 +159,9 @@ dsh-block-workshop/
     zip.js / fs-utils.js    safe ZIP parsing and atomic filesystem helpers
     routes.js / tool.js     HTTP routes and the agent tool definition
     folder-picker.js / proxy.js / constants.js / errors.js
-  src/                      React source (client.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
+  src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 117 passing tests)
+  tests/                    built-in Node test suite (currently 125 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -160,7 +171,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 117 unit, integration and security regression tests
+npm test               # run all 125 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 

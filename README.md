@@ -21,6 +21,7 @@
 - **本地资源同样有路径**：本地纳管模组可显式绑定 GitHub Releases 来源，支持候选预览、完整性校验和手动触发的 AI 来源匹配。
 - **AI 是可选助手，不是默认决策者**：搜索翻译、整合包推荐、来源匹配等 AI 功能都有明确入口或回退；下载、替换与回滚仍由用户确认。
 - **中英双语界面与文档**：Web 界面、任务提示和介绍文档都提供中文与 English 版本。
+- **智能工坊**：按需本地检测硬件并给出性能调优方案，按主题创建或改造整合包，并扫描与生成实例汉化资源包、任务本地化与硬编码文本字典。
 
 ## 安装
 
@@ -90,21 +91,28 @@
 | `preview_github_binding` | 只读预览本地模组的 GitHub Releases 绑定候选与哈希状态 |
 | `bind_github_source` / `clear_github_source` | 持久化或解除本地模组的 GitHub Releases 来源绑定（不删 JAR） |
 | `diagnose_crash` | 只读诊断最近一次更新后的崩溃日志与关联更新 |
+| `preview_smart_tuning` / `apply_smart_tuning` | 按性能档位预览或应用优化模组与配置；`detect_hardware: true` 时才在本地探测硬件 |
+| `preview_pack_builder` / `apply_pack_builder` | 按主题或文字需求预览，并创建独立整合包或改造当前实例 |
+| `estimate_localization_tokens` / `apply_localization_pack` | 估算汉化缺口与 Token，或生成中文资源包和任务本地化 |
 | `job` | 查询后台任务进度与结果 |
 
-## 未来企划
+## 智能工坊（1.8）
 
-> 以下是规划中的方向，**尚未实现，也没有确定发布时间**；当前版本不包含这些能力。
+智能工坊中的每一步都先给出预览与估算，确认后才写入；会修改游戏目录的操作会先创建快照。硬件信息只在用户点击“检测本机硬件”后于本地读取，不会在后台采集或上传。
 
-### 一键生成优美整合包
+### 智能性能调优
 
-希望把“选主题、挑模组、配光影与资源包、整理配置”变成一个可审查的一键流程：按用户选择的玩法主题、Minecraft 版本与加载器，解析一套相互兼容的资源组合，给出清晰的安装计划和取舍说明，确认后再创建独立的整合包版本目录。它会复用现有的兼容性预检、来源校验与快照机制，而不是绕过它们；审美与玩法仍然可以由用户调整，不会把推荐当成唯一答案。
+按 CPU 核心数、内存和显卡信息推荐 `eco` / `balanced` / `high` / `ultra` 性能档位，也可以手动选择。预览会列出当前加载器兼容的优化模组、安全禁用建议（改名为 `.jar.disabled`）和 `options.txt` 性能参数，确认后统一应用。
 
-### 根据电脑性能自动调整模组
+### 整合包搭建与改造
 
-计划在本机读取用户授权的硬件信息（CPU、GPU、显存、内存等），据此建议更合适的模组集合、光影/资源包档位与相关配置，并解释每项调整的原因。性能档位、手动覆盖与“是否读取本机信息”都应由用户控制；不会在后台自动上传硬件资料，也不会未经确认就删除或替换现有模组。具体支持范围与识别方式会在实现前再评估。
+按建筑光影、机械动力、农业烹饪、冒险等主题，或按自然语言补充需求，解析当前 Minecraft 版本与加载器可用的模组、光影和资源包。可以创建独立的 `versions/<name>/` 整合包，也可以先对当前实例生成“新增/禁用”改造 Diff，再确认应用。
 
-这两项都会继续遵循项目的安全边界：先预览、再确认，修改前有快照，失败时可回滚。
+### 一键全量汉化
+
+扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用内置术语库、去重和本地缓存减少重复翻译。确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS 文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。
+
+对应 Agent 工具动作：`preview_smart_tuning` / `apply_smart_tuning`、`preview_pack_builder` / `apply_pack_builder`、`estimate_localization_tokens` / `apply_localization_pack`。
 
 ## 安全与数据边界
 
@@ -127,6 +135,9 @@ dsh-block-workshop/
     mod-compat.js           mods.toml / fabric.mod.json / JarJar / @Mod 兼容性预检
     github-releases.js      GitHub Releases 白名单校验、有界 glob 与完整性解析
     crash-diagnose.js       只读更新后崩溃日志归因引擎
+    hardware-tuner.js       本机硬件探测与性能调优计划
+    pack-builder.js         主题整合包方案与当前实例改造
+    localizer.js            汉化缺口扫描、翻译缓存与中文资源包生成
     downloader.js           有界并发下载池、逐跳 URL 校验与代理支持
     snapshots.js            实例更新前快照创建、预校验与原子恢复
     catalog.js / modrinth.js多源目录与 Modrinth / CurseForge 客户端
@@ -135,9 +146,9 @@ dsh-block-workshop/
     zip.js / fs-utils.js    安全 ZIP 解析与原子文件系统工具
     routes.js / tool.js     HTTP API 路由与 Agent 工具定义
     folder-picker.js / proxy.js / constants.js / errors.js
-  src/                      React 前端源码（client.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
+  src/                      React 前端源码（client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 117 项全量通过）
+  tests/                    Node 内置测试套件（当前 125 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -154,7 +165,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 117 项单元测试与集成/安全回归测试
+npm test               # 运行全部 125 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 
