@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: "@local/dsh-pclbox",
+  id: "dsh-block-workshop",
   factory(require) {
     var module = { exports: {} };
     var exports = module.exports;
