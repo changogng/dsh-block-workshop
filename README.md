@@ -186,6 +186,20 @@ npm test               # 运行全部 155 项单元测试与集成/安全回归�
 node --check client.js # 校验前端构建产物语法
 ```
 
+### Rust 原生模块
+
+纯数据的主机逻辑（兼容性判断、模组求解、版本规范化、崩溃分析、AI 辅助函数、实例配置解析等）位于 `rust/*-rs`，通过 napi-rs 导出给现有 JavaScript 模块使用。启用标记由 `rust-anything enable` 生成；原生模块无法加载时自动回退到 JavaScript 实现，`RUST_ANYTHING_MODE=old` 可强制回退。`rust/PORT_REPORT.md` 记录录制用例、gate 结果和当前启用的导出范围，`rust/DECISIONS.md` 说明保留在 JavaScript 的边界（网络、回调、时钟、URL 对象、大 Buffer、需要 `PclBoxError.code` 的校验器）。
+
+仓库随附 Windows x64 预编译 `.node`；重新构建需要 Rust 工具链与 MSVC Build Tools：
+
+```powershell
+cargo install rust-anything
+rust-anything build rust\mod-compat-rs  # 其余 crate 同理，在对应目录执行
+node --test tests/*.test.mjs
+```
+
+`zip-rs` 只启用输入很小的 `validateZipLimits` / `findWorldRoot`；`crc32`、`listZipEntries`、`readZipEntry`、`buildZip` 因大字节数组经 JSON 标记桥接过慢而保留在 JavaScript。`update-solver-rs` 的 Rust 核心不返回 `durationMs`，计时与自定义回调仍由 JavaScript 包装层负责。
+
 ## 历史与参考
 
 - English documentation: [README.en.md](README.en.md)

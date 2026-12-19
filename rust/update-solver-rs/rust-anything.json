@@ -1,0 +1,39 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "lib/update-solver.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "update-solver-rs",
+  "exports": [
+    {
+      "name": "solveModUpdatesCore",
+      "file": "lib/update-solver.js",
+      "line": 571,
+      "params": [
+        {
+          "name": "options",
+          "ts_type": "object",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "solveModUpdates",
+      "file": "lib/update-solver.js",
+      "line": 580,
+      "reason": "kept on request"
+    }
+  ],
+  "allocator": "rusty_alloc",
+  "end_state": "scaffold"
+}

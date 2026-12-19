@@ -1,0 +1,177 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "lib/mod-compat.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "mod-compat-rs",
+  "exports": [
+    {
+      "name": "parseForgeModsToml",
+      "file": "lib/mod-compat.js",
+      "line": 55,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "compareModVersions",
+      "file": "lib/mod-compat.js",
+      "line": 468,
+      "params": [
+        {
+          "name": "left",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "right",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "evaluateFabricPredicate",
+      "file": "lib/mod-compat.js",
+      "line": 580,
+      "params": [
+        {
+          "name": "predicate",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "version",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "evaluateVersionRange",
+      "file": "lib/mod-compat.js",
+      "line": 600,
+      "params": [
+        {
+          "name": "range",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "version",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "collectModCompatibilityIssues",
+      "file": "lib/mod-compat.js",
+      "line": 761,
+      "params": [
+        {
+          "name": "infos",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "newModCompatibilityIssues",
+      "file": "lib/mod-compat.js",
+      "line": 766,
+      "params": [
+        {
+          "name": "beforeInfos",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "afterInfos",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "annotationIssues",
+      "file": "lib/mod-compat.js",
+      "line": 772,
+      "params": [
+        {
+          "name": "modInfos",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "findModAnnotationValues",
+      "file": "lib/mod-compat.js",
+      "line": 170,
+      "reason": "reads zip entries through JS Buffers and zip.js"
+    },
+    {
+      "name": "readModJarInfo",
+      "file": "lib/mod-compat.js",
+      "line": 255,
+      "reason": "reads zip entries through JS Buffers and zip.js"
+    }
+  ],
+  "allocator": "rusty_alloc",
+  "end_state": "scaffold"
+}

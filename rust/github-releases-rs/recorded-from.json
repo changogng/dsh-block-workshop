@@ -1,0 +1,102 @@
+{
+  "unit": "lib/github-releases.js",
+  "files": 5,
+  "fingerprint": "6ae7c82a8dbe3322",
+  "file_sha256": {
+    "lib/constants.js": "604e7c70ebd3ab8ac009bf685d1b7cbf7ccf21cf9a6e0ed4115c88bff3a9ef13",
+    "lib/errors.js": "d11bc817826524720722f6e1c84c7ff19cf0c035b46f51baac195948f576f9fe",
+    "lib/fs-utils.js": "202d9fd8ee3164b476584703276c145d18d1dc46090b91e3ade70c4f6064f38b",
+    "lib/github-releases.js": "4e122bca54e1f43cc2100b38e84e7082f5070a3cbec3f40f20932a51863e1dca",
+    "lib/zip.js": "6bc86520e3967b1abe7bceeafb478495405e102f73a7969fd55fb066b1366059"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 1028,
+  "cases_hash": "8bdb8197b28abf1e",
+  "coverage": {
+    "lines": 1073,
+    "reached": 450,
+    "files": [
+      {
+        "file": "lib/constants.js",
+        "lines": 72,
+        "reached": 72,
+        "missed": ""
+      },
+      {
+        "file": "lib/errors.js",
+        "lines": 34,
+        "reached": 19,
+        "missed": "17-19, 24-25, 29-38"
+      },
+      {
+        "file": "lib/fs-utils.js",
+        "lines": 214,
+        "reached": 51,
+        "missed": "13-20, 24-33, 37-40, 44-49, 53-56, 60-75, 81-94, 98-101, 105-114, 118-119, 124-133, 137-141, 145-154, 158-169, 174-182, 186-204, 208-214, 225-237"
+      },
+      {
+        "file": "lib/github-releases.js",
+        "lines": 469,
+        "reached": 271,
+        "missed": "204-212, 214-233, 236-268, 274-278, 280-291, 293-340, 346-351, 428-451, 453-469, 471-481, 483-492, 494-496"
+      },
+      {
+        "file": "lib/zip.js",
+        "lines": 284,
+        "reached": 37,
+        "missed": "27-32, 36-70, 72-113, 117-135, 139-178, 185-208, 212-226, 230-235, 237-246, 248-260, 262-280, 282-283, 285-300"
+      }
+    ]
+  },
+  "generated": 1028,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "lib/constants.js",
+    "lib/errors.js",
+    "lib/fs-utils.js",
+    "lib/github-releases.js",
+    "lib/zip.js"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v22.19.0",
+    "v8": "12.4.254.21-node.29",
+    "icu": "77.1",
+    "unicode": "16.0",
+    "tz": "2025b",
+    "cldr": "47.0",
+    "intl_locale": "zh-CN"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "C:\\Users\\12798\\dsh-block-workshop\\rust\\github-releases-rs",
+      "--from-tests",
+      "--inputs",
+      "C:\\Users\\12798\\dsh-block-workshop\\rust\\github-releases-rs\\inputs.jsonl",
+      "--",
+      "node",
+      "--test",
+      "tests/github-releases.test.mjs"
+    ],
+    "cwd": "../.."
+  }
+}

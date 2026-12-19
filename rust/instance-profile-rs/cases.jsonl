@@ -1,0 +1,1266 @@
+{"fn":"normalizeIdToken","args":[{}],"ok":"objectobject","post":true}
+{"fn":"normalizeIdToken","args":[0],"ok":"0","post":true}
+{"fn":"normalizeIdToken","args":[["a",1]],"ok":"a1","post":true}
+{"fn":"normalizeIdToken","args":[null],"ok":"","post":true}
+{"fn":"normalizeIdToken","args":["x"],"ok":"x","post":true}
+{"fn":"normalizeIdToken","args":[[]],"ok":"","post":true}
+{"fn":"normalizeIdToken","args":[true],"ok":"true","post":true}
+{"fn":"normalizeIdToken","args":[{"a":"b"}],"ok":"objectobject","post":true}
+{"fn":"normalizeIdToken","args":[{"a":{"b":"c"}}],"ok":"objectobject","post":true}
+{"fn":"normalizeIdToken","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"objectobject","post":true}
+{"fn":"normalizeIdToken","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"objectobject","post":true}
+{"fn":"normalizeIdToken","args":[{"extra":{"keep":"v1"}}],"ok":"objectobject","post":true}
+{"fn":"normalizeIdToken","args":[{"extra":{"keep":"v1"},"value":null}],"ok":"objectobject","post":true}
+{"fn":"normalizeIdToken","args":[{"extra":{"keep":"v1"},"value":false}],"ok":"objectobject","post":true}
+{"fn":"normalizeIdToken","args":[{"extra":{"keep":"v1"},"value":0}],"ok":"objectobject","post":true}
+{"fn":"normalizeIdToken","args":[[3,1,2]],"ok":"312","post":true}
+{"fn":"normalizeBilingualToken","args":[null],"ok":"","post":true}
+{"fn":"normalizeBilingualToken","args":[{}],"ok":"objectobject","post":true}
+{"fn":"normalizeBilingualToken","args":[["a",1]],"ok":"a1","post":true}
+{"fn":"normalizeBilingualToken","args":[0],"ok":"0","post":true}
+{"fn":"normalizeBilingualToken","args":[true],"ok":"true","post":true}
+{"fn":"normalizeBilingualToken","args":[{"a":"b"}],"ok":"objectobject","post":true}
+{"fn":"normalizeBilingualToken","args":[[]],"ok":"","post":true}
+{"fn":"normalizeBilingualToken","args":[{"a":{"b":"c"}}],"ok":"objectobject","post":true}
+{"fn":"normalizeBilingualToken","args":["x"],"ok":"x","post":true}
+{"fn":"normalizeBilingualToken","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"objectobject","post":true}
+{"fn":"normalizeBilingualToken","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"objectobject","post":true}
+{"fn":"normalizeBilingualToken","args":[{"extra":{"keep":"v1"}}],"ok":"objectobject","post":true}
+{"fn":"normalizeBilingualToken","args":[{"extra":{"keep":"v1"},"value":null}],"ok":"objectobject","post":true}
+{"fn":"normalizeBilingualToken","args":[{"extra":{"keep":"v1"},"value":false}],"ok":"objectobject","post":true}
+{"fn":"normalizeBilingualToken","args":[{"extra":{"keep":"v1"},"value":0}],"ok":"objectobject","post":true}
+{"fn":"normalizeBilingualToken","args":[[3,1,2]],"ok":"312","post":true}
+{"fn":"isPclDisabledModName","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[true],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[0],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[null],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":["x"],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[{}],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[[]],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[{"extra":{"keep":"v1"}}],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[{"extra":{"keep":"v1"},"value":null}],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[{"extra":{"keep":"v1"},"value":false}],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[{"extra":{"keep":"v1"},"value":0}],"ok":false,"post":true}
+{"fn":"isPclDisabledModName","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"restorePclDisabledModName","args":[{"a":{"b":"c"}}],"ok":"[object Object]","post":true}
+{"fn":"restorePclDisabledModName","args":["x"],"ok":"x","post":true}
+{"fn":"restorePclDisabledModName","args":[{"a":"b"}],"ok":"[object Object]","post":true}
+{"fn":"restorePclDisabledModName","args":[0],"ok":"0","post":true}
+{"fn":"restorePclDisabledModName","args":[null],"ok":"","post":true}
+{"fn":"restorePclDisabledModName","args":[["a",1]],"ok":"a,1","post":true}
+{"fn":"restorePclDisabledModName","args":[true],"ok":"true","post":true}
+{"fn":"restorePclDisabledModName","args":[[]],"ok":"","post":true}
+{"fn":"restorePclDisabledModName","args":[{}],"ok":"[object Object]","post":true}
+{"fn":"restorePclDisabledModName","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"[object Object]","post":true}
+{"fn":"restorePclDisabledModName","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"[object Object]","post":true}
+{"fn":"restorePclDisabledModName","args":[{"extra":{"keep":"v1"}}],"ok":"[object Object]","post":true}
+{"fn":"restorePclDisabledModName","args":[{"extra":{"keep":"v1"},"value":null}],"ok":"[object Object]","post":true}
+{"fn":"restorePclDisabledModName","args":[{"extra":{"keep":"v1"},"value":false}],"ok":"[object Object]","post":true}
+{"fn":"restorePclDisabledModName","args":[{"extra":{"keep":"v1"},"value":0}],"ok":"[object Object]","post":true}
+{"fn":"restorePclDisabledModName","args":[[3,1,2]],"ok":"3,1,2","post":true}
+{"fn":"sanitizeOptionTweak","args":[[],["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":{"b":"c"}},0],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["x",0],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[0,true],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{},[]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[true,{"a":"b"}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":{"b":"c"}},null],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[null,"x"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[0,{"a":"b"}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":"b"},{}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[true,{}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":"b"},{"a":"b"}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[null,[]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[["a",1],{"a":"b"}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["x","X"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],{}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["x",["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":"b"},[]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[true,null],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[true,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[0,"x"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[null,{"a":"b"}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":{"b":"c"}},["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[true,0],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[["a",1],null],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[0,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[0,0],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[true,[]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[["a",1],true],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{},0],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["x",{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["x",{"a":"b"}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":"b"},"x"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{},true],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],0],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":"b"},["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":{"b":"c"}},{}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[null,null],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":{"b":"c"}},[]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["x",{}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[["a",1],{}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],"x"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["x",null],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{},{}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":{"b":"c"}},true],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[0,[]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":{"b":"c"}},"x"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[null,0],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{},null],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[["a",1],[]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{},["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":"b"},true],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],null],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],true],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[null,{}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":"b"},0],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{},"x"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],[]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{},{"a":"b"}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["x","x"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[null,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[null,["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[0,["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":"b"},null],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[["a",1],["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[["a",1],0],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[0,{}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["x",true],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[true,"x"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[["a",1],"x"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["x",[]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[true,["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[null,true],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[["a",1],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],{"a":"b"}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[true,true],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[0,null],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":["X","x"],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"extra":{"keep":"v1"}},["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"extra":{"keep":"v1"},"value":null},["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"extra":{"keep":"v1"},"value":false},["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[{"extra":{"keep":"v1"},"value":0},["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[3,1,2],["a",1]],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],{"extra":{"keep":"v1"}}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],{"extra":{"keep":"v1"},"value":null}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],{"extra":{"keep":"v1"},"value":false}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],{"extra":{"keep":"v1"},"value":0}],"ok":null,"post":true}
+{"fn":"sanitizeOptionTweak","args":[[],[3,1,2]],"ok":null,"post":true}
+{"fn":"parseOptionsTxt","args":["x"],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[[]],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[{}],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[{"a":{"b":"c"}}],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[{"a":"b"}],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[null],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[0],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[true],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[["a",1]],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[{"extra":{"keep":"v1"}}],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[{"extra":{"keep":"v1"},"value":null}],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[{"extra":{"keep":"v1"},"value":false}],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[{"extra":{"keep":"v1"},"value":0}],"ok":{"$map":[]},"post":true}
+{"fn":"parseOptionsTxt","args":[[3,1,2]],"ok":{"$map":[]},"post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},{"a":{"b":"c"}}],"ok":"[object Object]\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":{"b":"c"}},null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":"[object Object]\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[[],{}],"ok":"\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[["a",1],{"a":{"b":"c"}}],"ok":"a,1\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":"b"},null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":"[object Object]\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":"[object Object]\na:b\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[true,true],"ok":"true\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":["x","x"],"ok":"x\n0:x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[["a",1],0],"ok":"a,1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[true,[]],"ok":"true\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},true],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[0,0],"ok":"0\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[null,["a",1]],"ok":"0:a\n1:1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[null,[]],"ok":"\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[["a",1],[]],"ok":"a,1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":["x",0],"ok":"x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":{"b":"c"}},true],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[null,0],"ok":"\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[[],{"a":{"b":"c"}}],"ok":"a:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[null,{}],"ok":"\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":{"b":"c"}},{}],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},"x"],"ok":"[object Object]\n0:x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[[],{"a":"b"}],"ok":"a:b\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[true,"x"],"ok":"true\n0:x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":["x",["a",1]],"ok":"x\n0:a\n1:1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":"b"},0],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[true,{}],"ok":"true\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},[]],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},["a",1]],"ok":"[object Object]\n0:a\n1:1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},{"a":"b"}],"ok":"[object Object]\na:b\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":["x",{"a":"b"}],"ok":"x\na:b\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[[],0],"ok":"\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":"b"},"x"],"ok":"[object Object]\n0:x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[[],[]],"ok":"\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[[],true],"ok":"\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[["a",1],["a",1]],"ok":"a,1\n0:a\n1:1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[[],null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":"b"},["a",1]],"ok":"[object Object]\n0:a\n1:1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[[],["a",1]],"ok":"0:a\n1:1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[0,{"a":{"b":"c"}}],"ok":"0\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[["a",1],{}],"ok":"a,1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[["a",1],{"a":"b"}],"ok":"a,1\na:b\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[null,{"a":{"b":"c"}}],"ok":"a:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":{"b":"c"}},[]],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[0,{"a":"b"}],"ok":"0\na:b\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[["a",1],true],"ok":"a,1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[0,[]],"ok":"0\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":"b"},{}],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":"b"},{"a":"b"}],"ok":"[object Object]\na:b\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":{"b":"c"}},["a",1]],"ok":"[object Object]\n0:a\n1:1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[true,{"a":{"b":"c"}}],"ok":"true\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},{}],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[null,{"a":"b"}],"ok":"a:b\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[0,"x"],"ok":"0\n0:x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[true,0],"ok":"true\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[["a",1],"x"],"ok":"a,1\n0:x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":["x",null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[true,null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":{"b":"c"}},0],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[0,["a",1]],"ok":"0\n0:a\n1:1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":["x",{}],"ok":"x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[["a",1],null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[null,"x"],"ok":"0:x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[true,{"a":"b"}],"ok":"true\na:b\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":["x",{"a":{"b":"c"}}],"ok":"x\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[0,{}],"ok":"0\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},0],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":["x",true],"ok":"x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[null,true],"ok":"\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":["x",[]],"ok":"x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[0,true],"ok":"0\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[0,null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[null,null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":{"b":"c"}},"x"],"ok":"[object Object]\n0:x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[true,["a",1]],"ok":"true\n0:a\n1:1\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":"b"},[]],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[[],"x"],"ok":"0:x\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"a":"b"},true],"ok":"[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":["x","X"],"ok":"x\n0:X\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"ok":"[object Object]\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"ok":"[object Object]\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"extra":{"keep":"v1"}},{"a":{"b":"c"}}],"ok":"[object Object]\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"extra":{"keep":"v1"},"value":null},{"a":{"b":"c"}}],"ok":"[object Object]\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"extra":{"keep":"v1"},"value":false},{"a":{"b":"c"}}],"ok":"[object Object]\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{"extra":{"keep":"v1"},"value":0},{"a":{"b":"c"}}],"ok":"[object Object]\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[[3,1,2],{"a":{"b":"c"}}],"ok":"3,1,2\na:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"[object Object]\n2:4\n10:3\nzebra:1\napple:2\né:5\nApple:6\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"[object Object]\nn:9007199254740992\nf:1e+21\nt:0.1\nneg:-7\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},{"extra":{"keep":"v1"}}],"ok":"[object Object]\nextra:[object Object]\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},{"extra":{"keep":"v1"},"value":null}],"ok":"[object Object]\nextra:[object Object]\nvalue:null\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},{"extra":{"keep":"v1"},"value":false}],"ok":"[object Object]\nextra:[object Object]\nvalue:false\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},{"extra":{"keep":"v1"},"value":0}],"ok":"[object Object]\nextra:[object Object]\nvalue:0\n","post":true}
+{"fn":"applyOptionsTxtUpdates","args":[{},[3,1,2]],"ok":"[object Object]\n0:3\n1:1\n2:2\n","post":true}
+{"fn":"parseMcVersionParts","args":[true],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[["a",1]],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[null],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[{"a":{"b":"c"}}],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":["x"],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[0],"ok":{"major":0,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[{"a":"b"}],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[{}],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[[]],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[{"extra":{"keep":"v1"}}],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[{"extra":{"keep":"v1"},"value":null}],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[{"extra":{"keep":"v1"},"value":false}],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[{"extra":{"keep":"v1"},"value":0}],"ok":{"major":1,"minor":20,"patch":0},"post":true}
+{"fn":"parseMcVersionParts","args":[[3,1,2]],"ok":{"major":3,"minor":20,"patch":0},"post":true}
+{"fn":"resolveLoaderKey","args":[["a",1]],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[true],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[{}],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":["x"],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[null],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[[]],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[0],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[{"extra":{"keep":"v1"}}],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[{"extra":{"keep":"v1"},"value":null}],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[{"extra":{"keep":"v1"},"value":false}],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[{"extra":{"keep":"v1"},"value":0}],"ok":null,"post":true}
+{"fn":"resolveLoaderKey","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":["x","日本語のテキスト"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","emoji 👍🏽 mixstraße"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x",{"$undefined":true}],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[0,"a"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{},{"$undefined":true}],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[null,{"$undefined":true}],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[0,{"$undefined":true}],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":["x",".leading"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[true,"a.b.c"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"key_name-1"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},".leading日本語のテキスト"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"  padded  "],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"a😀b😀c"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[0,""],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"a:b:c"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":["x","abcns:key.path"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"abc"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":["x","hello world"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[{},"hello world"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[0,"hello"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"a..b"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[true,{"$undefined":true}],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"ab"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[true,"é"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},{"$undefined":true}],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[null],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[0,"  padded  "],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[0,"./x/**/*.jsonİstanbul"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[true,"😀日本語のテキスト"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[true,"trailing."],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"}],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[[],"ns:key.pathab"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[true],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[[],"tab\tseparated"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[true,"a😀b😀chello world"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"😀"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{}],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[0,"a😀b😀c"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"é"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"日本語のテキスト"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"ünïcödéHELLO"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[0,"src/a/b.tsHELLO"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[[],"ns:key.path"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":["x","line1\nline2./x/**/*.json"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"😀ns:key.path"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[0,"ab"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[0],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[true,"straßetab\tseparated"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":["x","😀"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"é"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":["x","é"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[null,"a..b"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[true,"key_name-1"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[{},"Hello World"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[[],"straße"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[null,"hello world"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[0,"key_name-1"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[0,"straßens:key.path"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"ns:key.path"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"a😀b😀c"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[true,"日本語のテキスト"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[true,"  padded  a.b.c"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[0,"Hello World"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[true,"hello world"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"src/a/b.ts"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},".leading"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[[],"abc"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[0,"emoji 👍🏽 mix"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[true,".leading"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[null,"a.b.c"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":["x","tab\tseparated"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"ab"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"a:b:c"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[[],{"$undefined":true}],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[true,"hello"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[0,"ΣΊΣΥΦΟΣ"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}}],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[0,"trailing."],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[null,"emoji 👍🏽 mixHELLO"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[true,""],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[0,"straße"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"éns:key.path"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],{"$undefined":true}],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"./x/**/*.jsona.b.c"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":["x","a:b:c"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"Hello WorldΣΊΣΥΦΟΣ"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[true,"a:b:c"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"a😀b😀c"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[0,"ns:key.path"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":["x","abctrailing."],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[[],"İstanbul./x/**/*.json"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[null,"tab\tseparated"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},""],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[true,"a..b"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"a"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"./x/**/*.json"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},".leading"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],":"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":["x","key_name-1"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"abca..b"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"./x/**/*.json"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[[],"aba..b"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"trailing."],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{},"Hello Worldsrc/a/b.ts"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[true,"abhello"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"abtab\tseparated"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"a.b.ca"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"ünïcödé"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":["x","emoji 👍🏽 mix"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"src/a/b.ts"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{},"é"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"hello world"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"hello"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[true,"😀"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[0,"tab\tseparated"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[null,"akey_name-1"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":["x","trailing.é"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[null,"a"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"Hello Worlda😀b😀c"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[[],".leading"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"line1\nline2"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":["x","x"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[null,"hello"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[0,"HELLO"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"{name} has {count} items"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[[],"HELLOtab\tseparated"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},":"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[true,"ΣΊΣΥΦΟΣ"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"straße"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"日本語のテキスト"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[null,"  padded  "],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":["x"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[null,"trailing."],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[0,"aba"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":["x","ns:key.path"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[true,"  padded  "],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":["ス","日本語のテキスト"],"ok":"ス","post":true}
+{"fn":"resolveDependencySlug","args":[[],"a.b.c"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":["x","straße"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[0,"é"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[0,"a.b.cabc"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[[],"Hello World"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"😀"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[true,"straße"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":["x","{name} has {count} items"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[null,"helloé"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"trailing."],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"emoji 👍🏽 mixa:b:c"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":["x","a..b"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"İstanbul"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{},"src/a/b.ts"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"a.b.c"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":["x","a"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[null,"{name} has {count} items"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[{},"./x/**/*.json"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"İstanbultrailing."],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"İstanbul"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{},"hello"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":["x","ab"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[null,"key_name-1"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[["a",1]],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[0,"a:b:cünïcödé"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[[],"tab\tseparatedhello world"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"key_name-1"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{},"a..b"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":["x","X"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],".leading"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"😀straße"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":["x","a.b.c"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":[{},"ΣΊΣΥΦΟΣ"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],""],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"{name} has {count} items"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[0,"line1\nline2İstanbul"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[{},"İstanbul"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[[]],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[{},"HELLO"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{},"﻿bom"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"src/a/b.tsa.b.c"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[0,"HELLOa..b"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[[],"{name} has {count} items"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"abcİstanbul"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[[],"trailing."],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[{},"ünïcödé  padded  "],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":"b"},"hello"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"a":{"b":"c"}},"HELLOns:key.path"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[0,"a:b:c"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[true,"src/a/b.ts"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[null,"./x/**/*.json"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"İstanbul"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"  padded  "],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[[],"ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[null,"abc"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[0,"trailing.a:b:c"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[0,"line1\nline2"],"ok":"0","post":true}
+{"fn":"resolveDependencySlug","args":[[],":"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":[null,"ΣΊΣΥΦΟΣHello World"],"ok":null,"post":true}
+{"fn":"resolveDependencySlug","args":["ΣΊΣΥΦΟ","ΣΊΣΥΦΟΣ"],"ok":"σίσυφο","post":true}
+{"fn":"resolveDependencySlug","args":[true,"emoji 👍🏽 mix"],"ok":"true","post":true}
+{"fn":"resolveDependencySlug","args":[["a",1],"日本語のテキスト"],"ok":"a,1","post":true}
+{"fn":"resolveDependencySlug","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"日本語のテキスト"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"日本語のテキスト"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"extra":{"keep":"v1"}},"日本語のテキスト"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"extra":{"keep":"v1"},"value":null},"日本語のテキスト"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"extra":{"keep":"v1"},"value":false},"日本語のテキスト"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[{"extra":{"keep":"v1"},"value":0},"日本語のテキスト"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":[[3,1,2],"日本語のテキスト"],"ok":"3,1,2","post":true}
+{"fn":"resolveDependencySlug","args":[{},"日本語のテキスト"],"ok":"[object object]","post":true}
+{"fn":"resolveDependencySlug","args":["x","héllo wörld"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","👍🏽 thumbs"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","日本語"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x",""],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","İstanbul"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","ılık ırmak"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","👨‍👩‍👧 family"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","a b"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","ΣΊΣΥΦΟΣ"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","a😀b"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","﻿bom"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","a²b x½ y①"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","aⅠb Ⅻ"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","a𐐀b 𝐀bc"],"ok":"x","post":true}
+{"fn":"resolveDependencySlug","args":["x","कि ٣٤"],"ok":"x","post":true}
+{"fn":"normalizeIdToken","args":[" Sodium-Extra 1.2.3 "],"ok":"sodiumextra123","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":1}}
+{"fn":"normalizeBilingualToken","args":[" Sodium-Extra 1.2.3 "],"ok":"sodiumextra123","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":2}}
+{"fn":"normalizeIdToken","args":["ÄÖÜ-ß-İstanbul-ΣΊΣΥΦΟΣ-ſ-K"],"ok":"istanbulk","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":3}}
+{"fn":"normalizeBilingualToken","args":["ÄÖÜ-ß-İstanbul-ΣΊΣΥΦΟΣ-ſ-K"],"ok":"istanbulk","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":4}}
+{"fn":"normalizeIdToken","args":["Minecraft__Sodium+[1.21.1]"],"ok":"minecraftsodium1211","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":5}}
+{"fn":"normalizeBilingualToken","args":["Minecraft__Sodium+[1.21.1]"],"ok":"minecraftsodium1211","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":6}}
+{"fn":"normalizeIdToken","args":["中文模组 钠 优化"],"ok":"","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":7}}
+{"fn":"normalizeBilingualToken","args":["中文模组 钠 优化"],"ok":"中文模组钠优化","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":8}}
+{"fn":"normalizeIdToken","args":["２３ＡＢＣ＿test"],"ok":"test","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":9}}
+{"fn":"normalizeBilingualToken","args":["２３ＡＢＣ＿test"],"ok":"test","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":10}}
+{"fn":"normalizeIdToken","args":["a\u0000b"],"ok":"ab","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":11}}
+{"fn":"normalizeBilingualToken","args":["a\u0000b"],"ok":"ab","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":12}}
+{"fn":"normalizeIdToken","args":["﻿BOM-strip "],"ok":"bomstrip","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":13}}
+{"fn":"normalizeBilingualToken","args":["﻿BOM-strip "],"ok":"bomstrip","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":14}}
+{"fn":"normalizeIdToken","args":["  \t\n "],"ok":"","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":15}}
+{"fn":"normalizeBilingualToken","args":["  \t\n "],"ok":"","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":16}}
+{"fn":"normalizeIdToken","args":["nextline"],"ok":"nextline","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":17}}
+{"fn":"normalizeBilingualToken","args":["nextline"],"ok":"nextline","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":18}}
+{"fn":"normalizeIdToken","args":["x😀y👍🏽z"],"ok":"xyz","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":19}}
+{"fn":"normalizeBilingualToken","args":["x😀y👍🏽z"],"ok":"xyz","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":20}}
+{"fn":"normalizeIdToken","args":["Áé"],"ok":"ae","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":21}}
+{"fn":"normalizeBilingualToken","args":["Áé"],"ok":"ae","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":22}}
+{"fn":"normalizeBilingualToken","args":["㐀䶿一鿿龥ꀀ"],"ok":"㐀䶿一鿿龥","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":23}}
+{"fn":"normalizeBilingualToken","args":["𠀀𠀁"],"ok":"","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":24}}
+{"fn":"normalizeBilingualToken","args":["汉字ABC123_- "],"ok":"汉字abc123","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":25}}
+{"fn":"normalizeBilingualToken","args":["日文かなカナ"],"ok":"日文","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":26}}
+{"fn":"normalizeBilingualToken","args":["한글"],"ok":"","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":27}}
+{"fn":"normalizeBilingualToken","args":["１２３"],"ok":"","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":28}}
+{"fn":"normalizeBilingualToken","args":["a b　c"],"ok":"abc","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":29}}
+{"fn":"normalizeIdToken","args":[{"$utf16":[55357]}],"ok":"","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":30}}
+{"fn":"normalizeBilingualToken","args":[{"$utf16":[55357,20013,25991,55357]}],"ok":"中文","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":31}}
+{"fn":"normalizeIdToken","args":[{"$num":"-0"}],"ok":"0","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":32}}
+{"fn":"normalizeIdToken","args":[{"$bigint":"123456789012345678901234567890"}],"ok":"123456789012345678901234567890","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":33}}
+{"fn":"isPclDisabledModName","args":["sodium-fabric-0.5.11+mc1.21.1.jar.disabled"],"ok":true,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":34}}
+{"fn":"restorePclDisabledModName","args":["sodium-fabric-0.5.11+mc1.21.1.jar.disabled"],"ok":"sodium-fabric-0.5.11+mc1.21.1.jar","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":35}}
+{"fn":"isPclDisabledModName","args":["foo.JAR.OLD"],"ok":true,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":36}}
+{"fn":"restorePclDisabledModName","args":["foo.JAR.OLD"],"ok":"foo.JAR","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":37}}
+{"fn":"isPclDisabledModName","args":["foo.jar.DISABLED"],"ok":true,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":38}}
+{"fn":"restorePclDisabledModName","args":["foo.jar.DISABLED"],"ok":"foo.jar","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":39}}
+{"fn":"isPclDisabledModName","args":["foo.JAR.DIſABLED"],"ok":true,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":40}}
+{"fn":"restorePclDisabledModName","args":["foo.JAR.DIſABLED"],"ok":"foo.JAR","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":41}}
+{"fn":"isPclDisabledModName","args":["foo.jar.olD"],"ok":true,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":42}}
+{"fn":"restorePclDisabledModName","args":["foo.jar.olD"],"ok":"foo.jar","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":43}}
+{"fn":"isPclDisabledModName","args":["foo.jar.disabled.bak"],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":44}}
+{"fn":"restorePclDisabledModName","args":["foo.jar.disabled.bak"],"ok":"foo.jar.disabled.bak","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":45}}
+{"fn":"isPclDisabledModName","args":["foo.jar.old2"],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":46}}
+{"fn":"restorePclDisabledModName","args":["foo.jar.old2"],"ok":"foo.jar.old2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":47}}
+{"fn":"isPclDisabledModName","args":["foo.jar"],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":48}}
+{"fn":"restorePclDisabledModName","args":["foo.jar"],"ok":"foo.jar","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":49}}
+{"fn":"isPclDisabledModName","args":["foo.jar.disabled\n"],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":50}}
+{"fn":"restorePclDisabledModName","args":["foo.jar.disabled\n"],"ok":"foo.jar.disabled\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":51}}
+{"fn":"isPclDisabledModName","args":[".jar.disabled"],"ok":true,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":52}}
+{"fn":"restorePclDisabledModName","args":[".jar.disabled"],"ok":".jar","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":53}}
+{"fn":"isPclDisabledModName","args":["foo.jar.disabled "],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":54}}
+{"fn":"restorePclDisabledModName","args":["foo.jar.disabled "],"ok":"foo.jar.disabled ","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":55}}
+{"fn":"isPclDisabledModName","args":["x.old"],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":56}}
+{"fn":"restorePclDisabledModName","args":["x.old"],"ok":"x","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":57}}
+{"fn":"isPclDisabledModName","args":["old"],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":58}}
+{"fn":"restorePclDisabledModName","args":["old"],"ok":"old","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":59}}
+{"fn":"isPclDisabledModName","args":["a.old.old"],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":60}}
+{"fn":"restorePclDisabledModName","args":["a.old.old"],"ok":"a.old","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":61}}
+{"fn":"isPclDisabledModName","args":["x.disabled"],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":62}}
+{"fn":"restorePclDisabledModName","args":["x.disabled"],"ok":"x","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":63}}
+{"fn":"isPclDisabledModName","args":["x.DISABLED"],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":64}}
+{"fn":"restorePclDisabledModName","args":["x.DISABLED"],"ok":"x","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":65}}
+{"fn":"isPclDisabledModName","args":["x.Diſabled"],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":66}}
+{"fn":"restorePclDisabledModName","args":["x.Diſabled"],"ok":"x","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":67}}
+{"fn":"isPclDisabledModName","args":["﻿x.jar.disabled"],"ok":true,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":68}}
+{"fn":"restorePclDisabledModName","args":["﻿x.jar.disabled"],"ok":"﻿x.jar","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":69}}
+{"fn":"isPclDisabledModName","args":["😀.jar.disabled"],"ok":true,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":70}}
+{"fn":"restorePclDisabledModName","args":["😀.jar.disabled"],"ok":"😀.jar","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":71}}
+{"fn":"restorePclDisabledModName","args":["a.disabled.old"],"ok":"a.disabled","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":72}}
+{"fn":"restorePclDisabledModName","args":["a.OLD.disabled"],"ok":"a.OLD","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":73}}
+{"fn":"restorePclDisabledModName","args":[{"$utf16":[55357,46,111,108,100]}],"ok":{"$utf16":[55357]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":74}}
+{"fn":"restorePclDisabledModName","args":[{"$utf16":[55357,65]}],"ok":{"$utf16":[55357,65]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":75}}
+{"fn":"isPclDisabledModName","args":[{"$utf16":[55357]}],"ok":false,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":76}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","16"],"ok":"16","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":77}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","2"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":78}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","32"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":79}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","1"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":80}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","33"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":81}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","-5"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":82}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","12abc"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":83}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance"," 16 "],"ok":"16","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":84}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","\t20\n"],"ok":"20","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":85}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","2147483648"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":86}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","99999999999999999999999999999999999999999999999999"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":87}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance",""],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":88}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","  "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":89}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","0x10"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":90}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","+12"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":91}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","0012"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":92}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","12.9"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":93}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","1e2"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":94}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","NaN"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":95}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","Infinity"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":96}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","4"],"ok":"4","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":97}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","5"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":98}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","10"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":99}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","0"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":100}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","3"],"ok":"3","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":101}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","01"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":102}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","-0"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":103}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","1.0"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":104}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","TRUE"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":105}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","False"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":106}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance"," true "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":107}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","yes"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":108}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","7"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":109}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","8"],"ok":"8","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":110}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","-1"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":111}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","9"],"ok":"9","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":112}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","260"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":113}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","261"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":114}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","144"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":115}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","16"],"ok":"16","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":116}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","2"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":117}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","32"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":118}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","1"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":119}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","33"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":120}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","-5"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":121}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","12abc"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":122}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance"," 16 "],"ok":"16","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":123}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","\t20\n"],"ok":"20","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":124}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","2147483648"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":125}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","99999999999999999999999999999999999999999999999999"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":126}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance",""],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":127}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","  "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":128}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","0x10"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":129}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","+12"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":130}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","0012"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":131}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","12.9"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":132}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","1e2"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":133}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","NaN"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":134}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","Infinity"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":135}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","4"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":136}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","5"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":137}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","10"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":138}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","0"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":139}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","3"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":140}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","01"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":141}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","-0"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":142}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","1.0"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":143}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","TRUE"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":144}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","False"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":145}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance"," true "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":146}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","yes"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":147}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","7"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":148}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","8"],"ok":"8","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":149}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","-1"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":150}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","9"],"ok":"9","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":151}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","260"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":152}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","261"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":153}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","144"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":154}}
+{"fn":"sanitizeOptionTweak","args":["particles","16"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":155}}
+{"fn":"sanitizeOptionTweak","args":["particles","2"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":156}}
+{"fn":"sanitizeOptionTweak","args":["particles","32"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":157}}
+{"fn":"sanitizeOptionTweak","args":["particles","1"],"ok":"1","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":158}}
+{"fn":"sanitizeOptionTweak","args":["particles","33"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":159}}
+{"fn":"sanitizeOptionTweak","args":["particles","-5"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":160}}
+{"fn":"sanitizeOptionTweak","args":["particles","12abc"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":161}}
+{"fn":"sanitizeOptionTweak","args":["particles"," 16 "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":162}}
+{"fn":"sanitizeOptionTweak","args":["particles","\t20\n"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":163}}
+{"fn":"sanitizeOptionTweak","args":["particles","2147483648"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":164}}
+{"fn":"sanitizeOptionTweak","args":["particles","99999999999999999999999999999999999999999999999999"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":165}}
+{"fn":"sanitizeOptionTweak","args":["particles",""],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":166}}
+{"fn":"sanitizeOptionTweak","args":["particles","  "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":167}}
+{"fn":"sanitizeOptionTweak","args":["particles","0x10"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":168}}
+{"fn":"sanitizeOptionTweak","args":["particles","+12"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":169}}
+{"fn":"sanitizeOptionTweak","args":["particles","0012"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":170}}
+{"fn":"sanitizeOptionTweak","args":["particles","12.9"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":171}}
+{"fn":"sanitizeOptionTweak","args":["particles","1e2"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":172}}
+{"fn":"sanitizeOptionTweak","args":["particles","NaN"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":173}}
+{"fn":"sanitizeOptionTweak","args":["particles","Infinity"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":174}}
+{"fn":"sanitizeOptionTweak","args":["particles","4"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":175}}
+{"fn":"sanitizeOptionTweak","args":["particles","5"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":176}}
+{"fn":"sanitizeOptionTweak","args":["particles","10"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":177}}
+{"fn":"sanitizeOptionTweak","args":["particles","0"],"ok":"0","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":178}}
+{"fn":"sanitizeOptionTweak","args":["particles","3"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":179}}
+{"fn":"sanitizeOptionTweak","args":["particles","01"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":180}}
+{"fn":"sanitizeOptionTweak","args":["particles","-0"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":181}}
+{"fn":"sanitizeOptionTweak","args":["particles","1.0"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":182}}
+{"fn":"sanitizeOptionTweak","args":["particles","TRUE"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":183}}
+{"fn":"sanitizeOptionTweak","args":["particles","False"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":184}}
+{"fn":"sanitizeOptionTweak","args":["particles"," true "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":185}}
+{"fn":"sanitizeOptionTweak","args":["particles","yes"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":186}}
+{"fn":"sanitizeOptionTweak","args":["particles","7"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":187}}
+{"fn":"sanitizeOptionTweak","args":["particles","8"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":188}}
+{"fn":"sanitizeOptionTweak","args":["particles","-1"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":189}}
+{"fn":"sanitizeOptionTweak","args":["particles","9"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":190}}
+{"fn":"sanitizeOptionTweak","args":["particles","260"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":191}}
+{"fn":"sanitizeOptionTweak","args":["particles","261"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":192}}
+{"fn":"sanitizeOptionTweak","args":["particles","144"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":193}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","16"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":194}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","2"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":195}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","32"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":196}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","1"],"ok":"1","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":197}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","33"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":198}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","-5"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":199}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","12abc"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":200}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode"," 16 "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":201}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","\t20\n"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":202}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","2147483648"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":203}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","99999999999999999999999999999999999999999999999999"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":204}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode",""],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":205}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","  "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":206}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","0x10"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":207}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","+12"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":208}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","0012"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":209}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","12.9"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":210}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","1e2"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":211}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","NaN"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":212}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","Infinity"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":213}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","4"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":214}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","5"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":215}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","10"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":216}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","0"],"ok":"0","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":217}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","3"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":218}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","01"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":219}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","-0"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":220}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","1.0"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":221}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","TRUE"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":222}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","False"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":223}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode"," true "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":224}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","yes"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":225}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","7"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":226}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","8"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":227}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","-1"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":228}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","9"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":229}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","260"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":230}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","261"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":231}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","144"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":232}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","16"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":233}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","2"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":234}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","32"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":235}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","1"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":236}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","33"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":237}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","-5"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":238}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","12abc"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":239}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows"," 16 "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":240}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","\t20\n"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":241}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","2147483648"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":242}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","99999999999999999999999999999999999999999999999999"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":243}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows",""],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":244}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","  "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":245}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","0x10"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":246}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","+12"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":247}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","0012"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":248}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","12.9"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":249}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","1e2"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":250}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","NaN"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":251}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","Infinity"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":252}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","4"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":253}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","5"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":254}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","10"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":255}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","0"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":256}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","3"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":257}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","01"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":258}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","-0"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":259}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","1.0"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":260}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","TRUE"],"ok":"true","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":261}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","False"],"ok":"false","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":262}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows"," true "],"ok":"true","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":263}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","yes"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":264}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","7"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":265}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","8"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":266}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","-1"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":267}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","9"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":268}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","260"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":269}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","261"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":270}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","144"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":271}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","16"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":272}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","2"],"ok":"2","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":273}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","32"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":274}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","1"],"ok":"1","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":275}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","33"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":276}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","-5"],"ok":"0","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":277}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","12abc"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":278}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius"," 16 "],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":279}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","\t20\n"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":280}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","2147483648"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":281}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","99999999999999999999999999999999999999999999999999"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":282}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius",""],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":283}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","  "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":284}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","0x10"],"ok":"0","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":285}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","+12"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":286}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","0012"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":287}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","12.9"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":288}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","1e2"],"ok":"1","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":289}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","NaN"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":290}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","Infinity"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":291}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","4"],"ok":"4","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":292}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","5"],"ok":"5","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":293}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","10"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":294}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","0"],"ok":"0","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":295}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","3"],"ok":"3","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":296}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","01"],"ok":"1","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":297}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","-0"],"ok":"0","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":298}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","1.0"],"ok":"1","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":299}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","TRUE"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":300}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","False"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":301}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius"," true "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":302}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","yes"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":303}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","7"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":304}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","8"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":305}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","-1"],"ok":"0","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":306}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","9"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":307}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","260"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":308}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","261"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":309}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","144"],"ok":"7","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":310}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","16"],"ok":"16","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":311}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","2"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":312}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","32"],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":313}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","1"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":314}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","33"],"ok":"33","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":315}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","-5"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":316}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","12abc"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":317}}
+{"fn":"sanitizeOptionTweak","args":["maxFps"," 16 "],"ok":"16","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":318}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","\t20\n"],"ok":"20","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":319}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","2147483648"],"ok":"260","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":320}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","99999999999999999999999999999999999999999999999999"],"ok":"260","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":321}}
+{"fn":"sanitizeOptionTweak","args":["maxFps",""],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":322}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","  "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":323}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","0x10"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":324}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","+12"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":325}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","0012"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":326}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","12.9"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":327}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","1e2"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":328}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","NaN"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":329}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","Infinity"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":330}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","4"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":331}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","5"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":332}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","10"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":333}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","0"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":334}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","3"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":335}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","01"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":336}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","-0"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":337}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","1.0"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":338}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","TRUE"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":339}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","False"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":340}}
+{"fn":"sanitizeOptionTweak","args":["maxFps"," true "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":341}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","yes"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":342}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","7"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":343}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","8"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":344}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","-1"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":345}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","9"],"ok":"10","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":346}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","260"],"ok":"260","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":347}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","261"],"ok":"260","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":348}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","144"],"ok":"144","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":349}}
+{"fn":"sanitizeOptionTweak","args":[" renderDistance ","12"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":350}}
+{"fn":"sanitizeOptionTweak","args":["﻿renderDistance ","12"],"ok":"12","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":351}}
+{"fn":"sanitizeOptionTweak","args":["renderdistance","12"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":352}}
+{"fn":"sanitizeOptionTweak","args":["RenderDistance","12"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":353}}
+{"fn":"sanitizeOptionTweak","args":["unknownKey","12"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":354}}
+{"fn":"sanitizeOptionTweak","args":["","12"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":355}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance\u0000","12"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":356}}
+{"fn":"sanitizeOptionTweak","args":[null,"12"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":357}}
+{"fn":"sanitizeOptionTweak","args":[{"$num":"-0"},"12"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":358}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance",{"$num":"42"}],"ok":"32","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":359}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance",24],"ok":"24","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":360}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","İ"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":361}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","１２"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":362}}
+{"fn":"parseOptionsTxt","args":["﻿renderDistance:12\npartyHats:true\n"],"ok":{"$map":[["renderDistance","12"],["partyHats","true"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":363}}
+{"fn":"parseOptionsTxt","args":["a:1\r\nb:2\nc:3\r\n"],"ok":{"$map":[["a","1"],["b","2"],["c","3"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":364}}
+{"fn":"parseOptionsTxt","args":["a:1\rb:2"],"ok":{"$map":[["a","1\rb:2"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":365}}
+{"fn":"parseOptionsTxt","args":["a:1\na:2\n"],"ok":{"$map":[["a","2"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":366}}
+{"fn":"parseOptionsTxt","args":["lang:en_us:foo"],"ok":{"$map":[["lang","en_us:foo"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":367}}
+{"fn":"parseOptionsTxt","args":[":x\n"],"ok":{"$map":[]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":368}}
+{"fn":"parseOptionsTxt","args":[":\n"],"ok":{"$map":[]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":369}}
+{"fn":"parseOptionsTxt","args":["   :1"],"ok":{"$map":[]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":370}}
+{"fn":"parseOptionsTxt","args":["key   :   value   \r\n"],"ok":{"$map":[["key","value"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":371}}
+{"fn":"parseOptionsTxt","args":["  spacedKey\t:\tvalue with spaces  "],"ok":{"$map":[["spacedKey","value with spaces"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":372}}
+{"fn":"parseOptionsTxt","args":["http://example.com/path"],"ok":{"$map":[["http","//example.com/path"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":373}}
+{"fn":"parseOptionsTxt","args":["a:b\n\n\n"],"ok":{"$map":[["a","b"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":374}}
+{"fn":"parseOptionsTxt","args":["\n\n"],"ok":{"$map":[]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":375}}
+{"fn":"parseOptionsTxt","args":[""],"ok":{"$map":[]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":376}}
+{"fn":"parseOptionsTxt","args":["renderDistance:12\r\nrenderDistance:16\r\n"],"ok":{"$map":[["renderDistance","16"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":377}}
+{"fn":"parseOptionsTxt","args":[" nbspKey　: value"],"ok":{"$map":[["nbspKey","value"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":378}}
+{"fn":"parseOptionsTxt","args":["x:y"],"ok":{"$map":[["x","y"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":379}}
+{"fn":"parseOptionsTxt","args":["a:1\r\r\nb:2"],"ok":{"$map":[["a","1"],["b","2"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":380}}
+{"fn":"parseOptionsTxt","args":["a:1\n\rb:2"],"ok":{"$map":[["a","1"],["b","2"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":381}}
+{"fn":"parseOptionsTxt","args":["emptyval:"],"ok":{"$map":[["emptyval",""]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":382}}
+{"fn":"parseOptionsTxt","args":["colon::"],"ok":{"$map":[["colon",":"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":383}}
+{"fn":"parseOptionsTxt","args":["line no colon"],"ok":{"$map":[]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":384}}
+{"fn":"parseOptionsTxt","args":["😀key:😀value"],"ok":{"$map":[["😀key","😀value"]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":385}}
+{"fn":"parseOptionsTxt","args":[{"$utf16":[65,58,55357]}],"ok":{"$map":[["A",{"$utf16":[55357]}]]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":386}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12\nmaxFps:60\n",{"renderDistance":"16"}],"ok":"renderDistance:16\nmaxFps:60\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":387}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12\r\nmaxFps:60\r\n",{"renderDistance":"16","maxFps":"120"}],"ok":"renderDistance:16\nmaxFps:120\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":388}}
+{"fn":"applyOptionsTxtUpdates","args":["﻿renderDistance:12\npartyHats:true\n",{"renderDistance":"16","simulationDistance":"8"}],"ok":"renderDistance:16\npartyHats:true\n\nsimulationDistance:8\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":389}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12\n",{"maxFps":"144"}],"ok":"renderDistance:12\n\nmaxFps:144\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":390}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12\n",{}],"ok":"renderDistance:12\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":391}}
+{"fn":"applyOptionsTxtUpdates","args":["",{"renderDistance":"16"}],"ok":"renderDistance:16\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":392}}
+{"fn":"applyOptionsTxtUpdates","args":["\n",{"a":"1"}],"ok":"\n\na:1\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":393}}
+{"fn":"applyOptionsTxtUpdates","args":["\r\n",{"a":"1"}],"ok":"\n\na:1\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":394}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1\na:2\n",{"a":"3"}],"ok":"a:3\na:2\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":395}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1\nb:2",{"a":"9","c":"3"}],"ok":"a:9\nb:2\nc:3\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":396}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1\r\nb:2\r\n",{"a":"9"}],"ok":"a:9\nb:2\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":397}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12\n\n",{"renderDistance":"16"}],"ok":"renderDistance:16\n\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":398}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12\n\n",{}],"ok":"renderDistance:12\n\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":399}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance : 12\n",{"renderDistance":"16"}],"ok":"renderDistance:16\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":400}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12",{"renderDistance":null}],"ok":"renderDistance:null\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":401}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12",{"renderDistance":24}],"ok":"renderDistance:24\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":402}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12",{"renderDistance":true}],"ok":"renderDistance:true\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":403}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12",{"renderDistance":["a","b"]}],"ok":"renderDistance:a,b\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":404}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:12",{"renderDistance":{}}],"ok":"renderDistance:[object Object]\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":405}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1",{}],"ok":"a:1\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":406}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1",{}],"ok":"a:1\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":407}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1",{"2":"two","10":"ten","4294967294":"idx","zebra":"z","apple":"a","01":"bad","4294967295":"max"}],"ok":"a:1\n2:two\n10:ten\n4294967294:idx\nzebra:z\napple:a\n01:bad\n4294967295:max\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":408}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1",["x","y"]],"ok":"a:1\n0:x\n1:y\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":409}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1","xyz"],"ok":"a:1\n0:x\n1:y\n2:z\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":410}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1",0],"ok":"a:1\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":411}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1",true],"ok":"a:1\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":412}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1",{}],"ok":"a:1\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":413}}
+{"fn":"applyOptionsTxtUpdates","args":["x",{"x":"1"}],"ok":"x\nx:1\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":414}}
+{"fn":"applyOptionsTxtUpdates","args":["",{}],"ok":"\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":415}}
+{"fn":"applyOptionsTxtUpdates","args":["",{"a":"1"}],"ok":"a:1\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":416}}
+{"fn":"applyOptionsTxtUpdates","args":["  :v\nreal:1\n",{"real":"2"}],"ok":"  :v\nreal:2\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":417}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1\nb:2\nc:3\n",{"b":"22","d":"4"}],"ok":"a:1\nb:22\nc:3\n\nd:4\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":418}}
+{"fn":"applyOptionsTxtUpdates","args":["dup:1\ndup:2\nkeep:3\n",{"dup":"0"}],"ok":"dup:0\ndup:2\nkeep:3\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":419}}
+{"fn":"applyOptionsTxtUpdates","args":["﻿renderDistance:12",{"renderDistance":"16"}],"ok":"renderDistance:16\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":420}}
+{"fn":"applyOptionsTxtUpdates","args":["key with:colon:value\n",{"key with":"x"}],"ok":"key with:x\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":421}}
+{"fn":"applyOptionsTxtUpdates","args":["ключ:значение\n",{"ключ":"новое"}],"ok":"ключ:новое\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":422}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1\rb:2\n",{"a":"9"}],"ok":"a:9\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":423}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1\u0000b:2\n",{"a":"9"}],"ok":"a:9\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":424}}
+{"fn":"applyOptionsTxtUpdates","args":["😀:1\n",{"😀":"2"}],"ok":"😀:2\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":425}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1\n",{"a":"多行\n值"}],"ok":"a:多行\n值\n","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":426}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1",{"$utf16":[55357,65]}],"ok":{"$utf16":[97,58,49,10,48,58,55357,10,49,58,65,10]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":427}}
+{"fn":"applyOptionsTxtUpdates","args":["a:1",[{"$utf16":[55357]}]],"ok":{"$utf16":[97,58,49,10,48,58,55357,10]},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":428}}
+{"fn":"parseMcVersionParts","args":["1.20.1"],"ok":{"major":1,"minor":20,"patch":1},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":429}}
+{"fn":"parseMcVersionParts","args":["1.21"],"ok":{"major":1,"minor":21,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":430}}
+{"fn":"parseMcVersionParts","args":["1.20.4-forge"],"ok":{"major":1,"minor":20,"patch":4},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":431}}
+{"fn":"parseMcVersionParts","args":["1.21.1-neoforge"],"ok":{"major":1,"minor":21,"patch":1},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":432}}
+{"fn":"parseMcVersionParts","args":[" 1 . 20 . 1 "],"ok":{"major":1,"minor":20,"patch":1},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":433}}
+{"fn":"parseMcVersionParts","args":["+1.-2.3"],"ok":{"major":1,"minor":-2,"patch":3},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":434}}
+{"fn":"parseMcVersionParts","args":["-0.0.0"],"ok":{"major":{"$num":"-0"},"minor":0,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":435}}
+{"fn":"parseMcVersionParts","args":["1..2"],"ok":{"major":1,"minor":20,"patch":2},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":436}}
+{"fn":"parseMcVersionParts","args":[""],"ok":{"major":1,"minor":20,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":437}}
+{"fn":"parseMcVersionParts","args":["abc"],"ok":{"major":1,"minor":20,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":438}}
+{"fn":"parseMcVersionParts","args":["1e2.2"],"ok":{"major":1,"minor":2,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":439}}
+{"fn":"parseMcVersionParts","args":["999999999999999999999.2"],"ok":{"major":1e+21,"minor":2,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":440}}
+{"fn":"parseMcVersionParts","args":["1.20.1.5"],"ok":{"major":1,"minor":20,"patch":1},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":441}}
+{"fn":"parseMcVersionParts","args":["1.21.1"],"ok":{"major":1,"minor":21,"patch":1},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":442}}
+{"fn":"parseMcVersionParts","args":["1.8.9"],"ok":{"major":1,"minor":8,"patch":9},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":443}}
+{"fn":"parseMcVersionParts","args":["0"],"ok":{"major":0,"minor":20,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":444}}
+{"fn":"parseMcVersionParts","args":["1.21.0"],"ok":{"major":1,"minor":21,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":445}}
+{"fn":"parseMcVersionParts","args":["24w14a"],"ok":{"major":24,"minor":20,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":446}}
+{"fn":"parseMcVersionParts","args":["1.20.4\r"],"ok":{"major":1,"minor":20,"patch":4},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":447}}
+{"fn":"parseMcVersionParts","args":["１.２０.１"],"ok":{"major":1,"minor":20,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":448}}
+{"fn":"parseMcVersionParts","args":["1.-0.2"],"ok":{"major":1,"minor":{"$num":"-0"},"patch":2},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":449}}
+{"fn":"parseMcVersionParts","args":[{"$num":"1.21"}],"ok":{"major":1,"minor":21,"patch":0},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":450}}
+{"fn":"parseMcVersionParts","args":[["1.20.1"]],"ok":{"major":1,"minor":20,"patch":1},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":451}}
+{"fn":"resolveLoaderKey","args":[{"loader":"neoforge","minecraftVersion":"1.21"}],"ok":"neoforge-modern","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":452}}
+{"fn":"resolveLoaderKey","args":[{"loader":"neoforge","minecraftVersion":"1.21.1"}],"ok":"neoforge-modern","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":453}}
+{"fn":"resolveLoaderKey","args":[{"loader":"neoforge","minecraftVersion":"1.20.4"}],"ok":"forge","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":454}}
+{"fn":"resolveLoaderKey","args":[{"loader":"neoforge","minecraftVersion":"1.21.0"}],"ok":"neoforge-modern","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":455}}
+{"fn":"resolveLoaderKey","args":[{"loader":"neoforge","minecraftVersion":"2.0"}],"ok":"forge","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":456}}
+{"fn":"resolveLoaderKey","args":[{"loader":"NeoForge","minecraftVersion":"1.21"}],"ok":"neoforge-modern","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":457}}
+{"fn":"resolveLoaderKey","args":[{"loader":"forge","minecraftVersion":"1.20.1"}],"ok":"forge","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":458}}
+{"fn":"resolveLoaderKey","args":[{"loader":"Forge","minecraftVersion":"1.20"}],"ok":"forge","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":459}}
+{"fn":"resolveLoaderKey","args":[{"loader":"fabric","minecraftVersion":"1.21.1"}],"ok":"fabric","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":460}}
+{"fn":"resolveLoaderKey","args":[{"loader":"quilt","minecraftVersion":"1.20.1"}],"ok":"fabric","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":461}}
+{"fn":"resolveLoaderKey","args":[{"loader":"Fabric","minecraftVersion":"1.20"}],"ok":"fabric","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":462}}
+{"fn":"resolveLoaderKey","args":[{"loader":"neoforge"}],"ok":"forge","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":463}}
+{"fn":"resolveLoaderKey","args":[{"loader":"neoforge","minecraftVersion":121}],"ok":"forge","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":464}}
+{"fn":"resolveLoaderKey","args":[{"loader":"neoforge","minecraftVersion":"1.21.1","extra":true}],"ok":"neoforge-modern","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":465}}
+{"fn":"resolveLoaderKey","args":[{"loader":" neoforge ","minecraftVersion":"1.21"}],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":466}}
+{"fn":"resolveLoaderKey","args":[{"loader":"","minecraftVersion":"1.21"}],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":467}}
+{"fn":"resolveLoaderKey","args":[{"loader":null,"minecraftVersion":"1.21"}],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":468}}
+{"fn":"resolveLoaderKey","args":[{"loader":0,"minecraftVersion":"1.21"}],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":469}}
+{"fn":"resolveLoaderKey","args":[{"loader":"unknown","minecraftVersion":"1.21"}],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":470}}
+{"fn":"resolveLoaderKey","args":[{"minecraftVersion":"1.21"}],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":471}}
+{"fn":"resolveLoaderKey","args":[{"loader":"neoforge","minecraftVersion":"1.21.1"}],"ok":"neoforge-modern","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":472}}
+{"fn":"resolveLoaderKey","args":[{"loader":"forge","minecraftVersion":"1.21"}],"ok":"forge","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":473}}
+{"fn":"resolveLoaderKey","args":[{"loader":"neoforge","minecraftVersion":"1.20.4"}],"ok":"forge","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":474}}
+{"fn":"resolveLoaderKey","args":[{"$object":{"loader":"fabric","minecraftVersion":"1.21"}}],"ok":"fabric","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":475}}
+{"fn":"resolveDependencySlug","args":["fabric",""],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":476}}
+{"fn":"resolveDependencySlug","args":["fabric-api",""],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":477}}
+{"fn":"resolveDependencySlug","args":["fabric-api-base",""],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":478}}
+{"fn":"resolveDependencySlug","args":["fabric-language-kotlin",""],"ok":"fabric-language-kotlin","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":479}}
+{"fn":"resolveDependencySlug","args":["kotlinforforge",""],"ok":"kotlin-for-forge","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":480}}
+{"fn":"resolveDependencySlug","args":["kotlin_for_forge",""],"ok":"kotlin-for-forge","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":481}}
+{"fn":"resolveDependencySlug","args":["cloth-config",""],"ok":"cloth-config","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":482}}
+{"fn":"resolveDependencySlug","args":["cloth-config2",""],"ok":"cloth-config","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":483}}
+{"fn":"resolveDependencySlug","args":["cloth_config",""],"ok":"cloth-config","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":484}}
+{"fn":"resolveDependencySlug","args":["architectury",""],"ok":"architectury-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":485}}
+{"fn":"resolveDependencySlug","args":["geckolib",""],"ok":"geckolib","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":486}}
+{"fn":"resolveDependencySlug","args":["geckolib3",""],"ok":"geckolib","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":487}}
+{"fn":"resolveDependencySlug","args":["curios",""],"ok":"curios","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":488}}
+{"fn":"resolveDependencySlug","args":["trinkets",""],"ok":"trinkets","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":489}}
+{"fn":"resolveDependencySlug","args":["accessories",""],"ok":"accessories","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":490}}
+{"fn":"resolveDependencySlug","args":["yungsapi",""],"ok":"yungs-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":491}}
+{"fn":"resolveDependencySlug","args":["moonlight",""],"ok":"moonlight","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":492}}
+{"fn":"resolveDependencySlug","args":["resourcefullib",""],"ok":"resourceful-lib","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":493}}
+{"fn":"resolveDependencySlug","args":["resourcefulconfig",""],"ok":"resourceful-config","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":494}}
+{"fn":"resolveDependencySlug","args":["citadel",""],"ok":"citadel","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":495}}
+{"fn":"resolveDependencySlug","args":["collective",""],"ok":"collective","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":496}}
+{"fn":"resolveDependencySlug","args":["balm",""],"ok":"balm","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":497}}
+{"fn":"resolveDependencySlug","args":["bookshelf",""],"ok":"bookshelf","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":498}}
+{"fn":"resolveDependencySlug","args":["placebo",""],"ok":"placebo","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":499}}
+{"fn":"resolveDependencySlug","args":["puzzleslib",""],"ok":"puzzles-lib","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":500}}
+{"fn":"resolveDependencySlug","args":["owo",""],"ok":"owo-lib","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":501}}
+{"fn":"resolveDependencySlug","args":["flywheel",""],"ok":"flywheel","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":502}}
+{"fn":"resolveDependencySlug","args":["patchouli",""],"ok":"patchouli","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":503}}
+{"fn":"resolveDependencySlug","args":["iceberg",""],"ok":"iceberg","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":504}}
+{"fn":"resolveDependencySlug","args":["framework",""],"ok":"framework","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":505}}
+{"fn":"resolveDependencySlug","args":["terrablender",""],"ok":"terrablender","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":506}}
+{"fn":"resolveDependencySlug","args":["cardinal-components-api",""],"ok":"cardinal-components-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":507}}
+{"fn":"resolveDependencySlug","args":["cardinal-components-base",""],"ok":"cardinal-components-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":508}}
+{"fn":"resolveDependencySlug","args":["polylib",""],"ok":"polylib","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":509}}
+{"fn":"resolveDependencySlug","args":["supermartijn642corelib",""],"ok":"supermartijn642s-core-lib","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":510}}
+{"fn":"resolveDependencySlug","args":["supermartijn642configlib",""],"ok":"supermartijn642s-config-lib","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":511}}
+{"fn":"resolveDependencySlug","args":["cobweb",""],"ok":"cobweb","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":512}}
+{"fn":"resolveDependencySlug","args":["coroutil",""],"ok":"coroutil","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":513}}
+{"fn":"resolveDependencySlug","args":["cupboard",""],"ok":"cupboard","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":514}}
+{"fn":"resolveDependencySlug","args":["glitchcore",""],"ok":"glitchcore","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":515}}
+{"fn":"resolveDependencySlug","args":["octolib",""],"ok":"octolib","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":516}}
+{"fn":"resolveDependencySlug","args":["fzzy_config",""],"ok":"fzzy-config","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":517}}
+{"fn":"resolveDependencySlug","args":["yet_another_config_lib_v3",""],"ok":"yacl","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":518}}
+{"fn":"resolveDependencySlug","args":["yet-another-config-lib",""],"ok":"yacl","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":519}}
+{"fn":"resolveDependencySlug","args":["modmenu",""],"ok":"modmenu","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":520}}
+{"fn":"resolveDependencySlug","args":["forgeconfigapiport",""],"ok":"forge-config-api-port","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":521}}
+{"fn":"resolveDependencySlug","args":["configured",""],"ok":"configured","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":522}}
+{"fn":"resolveDependencySlug","args":["polymer-core",""],"ok":"polymer","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":523}}
+{"fn":"resolveDependencySlug","args":["placeholder-api",""],"ok":"placeholder-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":524}}
+{"fn":"resolveDependencySlug","args":["sodium",""],"ok":"sodium","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":525}}
+{"fn":"resolveDependencySlug","args":["embeddium",""],"ok":"embeddium","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":526}}
+{"fn":"resolveDependencySlug","args":["iris",""],"ok":"iris","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":527}}
+{"fn":"resolveDependencySlug","args":["create",""],"ok":"create","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":528}}
+{"fn":"resolveDependencySlug","args":["farmersdelight",""],"ok":"farmers-delight","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":529}}
+{"fn":"resolveDependencySlug","args":["jei",""],"ok":"jei","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":530}}
+{"fn":"resolveDependencySlug","args":["fabric-custom-lib","fabric"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":531}}
+{"fn":"resolveDependencySlug","args":["Fabric-Something_Else","fabric"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":532}}
+{"fn":"resolveDependencySlug","args":["fabric-custom-lib","quilt"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":533}}
+{"fn":"resolveDependencySlug","args":["Fabric-Something_Else","quilt"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":534}}
+{"fn":"resolveDependencySlug","args":["fabric-custom-lib","Fabric"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":535}}
+{"fn":"resolveDependencySlug","args":["Fabric-Something_Else","Fabric"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":536}}
+{"fn":"resolveDependencySlug","args":["fabric-custom-lib","Quilt"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":537}}
+{"fn":"resolveDependencySlug","args":["Fabric-Something_Else","Quilt"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":538}}
+{"fn":"resolveDependencySlug","args":["fabric-custom-lib","forge"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":539}}
+{"fn":"resolveDependencySlug","args":["Fabric-Something_Else","forge"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":540}}
+{"fn":"resolveDependencySlug","args":["fabric-custom-lib","neoforge"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":541}}
+{"fn":"resolveDependencySlug","args":["Fabric-Something_Else","neoforge"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":542}}
+{"fn":"resolveDependencySlug","args":["fabric-custom-lib","NeoForge"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":543}}
+{"fn":"resolveDependencySlug","args":["Fabric-Something_Else","NeoForge"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":544}}
+{"fn":"resolveDependencySlug","args":["fabric-custom-lib",""],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":545}}
+{"fn":"resolveDependencySlug","args":["Fabric-Something_Else",""],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":546}}
+{"fn":"resolveDependencySlug","args":["fabric-custom-lib","unknown"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":547}}
+{"fn":"resolveDependencySlug","args":["Fabric-Something_Else","unknown"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":548}}
+{"fn":"resolveDependencySlug","args":["fabric-custom-lib"," fabric "],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":549}}
+{"fn":"resolveDependencySlug","args":["Fabric-Something_Else"," fabric "],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":550}}
+{"fn":"resolveDependencySlug","args":[" Sodium "],"ok":"sodium","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":551}}
+{"fn":"resolveDependencySlug","args":[" Sodium ","fabric"],"ok":"sodium","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":552}}
+{"fn":"resolveDependencySlug","args":[" Sodium ","forge"],"ok":"sodium","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":553}}
+{"fn":"resolveDependencySlug","args":["FABRIC-API"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":554}}
+{"fn":"resolveDependencySlug","args":["FABRIC-API","fabric"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":555}}
+{"fn":"resolveDependencySlug","args":["FABRIC-API","forge"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":556}}
+{"fn":"resolveDependencySlug","args":["CLOTH_CONFIG"],"ok":"cloth-config","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":557}}
+{"fn":"resolveDependencySlug","args":["CLOTH_CONFIG","fabric"],"ok":"cloth-config","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":558}}
+{"fn":"resolveDependencySlug","args":["CLOTH_CONFIG","forge"],"ok":"cloth-config","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":559}}
+{"fn":"resolveDependencySlug","args":["cardinal-components-custom"],"ok":"cardinal-components-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":560}}
+{"fn":"resolveDependencySlug","args":["cardinal-components-custom","fabric"],"ok":"cardinal-components-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":561}}
+{"fn":"resolveDependencySlug","args":["cardinal-components-custom","forge"],"ok":"cardinal-components-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":562}}
+{"fn":"resolveDependencySlug","args":["cardinal-components-"],"ok":"cardinal-components-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":563}}
+{"fn":"resolveDependencySlug","args":["cardinal-components-","fabric"],"ok":"cardinal-components-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":564}}
+{"fn":"resolveDependencySlug","args":["cardinal-components-","forge"],"ok":"cardinal-components-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":565}}
+{"fn":"resolveDependencySlug","args":["fabric-"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":566}}
+{"fn":"resolveDependencySlug","args":["fabric-","fabric"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":567}}
+{"fn":"resolveDependencySlug","args":["fabric-","forge"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":568}}
+{"fn":"resolveDependencySlug","args":["some_mod_id"],"ok":"some-mod-id","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":569}}
+{"fn":"resolveDependencySlug","args":["some_mod_id","fabric"],"ok":"some-mod-id","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":570}}
+{"fn":"resolveDependencySlug","args":["some_mod_id","forge"],"ok":"some-mod-id","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":571}}
+{"fn":"resolveDependencySlug","args":["my_mod-foo_bar"],"ok":"my-mod-foo-bar","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":572}}
+{"fn":"resolveDependencySlug","args":["my_mod-foo_bar","fabric"],"ok":"my-mod-foo-bar","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":573}}
+{"fn":"resolveDependencySlug","args":["my_mod-foo_bar","forge"],"ok":"my-mod-foo-bar","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":574}}
+{"fn":"resolveDependencySlug","args":["mod__name"],"ok":"mod--name","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":575}}
+{"fn":"resolveDependencySlug","args":["mod__name","fabric"],"ok":"mod--name","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":576}}
+{"fn":"resolveDependencySlug","args":["mod__name","forge"],"ok":"mod--name","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":577}}
+{"fn":"resolveDependencySlug","args":["  "],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":578}}
+{"fn":"resolveDependencySlug","args":["  ","fabric"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":579}}
+{"fn":"resolveDependencySlug","args":["  ","forge"],"ok":null,"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":580}}
+{"fn":"resolveDependencySlug","args":["ümlaut_mod"],"ok":"ümlaut-mod","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":581}}
+{"fn":"resolveDependencySlug","args":["ümlaut_mod","fabric"],"ok":"ümlaut-mod","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":582}}
+{"fn":"resolveDependencySlug","args":["ümlaut_mod","forge"],"ok":"ümlaut-mod","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":583}}
+{"fn":"resolveDependencySlug","args":["a.b_c-d"],"ok":"a.b-c-d","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":584}}
+{"fn":"resolveDependencySlug","args":["a.b_c-d","fabric"],"ok":"a.b-c-d","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":585}}
+{"fn":"resolveDependencySlug","args":["a.b_c-d","forge"],"ok":"a.b-c-d","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":586}}
+{"fn":"resolveDependencySlug","args":["fabric-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":587}}
+{"fn":"resolveDependencySlug","args":["fabric-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","fabric"],"ok":"fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":588}}
+{"fn":"resolveDependencySlug","args":["fabric-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","forge"],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":589}}
+{"fn":"resolveDependencySlug","args":["sodium",null],"ok":"sodium","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":590}}
+{"fn":"resolveDependencySlug","args":["fabric-x",null],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":591}}
+{"fn":"resolveDependencySlug","args":["fabric-x",null],"ok":"forgified-fabric-api","post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":592}}
+{"fn":"resolveDependencySlug","args":["constructor"],"ok":{"$function":"Object"},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":593}}
+{"fn":"resolveDependencySlug","args":["__proto__"],"ok":{},"post":true,"from":{"source":"inputs","file":"rust\\instance-profile-rs\\inputs.jsonl","line":594}}
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:20\nlang:en_us\n",{"renderDistance":"10"}],"ok":"renderDistance:10\nlang:en_us\n","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/ai-repair.js","line":539}}
+{"fn":"isPclDisabledModName","args":["jujutsu-installed-1.0.0.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"isPclDisabledModName","args":["jujutsucraft-1.0.0.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"isPclDisabledModName","args":["dup-a.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"isPclDisabledModName","args":["dup-b.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"isPclDisabledModName","args":["lib-old.jar.disabled"],"ok":true,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"isPclDisabledModName","args":["badmod-1.2.0.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"isPclDisabledModName","args":["coolmod-2.0.0.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"isPclDisabledModName","args":["old-mod.jar.disabled"],"ok":true,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"isPclDisabledModName","args":["outer-a.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"isPclDisabledModName","args":["outer-b.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"isPclDisabledModName","args":["legacy-mod.jar.old"],"ok":true,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":194}}
+{"fn":"isPclDisabledModName","args":["dynamic.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":382}}
+{"fn":"isPclDisabledModName","args":["jujutsu-core-2.0.0.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"isPclDisabledModName","args":["jujutsu-expansion-3.2.0.jar"],"ok":false,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"normalizeIdToken","args":["jujutsuinstalled"],"ok":"jujutsuinstalled","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Jujutsu Installed Addon"],"ok":"jujutsuinstalledaddon","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsu-installed-1.0.0.jar"],"ok":"jujutsuinstalled100jar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsucraft"],"ok":"jujutsucraft","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Jujutsu Craft"],"ok":"jujutsucraft","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsucraft-1.0.0.jar"],"ok":"jujutsucraft100jar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["sodium"],"ok":"sodium","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["embeddium"],"ok":"embeddium","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["rubidium"],"ok":"rubidium","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["iris"],"ok":"iris","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["lithium"],"ok":"lithium","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["fabric-api"],"ok":"fabricapi","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["fabricapi"],"ok":"fabricapi","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["fabric-api-base"],"ok":"fabricapibase","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["forgified-fabric-api"],"ok":"forgifiedfabricapi","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["oculus"],"ok":"oculus","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["irisshaders"],"ok":"irisshaders","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["xenon"],"ok":"xenon","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["create"],"ok":"create","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["mekanism"],"ok":"mekanism","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["ae2"],"ok":"ae2","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["appliedenergistics2"],"ok":"appliedenergistics2","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["thermal"],"ok":"thermal","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["industrialforegoing"],"ok":"industrialforegoing","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["techreborn"],"ok":"techreborn","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["twilightforest"],"ok":"twilightforest","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["cataclysm"],"ok":"cataclysm","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["iceandfire"],"ok":"iceandfire","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["alexscaves"],"ok":"alexscaves","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["betterdungeons"],"ok":"betterdungeons","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["yungsbetterdungeons"],"ok":"yungsbetterdungeons","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["epicfight"],"ok":"epicfight","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["farmersdelight"],"ok":"farmersdelight","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["croptopia"],"ok":"croptopia","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["pamhc2crops"],"ok":"pamhc2crops","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["letsdo"],"ok":"letsdo","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["handcrafted"],"ok":"handcrafted","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["chipped"],"ok":"chipped","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["supplementaries"],"ok":"supplementaries","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["ferritecore"],"ok":"ferritecore","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["ferrite-core"],"ok":"ferritecore","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["modernfix"],"ok":"modernfix","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["entityculling"],"ok":"entityculling","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["entity-culling"],"ok":"entityculling","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jei"],"ok":"jei","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["rei"],"ok":"rei","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["roughlyenoughitems"],"ok":"roughlyenoughitems","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["emi"],"ok":"emi","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jade"],"ok":"jade","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["wthit"],"ok":"wthit","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["hwyla"],"ok":"hwyla","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["appleskin"],"ok":"appleskin","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsu-expansion"],"ok":"jujutsuexpansion","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Jujutsu Expansion"],"ok":"jujutsuexpansion","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsu-core"],"ok":"jujutsucore","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Jujutsu Core"],"ok":"jujutsucore","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsu-forge-only"],"ok":"jujutsuforgeonly","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Jujutsu Forge Addon"],"ok":"jujutsuforgeaddon","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsu-installed"],"ok":"jujutsuinstalled","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["cursed-fate-addon"],"ok":"cursedfateaddon","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Cursed Fate Addon"],"ok":"cursedfateaddon","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["test-duplicate"],"ok":"testduplicate","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"normalizeIdToken","args":["dup-a.jar"],"ok":"dupajar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"normalizeIdToken","args":["dup-b.jar"],"ok":"dupbjar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"normalizeIdToken","args":["badmod"],"ok":"badmod","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"normalizeIdToken","args":["badmod-1.2.0.jar"],"ok":"badmod120jar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"normalizeIdToken","args":["coolmod"],"ok":"coolmod","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"normalizeIdToken","args":["Cool Mod"],"ok":"coolmod","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"normalizeIdToken","args":["coolmod-2.0.0.jar"],"ok":"coolmod200jar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"normalizeIdToken","args":["geckolib"],"ok":"geckolib","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"normalizeIdToken","args":["old-mod.jar"],"ok":"oldmodjar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"normalizeIdToken","args":["immediatelyfast"],"ok":"immediatelyfast","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"normalizeIdToken","args":["xaerosminimap"],"ok":"xaerosminimap","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"normalizeIdToken","args":["journeymap"],"ok":"journeymap","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"normalizeIdToken","args":["xaeros-minimap"],"ok":"xaerosminimap","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/pack-builder.js","line":472}}
+{"fn":"normalizeIdToken","args":["outera"],"ok":"outera","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"normalizeIdToken","args":["outer-a.jar"],"ok":"outerajar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"normalizeIdToken","args":["outerb"],"ok":"outerb","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"normalizeIdToken","args":["outer-b.jar"],"ok":"outerbjar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"normalizeIdToken","args":[""],"ok":"","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":216}}
+{"fn":"normalizeIdToken","args":["jujutsu craft addon"],"ok":"jujutsucraftaddon","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":216}}
+{"fn":"normalizeIdToken","args":["dynmod"],"ok":"dynmod","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":382}}
+{"fn":"normalizeIdToken","args":["dynamic.jar"],"ok":"dynamicjar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":382}}
+{"fn":"normalizeIdToken","args":["jujutsu-expansion-3.2.0.jar"],"ok":"jujutsuexpansion320jar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"normalizeIdToken","args":["jujutsu-core-2.0.0.jar"],"ok":"jujutsucore200jar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"normalizeIdToken","args":["test-jujutsu-core"],"ok":"testjujutsucore","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"normalizeIdToken","args":["test-jujutsu-expansion"],"ok":"testjujutsuexpansion","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"normalizeIdToken","args":["fresh-pop"],"ok":"freshpop","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Fresh Popular"],"ok":"freshpopular","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["old-pop"],"ok":"oldpop","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Old Popular"],"ok":"oldpopular","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["fresh-small"],"ok":"freshsmall","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Fresh Small"],"ok":"freshsmall","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["mid"],"ok":"mid","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Middle Addon"],"ok":"middleaddon","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["recent-mid"],"ok":"recentmid","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Recent Mid"],"ok":"recentmid","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["aging-high"],"ok":"aginghigh","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Aging High"],"ok":"aginghigh","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["stale-mid"],"ok":"stalemid","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Stale Mid"],"ok":"stalemid","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["fresh-low"],"ok":"freshlow","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Fresh Low"],"ok":"freshlow","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["old-small"],"ok":"oldsmall","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Old Small"],"ok":"oldsmall","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["fresh-tiny"],"ok":"freshtiny","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Fresh Tiny"],"ok":"freshtiny","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"parseMcVersionParts","args":["1.21.1"],"ok":{"major":1,"minor":21,"patch":1},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"parseOptionsTxt","args":["renderDistance:20\nlang:en_us\n"],"ok":{"$map":[["renderDistance","20"],["lang","en_us"]]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"parseOptionsTxt","args":["renderDistance:16\ngraphicsMode:2\nlang:en_us\n"],"ok":{"$map":[["renderDistance","16"],["graphicsMode","2"],["lang","en_us"]]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"resolveDependencySlug","args":["geckolib","neoforge"],"ok":"geckolib","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"resolveLoaderKey","args":[{"configured":true,"valid":true,"gameDir":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft","versionId":"1.21.1-neoforge","minecraftVersion":"1.21.1","loader":"neoforge","shaderLoaders":[],"isolated":true,"installRoot":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge","version":{"id":"1.21.1-neoforge","dirName":"1.21.1-neoforge","versionDir":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge","profilePath":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge\\1.21.1-neoforge.json","inheritedFrom":"1.21.1","minecraftVersion":"1.21.1","loader":"neoforge","shaderLoaders":[],"type":"release","releaseTime":null,"timestamp":0,"isolated":true},"versions":[{"id":"1.21.1-neoforge","dirName":"1.21.1-neoforge","versionDir":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge","profilePath":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge\\1.21.1-neoforge.json","inheritedFrom":"1.21.1","minecraftVersion":"1.21.1","loader":"neoforge","shaderLoaders":[],"type":"release","releaseTime":null,"timestamp":0,"isolated":true}],"error":null,"fingerprint":"1.21.1-neoforge|1.21.1|neoforge|C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge|false"}],"ok":"neoforge-modern","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"restorePclDisabledModName","args":["lib-old.jar.disabled"],"ok":"lib-old.jar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/ai-repair.js","line":514}}
+{"fn":"restorePclDisabledModName","args":["old-mod.jar.disabled"],"ok":"old-mod.jar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"restorePclDisabledModName","args":["legacy-mod.jar.old"],"ok":"legacy-mod.jar","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/pack-builder.js","line":1164}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","10"],"ok":"10","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"sanitizeOptionTweak","args":["notARealOption","1"],"ok":null,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","999"],"ok":"32","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","ultra"],"ok":null,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"sanitizeOptionTweak","args":["evilKey","1"],"ok":null,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","100"],"ok":"32","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":331}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","1"],"ok":"2","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":332}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","3"],"ok":"5","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":333}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","1"],"ok":"1","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":334}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","fabulous"],"ok":null,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":335}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","FALSE"],"ok":"false","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":336}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","9"],"ok":"7","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":337}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","144"],"ok":"144","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":338}}
+{"fn":"sanitizeOptionTweak","args":["unknownKey","1"],"ok":null,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":339}}

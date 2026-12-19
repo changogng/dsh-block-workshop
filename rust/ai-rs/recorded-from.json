@@ -1,0 +1,81 @@
+{
+  "unit": "lib/ai.js",
+  "files": 2,
+  "fingerprint": "56e3c7c2c0c62ae9",
+  "file_sha256": {
+    "lib/ai.js": "79684caf68d7399d0fc560f801329e2dfe0c2a355be54142129a74958973e6e7",
+    "lib/errors.js": "d11bc817826524720722f6e1c84c7ff19cf0c035b46f51baac195948f576f9fe"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 1101,
+  "cases_hash": "7048e47284503ef8",
+  "coverage": {
+    "lines": 322,
+    "reached": 184,
+    "files": [
+      {
+        "file": "lib/ai.js",
+        "lines": 288,
+        "reached": 172,
+        "missed": "133-139, 146-227, 231-257"
+      },
+      {
+        "file": "lib/errors.js",
+        "lines": 34,
+        "reached": 12,
+        "missed": "9-15, 17-19, 24-25, 29-38"
+      }
+    ]
+  },
+  "generated": 1101,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "lib/ai.js",
+    "lib/errors.js"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v22.19.0",
+    "v8": "12.4.254.21-node.29",
+    "icu": "77.1",
+    "unicode": "16.0",
+    "tz": "2025b",
+    "cldr": "47.0",
+    "intl_locale": "zh-CN"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust\\ai-rs",
+      "--inputs",
+      "rust\\ai-rs\\inputs.jsonl",
+      "--from-tests",
+      "--",
+      "node",
+      "--test",
+      "tests/v2-upgrade.test.mjs",
+      "tests/studio-increments.test.mjs",
+      "tests/multisource-and-ai.test.mjs",
+      "tests/detail-and-ai-memory.test.mjs"
+    ],
+    "cwd": "../.."
+  }
+}

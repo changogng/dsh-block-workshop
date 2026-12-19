@@ -1,0 +1,96 @@
+{
+  "unit": "lib/zip.js",
+  "files": 4,
+  "fingerprint": "d8dee094b8754515",
+  "file_sha256": {
+    "lib/constants.js": "604e7c70ebd3ab8ac009bf685d1b7cbf7ccf21cf9a6e0ed4115c88bff3a9ef13",
+    "lib/errors.js": "d11bc817826524720722f6e1c84c7ff19cf0c035b46f51baac195948f576f9fe",
+    "lib/fs-utils.js": "202d9fd8ee3164b476584703276c145d18d1dc46090b91e3ade70c4f6064f38b",
+    "lib/zip.js": "6bc86520e3967b1abe7bceeafb478495405e102f73a7969fd55fb066b1366059"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 1546,
+  "cases_hash": "412323c97aa7989e",
+  "coverage": {
+    "lines": 604,
+    "reached": 432,
+    "files": [
+      {
+        "file": "lib/constants.js",
+        "lines": 72,
+        "reached": 72,
+        "missed": ""
+      },
+      {
+        "file": "lib/errors.js",
+        "lines": 34,
+        "reached": 19,
+        "missed": "17-19, 24-25, 29-38"
+      },
+      {
+        "file": "lib/fs-utils.js",
+        "lines": 214,
+        "reached": 81,
+        "missed": "13-20, 24-33, 37-40, 44-49, 53-56, 98-101, 105-114, 118-119, 124-133, 137-141, 145-154, 158-169, 174-182, 186-204, 208-214, 225-237"
+      },
+      {
+        "file": "lib/zip.js",
+        "lines": 284,
+        "reached": 260,
+        "missed": "185-208"
+      }
+    ]
+  },
+  "generated": 1546,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "lib/constants.js",
+    "lib/errors.js",
+    "lib/fs-utils.js",
+    "lib/zip.js"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v22.19.0",
+    "v8": "12.4.254.21-node.29",
+    "icu": "77.1",
+    "unicode": "16.0",
+    "tz": "2025b",
+    "cldr": "47.0",
+    "intl_locale": "zh-CN"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/zip-rs",
+      "--messages",
+      "--from-tests",
+      "--inputs",
+      "rust/zip-rs/extra-inputs.jsonl",
+      "--",
+      "node",
+      "--test",
+      "tests/zip-and-minecraft.test.mjs",
+      "tests/stress-solver-zip-downloader.test.mjs"
+    ],
+    "cwd": "../.."
+  }
+}

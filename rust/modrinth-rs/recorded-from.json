@@ -1,0 +1,90 @@
+{
+  "unit": "lib/modrinth.js",
+  "files": 3,
+  "fingerprint": "4f38df26c5ea92bc",
+  "file_sha256": {
+    "lib/constants.js": "604e7c70ebd3ab8ac009bf685d1b7cbf7ccf21cf9a6e0ed4115c88bff3a9ef13",
+    "lib/errors.js": "d11bc817826524720722f6e1c84c7ff19cf0c035b46f51baac195948f576f9fe",
+    "lib/modrinth.js": "9d0734c18bd43b8fa7f981176628831c924388064efd90a72f3178e8f842c95a"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 1642,
+  "cases_hash": "bfb047422c275c16",
+  "coverage": {
+    "lines": 465,
+    "reached": 261,
+    "files": [
+      {
+        "file": "lib/constants.js",
+        "lines": 72,
+        "reached": 72,
+        "missed": ""
+      },
+      {
+        "file": "lib/errors.js",
+        "lines": 34,
+        "reached": 12,
+        "missed": "9-15, 17-19, 24-25, 29-38"
+      },
+      {
+        "file": "lib/modrinth.js",
+        "lines": 359,
+        "reached": 177,
+        "missed": "9-29, 31-46, 54-61, 63-142, 144-155, 157-159, 161-164, 166-174, 176-178, 180-183, 185-187, 189-192, 195-209"
+      }
+    ]
+  },
+  "generated": 1642,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "lib/constants.js",
+    "lib/errors.js",
+    "lib/modrinth.js"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v22.19.0",
+    "v8": "12.4.254.21-node.29",
+    "icu": "77.1",
+    "unicode": "16.0",
+    "tz": "2025b",
+    "cldr": "47.0",
+    "intl_locale": "zh-CN"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust\\modrinth-rs",
+      "--from-tests",
+      "--inputs",
+      "rust\\modrinth-rs\\domain-inputs.jsonl",
+      "--",
+      "node",
+      "--test",
+      "tests/service.test.mjs",
+      "tests/multisource-and-ai.test.mjs",
+      "tests/security-and-regression.test.mjs",
+      "tests/detail-and-ai-memory.test.mjs",
+      "tests/addon-discovery.test.mjs"
+    ],
+    "cwd": "../.."
+  }
+}

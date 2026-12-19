@@ -1,0 +1,159 @@
+{"fn":"compareModVersions","args":["1.0.0-alpha","1.0.0-beta"]}
+{"fn":"compareModVersions","args":["1.0.0-beta","1.0.0-milestone"]}
+{"fn":"compareModVersions","args":["1.0.0-milestone","1.0.0-rc"]}
+{"fn":"compareModVersions","args":["1.0.0-rc","1.0.0-snapshot"]}
+{"fn":"compareModVersions","args":["1.0.0-snapshot","1.0.0-pre"]}
+{"fn":"compareModVersions","args":["1.0.0-pre","1.0.0-preview"]}
+{"fn":"compareModVersions","args":["1.0.0-preview","1.0.0-dev"]}
+{"fn":"compareModVersions","args":["1.0.0-dev","1.0.0-ga"]}
+{"fn":"compareModVersions","args":["1.0.0-ga","1.0.0-final"]}
+{"fn":"compareModVersions","args":["1.0.0-final","1.0.0-release"]}
+{"fn":"compareModVersions","args":["1.0.0-release","1.0.0-sp"]}
+{"fn":"compareModVersions","args":["1.0.0-alpha","1.0.0-zzz"]}
+{"fn":"compareModVersions","args":["1.0.0-foo","1.0.0-bar"]}
+{"fn":"compareModVersions","args":["1.0.0-bar","1.0.0-foo"]}
+{"fn":"compareModVersions","args":["1.0.0-ga","1.0.0-sp"]}
+{"fn":"compareModVersions","args":["1.0","1.0.0"]}
+{"fn":"compareModVersions","args":["1.0.0","1.0.0.0"]}
+{"fn":"compareModVersions","args":["1.0.0-alpha","1.0.0"]}
+{"fn":"compareModVersions","args":["1.0.0","1.0.0-alpha"]}
+{"fn":"compareModVersions","args":["1.0-alpha","1.0"]}
+{"fn":"compareModVersions","args":["1.0","1.0-alpha"]}
+{"fn":"compareModVersions","args":["1.2.3-alpha.4","1.2.3-alpha.4"]}
+{"fn":"compareModVersions","args":["V1.2.3","1.2.3"]}
+{"fn":"compareModVersions","args":["v1.2.3+build.9","1.2.3"]}
+{"fn":"compareModVersions","args":["1.2.3+meta","1.2.4"]}
+{"fn":"compareModVersions","args":["1.2.3\n","1.2.3"]}
+{"fn":"compareModVersions","args":["1.2+b\nx","1.2+x"]}
+{"fn":"compareModVersions","args":["1.2+b\nc+d","1.2"]}
+{"fn":"compareModVersions","args":["1.0.0-1","1.0.0-alpha"]}
+{"fn":"compareModVersions","args":["00012.0003","12.3"]}
+{"fn":"compareModVersions","args":["99999999999999999999999","100000000000000000000000"]}
+{"fn":"compareModVersions","args":["1.0.0-İ","1.0.0-i"]}
+{"fn":"compareModVersions","args":["1.0.0-ALPHA","1.0.0-alpha"]}
+{"fn":"compareModVersions","args":["nightly","nightly"]}
+{"fn":"compareModVersions","args":["x","1"]}
+{"fn":"compareModVersions","args":["v","2"]}
+{"fn":"compareModVersions","args":["+1","2"]}
+{"fn":"evaluateFabricPredicate","args":["^0.0.0","0.0.1"]}
+{"fn":"evaluateFabricPredicate","args":["^0.0.0","0.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["^1","1.9.9"]}
+{"fn":"evaluateFabricPredicate","args":["^1","2.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["^1.2","1.2.9"]}
+{"fn":"evaluateFabricPredicate","args":["^1.2","1.3.0"]}
+{"fn":"evaluateFabricPredicate","args":["~0.0.3","0.0.3"]}
+{"fn":"evaluateFabricPredicate","args":["~0.0.3","0.0.4"]}
+{"fn":"evaluateFabricPredicate","args":["~1.2.3+build","1.2.3+x"]}
+{"fn":"evaluateFabricPredicate","args":["~v1.2.3","1.2.4"]}
+{"fn":"evaluateFabricPredicate","args":[">1.0.0 <=2.0.0","1.5.0"]}
+{"fn":"evaluateFabricPredicate","args":[">1.0.0 <=2.0.0","2.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["<1.0.0","0.9.9"]}
+{"fn":"evaluateFabricPredicate","args":["<=1.0.0","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["1.2.*","1.2.99"]}
+{"fn":"evaluateFabricPredicate","args":["1.2.x","1.2.0"]}
+{"fn":"evaluateFabricPredicate","args":["=1.2.X","1.2.0"]}
+{"fn":"evaluateFabricPredicate","args":["=1.2.* || 2.0.0","2.5.0"]}
+{"fn":"evaluateFabricPredicate","args":["1.2.* >=1.2.5","1.2.6"]}
+{"fn":"evaluateFabricPredicate","args":["1.2.* >=1.2.5","1.2.4"]}
+{"fn":"evaluateFabricPredicate","args":["* || 1.0.0","9.9.9"]}
+{"fn":"evaluateFabricPredicate","args":["||","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["   ","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["foo bar","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["foo || bar","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":[">=abc","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["^abc","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["~","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["=>1.0.0","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["^~1.0","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":[">=1.0.0\t<2.0.0","1.5.0"]}
+{"fn":"evaluateFabricPredicate","args":[">=1.0.0 <2.0.0","1.5.0"]}
+{"fn":"evaluateFabricPredicate","args":[">=1.0.0<2.0.0","1.5.0"]}
+{"fn":"evaluateFabricPredicate","args":["1.2.x","1.2.0-alpha"]}
+{"fn":"evaluateFabricPredicate","args":["1.2.x || bad","1.2.0"]}
+{"fn":"evaluateFabricPredicate","args":["bad || 1.2.0","1.2.0"]}
+{"fn":"evaluateFabricPredicate","args":["^1.2.3 || ^2.0.0","2.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["~1.2 || <1.0","0.5.0"]}
+{"fn":"evaluateFabricPredicate","args":["=*","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["<*","1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["v1.2.3","1.2.3"]}
+{"fn":"evaluateFabricPredicate","args":["*","not-a-version"]}
+{"fn":"evaluateFabricPredicate","args":["1.0.0",""]}
+{"fn":"evaluateFabricPredicate","args":[null,"1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":[123,"1.0.0"]}
+{"fn":"evaluateFabricPredicate","args":["1.0.0",null]}
+{"fn":"evaluateFabricPredicate","args":["1.0.0",123]}
+{"fn":"evaluateFabricPredicate","args":["1.0.0",["1.0.0"]]}
+{"fn":"evaluateVersionRange","args":["(0.0.0,1.0.0]","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["(0.0.0,1.0.0]","0.0.0"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0]","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["(1.0.0)","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["1.0.0","1.0.0"]}
+{"fn":"evaluateVersionRange","args":[" 1.0.0 ","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["v1.2.3","1.2.3"]}
+{"fn":"evaluateVersionRange","args":["V1.2.3","1.2.3"]}
+{"fn":"evaluateVersionRange","args":[",[1.0.0,2.0.0)","1.5.0"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0],,(2.0.0,3.0.0]","2.5.0"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0],[2.5.0,3.0.0]","2.6.0"]}
+{"fn":"evaluateVersionRange","args":["[1,2,3]","1"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0,abc]","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["[abc,2.0.0]","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["[]","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["()","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["(,)","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["[,abc]","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["[abc,]","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0))","1.5.0"]}
+{"fn":"evaluateVersionRange","args":["[1(0),2.0.0]","1.5.0"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0]x","1.5.0"]}
+{"fn":"evaluateVersionRange","args":["(,1.0.0]","0.5.0"]}
+{"fn":"evaluateVersionRange","args":["(,1.0.0)","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0,)","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["NOT-COMPATIBLE","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0, 2.0.0)","1.5.0"]}
+{"fn":"evaluateVersionRange","args":["[\t1.0.0, 2.0.0 ]","1.5.0"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0]","2.0.0-beta"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0]","1.0.0-alpha"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0]","not numeric"]}
+{"fn":"evaluateVersionRange","args":["=1.0.0","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["<2.0.0","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["~1.0.0","1.0.5"]}
+{"fn":"evaluateVersionRange","args":["^1.0.0","1.5.0"]}
+{"fn":"evaluateVersionRange","args":["1.0.0 ","1.0.0"]}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0]","1.0.0+build"]}
+{"fn":"evaluateVersionRange","args":[null,"1.0.0"]}
+{"fn":"evaluateVersionRange","args":[123,"1.0.0"]}
+{"fn":"evaluateVersionRange","args":["1.0.0",null]}
+{"fn":"evaluateVersionRange","args":["1.0.0",123]}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nlicense=\"\"\"\nMIT\nLicense line\n\"\"\"\n[[mods]]\nmodId=\"ml\"\nversion=\"1\"\n"]}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\ndescription=\"\"\"hello\"\"\" # tail\n[[mods]]\nmodId='single'\nversion=1.5\ndisplayName=\"A\\\"B\"\n"]}
+{"fn":"parseForgeModsToml","args":["modLoader='lowforge'\nloaderVersion=47\n[[mods]]\nmodId=\"num\"\nversion=0x10\ndisplayName=\"x#y\" # comment\n"]}
+{"fn":"parseForgeModsToml","args":["loaderVersion=1e3\n[[mods]]\nmodId=\"b\"\nversion=\"2\"\nmandatory=true\nanswer=NaN\ninf=Infinity\nempty=\nneg=-0\nhex=0x1F\nbin=0b101\noct=0o17\nlead=.5\ntrail=5.\n"]}
+{"fn":"parseForgeModsToml","args":["﻿[[mods]]\r\nmodId=\"bom\"\r\nversion=\"1\"\r\n[[dependencies.\"own er\"]]\r\nmodId=\"dep\"\r\nversionRange=\"[1,)\"\r\n"]}
+{"fn":"parseForgeModsToml","args":["[[mods]]\nmodId=\"a\"\n[[other]]\nfoo=\"bar\"\n[[mods]]\nmodId=\"b\"\n[[dependencies.\"x y\"]]\nmodId=\"dep\"\n"]}
+{"fn":"parseForgeModsToml","args":["# only comment\nnot an assignment\n[[mods]]\nmodId=\"c\"\nversion=\"\"\"\n9.0\n\"\"\"\nkeys.with.dots=\"x\"\n"]}
+{"fn":"parseForgeModsToml","args":["modLoader=true\nloaderVersion=false\n[[mods]]  # c\nmodId = \"spaced\" \n version = \"2.0\" \n[[dependencies.owner]]\nmodId=\"d\"\nmandatory=false\nversionRange=\"[1.0,2.0)\"\n"]}
+{"fn":"parseForgeModsToml","args":["modLoader=\"x\"\n[[mods]]\nmodId=\"q\"\nversion='1.0'\ndescription='''line1\nline2'''\n"]}
+{"fn":"parseForgeModsToml","args":["[[mods]]\nmodId=\"esc\"\nversion=\"1\\u002e0\"\n[[mods]]\nmodId=\"badjson\"\nversion=\"\\q\"\n"]}
+{"fn":"parseForgeModsToml","args":[""]}
+{"fn":"parseForgeModsToml","args":["modLoader=\"xxxxxxxxxxxxxxxxxxxx\"\n[[mods]]\nmodId=\"long\"\nversion=\"1\""]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false},{"id":"dup","name":"dup","version":"1.2","nested":true}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false},{"id":"dup","name":"dup","version":"1.0","nested":true}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"minecraft","mandatory":true,"versionRange":"[1,)","ecosystem":"forge","conflict":false},{"owner":"a","modId":"forge","mandatory":true,"versionRange":"*","ecosystem":"forge","conflict":false},{"owner":"a","modId":"fabricloader","mandatory":true,"versionRange":"1.0","ecosystem":"forge","conflict":false}],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"missing","mandatory":false,"versionRange":"[1,)","ecosystem":"forge","conflict":false},{"owner":"a","modId":"other","mandatory":true,"versionRange":"[1,)","ecosystem":"forge","conflict":true}],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"x","mandatory":true,"versionRange":"[0.0.0-NOT-COMPATIBLE]","ecosystem":"forge","conflict":false}],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"bad","mandatory":false,"versionRange":"[2.0,3.0)","ecosystem":"neoforge","conflict":true,"conflictType":"neoforge-incompatible"},{"owner":"a","modId":"other","mandatory":false,"versionRange":"*","ecosystem":"neoforge","conflict":true,"conflictType":"neoforge-incompatible"}],"annotationMismatches":[]},{"fileName":"bad.jar","readable":true,"mods":[{"id":"bad","name":"bad","version":"1.5","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"other.jar","readable":true,"mods":[{"id":"other","name":"other","version":"9.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"bad","mandatory":false,"versionRange":"[2.0,3.0)","ecosystem":"neoforge","conflict":true,"conflictType":"neoforge-incompatible"}],"annotationMismatches":[]},{"fileName":"bad.jar","readable":true,"mods":[{"id":"bad","name":"bad","version":"2.5","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"legacy","mandatory":true,"versionRange":"[0.0.0-NOT-COMPATIBLE]","ecosystem":"forge","conflict":false}],"annotationMismatches":[]},{"fileName":"legacy.jar","readable":true,"mods":[{"id":"legacy","name":"legacy","version":"8.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"lib","mandatory":true,"versionRange":"[2.0.0,)","ecosystem":"forge","conflict":false}],"annotationMismatches":[]},{"fileName":"lib.jar","readable":true,"mods":[{"id":"lib","name":"lib","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"nobody","modId":"lib","mandatory":true,"versionRange":"[2.0.0,)","ecosystem":"forge","conflict":false}],"annotationMismatches":[]},{"fileName":"lib.jar","readable":true,"mods":[{"id":"lib","name":"lib","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"lib","mandatory":true,"versionRange":"[2.0.0,)","ecosystem":"forge","conflict":false}],"annotationMismatches":[]},{"fileName":"lib.jar","readable":true,"mods":[{"id":"lib","name":"lib","version":"1.0","nested":true}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"lib","mandatory":true,"versionRange":"[2.0.0,)","ecosystem":"forge","conflict":false}],"annotationMismatches":[]},{"fileName":"lib.jar","readable":true,"mods":[{"id":"lib","name":"lib","version":"2.5","nested":true},{"id":"lib","name":"lib","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"annotationIssues","args":[[{"fileName":"x.jar","readable":true,"mods":[{"id":"x","name":"x","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[{"annotationId":"a1","declaredIds":["x"],"fileName":"x.jar"},{"annotationId":"a2","declaredIds":["x","y"],"fileName":"ignored.jar"}]},{"fileName":"y.jar","readable":true,"mods":[{"id":"y","name":"y","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"annotationIssues","args":[[{"fileName":"z.jar"}]]}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}],[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}],[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"newModCompatibilityIssues","args":[[],[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]]}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"x.jar","readable":true,"mods":[{"id":"x","name":"x","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[{"annotationId":"a1","declaredIds":["x"],"fileName":"x.jar"},{"annotationId":"a2","declaredIds":["x","y"],"fileName":"ignored.jar"}]}],[]]}
+{"fn":"newModCompatibilityIssues","args":[[],[{"fileName":"x.jar","readable":true,"mods":[{"id":"x","name":"x","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[{"annotationId":"a1","declaredIds":["x"],"fileName":"x.jar"},{"annotationId":"a2","declaredIds":["x","y"],"fileName":"ignored.jar"}]}]]}

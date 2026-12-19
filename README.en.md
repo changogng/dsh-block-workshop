@@ -192,6 +192,20 @@ npm test               # run all 155 unit, integration and security regression t
 node --check client.js # check the built client syntax
 ```
 
+### Rust native modules
+
+Data-only host logic (compatibility checks, the mod update solver, version normalizers, crash analysis, AI helpers, instance settings parsing) lives in `rust/*-rs` and is exported to the existing JavaScript modules through napi-rs. `rust-anything enable` writes the activation blocks; when the native addon cannot load, the plugin automatically falls back to JavaScript, and `RUST_ANYTHING_MODE=old` forces the fallback. `rust/PORT_REPORT.md` records recorded cases and gate results, and `rust/DECISIONS.md` explains what stays in JavaScript (network, callbacks, clocks, URL objects, large Buffers and validators whose `PclBoxError.code` is observed).
+
+Prebuilt Windows x64 `.node` files ship in the repository. Rebuilding needs the Rust toolchain and MSVC Build Tools:
+
+```powershell
+cargo install rust-anything
+rust-anything build rust\mod-compat-rs  # repeat for each crate
+node --test tests/*.test.mjs
+```
+
+`zip-rs` only enables the small-input `validateZipLimits` / `findWorldRoot`; `crc32`, `listZipEntries`, `readZipEntry` and `buildZip` stay in JavaScript because JSON marker arrays make large byte inputs slow. The `update-solver-rs` core does not return `durationMs`; timing and custom callbacks stay in its JavaScript wrapper.
+
 ## History and references
 
 - Chinese documentation: [README.md](README.md)

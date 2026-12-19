@@ -1,0 +1,770 @@
+{"fn":"parseForgeModsToml","args":[["a",1]],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[null],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[[]],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[true],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[{"a":"b"}],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":["x"],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[{}],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[{"a":{"b":"c"}}],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[0],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[{"extra":{"keep":"v1"}}],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[{"extra":{"keep":"v1"},"value":null}],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[{"extra":{"keep":"v1"},"value":false}],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[{"extra":{"keep":"v1"},"value":0}],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"parseForgeModsToml","args":[[3,1,2]],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true}
+{"fn":"compareModVersions","args":[true,0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[[],{}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[null,"x"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[[],true],"ok":null,"post":true}
+{"fn":"compareModVersions","args":["x",0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[0,true],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[null,{}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{},{"a":"b"}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[0,{"a":"b"}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":"b"},true],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":{"b":"c"}},"x"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[0,["a",1]],"ok":-1,"post":true}
+{"fn":"compareModVersions","args":[true,true],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":"b"},{"a":"b"}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":["x",{}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":["x",{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":["x",true],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":"b"},{}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{},null],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[["a",1],{"a":"b"}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[["a",1],{}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[["a",1],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[null,true],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":{"b":"c"}},{}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{},true],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,{}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":{"b":"c"}},["a",1]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[0,null],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[["a",1],["a",1]],"ok":0,"post":true}
+{"fn":"compareModVersions","args":["x",null],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[["a",1],0],"ok":1,"post":true}
+{"fn":"compareModVersions","args":[0,"x"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,null],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[0,0],"ok":0,"post":true}
+{"fn":"compareModVersions","args":[["a",1],"x"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":{"b":"c"}},true],"ok":null,"post":true}
+{"fn":"compareModVersions","args":["x","x"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[[],"x"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[0,{}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":["x",[]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":"b"},0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[null,{"a":"b"}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,{"a":"b"}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[["a",1],null],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,[]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[0,[]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[0,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[["a",1],[]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":{"b":"c"}},0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{},"x"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[null,["a",1]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[[],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":["x",["a",1]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{},["a",1]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[["a",1],true],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[[],[]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":{"b":"c"}},null],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{},0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":{"b":"c"}},[]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,"x"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[[],0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[null,[]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":["x",{"a":"b"}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[null,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,["a",1]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":"b"},[]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":"b"},["a",1]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[[],{"a":"b"}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[[],null],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":"b"},null],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[null,null],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[[],["a",1]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[null,0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"a":"b"},"x"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{},{}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{},[]],"ok":null,"post":true}
+{"fn":"compareModVersions","args":["X","x"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":["x","X"],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"extra":{"keep":"v1"}},0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"extra":{"keep":"v1"},"value":null},0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"extra":{"keep":"v1"},"value":false},0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[{"extra":{"keep":"v1"},"value":0},0],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[[3,1,2],0],"ok":1,"post":true}
+{"fn":"compareModVersions","args":[true,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,{"extra":{"keep":"v1"}}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,{"extra":{"keep":"v1"},"value":null}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,{"extra":{"keep":"v1"},"value":false}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,{"extra":{"keep":"v1"},"value":0}],"ok":null,"post":true}
+{"fn":"compareModVersions","args":[true,[3,1,2]],"ok":null,"post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[null,{}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":["x",{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[true,true],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[0,[]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[0,null],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[["a",1],{}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":["x",{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[["a",1],"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":{"b":"c"}},{}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[true,[]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":{"b":"c"}},true],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":{"b":"c"}},null],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[true,null],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[["a",1],{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":{"b":"c"}},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},null],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[["a",1],{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[true,{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[null,{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":["x",null],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[[],{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},0],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{},[]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[null,true],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[null,["a",1]],"ok":"ok","post":true}
+{"fn":"evaluateFabricPredicate","args":[{},true],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[0,0],"ok":"ok","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},true],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[[],["a",1]],"ok":"ok","post":true}
+{"fn":"evaluateFabricPredicate","args":[[],true],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[[],{}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[[],{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[["a",1],[]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":["x",0],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":["x",{}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":{"b":"c"}},["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[true,["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[0,["a",1]],"ok":"incompatible","post":true}
+{"fn":"evaluateFabricPredicate","args":[[],"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[["a",1],null],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[[],0],"ok":"ok","post":true}
+{"fn":"evaluateFabricPredicate","args":["x",true],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{},null],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[true,0],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[[],null],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[["a",1],true],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{},{}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{},["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[0,true],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},[]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{},{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":["x",["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[null,"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":{"b":"c"}},0],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[true,"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[0,{}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{},{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":["x","x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{},0],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},{}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[[],[]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":["x",[]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[0,"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[0,{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[null,[]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[["a",1],["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[0,{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[null,0],"ok":"ok","post":true}
+{"fn":"evaluateFabricPredicate","args":[null,{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":{"b":"c"}},[]],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[true,{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[null,null],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[true,{}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[["a",1],0],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":["x","X"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":["X","x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"extra":{"keep":"v1"}},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"extra":{"keep":"v1"},"value":null},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"extra":{"keep":"v1"},"value":false},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"extra":{"keep":"v1"},"value":0},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[[3,1,2],"x"],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},{"extra":{"keep":"v1"}}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},{"extra":{"keep":"v1"},"value":null}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},{"extra":{"keep":"v1"},"value":false}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},{"extra":{"keep":"v1"},"value":0}],"ok":"unknown","post":true}
+{"fn":"evaluateFabricPredicate","args":[{"a":"b"},[3,1,2]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[null,0],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[[],{"a":"b"}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[[],"x"],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":{"b":"c"}},null],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[["a",1],[]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[0,true],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[[],["a",1]],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":{"b":"c"}},{}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[0,[]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{},{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":"b"},{}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[null,{}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":{"b":"c"}},[]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[["a",1],["a",1]],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[true,{}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[0,{}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[true,[]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[0,{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["x",[]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[true,"x"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["x",null],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[["a",1],"x"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":{"b":"c"}},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["x","x"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":"b"},{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[true,true],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{},{}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[["a",1],null],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":"b"},["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[["a",1],{}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[0,0],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":"b"},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{},["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[null,["a",1]],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":["x",{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{},null],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{},"x"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":{"b":"c"}},0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":"b"},true],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[true,0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[null,null],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[["a",1],{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":{"b":"c"}},true],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{},true],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[["a",1],true],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[null,{"a":{"b":"c"}}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[null,[]],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[true,{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[null,true],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[[],0],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":"b"},[]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[0,{"a":"b"}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":"b"},0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[[],[]],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[["a",1],{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["x",{}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["x",true],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[[],{"a":{"b":"c"}}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[[],null],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[true,{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[0,null],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[[],{}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[0,"x"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[null,{"a":"b"}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[null,"x"],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[["a",1],0],"ok":"incompatible","post":true}
+{"fn":"evaluateVersionRange","args":[0,["a",1]],"ok":"incompatible","post":true}
+{"fn":"evaluateVersionRange","args":[true,null],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["x",0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["x",{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{},[]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[[],true],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":["x",["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[true,["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":{"b":"c"}},["a",1]],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{},{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":"b"},null],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{},0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["X","x"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"extra":{"keep":"v1"}},0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"extra":{"keep":"v1"},"value":null},0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"extra":{"keep":"v1"},"value":false},0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[{"extra":{"keep":"v1"},"value":0},0],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":[[3,1,2],0],"ok":"incompatible","post":true}
+{"fn":"evaluateVersionRange","args":[null,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[null,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[null,{"extra":{"keep":"v1"}}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[null,{"extra":{"keep":"v1"},"value":null}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[null,{"extra":{"keep":"v1"},"value":false}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[null,{"extra":{"keep":"v1"},"value":0}],"ok":"ok","post":true}
+{"fn":"evaluateVersionRange","args":[null,[3,1,2]],"ok":"ok","post":true}
+{"fn":"collectModCompatibilityIssues","args":[{"a":{"b":"c"}}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[true],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[[]],"ok":[],"post":true}
+{"fn":"collectModCompatibilityIssues","args":[["a",1]],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[{}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":["x"],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[null],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[0],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[{"extra":{"keep":"v1"}}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[{"extra":{"keep":"v1"},"value":null}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[{"extra":{"keep":"v1"},"value":false}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[{"extra":{"keep":"v1"},"value":0}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectModCompatibilityIssues","args":[[3,1,2]],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":["x",[]],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":{"b":"c"}},["a",1]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":"b"},["a",1]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[["a",1],0],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":["x",0],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":{"b":"c"}},[]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{},[]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":{"b":"c"}},{}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[0,true],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[[],{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[[],["a",1]],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[true,{}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[true,true],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[true,["a",1]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[["a",1],["a",1]],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":{"b":"c"}},true],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[true,"x"],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,"x"],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[0,["a",1]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":"b"},{}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":"b"},[]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":"b"},true],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[[],0],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,{}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":{"b":"c"}},null],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[true,null],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,0],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,["a",1]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":{"b":"c"}},"x"],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":["x",true],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":"b"},null],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,true],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[["a",1],[]],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,null],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{},{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[0,[]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[[],null],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[true,[]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{},["a",1]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[0,0],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":["x",{"a":"b"}],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[true,{"a":{"b":"c"}}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{},0],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[0,null],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[[],{}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{},null],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{},{"a":{"b":"c"}}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,[]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[["a",1],"x"],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[["a",1],true],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":["x","x"],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[["a",1],{"a":"b"}],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":"b"},"x"],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[true,0],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[[],[]],"ok":[],"post":true}
+{"fn":"newModCompatibilityIssues","args":[[],"x"],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":["x",{}],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":["x",{"a":{"b":"c"}}],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":"b"},0],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[0,{}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":"b"},{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[0,{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{},true],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[["a",1],null],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[true,{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[0,"x"],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,{"a":{"b":"c"}}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[["a",1],{"a":{"b":"c"}}],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[[],{"a":{"b":"c"}}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":["x",null],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[0,{"a":{"b":"c"}}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"a":{"b":"c"}},0],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{},{}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[[],true],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{},"x"],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":["x",["a",1]],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[["a",1],{}],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":["X","x"],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"extra":{"keep":"v1"}},{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"extra":{"keep":"v1"},"value":null},{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"extra":{"keep":"v1"},"value":false},{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[{"extra":{"keep":"v1"},"value":0},{"a":"b"}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[[3,1,2],{"a":"b"}],"error":"info.mods is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,{"extra":{"keep":"v1"}}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,{"extra":{"keep":"v1"},"value":null}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,{"extra":{"keep":"v1"},"value":false}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,{"extra":{"keep":"v1"},"value":0}],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"newModCompatibilityIssues","args":[null,[3,1,2]],"error":"infos is not iterable","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[0],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[true],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[["a",1]],"error":"Cannot read properties of undefined (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[null],"error":"Cannot read properties of null (reading 'flatMap')","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[{"a":{"b":"c"}}],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":["x"],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[{}],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[[]],"ok":[],"post":true}
+{"fn":"annotationIssues","args":[{"a":"b"}],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[{"extra":{"keep":"v1"}}],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[{"extra":{"keep":"v1"},"value":null}],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[{"extra":{"keep":"v1"},"value":false}],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[{"extra":{"keep":"v1"},"value":0}],"error":"modInfos.flatMap is not a function","error_type":"TypeError","post":true}
+{"fn":"annotationIssues","args":[[3,1,2]],"error":"Cannot read properties of undefined (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"compareModVersions","args":["1.0.0-alpha","1.0.0-beta"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":1}}
+{"fn":"compareModVersions","args":["1.0.0-beta","1.0.0-milestone"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":2}}
+{"fn":"compareModVersions","args":["1.0.0-milestone","1.0.0-rc"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":3}}
+{"fn":"compareModVersions","args":["1.0.0-rc","1.0.0-snapshot"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":4}}
+{"fn":"compareModVersions","args":["1.0.0-snapshot","1.0.0-pre"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":5}}
+{"fn":"compareModVersions","args":["1.0.0-pre","1.0.0-preview"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":6}}
+{"fn":"compareModVersions","args":["1.0.0-preview","1.0.0-dev"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":7}}
+{"fn":"compareModVersions","args":["1.0.0-dev","1.0.0-ga"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":8}}
+{"fn":"compareModVersions","args":["1.0.0-ga","1.0.0-final"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":9}}
+{"fn":"compareModVersions","args":["1.0.0-final","1.0.0-release"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":10}}
+{"fn":"compareModVersions","args":["1.0.0-release","1.0.0-sp"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":11}}
+{"fn":"compareModVersions","args":["1.0.0-alpha","1.0.0-zzz"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":12}}
+{"fn":"compareModVersions","args":["1.0.0-foo","1.0.0-bar"],"ok":1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":13}}
+{"fn":"compareModVersions","args":["1.0.0-bar","1.0.0-foo"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":14}}
+{"fn":"compareModVersions","args":["1.0.0-ga","1.0.0-sp"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":15}}
+{"fn":"compareModVersions","args":["1.0","1.0.0"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":16}}
+{"fn":"compareModVersions","args":["1.0.0","1.0.0.0"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":17}}
+{"fn":"compareModVersions","args":["1.0.0-alpha","1.0.0"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":18}}
+{"fn":"compareModVersions","args":["1.0.0","1.0.0-alpha"],"ok":1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":19}}
+{"fn":"compareModVersions","args":["1.0-alpha","1.0"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":20}}
+{"fn":"compareModVersions","args":["1.0","1.0-alpha"],"ok":1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":21}}
+{"fn":"compareModVersions","args":["1.2.3-alpha.4","1.2.3-alpha.4"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":22}}
+{"fn":"compareModVersions","args":["V1.2.3","1.2.3"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":23}}
+{"fn":"compareModVersions","args":["v1.2.3+build.9","1.2.3"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":24}}
+{"fn":"compareModVersions","args":["1.2.3+meta","1.2.4"],"ok":-1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":25}}
+{"fn":"compareModVersions","args":["1.2.3\n","1.2.3"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":26}}
+{"fn":"compareModVersions","args":["1.2+b\nx","1.2+x"],"ok":1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":27}}
+{"fn":"compareModVersions","args":["1.2+b\nc+d","1.2"],"ok":1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":28}}
+{"fn":"compareModVersions","args":["1.0.0-1","1.0.0-alpha"],"ok":1,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":29}}
+{"fn":"compareModVersions","args":["00012.0003","12.3"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":30}}
+{"fn":"compareModVersions","args":["99999999999999999999999","100000000000000000000000"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":31}}
+{"fn":"compareModVersions","args":["1.0.0-İ","1.0.0-i"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":32}}
+{"fn":"compareModVersions","args":["1.0.0-ALPHA","1.0.0-alpha"],"ok":0,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":33}}
+{"fn":"compareModVersions","args":["nightly","nightly"],"ok":null,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":34}}
+{"fn":"compareModVersions","args":["x","1"],"ok":null,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":35}}
+{"fn":"compareModVersions","args":["v","2"],"ok":null,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":36}}
+{"fn":"compareModVersions","args":["+1","2"],"ok":null,"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":37}}
+{"fn":"evaluateFabricPredicate","args":["^0.0.0","0.0.1"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":38}}
+{"fn":"evaluateFabricPredicate","args":["^0.0.0","0.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":39}}
+{"fn":"evaluateFabricPredicate","args":["^1","1.9.9"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":40}}
+{"fn":"evaluateFabricPredicate","args":["^1","2.0.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":41}}
+{"fn":"evaluateFabricPredicate","args":["^1.2","1.2.9"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":42}}
+{"fn":"evaluateFabricPredicate","args":["^1.2","1.3.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":43}}
+{"fn":"evaluateFabricPredicate","args":["~0.0.3","0.0.3"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":44}}
+{"fn":"evaluateFabricPredicate","args":["~0.0.3","0.0.4"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":45}}
+{"fn":"evaluateFabricPredicate","args":["~1.2.3+build","1.2.3+x"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":46}}
+{"fn":"evaluateFabricPredicate","args":["~v1.2.3","1.2.4"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":47}}
+{"fn":"evaluateFabricPredicate","args":[">1.0.0 <=2.0.0","1.5.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":48}}
+{"fn":"evaluateFabricPredicate","args":[">1.0.0 <=2.0.0","2.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":49}}
+{"fn":"evaluateFabricPredicate","args":["<1.0.0","0.9.9"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":50}}
+{"fn":"evaluateFabricPredicate","args":["<=1.0.0","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":51}}
+{"fn":"evaluateFabricPredicate","args":["1.2.*","1.2.99"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":52}}
+{"fn":"evaluateFabricPredicate","args":["1.2.x","1.2.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":53}}
+{"fn":"evaluateFabricPredicate","args":["=1.2.X","1.2.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":54}}
+{"fn":"evaluateFabricPredicate","args":["=1.2.* || 2.0.0","2.5.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":55}}
+{"fn":"evaluateFabricPredicate","args":["1.2.* >=1.2.5","1.2.6"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":56}}
+{"fn":"evaluateFabricPredicate","args":["1.2.* >=1.2.5","1.2.4"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":57}}
+{"fn":"evaluateFabricPredicate","args":["* || 1.0.0","9.9.9"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":58}}
+{"fn":"evaluateFabricPredicate","args":["||","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":59}}
+{"fn":"evaluateFabricPredicate","args":["   ","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":60}}
+{"fn":"evaluateFabricPredicate","args":["foo bar","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":61}}
+{"fn":"evaluateFabricPredicate","args":["foo || bar","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":62}}
+{"fn":"evaluateFabricPredicate","args":[">=abc","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":63}}
+{"fn":"evaluateFabricPredicate","args":["^abc","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":64}}
+{"fn":"evaluateFabricPredicate","args":["~","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":65}}
+{"fn":"evaluateFabricPredicate","args":["=>1.0.0","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":66}}
+{"fn":"evaluateFabricPredicate","args":["^~1.0","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":67}}
+{"fn":"evaluateFabricPredicate","args":[">=1.0.0\t<2.0.0","1.5.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":68}}
+{"fn":"evaluateFabricPredicate","args":[">=1.0.0 <2.0.0","1.5.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":69}}
+{"fn":"evaluateFabricPredicate","args":[">=1.0.0<2.0.0","1.5.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":70}}
+{"fn":"evaluateFabricPredicate","args":["1.2.x","1.2.0-alpha"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":71}}
+{"fn":"evaluateFabricPredicate","args":["1.2.x || bad","1.2.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":72}}
+{"fn":"evaluateFabricPredicate","args":["bad || 1.2.0","1.2.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":73}}
+{"fn":"evaluateFabricPredicate","args":["^1.2.3 || ^2.0.0","2.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":74}}
+{"fn":"evaluateFabricPredicate","args":["~1.2 || <1.0","0.5.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":75}}
+{"fn":"evaluateFabricPredicate","args":["=*","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":76}}
+{"fn":"evaluateFabricPredicate","args":["<*","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":77}}
+{"fn":"evaluateFabricPredicate","args":["v1.2.3","1.2.3"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":78}}
+{"fn":"evaluateFabricPredicate","args":["*","not-a-version"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":79}}
+{"fn":"evaluateFabricPredicate","args":["1.0.0",""],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":80}}
+{"fn":"evaluateFabricPredicate","args":[null,"1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":81}}
+{"fn":"evaluateFabricPredicate","args":[123,"1.0.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":82}}
+{"fn":"evaluateFabricPredicate","args":["1.0.0",null],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":83}}
+{"fn":"evaluateFabricPredicate","args":["1.0.0",123],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":84}}
+{"fn":"evaluateFabricPredicate","args":["1.0.0",["1.0.0"]],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":85}}
+{"fn":"evaluateVersionRange","args":["(0.0.0,1.0.0]","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":86}}
+{"fn":"evaluateVersionRange","args":["(0.0.0,1.0.0]","0.0.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":87}}
+{"fn":"evaluateVersionRange","args":["[1.0.0]","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":88}}
+{"fn":"evaluateVersionRange","args":["(1.0.0)","1.0.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":89}}
+{"fn":"evaluateVersionRange","args":["1.0.0","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":90}}
+{"fn":"evaluateVersionRange","args":[" 1.0.0 ","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":91}}
+{"fn":"evaluateVersionRange","args":["v1.2.3","1.2.3"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":92}}
+{"fn":"evaluateVersionRange","args":["V1.2.3","1.2.3"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":93}}
+{"fn":"evaluateVersionRange","args":[",[1.0.0,2.0.0)","1.5.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":94}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0],,(2.0.0,3.0.0]","2.5.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":95}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0],[2.5.0,3.0.0]","2.6.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":96}}
+{"fn":"evaluateVersionRange","args":["[1,2,3]","1"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":97}}
+{"fn":"evaluateVersionRange","args":["[1.0.0","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":98}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,abc]","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":99}}
+{"fn":"evaluateVersionRange","args":["[abc,2.0.0]","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":100}}
+{"fn":"evaluateVersionRange","args":["[]","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":101}}
+{"fn":"evaluateVersionRange","args":["()","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":102}}
+{"fn":"evaluateVersionRange","args":["(,)","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":103}}
+{"fn":"evaluateVersionRange","args":["[,abc]","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":104}}
+{"fn":"evaluateVersionRange","args":["[abc,]","1.0.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":105}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0))","1.5.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":106}}
+{"fn":"evaluateVersionRange","args":["[1(0),2.0.0]","1.5.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":107}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0]x","1.5.0"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":108}}
+{"fn":"evaluateVersionRange","args":["(,1.0.0]","0.5.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":109}}
+{"fn":"evaluateVersionRange","args":["(,1.0.0)","1.0.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":110}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,)","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":111}}
+{"fn":"evaluateVersionRange","args":["NOT-COMPATIBLE","1.0.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":112}}
+{"fn":"evaluateVersionRange","args":["[1.0.0, 2.0.0)","1.5.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":113}}
+{"fn":"evaluateVersionRange","args":["[\t1.0.0, 2.0.0 ]","1.5.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":114}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0]","2.0.0-beta"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":115}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0]","1.0.0-alpha"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":116}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0]","not numeric"],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":117}}
+{"fn":"evaluateVersionRange","args":["=1.0.0","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":118}}
+{"fn":"evaluateVersionRange","args":["<2.0.0","1.0.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":119}}
+{"fn":"evaluateVersionRange","args":["~1.0.0","1.0.5"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":120}}
+{"fn":"evaluateVersionRange","args":["^1.0.0","1.5.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":121}}
+{"fn":"evaluateVersionRange","args":["1.0.0 ","1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":122}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0]","1.0.0+build"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":123}}
+{"fn":"evaluateVersionRange","args":[null,"1.0.0"],"ok":"ok","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":124}}
+{"fn":"evaluateVersionRange","args":[123,"1.0.0"],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":125}}
+{"fn":"evaluateVersionRange","args":["1.0.0",null],"ok":"unknown","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":126}}
+{"fn":"evaluateVersionRange","args":["1.0.0",123],"ok":"incompatible","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":127}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nlicense=\"\"\"\nMIT\nLicense line\n\"\"\"\n[[mods]]\nmodId=\"ml\"\nversion=\"1\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"","mods":[{"modId":"ml","version":"1"}],"dependencies":[]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":128}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\ndescription=\"\"\"hello\"\"\" # tail\n[[mods]]\nmodId='single'\nversion=1.5\ndisplayName=\"A\\\"B\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"","mods":[{"modId":"single","version":1.5,"displayName":"A\"B"}],"dependencies":[]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":129}}
+{"fn":"parseForgeModsToml","args":["modLoader='lowforge'\nloaderVersion=47\n[[mods]]\nmodId=\"num\"\nversion=0x10\ndisplayName=\"x#y\" # comment\n"],"ok":{"modLoader":"lowforge","loaderVersion":"47","mods":[{"modId":"num","version":16,"displayName":"x#y"}],"dependencies":[]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":130}}
+{"fn":"parseForgeModsToml","args":["loaderVersion=1e3\n[[mods]]\nmodId=\"b\"\nversion=\"2\"\nmandatory=true\nanswer=NaN\ninf=Infinity\nempty=\nneg=-0\nhex=0x1F\nbin=0b101\noct=0o17\nlead=.5\ntrail=5.\n"],"ok":{"modLoader":"","loaderVersion":"1000","mods":[{"modId":"b","version":"2","mandatory":true,"answer":"NaN","inf":"Infinity","empty":"","neg":{"$num":"-0"},"hex":31,"bin":5,"oct":15,"lead":0.5,"trail":5}],"dependencies":[]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":131}}
+{"fn":"parseForgeModsToml","args":["﻿[[mods]]\r\nmodId=\"bom\"\r\nversion=\"1\"\r\n[[dependencies.\"own er\"]]\r\nmodId=\"dep\"\r\nversionRange=\"[1,)\"\r\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"bom","version":"1"}],"dependencies":[{"owner":"own er","modId":"dep","versionRange":"[1,)"}]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":132}}
+{"fn":"parseForgeModsToml","args":["[[mods]]\nmodId=\"a\"\n[[other]]\nfoo=\"bar\"\n[[mods]]\nmodId=\"b\"\n[[dependencies.\"x y\"]]\nmodId=\"dep\"\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"a"},{"modId":"b"}],"dependencies":[{"owner":"x y","modId":"dep"}]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":133}}
+{"fn":"parseForgeModsToml","args":["# only comment\nnot an assignment\n[[mods]]\nmodId=\"c\"\nversion=\"\"\"\n9.0\n\"\"\"\nkeys.with.dots=\"x\"\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"c","version":"","keys.with.dots":"x"}],"dependencies":[]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":134}}
+{"fn":"parseForgeModsToml","args":["modLoader=true\nloaderVersion=false\n[[mods]]  # c\nmodId = \"spaced\" \n version = \"2.0\" \n[[dependencies.owner]]\nmodId=\"d\"\nmandatory=false\nversionRange=\"[1.0,2.0)\"\n"],"ok":{"modLoader":"true","loaderVersion":"false","mods":[{"modId":"spaced","version":"2.0"}],"dependencies":[{"owner":"owner","modId":"d","mandatory":false,"versionRange":"[1.0,2.0)"}]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":135}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"x\"\n[[mods]]\nmodId=\"q\"\nversion='1.0'\ndescription='''line1\nline2'''\n"],"ok":{"modLoader":"x","loaderVersion":"","mods":[{"modId":"q","version":"1.0","description":"line1"}],"dependencies":[]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":136}}
+{"fn":"parseForgeModsToml","args":["[[mods]]\nmodId=\"esc\"\nversion=\"1\\u002e0\"\n[[mods]]\nmodId=\"badjson\"\nversion=\"\\q\"\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"esc","version":"1.0"},{"modId":"badjson","version":"\\q"}],"dependencies":[]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":137}}
+{"fn":"parseForgeModsToml","args":[""],"ok":{"modLoader":"","loaderVersion":"","mods":[],"dependencies":[]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":138}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"xxxxxxxxxxxxxxxxxxxx\"\n[[mods]]\nmodId=\"long\"\nversion=\"1\""],"ok":{"modLoader":"xxxxxxxxxxxxxxxxxxxx","loaderVersion":"","mods":[{"modId":"long","version":"1"}],"dependencies":[]},"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":139}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"duplicate","modId":"dup","files":["a.jar","b.jar"],"signature":"duplicate|dup"}],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":140}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false},{"id":"dup","name":"dup","version":"1.2","nested":true}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":141}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false},{"id":"dup","name":"dup","version":"1.0","nested":true}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"duplicate","modId":"dup","files":["a.jar","b.jar"],"signature":"duplicate|dup"}],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":142}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"minecraft","mandatory":true,"versionRange":"[1,)","ecosystem":"forge","conflict":false},{"owner":"a","modId":"forge","mandatory":true,"versionRange":"*","ecosystem":"forge","conflict":false},{"owner":"a","modId":"fabricloader","mandatory":true,"versionRange":"1.0","ecosystem":"forge","conflict":false}],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":143}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"missing","mandatory":false,"versionRange":"[1,)","ecosystem":"forge","conflict":false},{"owner":"a","modId":"other","mandatory":true,"versionRange":"[1,)","ecosystem":"forge","conflict":true}],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":144}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"x","mandatory":true,"versionRange":"[0.0.0-NOT-COMPATIBLE]","ecosystem":"forge","conflict":false}],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":145}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"bad","mandatory":false,"versionRange":"[2.0,3.0)","ecosystem":"neoforge","conflict":true,"conflictType":"neoforge-incompatible"},{"owner":"a","modId":"other","mandatory":false,"versionRange":"*","ecosystem":"neoforge","conflict":true,"conflictType":"neoforge-incompatible"}],"annotationMismatches":[]},{"fileName":"bad.jar","readable":true,"mods":[{"id":"bad","name":"bad","version":"1.5","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"other.jar","readable":true,"mods":[{"id":"other","name":"other","version":"9.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"conflict","requester":"a","requesterVersion":"1.0","dependency":"other","actualVersion":"9.0","requiredRange":"*","installedFile":"other.jar","signature":"conflict|a|other|neoforge|*"}],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":146}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"bad","mandatory":false,"versionRange":"[2.0,3.0)","ecosystem":"neoforge","conflict":true,"conflictType":"neoforge-incompatible"}],"annotationMismatches":[]},{"fileName":"bad.jar","readable":true,"mods":[{"id":"bad","name":"bad","version":"2.5","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"conflict","requester":"a","requesterVersion":"1.0","dependency":"bad","actualVersion":"2.5","requiredRange":"[2.0,3.0)","installedFile":"bad.jar","signature":"conflict|a|bad|neoforge|[2.0,3.0)"}],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":147}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"legacy","mandatory":true,"versionRange":"[0.0.0-NOT-COMPATIBLE]","ecosystem":"forge","conflict":false}],"annotationMismatches":[]},{"fileName":"legacy.jar","readable":true,"mods":[{"id":"legacy","name":"legacy","version":"8.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"conflict","requester":"a","requesterVersion":"1.0","dependency":"legacy","actualVersion":"8.0","requiredRange":"[0.0.0-NOT-COMPATIBLE]","installedFile":"legacy.jar","signature":"conflict|a|legacy|forge|[0.0.0-NOT-COMPATIBLE]"}],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":148}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"lib","mandatory":true,"versionRange":"[2.0.0,)","ecosystem":"forge","conflict":false}],"annotationMismatches":[]},{"fileName":"lib.jar","readable":true,"mods":[{"id":"lib","name":"lib","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"dependency","requester":"a","requesterVersion":"1.0","dependency":"lib","actualVersion":"1.0","requiredRange":"[2.0.0,)","installedFile":"lib.jar","signature":"dependency|a|lib|forge|[2.0.0,)"}],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":149}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"nobody","modId":"lib","mandatory":true,"versionRange":"[2.0.0,)","ecosystem":"forge","conflict":false}],"annotationMismatches":[]},{"fileName":"lib.jar","readable":true,"mods":[{"id":"lib","name":"lib","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":150}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"lib","mandatory":true,"versionRange":"[2.0.0,)","ecosystem":"forge","conflict":false}],"annotationMismatches":[]},{"fileName":"lib.jar","readable":true,"mods":[{"id":"lib","name":"lib","version":"1.0","nested":true}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"dependency","requester":"a","requesterVersion":"1.0","dependency":"lib","actualVersion":"1.0","requiredRange":"[2.0.0,)","installedFile":"lib.jar","signature":"dependency|a|lib|forge|[2.0.0,)"}],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":151}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"a","name":"a","version":"1.0","nested":false}],"dependencies":[{"owner":"a","modId":"lib","mandatory":true,"versionRange":"[2.0.0,)","ecosystem":"forge","conflict":false}],"annotationMismatches":[]},{"fileName":"lib.jar","readable":true,"mods":[{"id":"lib","name":"lib","version":"2.5","nested":true},{"id":"lib","name":"lib","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":152}}
+{"fn":"annotationIssues","args":[[{"fileName":"x.jar","readable":true,"mods":[{"id":"x","name":"x","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[{"annotationId":"a1","declaredIds":["x"],"fileName":"x.jar"},{"annotationId":"a2","declaredIds":["x","y"],"fileName":"ignored.jar"}]},{"fileName":"y.jar","readable":true,"mods":[{"id":"y","name":"y","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"annotation","fileName":"x.jar","annotationId":"a1","declaredIds":["x"],"signature":"annotation|x.jar|a1"},{"kind":"annotation","fileName":"x.jar","annotationId":"a2","declaredIds":["x","y"],"signature":"annotation|x.jar|a2"}],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":153}}
+{"fn":"annotationIssues","args":[[{"fileName":"z.jar"}]],"error":"Cannot read properties of undefined (reading 'map')","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":154}}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}],[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"duplicate","modId":"dup","files":["a.jar","b.jar"],"signature":"duplicate|dup"}],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":155}}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}],[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":156}}
+{"fn":"newModCompatibilityIssues","args":[[],[{"fileName":"a.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"b.jar","readable":true,"mods":[{"id":"dup","name":"dup","version":"2.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"duplicate","modId":"dup","files":["a.jar","b.jar"],"signature":"duplicate|dup"}],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":157}}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"x.jar","readable":true,"mods":[{"id":"x","name":"x","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[{"annotationId":"a1","declaredIds":["x"],"fileName":"x.jar"},{"annotationId":"a2","declaredIds":["x","y"],"fileName":"ignored.jar"}]}],[]],"ok":[],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":158}}
+{"fn":"newModCompatibilityIssues","args":[[],[{"fileName":"x.jar","readable":true,"mods":[{"id":"x","name":"x","version":"1.0","nested":false}],"dependencies":[],"annotationMismatches":[{"annotationId":"a1","declaredIds":["x"],"fileName":"x.jar"},{"annotationId":"a2","declaredIds":["x","y"],"fileName":"ignored.jar"}]}]],"ok":[],"post":true,"from":{"source":"inputs","file":"C:\\Users\\12798\\dsh-block-workshop\\rust\\mod-compat-rs\\mod-compat-inputs.jsonl","line":159}}
+{"fn":"annotationIssues","args":[[{"fileName":"real-mod.jar","readable":true,"mods":[{"id":"declared_mod","name":"declared_mod","version":"1.0.0","nested":false}],"dependencies":[],"annotationMismatches":[{"annotationId":"actual_annotation_mod","declaredIds":["declared_mod"],"fileName":"real-mod.jar"}]}]],"ok":[{"kind":"annotation","fileName":"real-mod.jar","annotationId":"actual_annotation_mod","declaredIds":["declared_mod"],"signature":"annotation|real-mod.jar|actual_annotation_mod"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":245}}
+{"fn":"annotationIssues","args":[[{"fileName":"logfilter.jar","readable":true,"mods":[{"id":"lclogfilter","name":"lclogfilter","version":"1.2.1","nested":false}],"dependencies":[],"annotationMismatches":[{"annotationId":"logfilter","declaredIds":["lclogfilter"],"fileName":"logfilter.jar"}]}]],"ok":[{"kind":"annotation","fileName":"logfilter.jar","annotationId":"logfilter","declaredIds":["lclogfilter"],"signature":"annotation|logfilter.jar|logfilter"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":174}}
+{"fn":"annotationIssues","args":[[{"fileName":"slow.jar","readable":true,"mods":[{"id":"test-slow-mod","name":"test-slow-mod","version":"slow-mod","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":409}}
+{"fn":"annotationIssues","args":[[{"fileName":"arcana-2.0.0.jar","readable":true,"mods":[{"id":"arcana","name":"arcana","version":"2.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/updater.js","line":181}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"coolmod-2.0.0.jar","readable":true,"mods":[{"id":"coolmod","name":"Cool Mod","version":"2.0.0","nested":false}],"dependencies":[{"owner":"coolmod","modId":"geckolib","mandatory":true,"versionRange":"[4.5,)","ecosystem":"neoforge","conflict":false,"conflictType":null},{"owner":"coolmod","modId":"jei","mandatory":false,"versionRange":"[19.0,)","ecosystem":"neoforge","conflict":false,"conflictType":null},{"owner":"coolmod","modId":"badmod","mandatory":false,"versionRange":"[1.0,2.0)","ecosystem":"neoforge","conflict":true,"conflictType":"neoforge-incompatible"},{"owner":"coolmod","modId":"discouragedmod","mandatory":false,"versionRange":"*","ecosystem":"neoforge","conflict":false,"conflictType":null}],"annotationMismatches":[]},{"fileName":"badmod-1.5.0.jar","readable":true,"mods":[{"id":"badmod","name":"badmod","version":"1.5.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"missing-dependency","requester":"coolmod","requesterVersion":"2.0.0","dependency":"geckolib","requiredRange":"[4.5,)","signature":"missing|coolmod|geckolib|neoforge|[4.5,)"},{"kind":"conflict","requester":"coolmod","requesterVersion":"2.0.0","dependency":"badmod","actualVersion":"1.5.0","requiredRange":"[1.0,2.0)","installedFile":"badmod-1.5.0.jar","signature":"conflict|coolmod|badmod|neoforge|[1.0,2.0)"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":104}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"coolmod-2.0.0.jar","readable":true,"mods":[{"id":"coolmod","name":"Cool Mod","version":"2.0.0","nested":false}],"dependencies":[{"owner":"coolmod","modId":"geckolib","mandatory":true,"versionRange":"[4.5,)","ecosystem":"neoforge","conflict":false,"conflictType":null},{"owner":"coolmod","modId":"jei","mandatory":false,"versionRange":"[19.0,)","ecosystem":"neoforge","conflict":false,"conflictType":null},{"owner":"coolmod","modId":"badmod","mandatory":false,"versionRange":"[1.0,2.0)","ecosystem":"neoforge","conflict":true,"conflictType":"neoforge-incompatible"},{"owner":"coolmod","modId":"discouragedmod","mandatory":false,"versionRange":"*","ecosystem":"neoforge","conflict":false,"conflictType":null}],"annotationMismatches":[]},{"fileName":"badmod-2.5.0.jar","readable":true,"mods":[{"id":"badmod","name":"badmod","version":"2.5.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"missing-dependency","requester":"coolmod","requesterVersion":"2.0.0","dependency":"geckolib","requiredRange":"[4.5,)","signature":"missing|coolmod|geckolib|neoforge|[4.5,)"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":111}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"badmod-1.2.0.jar","readable":true,"mods":[{"id":"badmod","name":"badmod","version":"1.2.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"coolmod-2.0.0.jar","readable":true,"mods":[{"id":"coolmod","name":"Cool Mod","version":"2.0.0","nested":false}],"dependencies":[{"owner":"coolmod","modId":"geckolib","mandatory":true,"versionRange":"[4.5,)","ecosystem":"neoforge","conflict":false,"conflictType":null},{"owner":"coolmod","modId":"badmod","mandatory":false,"versionRange":"[1.0,)","ecosystem":"neoforge","conflict":true,"conflictType":"neoforge-incompatible"}],"annotationMismatches":[]}]],"ok":[{"kind":"missing-dependency","requester":"coolmod","requesterVersion":"2.0.0","dependency":"geckolib","requiredRange":"[4.5,)","signature":"missing|coolmod|geckolib|neoforge|[4.5,)"},{"kind":"conflict","requester":"coolmod","requesterVersion":"2.0.0","dependency":"badmod","actualVersion":"1.2.0","requiredRange":"[1.0,)","installedFile":"badmod-1.2.0.jar","signature":"conflict|coolmod|badmod|neoforge|[1.0,)"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"dynamic.jar","readable":true,"mods":[{"id":"dynmod","name":"dynmod","version":"1.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":382}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"dynamic.jar","readable":true,"mods":[{"id":"dynmod","name":"dynmod","version":"2.0.0","nested":false}],"dependencies":[{"owner":"dynmod","modId":"geckolib","mandatory":true,"versionRange":"[4.0,)","ecosystem":"neoforge","conflict":false,"conflictType":null}],"annotationMismatches":[]}]],"ok":[{"kind":"missing-dependency","requester":"dynmod","requesterVersion":"2.0.0","dependency":"geckolib","requiredRange":"[4.0,)","signature":"missing|dynmod|geckolib|neoforge|[4.0,)"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":387}}
+{"fn":"collectModCompatibilityIssues","args":[[{"fileName":"oculus-mc1.20.1-1.8.0.jar","readable":true,"mods":[{"id":"oculus","name":"oculus","version":"1.8.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":567}}
+{"fn":"compareModVersions","args":["2.0.0","1.0.0"],"ok":1,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":83}}
+{"fn":"compareModVersions","args":["1.2.3","1.2.3"],"ok":0,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":84}}
+{"fn":"compareModVersions","args":["0.9.5","1.0.0"],"ok":-1,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":85}}
+{"fn":"compareModVersions","args":["1.2.0","1.2.0-beta.1"],"ok":1,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":86}}
+{"fn":"compareModVersions","args":["1.2.0-beta.2","1.2.0-beta.1"],"ok":1,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":87}}
+{"fn":"compareModVersions","args":["v2.1.0","2.0.9"],"ok":1,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":88}}
+{"fn":"compareModVersions","args":["nightly-abc","1.0.0"],"ok":null,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":89}}
+{"fn":"compareModVersions","args":["1.0.0",""],"ok":null,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":90}}
+{"fn":"compareModVersions","args":["1.0.0","1.0.0"],"ok":0,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":258}}
+{"fn":"compareModVersions","args":["0.9.0","1.0.0"],"ok":-1,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":258}}
+{"fn":"compareModVersions","args":["nightly-deadbeef","1.0.0"],"ok":null,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":258}}
+{"fn":"compareModVersions","args":["1.5.0-beta.1","1.0.0"],"ok":1,"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/github-and-crash-integration.test.mjs","line":270}}
+{"fn":"evaluateFabricPredicate","args":["^1.2.3","1.2.3"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":164}}
+{"fn":"evaluateFabricPredicate","args":["^1.2.3","1.9.4+mc1.21.1"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":165}}
+{"fn":"evaluateFabricPredicate","args":["^1.2.3","1.2.2"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":166}}
+{"fn":"evaluateFabricPredicate","args":["^1.2.3","2.0.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":167}}
+{"fn":"evaluateFabricPredicate","args":["^0.2.3","0.2.9"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":168}}
+{"fn":"evaluateFabricPredicate","args":["^0.2.3","0.3.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":169}}
+{"fn":"evaluateFabricPredicate","args":["^0.0.3","0.0.3"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":170}}
+{"fn":"evaluateFabricPredicate","args":["^0.0.3","0.0.4"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":171}}
+{"fn":"evaluateFabricPredicate","args":["~1.2.3","1.2.9"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":174}}
+{"fn":"evaluateFabricPredicate","args":["~1.2.3","1.3.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":175}}
+{"fn":"evaluateFabricPredicate","args":["~1.2","1.2.5"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":176}}
+{"fn":"evaluateFabricPredicate","args":["~1.2","1.3.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":177}}
+{"fn":"evaluateFabricPredicate","args":["~1","1.9.0"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":178}}
+{"fn":"evaluateFabricPredicate","args":["~1","2.0.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":179}}
+{"fn":"evaluateFabricPredicate","args":["=0.6.0","0.6.0+mc1.21.1"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":182}}
+{"fn":"evaluateFabricPredicate","args":[">=0.6.0 <0.7.0","0.6.0+mc1.21.1"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":183}}
+{"fn":"evaluateFabricPredicate","args":["0.6.0","0.6.0+fabric.20250101"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":184}}
+{"fn":"evaluateFabricPredicate","args":["^1.0.0 || ^2.0.0","2.4.1"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":188}}
+{"fn":"evaluateFabricPredicate","args":["^1.0.0 || ^2.0.0","3.0.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":189}}
+{"fn":"evaluateFabricPredicate","args":["1.2.x","1.2.8"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":190}}
+{"fn":"evaluateFabricPredicate","args":["1.2.x","1.3.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":191}}
+{"fn":"evaluateFabricPredicate","args":["*","0.0.1-alpha"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":192}}
+{"fn":"evaluateFabricPredicate","args":["!==1.0.0","1.0.0"],"ok":"unknown","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":195}}
+{"fn":"evaluateFabricPredicate","args":["??1.2.0","1.2.0"],"ok":"unknown","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":196}}
+{"fn":"evaluateFabricPredicate","args":["^1.2.0 || ^2.0.0","2.3.1+mc1.21.1"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":227}}
+{"fn":"evaluateFabricPredicate","args":["<1.0.0 || >=3.0.0","2.0.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":227}}
+{"fn":"evaluateFabricPredicate","args":["<1.0.0 || >=3.0.0","3.1.0"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":230}}
+{"fn":"evaluateFabricPredicate","args":[">=11.0.0","10.0.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":133}}
+{"fn":"evaluateFabricPredicate","args":["<1.7.0","1.6.0"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":133}}
+{"fn":"evaluateVersionRange","args":["[19.0.0.91,)","19.0.0.96"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":79}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,1.0.0]","1.0.0+mc1.21.1"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":185}}
+{"fn":"evaluateVersionRange","args":["[2.0.0,)","1.0.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":275}}
+{"fn":"evaluateVersionRange","args":["[19.0.0.91,)","18.0.0.592"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":80}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0)","1.0.0"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":81}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0)","2.0.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":82}}
+{"fn":"evaluateVersionRange","args":["[1.2.0,)","1.2.0-hotfix2"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":83}}
+{"fn":"evaluateVersionRange","args":["[1.2.0,)","1.1.8-hotfix2"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":84}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,2.0.0)","2.0.0-beta"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":85}}
+{"fn":"evaluateVersionRange","args":["[0.0.0-NOT-COMPATIBLE]","8.0.3"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":86}}
+{"fn":"evaluateVersionRange","args":["*","anything"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":87}}
+{"fn":"evaluateVersionRange","args":["[1.2.3,4.5.6]","not-a-numeric-version"],"ok":"unknown","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":88}}
+{"fn":"evaluateVersionRange","args":["[1.1.8-hotfix,1.1.9-alpha),[1.2.0,1.3.0-alpha)","1.2.0-hotfix2"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":92}}
+{"fn":"evaluateVersionRange","args":["[1.20.1-1.4.10,)","1.20.1-1.4.12"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":93}}
+{"fn":"evaluateVersionRange","args":["[1.20.1-1.4.10,)","1.20.1-1.4.7"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":94}}
+{"fn":"evaluateVersionRange","args":["[1.3.0,)","1.20.1-1.4.7"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":95}}
+{"fn":"evaluateVersionRange","args":["[1.2.107.+,)","1.2.107.1240"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":96}}
+{"fn":"evaluateVersionRange","args":["[1.0.0-beta.18,)","1.0.0-beta.47+1.20.1"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":97}}
+{"fn":"evaluateVersionRange","args":["[11.,)","11.1.136"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":98}}
+{"fn":"evaluateVersionRange","args":["2.11.5","2.12.32"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":99}}
+{"fn":"evaluateVersionRange","args":["2.11.5","2.11.5"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":100}}
+{"fn":"evaluateVersionRange","args":["[1.0.0,)","1.0.0"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":149}}
+{"fn":"evaluateVersionRange","args":["[2.0.0,)","2.0.0"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":275}}
+{"fn":"evaluateVersionRange","args":["[1.0,2.0)","1.5.0"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":104}}
+{"fn":"evaluateVersionRange","args":["[1.0,2.0)","2.5.0"],"ok":"incompatible","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":111}}
+{"fn":"evaluateVersionRange","args":["[1.0,)","1.2.0"],"ok":"ok","post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/instance-profile.js","line":499}}
+{"fn":"newModCompatibilityIssues","args":[[],[{"fileName":"consumer-1.0.0.jar","readable":true,"mods":[{"id":"consumer","name":"consumer","version":"1.0.0","nested":false}],"dependencies":[{"owner":"consumer","modId":"sharedlib","mandatory":true,"versionRange":"^1.2.0 || ^2.0.0","ecosystem":"fabric","conflict":false},{"owner":"consumer","modId":"badmod","mandatory":false,"versionRange":"<1.0.0 || >=3.0.0","ecosystem":"fabric","conflict":true}],"annotationMismatches":[]},{"fileName":"sharedlib-2.3.1.jar","readable":true,"mods":[{"id":"sharedlib","name":"sharedlib","version":"2.3.1+mc1.21.1","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"badmod-2.0.0.jar","readable":true,"mods":[{"id":"badmod","name":"badmod","version":"2.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":227}}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"badmod-2.0.0.jar","readable":true,"mods":[{"id":"badmod","name":"badmod","version":"2.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}],[{"fileName":"consumer-1.0.0.jar","readable":true,"mods":[{"id":"consumer","name":"consumer","version":"1.0.0","nested":false}],"dependencies":[{"owner":"consumer","modId":"sharedlib","mandatory":true,"versionRange":"^1.2.0 || ^2.0.0","ecosystem":"fabric","conflict":false},{"owner":"consumer","modId":"badmod","mandatory":false,"versionRange":"<1.0.0 || >=3.0.0","ecosystem":"fabric","conflict":true}],"annotationMismatches":[]},{"fileName":"sharedlib-2.3.1.jar","readable":true,"mods":[{"id":"sharedlib","name":"sharedlib","version":"2.3.1+mc1.21.1","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"badmod-3.1.0.jar","readable":true,"mods":[{"id":"badmod","name":"badmod","version":"3.1.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"conflict","requester":"consumer","requesterVersion":"1.0.0","dependency":"badmod","actualVersion":"3.1.0","requiredRange":"<1.0.0 || >=3.0.0","installedFile":"badmod-3.1.0.jar","signature":"conflict|consumer|badmod|fabric|<1.0.0 || >=3.0.0"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":230}}
+{"fn":"newModCompatibilityIssues","args":[[],[{"fileName":"hostmod.jar","readable":true,"mods":[{"id":"hostmod","name":"hostmod","version":"1.0.0","nested":false},{"id":"corelib","name":"corelib","version":"1.0.0","nested":true}],"dependencies":[],"annotationMismatches":[]},{"fileName":"corelib-2.0.0.jar","readable":true,"mods":[{"id":"corelib","name":"corelib","version":"2.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"consumer.jar","readable":true,"mods":[{"id":"consumer","name":"consumer","version":"1.0.0","nested":false}],"dependencies":[{"owner":"consumer","modId":"corelib","mandatory":true,"versionRange":"[2.0.0,)","ecosystem":"forge","conflict":false,"conflictType":null}],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":275}}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"Alpha-1.jar","readable":true,"mods":[{"id":"alpha","name":"alpha","version":"1.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}],[{"fileName":"Alpha-2.jar","readable":true,"mods":[{"id":"alpha","name":"alpha","version":"2.0.0","nested":false}],"dependencies":[{"owner":"alpha","modId":"gamma","mandatory":true,"versionRange":"[1.0.0,)","ecosystem":"forge","conflict":false,"conflictType":null}],"annotationMismatches":[]}]],"ok":[{"kind":"missing-dependency","requester":"alpha","requesterVersion":"2.0.0","dependency":"gamma","requiredRange":"[1.0.0,)","signature":"missing|alpha|gamma|forge|[1.0.0,)"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":110}}
+{"fn":"newModCompatibilityIssues","args":[[],[{"fileName":"FabricExample.jar","readable":true,"mods":[{"id":"fabric-example","name":"fabric-example","version":"1.0.0","nested":false}],"dependencies":[{"owner":"fabric-example","modId":"cloth-config","mandatory":true,"versionRange":">=11.0.0","ecosystem":"fabric","conflict":false},{"owner":"fabric-example","modId":"fabricloader","mandatory":true,"versionRange":">=0.15.0","ecosystem":"fabric","conflict":false},{"owner":"fabric-example","modId":"minecraft","mandatory":true,"versionRange":"1.20.1","ecosystem":"fabric","conflict":false},{"owner":"fabric-example","modId":"iris","mandatory":false,"versionRange":"<1.7.0","ecosystem":"fabric","conflict":true}],"annotationMismatches":[]},{"fileName":"ClothConfig.jar","readable":true,"mods":[{"id":"cloth-config","name":"cloth-config","version":"10.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]},{"fileName":"Iris.jar","readable":true,"mods":[{"id":"iris","name":"iris","version":"1.6.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"dependency","requester":"fabric-example","requesterVersion":"1.0.0","dependency":"cloth-config","actualVersion":"10.0.0","requiredRange":">=11.0.0","installedFile":"ClothConfig.jar","signature":"dependency|fabric-example|cloth-config|fabric|>=11.0.0"},{"kind":"conflict","requester":"fabric-example","requesterVersion":"1.0.0","dependency":"iris","actualVersion":"1.6.0","requiredRange":"<1.7.0","installedFile":"Iris.jar","signature":"conflict|fabric-example|iris|fabric|<1.7.0"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":133}}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"Alpha.jar","readable":true,"mods":[{"id":"alpha","name":"alpha","version":"1.0.0","nested":false}],"dependencies":[{"owner":"alpha","modId":"beta","mandatory":true,"versionRange":"[1.0.0,)","ecosystem":"forge","conflict":false,"conflictType":null}],"annotationMismatches":[]},{"fileName":"Beta.jar","readable":true,"mods":[{"id":"beta","name":"beta","version":"1.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}],[{"fileName":"Alpha.jar","readable":true,"mods":[{"id":"alpha","name":"alpha","version":"1.0.0","nested":false}],"dependencies":[{"owner":"alpha","modId":"beta","mandatory":true,"versionRange":"[1.0.0,)","ecosystem":"forge","conflict":false,"conflictType":null}],"annotationMismatches":[]},{"fileName":"Beta.jar","readable":true,"mods":[{"id":"beta","name":"beta","version":"1.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":149}}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"Alpha.jar","readable":true,"mods":[{"id":"alpha","name":"alpha","version":"1.0.0","nested":false}],"dependencies":[{"owner":"alpha","modId":"beta","mandatory":true,"versionRange":"[1.0.0,)","ecosystem":"forge","conflict":false,"conflictType":null}],"annotationMismatches":[]},{"fileName":"Beta.jar","readable":true,"mods":[{"id":"beta","name":"beta","version":"1.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}],[{"fileName":"Alpha-new.jar","readable":true,"mods":[{"id":"alpha","name":"alpha","version":"2.0.0","nested":false}],"dependencies":[{"owner":"alpha","modId":"beta","mandatory":true,"versionRange":"[2.0.0,)","ecosystem":"forge","conflict":false,"conflictType":null}],"annotationMismatches":[]},{"fileName":"Beta.jar","readable":true,"mods":[{"id":"beta","name":"beta","version":"1.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"dependency","requester":"alpha","requesterVersion":"2.0.0","dependency":"beta","actualVersion":"1.0.0","requiredRange":"[2.0.0,)","installedFile":"Beta.jar","signature":"dependency|alpha|beta|forge|[2.0.0,)"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":150}}
+{"fn":"newModCompatibilityIssues","args":[[],[{"fileName":"Chloride.jar","readable":true,"mods":[{"id":"chloride","name":"chloride","version":"2.0.3","nested":false}],"dependencies":[{"owner":"chloride","modId":"toastcontrol","mandatory":false,"versionRange":"[0.0.0-NOT-COMPATIBLE]","ecosystem":"forge","conflict":true,"conflictType":"forge-not-compatible"}],"annotationMismatches":[]},{"fileName":"Toast.jar","readable":true,"mods":[{"id":"toastcontrol","name":"toastcontrol","version":"8.0.3","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[{"kind":"conflict","requester":"chloride","requesterVersion":"2.0.3","dependency":"toastcontrol","actualVersion":"8.0.3","requiredRange":"[0.0.0-NOT-COMPATIBLE]","installedFile":"Toast.jar","signature":"conflict|chloride|toastcontrol|forge|[0.0.0-NOT-COMPATIBLE]"}],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":163}}
+{"fn":"newModCompatibilityIssues","args":[[],[{"fileName":"slow.jar","readable":true,"mods":[{"id":"test-slow-mod","name":"test-slow-mod","version":"slow-mod","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":409}}
+{"fn":"newModCompatibilityIssues","args":[[{"fileName":"arcana-1.0.0.jar","readable":true,"mods":[{"id":"arcana","name":"arcana","version":"1.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}],[{"fileName":"arcana-2.0.0.jar","readable":true,"mods":[{"id":"arcana","name":"arcana","version":"2.0.0","nested":false}],"dependencies":[],"annotationMismatches":[]}]],"ok":[],"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/updater.js","line":181}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"alpha\"\nversion=\"1.0.0\"\ndisplayName=\"alpha\"\n[[dependencies.alpha]]\nmodId=\"beta\"\nmandatory=true\nversionRange=\"[2.0.0,)\"\n[[dependencies.alpha]]\nmodId=\"gamma\"\nmandatory=false\nversionRange=\"[0.0.0-NOT-COMPATIBLE]\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"alpha","version":"1.0.0","displayName":"alpha"}],"dependencies":[{"owner":"alpha","modId":"beta","mandatory":true,"versionRange":"[2.0.0,)"},{"owner":"alpha","modId":"gamma","mandatory":false,"versionRange":"[0.0.0-NOT-COMPATIBLE]"}]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":69}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"declared_mod\"\nversion=\"1.0.0\"\ndisplayName=\"declared_mod\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"declared_mod","version":"1.0.0","displayName":"declared_mod"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":241}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"hostmod\"\nversion=\"1.0.0\"\ndisplayName=\"hostmod\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"hostmod","version":"1.0.0","displayName":"hostmod"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":256}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"corelib\"\nversion=\"1.0.0\"\ndisplayName=\"corelib\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"corelib","version":"1.0.0","displayName":"corelib"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":256}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"corelib\"\nversion=\"2.0.0\"\ndisplayName=\"corelib\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"corelib","version":"2.0.0","displayName":"corelib"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":261}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"consumer\"\nversion=\"1.0.0\"\ndisplayName=\"consumer\"\n[[dependencies.consumer]]\nmodId=\"corelib\"\nmandatory=true\nversionRange=\"[2.0.0,)\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"consumer","version":"1.0.0","displayName":"consumer"}],"dependencies":[{"owner":"consumer","modId":"corelib","mandatory":true,"versionRange":"[2.0.0,)"}]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":264}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"alpha\"\nversion=\"1.0.0\"\ndisplayName=\"alpha\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"alpha","version":"1.0.0","displayName":"alpha"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":105}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"alpha\"\nversion=\"2.0.0\"\ndisplayName=\"alpha\"\n[[dependencies.alpha]]\nmodId=\"gamma\"\nmandatory=true\nversionRange=\"[1.0.0,)\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"alpha","version":"2.0.0","displayName":"alpha"}],"dependencies":[{"owner":"alpha","modId":"gamma","mandatory":true,"versionRange":"[1.0.0,)"}]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":106}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"cloth-config\"\nversion=\"10.0.0\"\ndisplayName=\"cloth-config\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"cloth-config","version":"10.0.0","displayName":"cloth-config"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":131}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"iris\"\nversion=\"1.6.0\"\ndisplayName=\"iris\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"iris","version":"1.6.0","displayName":"iris"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":132}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"beta\"\nversion=\"1.0.0\"\ndisplayName=\"beta\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"beta","version":"1.0.0","displayName":"beta"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":140}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"alpha\"\nversion=\"1.0.0\"\ndisplayName=\"alpha\"\n[[dependencies.alpha]]\nmodId=\"beta\"\nmandatory=true\nversionRange=\"[1.0.0,)\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"alpha","version":"1.0.0","displayName":"alpha"}],"dependencies":[{"owner":"alpha","modId":"beta","mandatory":true,"versionRange":"[1.0.0,)"}]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":141}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"alpha\"\nversion=\"2.0.0\"\ndisplayName=\"alpha\"\n[[dependencies.alpha]]\nmodId=\"beta\"\nmandatory=true\nversionRange=\"[2.0.0,)\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"alpha","version":"2.0.0","displayName":"alpha"}],"dependencies":[{"owner":"alpha","modId":"beta","mandatory":true,"versionRange":"[2.0.0,)"}]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":145}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"chloride\"\nversion=\"2.0.3\"\ndisplayName=\"chloride\"\n[[dependencies.chloride]]\nmodId=\"toastcontrol\"\nmandatory=false\nversionRange=\"[0.0.0-NOT-COMPATIBLE]\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"chloride","version":"2.0.3","displayName":"chloride"}],"dependencies":[{"owner":"chloride","modId":"toastcontrol","mandatory":false,"versionRange":"[0.0.0-NOT-COMPATIBLE]"}]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":158}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"toastcontrol\"\nversion=\"8.0.3\"\ndisplayName=\"toastcontrol\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"toastcontrol","version":"8.0.3","displayName":"toastcontrol"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":162}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"depth0\"\nversion=\"1.0.0\"\ndisplayName=\"depth0\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"depth0","version":"1.0.0","displayName":"depth0"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":287}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"depth1\"\nversion=\"1.0.0\"\ndisplayName=\"depth1\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"depth1","version":"1.0.0","displayName":"depth1"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":287}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"depth2\"\nversion=\"1.0.0\"\ndisplayName=\"depth2\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"depth2","version":"1.0.0","displayName":"depth2"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":287}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"lclogfilter\"\nversion=\"1.2.1\"\ndisplayName=\"lclogfilter\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"lclogfilter","version":"1.2.1","displayName":"lclogfilter"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":170}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"taczexpands\"\nversion=\"1.4.2\"\ndisplayName=\"taczexpands\"\n[[dependencies.taczexpands]]\nmodId=\"tacz\"\nmandatory=true\nversionRange=\"[1.2.0,)\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"taczexpands","version":"1.4.2","displayName":"taczexpands"}],"dependencies":[{"owner":"taczexpands","modId":"tacz","mandatory":true,"versionRange":"[1.2.0,)"}]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":184}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"parent\"\nversion=\"1.2.0\"\ndisplayName=\"parent\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"parent","version":"1.2.0","displayName":"parent"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":197}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\" # comment\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]] # inline comment\nmodId=\"nestedlib\"\nversion=\"2.6.3\"\ndisplayName=\"nestedlib\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"nestedlib","version":"2.6.3","displayName":"nestedlib"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/mod-compat.test.mjs","line":197}}
+{"fn":"parseForgeModsToml","args":["\nmodLoader=\"javafml\"\nloaderVersion=\"[4,)\"\n[[mods]]\nmodId=\"coolmod\"\nversion=\"2.0.0\"\ndisplayName=\"Cool Mod\"\n\n[[dependencies.coolmod]]\nmodId=\"geckolib\"\ntype=\"required\"\nversionRange=\"[4.5,)\"\n\n[[dependencies.coolmod]]\nmodId=\"jei\"\ntype=\"optional\"\nversionRange=\"[19.0,)\"\n\n[[dependencies.coolmod]]\nmodId=\"badmod\"\ntype=\"incompatible\"\nversionRange=\"[1.0,2.0)\"\n\n[[dependencies.coolmod]]\nmodId=\"discouragedmod\"\ntype=\"discouraged\"\nversionRange=\"*\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[4,)","mods":[{"modId":"coolmod","version":"2.0.0","displayName":"Cool Mod"}],"dependencies":[{"owner":"coolmod","modId":"geckolib","type":"required","versionRange":"[4.5,)"},{"owner":"coolmod","modId":"jei","type":"optional","versionRange":"[19.0,)"},{"owner":"coolmod","modId":"badmod","type":"incompatible","versionRange":"[1.0,2.0)"},{"owner":"coolmod","modId":"discouragedmod","type":"discouraged","versionRange":"*"}]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":87}}
+{"fn":"parseForgeModsToml","args":["\n[[mods]]\nmodId=\"badmod\"\nversion=\"1.5.0\"\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"badmod","version":"1.5.0"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":104}}
+{"fn":"parseForgeModsToml","args":["\n[[mods]]\nmodId=\"badmod\"\nversion=\"2.5.0\"\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"badmod","version":"2.5.0"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":111}}
+{"fn":"parseForgeModsToml","args":["\n[[mods]]\nmodId=\"badmod\"\nversion=\"1.2.0\"\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"badmod","version":"1.2.0"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/instance-profile.js","line":233}}
+{"fn":"parseForgeModsToml","args":["\n[[mods]]\nmodId=\"coolmod\"\nversion=\"2.0.0\"\ndisplayName=\"Cool Mod\"\n[[dependencies.coolmod]]\nmodId=\"geckolib\"\ntype=\"required\"\nversionRange=\"[4.5,)\"\n[[dependencies.coolmod]]\nmodId=\"badmod\"\ntype=\"incompatible\"\nversionRange=\"[1.0,)\"\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"coolmod","version":"2.0.0","displayName":"Cool Mod"}],"dependencies":[{"owner":"coolmod","modId":"geckolib","type":"required","versionRange":"[4.5,)"},{"owner":"coolmod","modId":"badmod","type":"incompatible","versionRange":"[1.0,)"}]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/instance-profile.js","line":233}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"outer_bomb\"\nversion=\"1.0.0\"\ndisplayName=\"outer_bomb\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"outer_bomb","version":"1.0.0","displayName":"outer_bomb"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":311}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"nested_0\"\nversion=\"1.0.0\"\ndisplayName=\"nested_0\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"nested_0","version":"1.0.0","displayName":"nested_0"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":311}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"nested_1\"\nversion=\"1.0.0\"\ndisplayName=\"nested_1\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"nested_1","version":"1.0.0","displayName":"nested_1"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":311}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"nested_2\"\nversion=\"1.0.0\"\ndisplayName=\"nested_2\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"nested_2","version":"1.0.0","displayName":"nested_2"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":311}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"nested_3\"\nversion=\"1.0.0\"\ndisplayName=\"nested_3\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"nested_3","version":"1.0.0","displayName":"nested_3"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":311}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"nested_4\"\nversion=\"1.0.0\"\ndisplayName=\"nested_4\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"nested_4","version":"1.0.0","displayName":"nested_4"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":311}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"nested_5\"\nversion=\"1.0.0\"\ndisplayName=\"nested_5\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"nested_5","version":"1.0.0","displayName":"nested_5"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":311}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"budget_outer\"\nversion=\"1.0.0\"\ndisplayName=\"budget_outer\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"budget_outer","version":"1.0.0","displayName":"budget_outer"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":327}}
+{"fn":"parseForgeModsToml","args":["modLoader=\"javafml\"\nloaderVersion=\"[47,)\"\nlicense=\"MIT\"\n[[mods]]\nmodId=\"big_inner\"\nversion=\"1.0.0\"\ndisplayName=\"big_inner\"\n"],"ok":{"modLoader":"javafml","loaderVersion":"[47,)","mods":[{"modId":"big_inner","version":"1.0.0","displayName":"big_inner"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/stress-compat-and-concurrency.test.mjs","line":327}}
+{"fn":"parseForgeModsToml","args":["[[mods]]\nmodId=\"dynmod\"\nversion=\"1.0.0\"\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"dynmod","version":"1.0.0"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/instance-profile.js","line":233}}
+{"fn":"parseForgeModsToml","args":["[[mods]]\nmodId=\"dynmod\"\nversion=\"2.0.0\"\n[[dependencies.dynmod]]\nmodId=\"geckolib\"\ntype=\"required\"\nversionRange=\"[4.0,)\"\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"dynmod","version":"2.0.0"}],"dependencies":[{"owner":"dynmod","modId":"geckolib","type":"required","versionRange":"[4.0,)"}]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/instance-profile.js","line":233}}
+{"fn":"parseForgeModsToml","args":["[[mods]]\nmodId=\"oculus\"\nversion=\"1.8.0\"\n"],"ok":{"modLoader":"","loaderVersion":"","mods":[{"modId":"oculus","version":"1.8.0"}],"dependencies":[]},"post":true,"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/instance-profile.js","line":233}}
+{"fn":"evaluateVersionRange","args":["[-7,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,-7,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,-7]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[-1,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,-1,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,-1]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[0,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,0,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,0]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[2147483648,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2147483648,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,2147483648]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[-2147483649,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,-2147483649,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,-2147483649]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[9007199254740993,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,9007199254740993,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,9007199254740993]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[9223372036854775807,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,9223372036854775807,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,9223372036854775807]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[-9223372036854775808,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,-9223372036854775808,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,-9223372036854775808]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[-7.5,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,-7.5,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,-7.5]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[0.1,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,0.1,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,0.1]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[0.30000000000000004,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,0.30000000000000004,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,0.30000000000000004]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1e+21,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,1e+21,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,1e+21]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1e-7,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,1e-7,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,1e-7]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[5e-324,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,5e-324,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,5e-324]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1.7976931348623157e+308,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,1.7976931348623157e+308,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,1.7976931348623157e+308]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[9007199254740992.0,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,9007199254740992.0,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,9007199254740992.0]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[null,2,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,null,3]","1"],"ok":"unknown","post":true}
+{"fn":"evaluateVersionRange","args":["[1,2,null]","1"],"ok":"unknown","post":true}

@@ -1,0 +1,286 @@
+{"fn":"containsCjk","args":[""]}
+{"fn":"containsCjk","args":["abc"]}
+{"fn":"containsCjk","args":["中文"]}
+{"fn":"containsCjk","args":["㐀"]}
+{"fn":"containsCjk","args":["㏿"]}
+{"fn":"containsCjk","args":["鿿"]}
+{"fn":"containsCjk","args":["ꀀ"]}
+{"fn":"containsCjk","args":[""]}
+{"fn":"containsCjk","args":["豈"]}
+{"fn":"containsCjk","args":["﫿"]}
+{"fn":"containsCjk","args":["ﬀ"]}
+{"fn":"containsCjk","args":["😀"]}
+{"fn":"containsCjk","args":["　"]}
+{"fn":"containsCjk","args":["⿿"]}
+{"fn":"containsCjk","args":[{"$utf16":[55296]}]}
+{"fn":"containsCjk","args":[{"$utf16":[120,55296,121]}]}
+{"fn":"containsCjk","args":[123]}
+{"fn":"containsCjk","args":[null]}
+{"fn":"containsCjk","args":[true]}
+{"fn":"containsCjk","args":[["a","优"]]}
+{"fn":"containsCjk","args":[{"a":"优"}]}
+{"fn":"containsCjk","args":[["x"]]}
+{"fn":"containsCjk","args":[{}]}
+{"fn":"extractJsonObject","args":["```json\n{\"a\":1}\n```"]}
+{"fn":"extractJsonObject","args":["```JSON\n{\"a\":1}\n```"]}
+{"fn":"extractJsonObject","args":["```json  \n  {\"a\":1}\n```   "]}
+{"fn":"extractJsonObject","args":["  ```Json\n{\"a\":1}\n```  "]}
+{"fn":"extractJsonObject","args":["```javascript\n{\"a\":1}\n```"]}
+{"fn":"extractJsonObject","args":["```\n{\"a\":1}\n```"]}
+{"fn":"extractJsonObject","args":["Here {\"a\":1} there"]}
+{"fn":"extractJsonObject","args":["Here {\"a\":1} and {\"b\":2}"]}
+{"fn":"extractJsonObject","args":["x {\"a\":\"}\"} {\"b\":2}"]}
+{"fn":"extractJsonObject","args":["x {\"a\":\"\\\"}\"} {\"b\":2}"]}
+{"fn":"extractJsonObject","args":["x {broken} {\"b\":2}"]}
+{"fn":"extractJsonObject","args":["x {broken} {\"b\":2"]}
+{"fn":"extractJsonObject","args":["[1,2,3]"]}
+{"fn":"extractJsonObject","args":["123"]}
+{"fn":"extractJsonObject","args":["null"]}
+{"fn":"extractJsonObject","args":["true"]}
+{"fn":"extractJsonObject","args":["\"str\""]}
+{"fn":"extractJsonObject","args":["{\"a\":1"]}
+{"fn":"extractJsonObject","args":["{\"a\":1}}"]}
+{"fn":"extractJsonObject","args":["{{\"a\":1}}"]}
+{"fn":"extractJsonObject","args":["text {\"a\":1} trailing }"]}
+{"fn":"extractJsonObject","args":["{\"a\":\"\\ud800\"}"]}
+{"fn":"extractJsonObject","args":[{"$utf16":[123,34,97,34,58,34,55296,34,125]}]}
+{"fn":"extractJsonObject","args":["{\"a\":\"\\ud83d\\ude00\"}"]}
+{"fn":"extractJsonObject","args":["{\"a\":1e400,\"b\":-0,\"c\":1.5,\"d\":123456789012345678901234567890,\"e\":1e-400}"]}
+{"fn":"extractJsonObject","args":["{\"a\":1,\"a\":2,\"b\":3}"]}
+{"fn":"extractJsonObject","args":["{\"b\":1,\"2\":2,\"a\":3,\"1\":4}"]}
+{"fn":"extractJsonObject","args":["{\"$num\":\"NaN\"}"]}
+{"fn":"extractJsonObject","args":["{\"a\":{\"$utf16\":[1]}}"]}
+{"fn":"extractJsonObject","args":["{\"$object\":{\"$num\":1}}"]}
+{"fn":"extractJsonObject","args":["{\"a\":{\"b\":{\"c\":[1,2,{\"d\":true}]}}}"]}
+{"fn":"extractJsonObject","args":[" {\"a\":1}　"]}
+{"fn":"extractJsonObject","args":["﻿{\"a\":1}﻿"]}
+{"fn":"extractJsonObject","args":["``` 　json\n{\"a\":1}\n```"]}
+{"fn":"extractJsonObject","args":["```json \n{\"a\":1}\n```"]}
+{"fn":"extractJsonObject","args":["```json\n{\"a\":1}\n```\ntext"]}
+{"fn":"extractJsonObject","args":["```json\n{\"a\":1}\n```\n```json\n{\"b\":2}\n```"]}
+{"fn":"extractJsonObject","args":["{\"a\":\"\\n\\t\\u4e2d\"}"]}
+{"fn":"extractJsonObject","args":["{\"a\":\"\\x\"}"]}
+{"fn":"extractJsonObject","args":["{\"a\":01}"]}
+{"fn":"extractJsonObject","args":["{\"a\":+1}"]}
+{"fn":"extractJsonObject","args":["{\"a\":.5}"]}
+{"fn":"extractJsonObject","args":["{\"a\":1,}"]}
+{"fn":"extractJsonObject","args":["prefix { \"a\" : 1 } suffix"]}
+{"fn":"extractJsonObject","args":["{\"a\":1}{\"b\":2}"]}
+{"fn":"extractJsonObject","args":["{{ \"a\":1 }}"]}
+{"fn":"extractJsonObject","args":["prose } {\"a\":1}"]}
+{"fn":"extractJsonObject","args":["no brace here } "]}
+{"fn":"extractJsonObject","args":["} {\"a\":1} {"]}
+{"fn":"extractJsonObject","args":["{\"a\": \"\\\\\"} {\"b\": 2}"]}
+{"fn":"extractJsonObject","args":["{\"__proto__\":{\"x\":1},\"a\":2}"]}
+{"fn":"extractJsonObject","args":["{\"a\":\"\t\"}"]}
+{"fn":"extractJsonObject","args":["{\"a\":\"\\u0000\"}"]}
+{"fn":"extractJsonObject","args":["{\"a\":\"\\uD83D\\uDE00\"}"]}
+{"fn":"extractJsonObject","args":["```json\n{\n  \"a\": [1, {\"b\": \"x\"}],\n  \"c\": null\n}\n```"]}
+{"fn":"extractJsonObject","args":[123]}
+{"fn":"extractJsonObject","args":[null]}
+{"fn":"extractJsonObject","args":[true]}
+{"fn":"extractJsonObject","args":[{}]}
+{"fn":"extractJsonObject","args":[[]]}
+{"fn":"extractJsonObject","args":[["x"]]}
+{"fn":"heuristicSearchPlan","args":["mod","优化"]}
+{"fn":"heuristicSearchPlan","args":["mod","流畅"]}
+{"fn":"heuristicSearchPlan","args":["mod","光影"]}
+{"fn":"heuristicSearchPlan","args":["mod","材质"]}
+{"fn":"heuristicSearchPlan","args":["mod","地形"]}
+{"fn":"heuristicSearchPlan","args":["mod","UI"]}
+{"fn":"heuristicSearchPlan","args":["mod","ui"]}
+{"fn":"heuristicSearchPlan","args":["mod","Ui"]}
+{"fn":"heuristicSearchPlan","args":["mod","uİ"]}
+{"fn":"heuristicSearchPlan","args":["mod","pVp"]}
+{"fn":"heuristicSearchPlan","args":["mod","PVP"]}
+{"fn":"heuristicSearchPlan","args":["mod","建筑"]}
+{"fn":"heuristicSearchPlan","args":["mod","科技"]}
+{"fn":"heuristicSearchPlan","args":["mod","魔法"]}
+{"fn":"heuristicSearchPlan","args":["mod","农业"]}
+{"fn":"heuristicSearchPlan","args":["mod","战斗"]}
+{"fn":"heuristicSearchPlan","args":["mod","整合包"]}
+{"fn":"heuristicSearchPlan","args":["mod","小地图"]}
+{"fn":"heuristicSearchPlan","args":["mod","家具"]}
+{"fn":"heuristicSearchPlan","args":["mod","存储"]}
+{"fn":"heuristicSearchPlan","args":["mod","音效"]}
+{"fn":"heuristicSearchPlan","args":["mod","任务"]}
+{"fn":"heuristicSearchPlan","args":["mod","附属"]}
+{"fn":"heuristicSearchPlan","args":["mod","实用"]}
+{"fn":"heuristicSearchPlan","args":["mod","简易"]}
+{"fn":"heuristicSearchPlan","args":["mod","优化性能"]}
+{"fn":"heuristicSearchPlan","args":["mod","流畅优化光影"]}
+{"fn":"heuristicSearchPlan","args":["mod"," 优化  \n"]}
+{"fn":"heuristicSearchPlan","args":["mod","　光影﻿"]}
+{"fn":"heuristicSearchPlan","args":["mod","UI建筑"]}
+{"fn":"heuristicSearchPlan","args":["mod","pvp战斗武器"]}
+{"fn":"heuristicSearchPlan","args":["mod","战斗战斗"]}
+{"fn":"heuristicSearchPlan","args":["mod","优化 流畅 光影 材质 地形"]}
+{"fn":"heuristicSearchPlan","args":["mod","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa光影"]}
+{"fn":"heuristicSearchPlan","args":["mod","光影aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}
+{"fn":"heuristicSearchPlan","args":["mod","光影aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}
+{"fn":"heuristicSearchPlan","args":["mod","😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀光影"]}
+{"fn":"heuristicSearchPlan","args":["mod","😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"]}
+{"fn":"heuristicSearchPlan","args":["mod","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]}
+{"fn":"heuristicSearchPlan","args":["mod","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx优化"]}
+{"fn":"heuristicSearchPlan","args":["mod","emojis 😀"]}
+{"fn":"heuristicSearchPlan","args":["mod",""]}
+{"fn":"heuristicSearchPlan","args":["mod","   "]}
+{"fn":"heuristicSearchPlan","args":[0,null]}
+{"fn":"heuristicSearchPlan","args":[0,null]}
+{"fn":"heuristicSearchPlan","args":[0,true]}
+{"fn":"heuristicSearchPlan","args":[0,0]}
+{"fn":"heuristicSearchPlan","args":[0,123]}
+{"fn":"heuristicSearchPlan","args":[0,["优化","x"]]}
+{"fn":"heuristicSearchPlan","args":[0,{"a":"光影"}]}
+{"fn":"heuristicSearchPlan","args":["mod","优化"]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["  Sodium   Plus ","sodium plus","中","x"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["   ","　","ok"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀","next"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀","b"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["ok"],"summary_zh":"摘要","summary_en":"sum"},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[],"summary_zh":"　trim?","summary_en":123},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["A","a"],"summary_zh":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","y","z","w"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[" a b﻿c","a b c"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["İ","i̇","i"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["ſ","s","S"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[{"$utf16":[55296]},"ok"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[{"$utf16":[97,55296]},{"$utf16":[97,55296]}]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[1,null,"ok",{},["nested"]]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":"not array","summary_zh":"z"},""]}
+{"fn":"normalizeSearchPlan","args":[[{"keywords":["ok"]}],""]}
+{"fn":"normalizeSearchPlan","args":[[],""]}
+{"fn":"normalizeSearchPlan","args":[[1],""]}
+{"fn":"normalizeSearchPlan","args":[{"summary_zh":"only summary","summary_en":"e"},""]}
+{"fn":"normalizeSearchPlan","args":[{"$num":"NaN"},""]}
+{"fn":"normalizeSearchPlan","args":[{"$object":{"$num":"x"}},""]}
+{"fn":"normalizeSearchPlan","args":[{},""]}
+{"fn":"normalizeSearchPlan","args":[null,""]}
+{"fn":"normalizeSearchPlan","args":[null,""]}
+{"fn":"normalizeSearchPlan","args":[true,""]}
+{"fn":"normalizeSearchPlan","args":[false,""]}
+{"fn":"normalizeSearchPlan","args":[0,""]}
+{"fn":"normalizeSearchPlan","args":[1,""]}
+{"fn":"normalizeSearchPlan","args":["",""]}
+{"fn":"normalizeSearchPlan","args":["x",""]}
+{"fn":"normalizeSearchPlan","args":["中",""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["  中文  ","Hello World","hello  world"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["a\tb\nc"],"summary_zh":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["中文abc","English"]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},"  hello  "]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},"  中文  "]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀"]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},""]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},"  "]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},123]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},true]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},null]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},["x","y"]]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},{"a":1}]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":[]},["中"]]}
+{"fn":"normalizeSearchPlan","args":[{},""]}
+{"fn":"normalizeSearchPlan","args":[{},"  hello  "]}
+{"fn":"normalizeSearchPlan","args":[{},"中文"]}
+{"fn":"normalizeSearchPlan","args":[null,"hello"]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["ok"]},123]}
+{"fn":"normalizeSearchPlan","args":[{"keywords":["ok"]},null]}
+{"fn":"estimateTextTokens","args":[""]}
+{"fn":"estimateTextTokens","args":["a"]}
+{"fn":"estimateTextTokens","args":["你好"]}
+{"fn":"estimateTextTokens","args":["aa"]}
+{"fn":"estimateTextTokens","args":["　、〿"]}
+{"fn":"estimateTextTokens","args":["㏿"]}
+{"fn":"estimateTextTokens","args":["㐀"]}
+{"fn":"estimateTextTokens","args":["鿿"]}
+{"fn":"estimateTextTokens","args":["ꀀ"]}
+{"fn":"estimateTextTokens","args":[""]}
+{"fn":"estimateTextTokens","args":["豈"]}
+{"fn":"estimateTextTokens","args":["﫿"]}
+{"fn":"estimateTextTokens","args":["ﬀ"]}
+{"fn":"estimateTextTokens","args":["😀"]}
+{"fn":"estimateTextTokens","args":["👨‍👩‍👧"]}
+{"fn":"estimateTextTokens","args":[{"$utf16":[55296]}]}
+{"fn":"estimateTextTokens","args":[{"$utf16":[97,55296]}]}
+{"fn":"estimateTextTokens","args":["😀"]}
+{"fn":"estimateTextTokens","args":["é"]}
+{"fn":"estimateTextTokens","args":["　"]}
+{"fn":"estimateTextTokens","args":["﻿"]}
+{"fn":"estimateTextTokens","args":["  "]}
+{"fn":"estimateTextTokens","args":["a"]}
+{"fn":"estimateTextTokens","args":["aa"]}
+{"fn":"estimateTextTokens","args":["aaa"]}
+{"fn":"estimateTextTokens","args":["aaaa"]}
+{"fn":"estimateTextTokens","args":["aaaaa"]}
+{"fn":"estimateTextTokens","args":["aaaaaa"]}
+{"fn":"estimateTextTokens","args":["aaaaaaa"]}
+{"fn":"estimateTextTokens","args":["你好a"]}
+{"fn":"estimateTextTokens","args":["你好aa"]}
+{"fn":"estimateTextTokens","args":["你好aaa"]}
+{"fn":"estimateTextTokens","args":["你好aaaa"]}
+{"fn":"estimateTextTokens","args":[123]}
+{"fn":"estimateTextTokens","args":[null]}
+{"fn":"estimateTextTokens","args":[null]}
+{"fn":"estimateTextTokens","args":[true]}
+{"fn":"estimateTextTokens","args":[false]}
+{"fn":"estimateTextTokens","args":[["你好","a"]]}
+{"fn":"estimateTextTokens","args":[[]]}
+{"fn":"estimateTextTokens","args":[{"a":"中文"}]}
+{"fn":"estimateTextTokens","args":[{}]}
+{"fn":"estimateTextTokens","args":[0]}
+{"fn":"estimateTextTokens","args":[null]}
+{"fn":"estimateAiUsage","args":[]}
+{"fn":"estimateAiUsage","args":[null]}
+{"fn":"estimateAiUsage","args":[null]}
+{"fn":"estimateAiUsage","args":[0]}
+{"fn":"estimateAiUsage","args":[1]}
+{"fn":"estimateAiUsage","args":[""]}
+{"fn":"estimateAiUsage","args":["x"]}
+{"fn":"estimateAiUsage","args":[true]}
+{"fn":"estimateAiUsage","args":[false]}
+{"fn":"estimateAiUsage","args":[[]]}
+{"fn":"estimateAiUsage","args":[[1]]}
+{"fn":"estimateAiUsage","args":[{}]}
+{"fn":"estimateAiUsage","args":[{"a":1}]}
+{"fn":"estimateAiUsage","args":["   "]}
+{"fn":"estimateAiUsage","args":[{"useAi":false,"aiAvailable":true,"systemPrompt":"sys","userPrompt":"usr","expectedOutputTokens":200}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"systemPrompt":"sys prompt","userPrompt":"user prompt","expectedOutputTokens":300}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":false}]}
+{"fn":"estimateAiUsage","args":[{"useAi":false,"aiAvailable":false}]}
+{"fn":"estimateAiUsage","args":[{"useAi":1,"aiAvailable":"yes","systemPrompt":"你好","userPrompt":"abc","expectedOutputTokens":"2.5","batches":"2","label":"lab"}]}
+{"fn":"estimateAiUsage","args":[{"useAi":[],"aiAvailable":[0],"systemPrompt":123,"userPrompt":null,"expectedOutputTokens":2.5,"batches":2.5,"label":null}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":-3,"batches":0}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":-3,"batches":-2}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":"0x10","batches":" 2 "}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":"1e3","batches":"1e2"}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":"Infinity","batches":"Infinity"}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":"abc","batches":"abc"}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":null,"batches":null}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":true,"batches":true}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":false,"batches":false}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":[5],"batches":[2]}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":[1,2],"batches":{}}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":".5","batches":"+1.5"}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":" 12\n","batches":"0b11"}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":"1.","batches":"0o10"}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":"-0","batches":"-0"}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"systemPrompt":["你好","世界"],"userPrompt":{"a":1},"label":{"x":1}}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"systemPrompt":{"$utf16":[55296]},"userPrompt":"😀","label":["x"]}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"batches":0.5,"expectedOutputTokens":0.4}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"batches":1,"expectedOutputTokens":0.5}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"batches":1,"expectedOutputTokens":1.5}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"batches":1,"expectedOutputTokens":2.5}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"batches":1,"expectedOutputTokens":3.5}]}
+{"fn":"estimateAiUsage","args":[{"useAi":{"$undefined":true},"aiAvailable":true,"systemPrompt":"a"}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"systemPrompt":{"$undefined":true},"userPrompt":"b"}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"label":{"$undefined":true}}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":{"$num":"NaN"},"batches":{"$num":"NaN"}}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":{"$num":"Infinity"},"batches":{"$num":"Infinity"}}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"expectedOutputTokens":{"$num":"-0"},"batches":{"$num":"-0"}}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"label":{"$num":"NaN"}}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"label":{"$utf16":[55296]}}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"label":{"$object":{"$num":"NaN"}}}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true,"systemPrompt":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","userPrompt":"中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文","batches":3,"expectedOutputTokens":123}]}
+{"fn":"estimateAiUsage","args":[{"useAi":true,"aiAvailable":true},999]}
+{"fn":"estimateAiUsage","args":[{"label":"only"}]}

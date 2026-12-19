@@ -1,0 +1,225 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "lib/github-releases.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "github-releases-rs",
+  "exports": [
+    {
+      "name": "isAllowedGitHubHost",
+      "file": "lib/github-releases.js",
+      "line": 29,
+      "params": [
+        {
+          "name": "hostname",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validateGitHubUrl",
+      "file": "lib/github-releases.js",
+      "line": 34,
+      "params": [
+        {
+          "name": "rawUrl",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validateGitHubBinding",
+      "file": "lib/github-releases.js",
+      "line": 60,
+      "params": [
+        {
+          "name": "binding",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "matchAssetGlob",
+      "file": "lib/github-releases.js",
+      "line": 91,
+      "params": [
+        {
+          "name": "fileName",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "globPattern",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isEligibleModJarAsset",
+      "file": "lib/github-releases.js",
+      "line": 118,
+      "params": [
+        {
+          "name": "assetName",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extractVersionFromRelease",
+      "file": "lib/github-releases.js",
+      "line": 124,
+      "params": [
+        {
+          "name": "release",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "assetName",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg2",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveAssetIntegrity",
+      "file": "lib/github-releases.js",
+      "line": 143,
+      "params": [
+        {
+          "name": "asset",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "allAssets",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "matchCandidatesFromReleases",
+      "file": "lib/github-releases.js",
+      "line": 357,
+      "params": [
+        {
+          "name": "releases",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "binding",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseGitHubRepoUrl",
+      "file": "lib/github-releases.js",
+      "line": 404,
+      "params": [
+        {
+          "name": "rawUrl",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GitHubReleaseClient",
+      "file": "lib/github-releases.js",
+      "line": 273,
+      "reason": "class: kept on request"
+    },
+    {
+      "name": "fetchGitHubValidated",
+      "file": "lib/github-releases.js",
+      "line": 235,
+      "reason": "kept on request"
+    },
+    {
+      "name": "discoverUpdateHintsFromJar",
+      "file": "lib/github-releases.js",
+      "line": 427,
+      "reason": "kept on request"
+    }
+  ],
+  "allocator": "rusty_alloc",
+  "end_state": "scaffold"
+}

@@ -1,0 +1,144 @@
+{"fn":"applyOptionsTxtUpdates","args":["renderDistance:20\nlang:en_us\n",{"renderDistance":"10"}],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/ai-repair.js","line":539}}
+{"fn":"isPclDisabledModName","args":["jujutsu-installed-1.0.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"isPclDisabledModName","args":["jujutsucraft-1.0.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"isPclDisabledModName","args":["dup-a.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"isPclDisabledModName","args":["dup-b.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"isPclDisabledModName","args":["lib-old.jar.disabled"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"isPclDisabledModName","args":["badmod-1.2.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"isPclDisabledModName","args":["coolmod-2.0.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"isPclDisabledModName","args":["old-mod.jar.disabled"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"isPclDisabledModName","args":["outer-a.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"isPclDisabledModName","args":["outer-b.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"isPclDisabledModName","args":["legacy-mod.jar.old"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":194}}
+{"fn":"isPclDisabledModName","args":["dynamic.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":382}}
+{"fn":"isPclDisabledModName","args":["jujutsu-core-2.0.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"isPclDisabledModName","args":["jujutsu-expansion-3.2.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"normalizeIdToken","args":["jujutsuinstalled"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Jujutsu Installed Addon"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsu-installed-1.0.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsucraft"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Jujutsu Craft"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsucraft-1.0.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["sodium"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["embeddium"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["rubidium"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["iris"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["lithium"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["fabric-api"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["fabricapi"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["fabric-api-base"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["forgified-fabric-api"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["oculus"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["irisshaders"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["xenon"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["create"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["mekanism"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["ae2"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["appliedenergistics2"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["thermal"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["industrialforegoing"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["techreborn"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["twilightforest"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["cataclysm"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["iceandfire"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["alexscaves"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["betterdungeons"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["yungsbetterdungeons"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["epicfight"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["farmersdelight"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["croptopia"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["pamhc2crops"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["letsdo"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["handcrafted"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["chipped"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["supplementaries"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["ferritecore"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["ferrite-core"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["modernfix"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["entityculling"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["entity-culling"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jei"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["rei"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["roughlyenoughitems"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["emi"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jade"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["wthit"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["hwyla"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["appleskin"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsu-expansion"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Jujutsu Expansion"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsu-core"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Jujutsu Core"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsu-forge-only"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Jujutsu Forge Addon"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["jujutsu-installed"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["cursed-fate-addon"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["Cursed Fate Addon"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"normalizeIdToken","args":["test-duplicate"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"normalizeIdToken","args":["dup-a.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"normalizeIdToken","args":["dup-b.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"normalizeIdToken","args":["badmod"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"normalizeIdToken","args":["badmod-1.2.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"normalizeIdToken","args":["coolmod"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"normalizeIdToken","args":["Cool Mod"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"normalizeIdToken","args":["coolmod-2.0.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"normalizeIdToken","args":["geckolib"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"normalizeIdToken","args":["old-mod.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"normalizeIdToken","args":["immediatelyfast"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"normalizeIdToken","args":["xaerosminimap"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"normalizeIdToken","args":["journeymap"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"normalizeIdToken","args":["xaeros-minimap"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/pack-builder.js","line":472}}
+{"fn":"normalizeIdToken","args":["outera"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"normalizeIdToken","args":["outer-a.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"normalizeIdToken","args":["outerb"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"normalizeIdToken","args":["outer-b.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":182}}
+{"fn":"normalizeIdToken","args":[""],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":216}}
+{"fn":"normalizeIdToken","args":["jujutsu craft addon"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":216}}
+{"fn":"normalizeIdToken","args":["dynmod"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":382}}
+{"fn":"normalizeIdToken","args":["dynamic.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":382}}
+{"fn":"normalizeIdToken","args":["jujutsu-expansion-3.2.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"normalizeIdToken","args":["jujutsu-core-2.0.0.jar"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"normalizeIdToken","args":["test-jujutsu-core"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"normalizeIdToken","args":["test-jujutsu-expansion"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":277}}
+{"fn":"normalizeIdToken","args":["fresh-pop"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Fresh Popular"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["old-pop"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Old Popular"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["fresh-small"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Fresh Small"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["mid"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Middle Addon"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["recent-mid"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Recent Mid"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["aging-high"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Aging High"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["stale-mid"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Stale Mid"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["fresh-low"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Fresh Low"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["old-small"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Old Small"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["fresh-tiny"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"normalizeIdToken","args":["Fresh Tiny"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":369}}
+{"fn":"parseMcVersionParts","args":["1.21.1"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/addon-discovery.test.mjs","line":154}}
+{"fn":"parseOptionsTxt","args":["renderDistance:20\nlang:en_us\n"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"parseOptionsTxt","args":["renderDistance:16\ngraphicsMode:2\nlang:en_us\n"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"resolveDependencySlug","args":["geckolib","neoforge"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":190}}
+{"fn":"resolveLoaderKey","args":[{"configured":true,"valid":true,"gameDir":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft","versionId":"1.21.1-neoforge","minecraftVersion":"1.21.1","loader":"neoforge","shaderLoaders":[],"isolated":true,"installRoot":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge","version":{"id":"1.21.1-neoforge","dirName":"1.21.1-neoforge","versionDir":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge","profilePath":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge\\1.21.1-neoforge.json","inheritedFrom":"1.21.1","minecraftVersion":"1.21.1","loader":"neoforge","shaderLoaders":[],"type":"release","releaseTime":null,"timestamp":0,"isolated":true},"versions":[{"id":"1.21.1-neoforge","dirName":"1.21.1-neoforge","versionDir":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge","profilePath":"C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge\\1.21.1-neoforge.json","inheritedFrom":"1.21.1","minecraftVersion":"1.21.1","loader":"neoforge","shaderLoaders":[],"type":"release","releaseTime":null,"timestamp":0,"isolated":true}],"error":null,"fingerprint":"1.21.1-neoforge|1.21.1|neoforge|C:\\Users\\12798\\AppData\\Local\\Temp\\pclbox-v2-audit-5Geae6\\.minecraft\\versions\\1.21.1-neoforge|false"}],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"restorePclDisabledModName","args":["lib-old.jar.disabled"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/ai-repair.js","line":514}}
+{"fn":"restorePclDisabledModName","args":["old-mod.jar.disabled"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"restorePclDisabledModName","args":["legacy-mod.jar.old"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/lib/pack-builder.js","line":1164}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","10"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"sanitizeOptionTweak","args":["notARealOption","1"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/ai-repair.test.mjs","line":100}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","999"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","ultra"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"sanitizeOptionTweak","args":["evilKey","1"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":228}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","100"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":331}}
+{"fn":"sanitizeOptionTweak","args":["renderDistance","1"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":332}}
+{"fn":"sanitizeOptionTweak","args":["simulationDistance","3"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":333}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","1"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":334}}
+{"fn":"sanitizeOptionTweak","args":["graphicsMode","fabulous"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":335}}
+{"fn":"sanitizeOptionTweak","args":["entityShadows","FALSE"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":336}}
+{"fn":"sanitizeOptionTweak","args":["biomeBlendRadius","9"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":337}}
+{"fn":"sanitizeOptionTweak","args":["maxFps","144"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":338}}
+{"fn":"sanitizeOptionTweak","args":["unknownKey","1"],"from":{"source":"tests","file":"C:/Users/12798/dsh-block-workshop/tests/v2-upgrade.test.mjs","line":339}}

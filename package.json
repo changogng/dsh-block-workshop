@@ -41,7 +41,8 @@
     "icon.svg",
     "docs",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "rust"
   ],
   "engines": {
     "dsh": "^0.3.0-rc.4"

@@ -1,0 +1,57 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "lib/crash-diagnose.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "crash-diagnose-rs",
+  "exports": [
+    {
+      "name": "analyzeCrashText",
+      "file": "lib/crash-diagnose.js",
+      "line": 93,
+      "params": [
+        {
+          "name": "fileLabel",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "startLine",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "recentUpdates",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "diagnosePostUpdateCrash",
+      "file": "lib/crash-diagnose.js",
+      "line": 365,
+      "reason": "kept on request"
+    }
+  ],
+  "allocator": "rusty_alloc",
+  "end_state": "scaffold"
+}
