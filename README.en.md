@@ -204,7 +204,7 @@ rust-anything build rust\mod-compat-rs  # repeat for each crate
 node --test tests/*.test.mjs
 ```
 
-`zip-rs` only enables the small-input `validateZipLimits` / `findWorldRoot`; `crc32`, `listZipEntries`, `readZipEntry` and `buildZip` stay in JavaScript because JSON marker arrays make large byte inputs slow. The `update-solver-rs` core does not return `durationMs`; timing and custom callbacks stay in its JavaScript wrapper.
+`zip-rs` only enables the small-input `validateZipLimits`; `findWorldRoot` stays in JavaScript because its localeCompare ordering is only approximated, and `crc32`, `listZipEntries`, `readZipEntry` and `buildZip` stay in JavaScript because JSON marker arrays make large byte inputs slow. The `update-solver-rs` implementation is kept for follow-up work; `solveModUpdates` currently runs in JavaScript, including timing and custom callbacks. See `rust/PORT_REPORT.md` for the complete post-audit enable list and reasons.
 
 ## History and references
 

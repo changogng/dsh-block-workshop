@@ -198,7 +198,7 @@ rust-anything build rust\mod-compat-rs  # 其余 crate 同理，在对应目录�
 node --test tests/*.test.mjs
 ```
 
-`zip-rs` 只启用输入很小的 `validateZipLimits` / `findWorldRoot`；`crc32`、`listZipEntries`、`readZipEntry`、`buildZip` 因大字节数组经 JSON 标记桥接过慢而保留在 JavaScript。`update-solver-rs` 的 Rust 核心不返回 `durationMs`，计时与自定义回调仍由 JavaScript 包装层负责。
+`zip-rs` 只启用输入很小的 `validateZipLimits`；`findWorldRoot` 因 localeCompare 排序近似、`crc32` / `listZipEntries` / `readZipEntry` / `buildZip` 因大字节数组经 JSON 标记桥接过慢而保留在 JavaScript。`update-solver-rs` 的核心与 Rust 实现都保留供后续修复，当前 `solveModUpdates` 由 JavaScript 执行（含计时与自定义回调）。发布审计后的完整启用清单与原因见 `rust/PORT_REPORT.md`。
 
 ## 历史与参考
 

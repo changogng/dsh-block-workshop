@@ -58,6 +58,17 @@ test('zip limit checks reject zip bombs and unsupported methods', () => {
   assert.throws(() => validateZipLimits([unsupported]), (error) => error.code === 'ZIP_UNSUPPORTED_METHOD');
 });
 
+test('zip validation preserves PclBoxError codes and TypeError for malformed entries', () => {
+  assert.throws(() => validateZipLimits([{ flags: 1, method: 0 }]), (error) => error.name === 'PclBoxError' && error.code === 'ENCRYPTED_ARCHIVE');
+  const misleadingName = '加密压缩算法level.dat链接';
+  assert.throws(() => validateZipLimits([{ flags: 0, isSymlink: true, rawName: misleadingName, method: 0 }]), (error) => error.code === 'UNSAFE_ARCHIVE_PATH' && error.message.includes(misleadingName));
+  assert.throws(() => findWorldRoot([]), (error) => error.name === 'PclBoxError' && error.code === 'NOT_A_WORLD');
+  assert.throws(() => validateZipLimits([null]), TypeError);
+  assert.throws(() => validateZipLimits([], null), TypeError);
+  assert.throws(() => findWorldRoot([null]), TypeError);
+  assert.throws(() => findWorldRoot([{}]), TypeError);
+});
+
 test('world root detection prefers the shallowest level.dat and strips its folder', () => {
   const archive = makeZip({
     'Packed World/level.dat': 'level',

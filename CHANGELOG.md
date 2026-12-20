@@ -2,6 +2,14 @@
 
 本项目按语义化版本记录每次发布的主要变更。
 
+## v2.2.0（Rust 原生核心、行为基线与安全回退）
+
+- **可交付的 Rust 原生路径**：新增 8 个 Rust crate；发布审计后启用其中 26 个纯数据导出，覆盖 AI 辅助、崩溃诊断、GitHub 主机/资产/版本解析、实例配置与 options、Modrinth 数据规范化与兼容筛选，以及 ZIP 小输入校验。其余导出继续走原有 JavaScript，API 不变。
+- **录制与门禁**：8 个 crate 的 50 个桥接导出共录制 7,713 条用例并全部匹配；干净基线重跑 8/8 `rust-anything gate` 通过，含 427 条 fresh 与 100 条 perturbed held-out 输入、`cargo test`、clippy、格式和记录完整性检查。
+- **审计后收紧启用范围**：录制通过不代表未覆盖的边界也等价。发布前审计将 24 个有确认差异的导出保留在 JavaScript：深层 JSON 递归、时区/换行与孤立代理项、原型键与宿主函数、Unicode 大小写与 sidecar 选择、求解器及世界根识别的 locale 排序、模组兼容的畸形 Unicode 等。具体逐项见 `rust/PORT_REPORT.md` 与 ADR-006，Rust 实现保留供后续修复。
+- **随包交付与自动回退**：发布包包含 8 个 Windows x64 `.node` 原生模块、加载器和移植文档；原生模块不可用时自动回退。ZIP 包装层继续还原带 `code` 的 `PclBoxError`，并保持无效参数抛出 `TypeError`。其他平台目前使用 JavaScript 回退，也可按 README 自行构建。
+- **验证**：Rust 原生路径与 `RUST_ANYTHING_MODE=old` JavaScript 回退均通过完整回归 156/156（新增 ZIP 错误边界回归）；依赖锁定并完成 OSV 已知漏洞查询（97 个 crates.io 包，无命中）。
+
 ## v2.1.6（AI 全部来源匹配：Modrinth / CurseForge / GitHub）
 
 - **一键「AI 匹配全部来源」**：已安装页自动统计尚未识别来源的本地模组（`source=local` 且无来源绑定）；点击后批量分析，不再只支持单个 GitHub 匹配。

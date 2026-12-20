@@ -1,6 +1,6 @@
 {
   "name": "dsh-block-workshop",
-  "version": "2.1.6",
+  "version": "2.2.0",
   "private": false,
   "license": "MIT",
   "type": "module",
@@ -42,7 +42,9 @@
     "docs",
     "LICENSE",
     "README.md",
-    "rust"
+    "rust/*.md",
+    "rust/*/index.cjs",
+    "rust/*/*.node"
   ],
   "engines": {
     "dsh": "^0.3.0-rc.4"
