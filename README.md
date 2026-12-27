@@ -13,6 +13,21 @@
 
 本项目为独立开发的 DSH 插件，与 Mojang、Microsoft、Modrinth、CurseForge、PCL2 或 HMCL 均无隶属、赞助或品牌关联，不包含任何受限制的第三方源码、词库或美术资源。
 
+
+## 界面预览
+
+> 截图来自正在运行的 DSH 0.4.0-rc.1 + Block Workshop 2.2.1（当前实例 Minecraft 1.20.1 · Forge）。
+
+| 发现资源 | 搜索与 AI 搜索助手 |
+| --- | --- |
+| ![发现资源](docs/screenshots/01-discover.png) | ![搜索与 AI 搜索助手](docs/screenshots/02-search-desk.png) |
+| 已安装管理（AI 匹配全部来源） | 智能工坊 |
+| ![已安装管理](docs/screenshots/03-installed.png) | ![智能工坊](docs/screenshots/04-smart-studio.png) |
+| 一键全量汉化 | 版本选择（推荐 / 已安装 / 筛选） |
+| ![一键全量汉化](docs/screenshots/05-localization.png) | ![版本选择](docs/screenshots/06-version-picker.png) |
+| 版本搜索过滤 | |
+| ![版本搜索过滤](docs/screenshots/07-version-search.png) | |
+
 ## 项目亮点
 
 - **把安全更新做完整**：候选版本先下载到临时区并校验，真实 JAR 元数据参与兼容性预检；写入前自动快照，校验、落盘或台账保存失败可自动回滚。

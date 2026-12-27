@@ -13,6 +13,21 @@
 
 Block Workshop is independently developed. It is not affiliated with, sponsored by, or endorsed by Mojang, Microsoft, Modrinth, CurseForge, PCL2 or HMCL, and contains no restricted third-party source code, word lists or art assets.
 
+
+## Screenshots
+
+> Captured from the running DSH 0.4.0-rc.1 + Block Workshop 2.2.1 with a Minecraft 1.20.1 · Forge instance.
+
+| Discover | Search desk and AI search assistant |
+| --- | --- |
+| ![Discover](docs/screenshots/01-discover.png) | ![Search desk](docs/screenshots/02-search-desk.png) |
+| Installed resources (AI match all sources) | Smart Studio |
+| ![Installed resources](docs/screenshots/03-installed.png) | ![Smart Studio](docs/screenshots/04-smart-studio.png) |
+| One-click localization | Version picker (recommended / installed / filters) |
+| ![One-click localization](docs/screenshots/05-localization.png) | ![Version picker](docs/screenshots/06-version-picker.png) |
+| Version search filter | |
+| ![Version search filter](docs/screenshots/07-version-search.png) | |
+
 ## Highlights
 
 - **Updates that are safe by construction**: candidates are downloaded to a temporary area and verified; real JAR metadata participates in compatibility checks; a snapshot is created before writes, and failures during verification, file writes or ledger saves can trigger automatic rollback.
