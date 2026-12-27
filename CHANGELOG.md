@@ -2,6 +2,17 @@
 
 本项目按语义化版本记录每次发布的主要变更。
 
+## v2.2.1（DSH 0.4.0-rc.1 适配、扫描缓存、Patchouli 汉化、整合包自动适配与版本选择优化）
+
+- **适配 DeepSeek Harness 0.4.0-rc.1**：`engines.dsh` 更新为 `^0.4.0-rc.1`，插件在 0.4.0-rc.1 下恢复加载并可正常调用 `minecraft_manager` 与 Web 接口（已按 0.4.0-alpha.1~alpha.3 升级指南核对：插件未使用 `ctx.agentLoop.create()`、LLM 类型映射改动，继续使用仍受支持的 `llm.stream`、`web.search` 与 `agentDefaultModel.currentSelection()`）。
+- **性能优化**：汉化扫描为每个模组 JAR 增加进程内指纹缓存（路径 + 大小 + 修改时间 + 是否扫描 Layer 3），已有汉化包的覆盖情况在缓存结果之上叠加计算，不污染缓存；JAR 未变化时第二次扫描与「预计 → 应用」连续流程不再重复解压解析，结果中的 `optimization.jarCacheHits / jarCacheMisses` 可直接查看命中情况；JAR 变更时自动失效。
+- **汉化增强 · Patchouli 引导书**：扫描实例内 `patchouli_books/` 与 `config/patchouli_books/` 的 `en_us` 树，翻译 `name`、`title`、`subtitle`、`text`、`landing_text`、`description`、`caption` 字段并写入相邻的 `zh_cn` 副本；已有 `zh_cn` 文件绝不覆盖，保留图标、配方等非文本字段，失败时随任务回滚清理新写入文件。`layer2Detected` 新增 `patchouliFilesToWrite / patchouliStrings`，应用结果新增 `layer2PatchouliFiles / layer2PatchouliStrings`。
+- **汉化增强 · 术语表持久复用**：整合包术语表持久化到 `localize-glossary.json`；后续增量运行自动挑选与待译文本相关的已存术语，覆盖充足时直接复用，不再重复调用术语提炼 LLM，结果新增 `domainGlossaryReused`；术语仍合并更新、上限 600 条。
+- **整合包适配增强**：整合包版本选择与详情不再只匹配当前实例——`.mrpack` 需要其他 Minecraft 版本或加载器时，自动在同一游戏目录已安装版本中寻找匹配实例作为克隆基底，安装时使用该实例的加载器配置（Forge / NeoForge / Fabric / Quilt），无需切换当前实例；计划新增 `packAdaptation` 字段与 `PACK_ADAPTED` 提示；确实没有匹配实例时仍以 `PACK_GAME_MISMATCH / PACK_LOADER_MISMATCH` 明确报错。
+- **版本选择 UI 优化**：详情页版本列表新增版本号 / 游戏版本 / 加载器搜索框、「仅看适配」筛选开关、实时数量统计、推荐与已安装徽标、可适配整合包版本提示，以及无匹配结果时的一键重置；仍禁用不适配版本（可适配的整合包版本除外），安装按钮按「适配或可适配」判断。
+- **动画优化**：版本行阶梯式入场、选中侧边强调与勾选标记弹性出现、悬停轻微上浮、徽标弹出与按钮按压缩放反馈；全部新动画均遵循 `prefers-reduced-motion`。
+- **测试**：159/159 通过（新增 3 项 2.2.1 回归：DSH 适配与版本选择 UI 静态检查、扫描缓存 / 术语复用 / Patchouli 汉化、整合包跨实例自动适配）。
+
 ## v2.2.0（Rust 原生核心、行为基线与安全回退）
 
 - **可交付的 Rust 原生路径**：新增 8 个 Rust crate；发布审计后启用其中 26 个纯数据导出，覆盖 AI 辅助、崩溃诊断、GitHub 主机/资产/版本解析、实例配置与 options、Modrinth 数据规范化与兼容筛选，以及 ZIP 小输入校验。其余导出继续走原有 JavaScript，API 不变。

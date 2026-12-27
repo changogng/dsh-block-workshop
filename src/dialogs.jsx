@@ -628,6 +628,8 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
   const [error, setError] = React.useState(null);
   const [selectedVersionId, setSelectedVersionId] = React.useState(null);
   const [versionLimit, setVersionLimit] = React.useState(6);
+  const [versionQuery, setVersionQuery] = React.useState('');
+  const [versionCompatibleOnly, setVersionCompatibleOnly] = React.useState(false);
   const [planning, setPlanning] = React.useState(false);
   const [planError, setPlanError] = React.useState(null);
   const [withRecommendations, setWithRecommendations] = React.useState(true);
@@ -661,6 +663,8 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
       if (controller.signal.aborted || requestEpoch !== translationEpoch.current) return;
       setDetail(result);
       setVersionLimit(6);
+      setVersionQuery('');
+      setVersionCompatibleOnly(false);
       setSelectedVersionId(result.target.valid ? result.suggestedVersionId : null);
       setPlanError(null);
       setTranslation(null);
@@ -792,8 +796,21 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
 
   const project = detail?.project;
   const versions = detail?.versions ?? [];
+  const normalizedVersionQuery = versionQuery.trim().toLowerCase();
+  const visibleVersions = versions.filter((version) => {
+    if (versionCompatibleOnly && detail?.target?.valid && !version.compatible) return false;
+    if (!normalizedVersionQuery) return true;
+    const haystack = [
+      version.versionNumber ?? '',
+      version.name ?? '',
+      ...(version.gameVersions ?? []),
+      ...(version.loaders ?? []),
+      version.versionType ?? '',
+    ].join(' ').toLowerCase();
+    return haystack.includes(normalizedVersionQuery);
+  });
   const selectedVersion = versions.find((version) => version.id === selectedVersionId) ?? null;
-  const canInstall = Boolean(detail?.target?.valid && selectedVersion && selectedVersion.compatible);
+  const canInstall = Boolean(detail?.target?.valid && selectedVersion && (selectedVersion.compatible || (detail.kind === 'modpack' && selectedVersion.adaptable)));
   const translatedActive = Boolean(translation?.translated);
   const shownDescription = translatedActive && translation.descriptionZh ? translation.descriptionZh : project?.description ?? '';
   const shownBody = translatedActive && translation.bodyZh ? translation.bodyZh : project?.body ?? '';
@@ -965,22 +982,89 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
             ) : null}
             <section className="pcl-versionSection">
               <div className="pcl-versionHead">
-                <h3 className="pcl-subLabel">{t('detail.versions')}</h3>
-                {detail.target.valid ? (
-                  <span className="pcl-filterChip"><span className="pcl-liveDot is-on" aria-hidden="true" />{detail.target.minecraftVersion} · {loaderLabel(detail.target.loader)}</span>
-                ) : null}
+                <div className="pcl-versionHeadTitle">
+                  <h3 className="pcl-subLabel">{t('detail.versions')}</h3>
+                  {versions.length > 0 ? (
+                    <span className="pcl-versionCount">{fill(t('detail.versionCount'), { shown: visibleVersions.length, total: versions.length })}</span>
+                  ) : null}
+                </div>
+                <div className="pcl-versionHeadActions">
+                  {detail.target.valid ? (
+                    <span className="pcl-filterChip"><span className="pcl-liveDot is-on" aria-hidden="true" />{detail.target.minecraftVersion} · {loaderLabel(detail.target.loader)}</span>
+                  ) : null}
+                  {versions.length > 0 && detail.target.valid ? (
+                    <button
+                      type="button"
+                      className={`pcl-versionToggle ${versionCompatibleOnly ? 'is-active' : ''}`}
+                      aria-pressed={versionCompatibleOnly}
+                      onClick={() => {
+                        setVersionCompatibleOnly((value) => !value);
+                        setVersionLimit(6);
+                      }}
+                    >
+                      <Icon name="shield" size={12} />
+                      {fill(t('detail.compatibleOnly'), { n: detail.compatibleCount ?? versions.filter((version) => version.compatible).length })}
+                    </button>
+                  ) : null}
+                </div>
               </div>
+              {versions.length > 0 ? (
+                <div className="pcl-versionSearch">
+                  <Icon name="search" size={14} />
+                  <input
+                    type="search"
+                    value={versionQuery}
+                    placeholder={t('detail.versionSearchPlaceholder')}
+                    aria-label={t('detail.versionSearchPlaceholder')}
+                    onChange={(event) => {
+                      setVersionQuery(event.target.value);
+                      setVersionLimit(6);
+                    }}
+                  />
+                  {versionQuery ? (
+                    <button
+                      type="button"
+                      className="pcl-versionSearchClear"
+                      aria-label={t('detail.clearVersionSearch')}
+                      onClick={() => {
+                        setVersionQuery('');
+                        setVersionLimit(6);
+                      }}
+                    >
+                      <Icon name="close" size={12} />
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
               {versions.length === 0 ? (
                 <div className="pcl-callout pcl-callout--warn"><Icon name="info" size={17} /><span>{t('detail.noVersions')}</span></div>
+              ) : visibleVersions.length === 0 ? (
+                <div className="pcl-versionEmpty" role="status">
+                  <Icon name="search" size={16} />
+                  <span>{t('detail.noMatchingVersions')}</span>
+                  <button
+                    type="button"
+                    className="pcl-textButton"
+                    onClick={() => {
+                      setVersionQuery('');
+                      setVersionCompatibleOnly(false);
+                      setVersionLimit(6);
+                    }}
+                  >
+                    {t('detail.resetVersionFilter')}
+                  </button>
+                </div>
               ) : (
                 <div className="pcl-versionList" role="radiogroup" aria-labelledby={`${versionGroup}-label`}>
                   <span id={`${versionGroup}-label`} className="pcl-srOnly">{t('detail.versions')}</span>
-                  {versions.slice(0, versionLimit).map((version) => {
-                    const disabled = Boolean(detail.target.valid && !version.compatible);
+                  {visibleVersions.slice(0, versionLimit).map((version, index) => {
+                    const disabled = Boolean(detail.target.valid && !version.compatible && !(detail.kind === 'modpack' && version.adaptable));
                     const checked = selectedVersionId === version.id;
+                    const isSuggested = version.id === detail.suggestedVersionId;
+                    const isInstalled = installedEntry?.versionId === version.id;
                     const primaryFile = version.files.find((file) => file.primary) ?? version.files[0];
                     return (
-                      <label className={`pcl-versionRow ${checked ? 'is-selected' : ''} ${disabled ? 'is-disabled' : ''}`} key={version.id}>
+                      <label className={`pcl-versionRow ${checked ? 'is-selected' : ''} ${disabled ? 'is-disabled' : ''}`} key={version.id} style={{ '--pcl-vindex': Math.min(index, 10) }}>
                         <input
                           type="radio"
                           name={`pcl-version-${versionGroup}`}
@@ -995,6 +1079,11 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
                             <strong>{version.versionNumber ?? version.name}</strong>
                             <Pill tone={version.versionType === 'release' ? 'success' : 'warn'}>{channelLabel(t, version.versionType)}</Pill>
                             {detail.target.valid && version.compatible ? <Pill tone="neutral">{t('detail.compatible')}</Pill> : null}
+                            {detail.kind === 'modpack' && version.adaptable && !version.compatible ? (
+                              <Pill tone="warn" className="pcl-versionBadge"><Icon name="spark" size={10} />{fill(t('detail.adaptableVersion'), { version: version.adaptableInstance?.versionId ?? '' })}</Pill>
+                            ) : null}
+                            {isSuggested ? <Pill tone="ai" className="pcl-versionBadge"><Icon name="spark" size={10} />{t('detail.recommendedVersion')}</Pill> : null}
+                            {isInstalled ? <Pill tone="success" className="pcl-versionBadge"><Icon name="check" size={10} />{t('detail.installedVersion')}</Pill> : null}
                           </span>
                           <span className="pcl-versionMeta">
                             {version.gameVersions.slice(0, 3).join(', ')}{version.gameVersions.length > 3 ? ` +${version.gameVersions.length - 3}` : ''}
@@ -1003,16 +1092,25 @@ export function DetailDialog({ t, lang, target, projectId, kind, seed, installed
                             {version.datePublished ? <><span>·</span>{formatDate(version.datePublished, lang)}</> : null}
                           </span>
                         </span>
-                        {primaryFile ? <span className="pcl-versionSize">{formatBytes(primaryFile.size)}</span> : null}
+                        <span className="pcl-versionSide">
+                          {primaryFile ? <span className="pcl-versionSize">{formatBytes(primaryFile.size)}</span> : null}
+                          <span className="pcl-versionCheckMark" aria-hidden="true"><Icon name="check" size={11} /></span>
+                        </span>
                       </label>
                     );
                   })}
                 </div>
               )}
-              {versions.length > versionLimit ? (
+              {visibleVersions.length > versionLimit ? (
                 <button type="button" className="pcl-textButton" onClick={() => setVersionLimit((limit) => limit + 12)}>
-                  {fill(t('detail.showMoreVersions'), { n: versions.length - versionLimit })}
+                  {fill(t('detail.showMoreVersions'), { n: visibleVersions.length - versionLimit })}
                 </button>
+              ) : null}
+              {detail.kind === 'modpack' && selectedVersion?.adaptable && !selectedVersion.compatible ? (
+                <div className="pcl-versionAdaptNote" role="note">
+                  <Icon name="info" size={14} />
+                  <span>{fill(t('detail.adaptableVersionHint'), { version: selectedVersion.adaptableInstance?.versionId ?? '' })}</span>
+                </div>
               ) : null}
             </section>
             {detail.kind === 'mod' ? (

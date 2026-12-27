@@ -6,7 +6,7 @@
 
 ![方块工坊示意图](docs/preview.svg)
 
-- **运行环境**：DeepSeek Harness `^0.3.0-rc.4`（Web UI + Agent 工具 `minecraft_manager`）
+- **运行环境**：DeepSeek Harness `^0.4.0-rc.1`（Web UI + Agent 工具 `minecraft_manager`）
 - **技术栈**：Node.js ESM + React（零运行时 npm 依赖，预构建 `client.js` 开箱即用）
 - **许可证**：[MIT](LICENSE)
 - **更新记录**：[CHANGELOG.md](CHANGELOG.md)
@@ -25,7 +25,7 @@
 
 ## 安装
 
-在 DeepSeek Harness 的 **插件管理** 中任选以下方式安装（需 DSH `0.3.0-rc.4` 或兼容版本）：
+在 DeepSeek Harness 的 **插件管理** 中任选以下方式安装（需 DSH `0.4.0-rc.1` 或兼容版本）：
 
 1. **通过 GitHub 仓库安装**：填写 `https://github.com/changogng/dsh-block-workshop`
 2. **通过预构建压缩包安装**：前往 [Releases 页面](https://github.com/changogng/dsh-block-workshop/releases) 下载对应版本的 `dsh-block-workshop-<version>.tgz` 并在插件管理中选择本地包。
@@ -59,13 +59,13 @@
 - 在更新页点击 **诊断最近崩溃**，按最近一次 `update` 快照时间戳只读扫描之后的 `crash-reports/` 与 `logs/latest.log`（严格拒绝符号链接），识别 Mixin 冲突、ABI 变更、Java 版本不匹配（解码 class 主版本）、内存溢出、缺失必需前置、重复 modId 与 GPU/OpenGL 驱动崩溃 7 类线索。每条结果附文件行号、置信度、原文片段、近期更新关联、中英文修复建议与手动回退快照提示。
 
 ### 整合包与地图管理
-- **Modrinth `.mrpack` 整合包**：预览阶段即校验清单与文件体积；安装时基于当前兼容实例克隆配置到独立 `versions/<pack-id>/` 目录，按标准顺序应用 `overrides/` 与 `client-overrides/`；支持识别并单独更新整合包内已收录的模组。
+- **Modrinth `.mrpack` 整合包**：预览阶段即校验清单与文件体积；安装时基于当前兼容实例克隆配置到独立 `versions/<pack-id>/` 目录，按标准顺序应用 `overrides/` 与 `client-overrides/`；当整合包面向其他 Minecraft 版本或加载器时，会自动在同一游戏目录里寻找匹配的已安装实例作为克隆基底（Forge / NeoForge / Fabric / Quilt），无需切换当前实例，计划中明确给出 `PACK_ADAPTED` 提示；确实没有匹配实例时才明确报错。支持识别并单独更新整合包内已收录的模组。
 - **地图存档 ZIP**：支持 HTTP(S) 链接或本地 ZIP 导入，自动定位 `level.dat` 并校验路径安全后解压至 `saves/`；带 `ETag` / `Last-Modified` 的在线地图支持检查更新。
 
 ## 快速上手
 
 1. 在 DSH 左侧栏打开 **方块工坊**，点击 **配置实例** 连接 `.minecraft` 目录（可自动扫描、浏览选择或粘贴路径），选择目标版本与版本通道（`仅稳定版` / `优先测试版`）。
-2. 在 **发现资源** 搜索并打开项目详情，核对兼容版本与安装计划后确认安装。
+2. 在 **发现资源** 搜索并打开项目详情，核对兼容版本与安装计划后确认安装。版本列表支持按版本号 / 游戏版本 / 加载器搜索、仅看适配、查看推荐与已安装标记；可适配其他已安装实例的整合包版本会带「可适配」标记。
 3. 在 **已安装** 查看全部纳管资源，点击 **识别已有资源** 纳管既有文件，或为本地模组配置 **GitHub 来源**。
 4. 在 **更新** 检查并批量应用更新；如更新后启动异常，可使用 **诊断最近崩溃** 定位线索或一键回退至更新前快照。
 5. 在 **下载管理** 查看任务实时进度、字节统计、次新版本回退提示与备份路径。
@@ -124,7 +124,7 @@
 
 ### 一键全量汉化
 
-扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用扩充到 160+ 条的内置术语库、跨模组去重和本地缓存减少重复翻译。可按模组勾选汉化范围，AI 批处理采用有界并发；确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS / Patchouli 引导书文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。AI 批次现在采用更小的安全批量、动态输出预算，并在截断（`max-tokens`）或漏译时自动拆小重试；若仍有缺口会明确报告“部分完成”和剩余数量，不再误报成功。重新扫描会读取已有资源包的语言文件与 `dsh-hardcoded-dictionary.json`，只统计真实缺口；增量生成会保留旧字典。
+扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用扩充到 160+ 条的内置术语库、跨模组去重和本地缓存减少重复翻译。可按模组勾选汉化范围，AI 批处理采用有界并发；确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS / Patchouli 引导书文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。AI 批次现在采用更小的安全批量、动态输出预算，并在截断（`max-tokens`）或漏译时自动拆小重试；若仍有缺口会明确报告“部分完成”和剩余数量，不再误报成功。重新扫描会读取已有资源包的语言文件与 `dsh-hardcoded-dictionary.json`，只统计真实缺口；增量生成会保留旧字典。Patchouli 引导书会生成相邻的 `zh_cn` 副本（不覆盖已有翻译）；整合包术语表持久保存在 `localize-glossary.json` 供后续增量运行零额外 Token 复用；模组 JAR 扫描结果按指纹缓存在进程内，未变更的 JAR 不会重复解压。
 
 对应 Agent 工具动作：`audit_instance`、`preview_ai_repair` / `apply_ai_repair`、`preview_smart_tuning` / `apply_smart_tuning`、`preview_pack_builder` / `apply_pack_builder`、`estimate_localization_tokens` / `apply_localization_pack`。
 
@@ -165,7 +165,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React 前端源码（client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 155 项全量通过）
+  tests/                    Node 内置测试套件（当前 159 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -182,7 +182,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 155 项单元测试与集成/安全回归测试
+npm test               # 运行全部 159 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 

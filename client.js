@@ -3583,7 +3583,151 @@ var client_default = `:where(.pcl-root, .pcl-overlay) {\r
 .pcl-sourceMatchTitle strong { font-size: 13px; }
 .pcl-sourceMatchMain code { font-family: var(--pcl-mono); font-size: 10.5px; color: var(--pcl-muted); overflow-wrap: anywhere; }
 .pcl-sourceMatchMain p { margin: 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
-.pcl-sourceMatchMain small { color: var(--pcl-muted); font-size: 10.5px; line-height: 1.5; }`;
+.pcl-sourceMatchMain small { color: var(--pcl-muted); font-size: 10.5px; line-height: 1.5; }
+/* === 2.2.1 Version picker: search, compatibility filter, badges and motion === */
+.pcl-versionHeadTitle { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pcl-versionCount { color: var(--pcl-muted); font-family: var(--pcl-mono); font-size: 10px; }
+.pcl-versionHeadActions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.pcl-versionToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--pcl-line);
+  border-radius: 999px;
+  background: var(--pcl-surface-2);
+  color: var(--pcl-muted);
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+.pcl-versionToggle:hover { color: var(--pcl-text); border-color: color-mix(in srgb, var(--pcl-accent) 34%, var(--pcl-line)); }
+.pcl-versionToggle:active { transform: scale(0.97); }
+.pcl-versionToggle.is-active {
+  border-color: color-mix(in srgb, var(--pcl-accent) 46%, var(--pcl-line));
+  background: color-mix(in srgb, var(--pcl-accent) 10%, var(--pcl-surface));
+  color: var(--pcl-accent);
+}
+.pcl-versionToggle:focus-visible { outline: 2px solid var(--pcl-accent); outline-offset: 2px; }
+.pcl-versionSearch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--pcl-line);
+  border-radius: 11px;
+  background: var(--pcl-surface-2);
+  color: var(--pcl-muted);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.pcl-versionSearch:focus-within {
+  border-color: color-mix(in srgb, var(--pcl-accent) 55%, var(--pcl-line));
+  background: var(--pcl-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pcl-accent) 13%, transparent);
+}
+.pcl-versionSearch input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--pcl-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+.pcl-versionSearch input::placeholder { color: color-mix(in srgb, var(--pcl-muted) 78%, transparent); }
+.pcl-versionSearch input::-webkit-search-cancel-button { display: none; }
+.pcl-versionSearchClear {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pcl-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.pcl-versionSearchClear:hover { background: color-mix(in srgb, var(--pcl-line) 55%, var(--pcl-surface-2)); color: var(--pcl-text); }
+.pcl-versionEmpty {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 12px;
+  border: 1px dashed var(--pcl-line);
+  border-radius: 12px;
+  color: var(--pcl-muted);
+  font-size: 12px;
+}
+.pcl-versionEmpty .pcl-textButton { margin: 0 0 0 auto; }
+.pcl-versionRow {
+  animation: pcl-versionRowIn 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(var(--pcl-vindex, 0) * 24ms);
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.pcl-versionRow:hover:not(.is-disabled) { transform: translateY(-1px); box-shadow: 0 5px 12px -9px color-mix(in srgb, var(--pcl-text) 55%, transparent); }
+.pcl-versionRow.is-selected {
+  box-shadow: inset 3px 0 0 var(--pcl-accent), 0 6px 14px -11px color-mix(in srgb, var(--pcl-accent) 70%, transparent);
+}
+.pcl-versionRow:has(input:focus-visible) { outline: 2px solid var(--pcl-accent); outline-offset: 1px; }
+.pcl-versionBadge { display: inline-flex; align-items: center; gap: 3px; animation: pcl-versionBadgePop 0.24s ease backwards; }
+.pcl-versionSide { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.pcl-versionCheckMark {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--pcl-accent);
+  color: var(--pcl-bg);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pcl-versionRow.is-selected .pcl-versionCheckMark { opacity: 1; transform: scale(1); }
+.pcl-versionRow.is-selected .pcl-radioDot { border-color: var(--pcl-accent); box-shadow: inset 0 0 0 3px var(--pcl-bg), inset 0 0 0 7px var(--pcl-accent); }
+@keyframes pcl-versionRowIn {
+  from { opacity: 0; transform: translateY(7px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pcl-versionBadgePop {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+/* Softer tactile feedback on shared controls */
+.pcl-pill { transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease; }
+.pcl-button, .pcl-textButton { transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease; }
+.pcl-button:active:not(:disabled), .pcl-textButton:active:not(:disabled) { transform: scale(0.975); }
+@media (prefers-reduced-motion: reduce) {
+  .pcl-versionRow { animation: none; transition: background-color 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease; }
+  .pcl-versionRow:hover:not(.is-disabled) { transform: none; }
+  .pcl-versionBadge { animation: none; }
+  .pcl-versionCheckMark { transition: opacity 0.1s ease; transform: none; }
+  .pcl-button:active:not(:disabled), .pcl-textButton:active:not(:disabled), .pcl-versionToggle:active { transform: none; }
+}
+
+.pcl-versionAdaptNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--pcl-warn) 34%, var(--pcl-line));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--pcl-warn) 8%, var(--pcl-surface));
+  color: var(--pcl-text);
+  font-size: 11.5px;
+  line-height: 1.6;
+  animation: pcl-fade 0.22s ease backwards;
+}
+.pcl-versionAdaptNote svg { flex-shrink: 0; margin-top: 2px; color: var(--pcl-warn); }
+@media (prefers-reduced-motion: reduce) {
+  .pcl-versionAdaptNote { animation: none; }
+}
+`;
 
 // src/i18n.js
 var NS = "pclbox";
@@ -3791,6 +3935,16 @@ var zh = {
   "detail.alpha": "内测版",
   "detail.noVersions": "当前实例没有找到兼容版本。可以切换实例、允许测试版，或到 Modrinth 页面查看。",
   "detail.showMoreVersions": "显示更多版本（{n}）",
+  "detail.versionSearchPlaceholder": "搜索版本号、游戏版本或加载器…",
+  "detail.clearVersionSearch": "清除版本搜索",
+  "detail.compatibleOnly": "仅看适配（{n}）",
+  "detail.versionCount": "显示 {shown} / {total} 个版本",
+  "detail.recommendedVersion": "推荐",
+  "detail.installedVersion": "已安装",
+  "detail.noMatchingVersions": "没有符合当前筛选条件的版本。",
+  "detail.resetVersionFilter": "重置筛选",
+  "detail.adaptableVersion": "可适配 · {version}",
+  "detail.adaptableVersionHint": "此整合包版本需要其他加载器或游戏版本；安装时会自动基于已安装版本「{version}」克隆加载器配置，无需切换当前实例。",
   "detail.selected": "已选",
   "detail.installSelected": "安装所选版本",
   "detail.planning": "正在生成安装计划…",
@@ -4661,6 +4815,16 @@ var en = {
   "detail.alpha": "Alpha",
   "detail.noVersions": "No compatible version was found for this instance. Switch instances, allow beta versions, or open Modrinth for the full list.",
   "detail.showMoreVersions": "Show more versions ({n})",
+  "detail.versionSearchPlaceholder": "Search version, game version or loader…",
+  "detail.clearVersionSearch": "Clear version search",
+  "detail.compatibleOnly": "Compatible only ({n})",
+  "detail.versionCount": "Showing {shown} / {total} versions",
+  "detail.recommendedVersion": "Recommended",
+  "detail.installedVersion": "Installed",
+  "detail.noMatchingVersions": "No version matches the current filters.",
+  "detail.resetVersionFilter": "Reset filters",
+  "detail.adaptableVersion": "Adapts · {version}",
+  "detail.adaptableVersionHint": 'This pack version targets another loader or game version. Installation will clone the loader profile from your installed version "{version}" automatically without switching the current instance.',
   "detail.selected": "Selected",
   "detail.installSelected": "Install selected version",
   "detail.planning": "Building install plan…",
@@ -8806,6 +8970,8 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
   const [error, setError] = import_react5.default.useState(null);
   const [selectedVersionId, setSelectedVersionId] = import_react5.default.useState(null);
   const [versionLimit, setVersionLimit] = import_react5.default.useState(6);
+  const [versionQuery, setVersionQuery] = import_react5.default.useState("");
+  const [versionCompatibleOnly, setVersionCompatibleOnly] = import_react5.default.useState(false);
   const [planning, setPlanning] = import_react5.default.useState(false);
   const [planError, setPlanError] = import_react5.default.useState(null);
   const [withRecommendations, setWithRecommendations] = import_react5.default.useState(true);
@@ -8838,6 +9004,8 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
       if (controller.signal.aborted || requestEpoch !== translationEpoch.current) return;
       setDetail(result);
       setVersionLimit(6);
+      setVersionQuery("");
+      setVersionCompatibleOnly(false);
       setSelectedVersionId(result.target.valid ? result.suggestedVersionId : null);
       setPlanError(null);
       setTranslation(null);
@@ -8959,8 +9127,21 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
   }
   const project = detail?.project;
   const versions = detail?.versions ?? [];
+  const normalizedVersionQuery = versionQuery.trim().toLowerCase();
+  const visibleVersions = versions.filter((version) => {
+    if (versionCompatibleOnly && detail?.target?.valid && !version.compatible) return false;
+    if (!normalizedVersionQuery) return true;
+    const haystack = [
+      version.versionNumber ?? "",
+      version.name ?? "",
+      ...version.gameVersions ?? [],
+      ...version.loaders ?? [],
+      version.versionType ?? ""
+    ].join(" ").toLowerCase();
+    return haystack.includes(normalizedVersionQuery);
+  });
   const selectedVersion = versions.find((version) => version.id === selectedVersionId) ?? null;
-  const canInstall = Boolean(detail?.target?.valid && selectedVersion && selectedVersion.compatible);
+  const canInstall = Boolean(detail?.target?.valid && selectedVersion && (selectedVersion.compatible || detail.kind === "modpack" && selectedVersion.adaptable));
   const translatedActive = Boolean(translation?.translated);
   const shownDescription = translatedActive && translation.descriptionZh ? translation.descriptionZh : project?.description ?? "";
   const shownBody = translatedActive && translation.bodyZh ? translation.bodyZh : project?.body ?? "";
@@ -9133,24 +9314,92 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
         ] }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pcl-versionSection", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionHead", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "pcl-subLabel", children: t("detail.versions") }),
-            detail.target.valid ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-filterChip", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-liveDot is-on", "aria-hidden": "true" }),
-              detail.target.minecraftVersion,
-              " · ",
-              loaderLabel(detail.target.loader)
-            ] }) : null
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionHeadTitle", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "pcl-subLabel", children: t("detail.versions") }),
+              versions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-versionCount", children: fill(t("detail.versionCount"), { shown: visibleVersions.length, total: versions.length }) }) : null
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionHeadActions", children: [
+              detail.target.valid ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-filterChip", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-liveDot is-on", "aria-hidden": "true" }),
+                detail.target.minecraftVersion,
+                " · ",
+                loaderLabel(detail.target.loader)
+              ] }) : null,
+              versions.length > 0 && detail.target.valid ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: `pcl-versionToggle ${versionCompatibleOnly ? "is-active" : ""}`,
+                  "aria-pressed": versionCompatibleOnly,
+                  onClick: () => {
+                    setVersionCompatibleOnly((value) => !value);
+                    setVersionLimit(6);
+                  },
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "shield", size: 12 }),
+                    fill(t("detail.compatibleOnly"), { n: detail.compatibleCount ?? versions.filter((version) => version.compatible).length })
+                  ]
+                }
+              ) : null
+            ] })
           ] }),
+          versions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionSearch", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "search", size: 14 }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              "input",
+              {
+                type: "search",
+                value: versionQuery,
+                placeholder: t("detail.versionSearchPlaceholder"),
+                "aria-label": t("detail.versionSearchPlaceholder"),
+                onChange: (event) => {
+                  setVersionQuery(event.target.value);
+                  setVersionLimit(6);
+                }
+              }
+            ),
+            versionQuery ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "pcl-versionSearchClear",
+                "aria-label": t("detail.clearVersionSearch"),
+                onClick: () => {
+                  setVersionQuery("");
+                  setVersionLimit(6);
+                },
+                children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "close", size: 12 })
+              }
+            ) : null
+          ] }) : null,
           versions.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-callout pcl-callout--warn", children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "info", size: 17 }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("detail.noVersions") })
+          ] }) : visibleVersions.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionEmpty", role: "status", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "search", size: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("detail.noMatchingVersions") }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "pcl-textButton",
+                onClick: () => {
+                  setVersionQuery("");
+                  setVersionCompatibleOnly(false);
+                  setVersionLimit(6);
+                },
+                children: t("detail.resetVersionFilter")
+              }
+            )
           ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionList", role: "radiogroup", "aria-labelledby": `${versionGroup}-label`, children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { id: `${versionGroup}-label`, className: "pcl-srOnly", children: t("detail.versions") }),
-            versions.slice(0, versionLimit).map((version) => {
-              const disabled = Boolean(detail.target.valid && !version.compatible);
+            visibleVersions.slice(0, versionLimit).map((version, index) => {
+              const disabled = Boolean(detail.target.valid && !version.compatible && !(detail.kind === "modpack" && version.adaptable));
               const checked = selectedVersionId === version.id;
+              const isSuggested = version.id === detail.suggestedVersionId;
+              const isInstalled = installedEntry?.versionId === version.id;
               const primaryFile = version.files.find((file) => file.primary) ?? version.files[0];
-              return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: `pcl-versionRow ${checked ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`, children: [
+              return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: `pcl-versionRow ${checked ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`, style: { "--pcl-vindex": Math.min(index, 10) }, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                   "input",
                   {
@@ -9167,7 +9416,19 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-versionTitleLine", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: version.versionNumber ?? version.name }),
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { tone: version.versionType === "release" ? "success" : "warn", children: channelLabel(t, version.versionType) }),
-                    detail.target.valid && version.compatible ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { tone: "neutral", children: t("detail.compatible") }) : null
+                    detail.target.valid && version.compatible ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { tone: "neutral", children: t("detail.compatible") }) : null,
+                    detail.kind === "modpack" && version.adaptable && !version.compatible ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Pill, { tone: "warn", className: "pcl-versionBadge", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "spark", size: 10 }),
+                      fill(t("detail.adaptableVersion"), { version: version.adaptableInstance?.versionId ?? "" })
+                    ] }) : null,
+                    isSuggested ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Pill, { tone: "ai", className: "pcl-versionBadge", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "spark", size: 10 }),
+                      t("detail.recommendedVersion")
+                    ] }) : null,
+                    isInstalled ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Pill, { tone: "success", className: "pcl-versionBadge", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "check", size: 10 }),
+                      t("detail.installedVersion")
+                    ] }) : null
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-versionMeta", children: [
                     version.gameVersions.slice(0, 3).join(", "),
@@ -9180,11 +9441,18 @@ function DetailDialog({ t, lang, target, projectId, kind, seed, installedEntry =
                     ] }) : null
                   ] })
                 ] }),
-                primaryFile ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-versionSize", children: formatBytes(primaryFile.size) }) : null
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pcl-versionSide", children: [
+                  primaryFile ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-versionSize", children: formatBytes(primaryFile.size) }) : null,
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pcl-versionCheckMark", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "check", size: 11 }) })
+                ] })
               ] }, version.id);
             })
           ] }),
-          versions.length > versionLimit ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-textButton", onClick: () => setVersionLimit((limit) => limit + 12), children: fill(t("detail.showMoreVersions"), { n: versions.length - versionLimit }) }) : null
+          visibleVersions.length > versionLimit ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pcl-textButton", onClick: () => setVersionLimit((limit) => limit + 12), children: fill(t("detail.showMoreVersions"), { n: visibleVersions.length - versionLimit }) }) : null,
+          detail.kind === "modpack" && selectedVersion?.adaptable && !selectedVersion.compatible ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pcl-versionAdaptNote", role: "note", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { name: "info", size: 14 }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: fill(t("detail.adaptableVersionHint"), { version: selectedVersion.adaptableInstance?.versionId ?? "" }) })
+          ] }) : null
         ] }),
         detail.kind === "mod" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pcl-recommendToggle", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(

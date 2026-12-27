@@ -6,7 +6,7 @@
 
 ![Block Workshop preview](docs/preview.svg)
 
-- **Runtime**: DeepSeek Harness `^0.3.0-rc.4` (Web UI + `minecraft_manager` agent tool)
+- **Runtime**: DeepSeek Harness `^0.4.0-rc.1` (Web UI + `minecraft_manager` agent tool)
 - **Stack**: Node.js ESM + React, with zero runtime npm dependencies and a prebuilt `client.js`
 - **License**: [MIT](LICENSE)
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md)
@@ -25,7 +25,7 @@ Block Workshop is independently developed. It is not affiliated with, sponsored 
 
 ## Installation
 
-Install Block Workshop from **Plugin Manager** in DeepSeek Harness (DSH `0.3.0-rc.4` or a compatible version):
+Install Block Workshop from **Plugin Manager** in DeepSeek Harness (DSH `0.4.0-rc.1` or a compatible version):
 
 1. **Install from GitHub**: enter `https://github.com/changogng/dsh-block-workshop`
 2. **Install a prebuilt archive**: open the [Releases page](https://github.com/changogng/dsh-block-workshop/releases), download `dsh-block-workshop-<version>.tgz`, and select it as a local package in Plugin Manager.
@@ -65,13 +65,13 @@ On the Updates page, **Diagnose Recent Crash** scans only `crash-reports/` and t
 
 ### Modpacks and world saves
 
-- **Modrinth `.mrpack` modpacks**: manifests and file sizes are checked during preview; installation clones the selected compatible instance into a separate `versions/<pack-id>/` directory and applies `overrides/` and `client-overrides/` in the documented order. Recognized mods inside a pack can also be checked and updated individually.
+- **Modrinth `.mrpack` modpacks**: manifests and file sizes are checked during preview; installation clones the selected compatible instance into a separate `versions/<pack-id>/` directory and applies `overrides/` and `client-overrides/` in the documented order. When a pack targets another Minecraft version or loader, the installer automatically reuses a matching installed instance in the same game directory as the profile base (Forge / NeoForge / Fabric / Quilt) without switching the current instance, and reports `PACK_ADAPTED` in the plan; it only fails with an explicit mismatch error when no matching instance exists. Recognized mods inside a pack can also be checked and updated individually.
 - **World ZIPs**: HTTP(S) links and local ZIP files are supported. The plugin locates `level.dat`, validates path safety and extracts into `saves/`; online worlds with `ETag`/`Last-Modified` support update checks.
 
 ## Quick start
 
 1. Open **Block Workshop** from the DSH sidebar, click **Configure Instance**, and connect your `.minecraft` folder (scan, browse or paste a path). Select the target version and release channel (stable only, or prefer prereleases).
-2. Use **Discover** to search, open a project and confirm the install plan after reviewing the compatible version.
+2. Use **Discover** to search, open a project and confirm the install plan after reviewing the compatible version. The version list supports searching by version, game version or loader, a compatible-only filter, recommended and installed badges, and marks pack versions that can adapt to another installed instance.
 3. Use **Installed** to review tracked resources, adopt existing files, or configure a **GitHub Source** for a local mod.
 4. Use **Updates** to check and apply updates in a batch. If the game fails to start afterwards, use **Diagnose Recent Crash** for clues or roll back to a pre-update snapshot.
 5. Use **Downloads** to watch live progress, byte counts, fallback-version notes and backup paths.
@@ -130,7 +130,7 @@ Uses themes such as building and shaders, Create technology, farming and cooking
 
 ### One-click localization
 
-Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using an expanded 160+ entry glossary, cross-mod deduplication and local cache to reduce repeated work. You can select the mods to localize; AI batches run with bounded concurrency. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS / Patchouli guide text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps. AI batches now use smaller safe chunks and a dynamic output budget; truncated (`max-tokens`) or missing replies are retried in progressively smaller batches. Any remaining gap is explicitly reported as **partial** with a remaining count instead of a false success. Rescans read the existing resource pack language files and `dsh-hardcoded-dictionary.json` and count only genuine gaps; incremental runs preserve the old dictionary.
+Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using an expanded 160+ entry glossary, cross-mod deduplication and local cache to reduce repeated work. You can select the mods to localize; AI batches run with bounded concurrency. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS / Patchouli guide text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps. AI batches now use smaller safe chunks and a dynamic output budget; truncated (`max-tokens`) or missing replies are retried in progressively smaller batches. Any remaining gap is explicitly reported as **partial** with a remaining count instead of a false success. Rescans read the existing resource pack language files and `dsh-hardcoded-dictionary.json` and count only genuine gaps; incremental runs preserve the old dictionary. Patchouli books get adjacent `zh_cn` copies (existing translations are never overwritten); the modpack glossary is persisted in `localize-glossary.json` for zero-extra-token reuse on later incremental runs; JAR scan results are cached in process by fingerprint so unchanged JARs are not decompressed again.
 
 Agent tool actions: `audit_instance`, `preview_ai_repair` / `apply_ai_repair`, `preview_smart_tuning` / `apply_smart_tuning`, `preview_pack_builder` / `apply_pack_builder`, and `estimate_localization_tokens` / `apply_localization_pack`.
 
@@ -178,7 +178,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 155 passing tests)
+  tests/                    built-in Node test suite (currently 159 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -188,7 +188,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 155 unit, integration and security regression tests
+npm test               # run all 159 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 
