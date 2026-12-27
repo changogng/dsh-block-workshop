@@ -44,7 +44,8 @@
     "README.md",
     "rust/*.md",
     "rust/*/index.cjs",
-    "rust/*/*.node"
+    "rust/*/*.node",
+    "screenshots.json"
   ],
   "engines": {
     "dsh": "^0.4.0-rc.1"
