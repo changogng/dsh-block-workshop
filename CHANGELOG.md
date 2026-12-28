@@ -2,6 +2,14 @@
 
 本项目按语义化版本记录每次发布的主要变更。
 
+## v2.3.0（模组禁用/移除双选项、Layer 3 硬编码汉化增强、低质量/OOC 译文复审）
+
+- **模组管理支持「禁用」与「移除」两个选项**：已安装页的模组行新增「禁用 / 启用」按钮，原「移除」按钮保留。禁用会把 `mods/x.jar` 重命名为 `x.jar.disabled`（不删除、不移动备份，可逆），台账同步记录 `disabled` 状态、更新时间与显示名，重新启用时恢复 `.jar` 路径；启用前检测同名文件冲突（`ENABLE_CONFLICT`），拒绝符号链接与非模组资源，台账保存失败时自动还原文件名与台账状态。已禁用模组在更新检查中标记为 `disabled` 并跳过，移除已禁用模组仍会将其备份到 `backups/`。Web 路由新增 `POST /api/pclbox/disable` / `POST /api/pclbox/enable`，`minecraft_manager` 新增 `disable_mod` / `enable_mod` 动作。对应 `service.disableMods` / `service.enableMods`。
+- **Layer 3 硬编码汉化增强**：只读扫描不再局限于 GUI 关键词类，会遍历 JAR 内全部 `.class` 并按 GUI/提示/按键/配置/实例内部类优先级排序（上限提升到每 JAR 120 个类、每模组 200 条短语）；常量池短语识别支持单单词按钮标签（Settings/Inventory 等）、行首格式占位符（`%s joined the game`）、带位置参数的占位符（`%1$s`）、多行提示语、更宽标点与 Unicode 拉丁字符，同时继续过滤 Java 描述符、异常名、资源路径、日志标题与品牌/Java 类型停用词。翻译校验新增换行数量与 `§` 颜色代码数量保护。扫描报告新增 `layer3Detected.classesScanned` 与未覆盖样例 `samples`，UI 展示已覆盖/未覆盖硬编码条数。
+- **汉化质量与 OOC 复审**：扫描 JAR 元数据（fabric/quilt/forge/neoforge/mcmod）读取模组名称、简介与作者，作为判断所属游戏/模组/作品 IP 的上下文注入术语提炼、翻译与质检提示词；新增常见模组与作品（Create、AE2、Mekanism、咒术回战、火影忍者、海贼王、龙珠、死神、Fate、东方 Project 等）的惯用译名参考表，仅在实例上下文命中且词条出现时注入。翻译提示词强化「忠于原著与官方/社区惯用译名、禁止机翻腔与 OOC 意译」要求。
+- **低质量/OOC 译文扫描与重译**：扫描阶段以零 Token 启发式检测既有 `zh_cn` 及旧资源包译文中的占位符/换行/颜色代码损坏、乱码、机翻重复、未翻译英文与 TODO 占位；应用阶段对既有译文执行 AI 质量复审（每轮最多 180 条，结果缓存到 `localize-quality-review.json`），标记为重译的条目会绕过旧翻译缓存，以高质量提示词重新生成并写回资源包（旧资源包中的问题译文会被替换；AI 复审失败或未解决时保留旧译文并明确计入未翻译）。`estimate_localization_tokens` / `apply_localization_pack` 与 Web UI 新增 `qualityAudit` / `quality_audit` 选项（默认开启），结果新增 `qualityAudit.heuristicIssues` 与 `qualityReviewed / qualityFlaggedByAi / qualityRegenerated` 等统计。
+- **测试**：165/165 通过（新增模组禁用/启用/冲突/回滚/路由与工具回归 3 项，Layer 3 提取/校验/质量复审端到端回归 3 项）。
+
 ## v2.2.1（DSH 0.4.0-rc.1 适配、扫描缓存、Patchouli 汉化、整合包自动适配与版本选择优化）
 
 - **适配 DeepSeek Harness 0.4.0-rc.1**：`engines.dsh` 更新为 `^0.4.0-rc.1`，插件在 0.4.0-rc.1 下恢复加载并可正常调用 `minecraft_manager` 与 Web 接口（已按 0.4.0-alpha.1~alpha.3 升级指南核对：插件未使用 `ctx.agentLoop.create()`、LLM 类型映射改动，继续使用仍受支持的 `llm.stream`、`web.search` 与 `agentDefaultModel.currentSelection()`）。

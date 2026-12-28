@@ -501,7 +501,7 @@ const INVENTORY_KEYS = [
   ['worlds', 'world', 'worlds'],
 ];
 
-function InstalledView({ t, lang, installed, inventory, target, onRemove, onEditGitHub, onAiMatchSource, onMatchAllSources, matchingSources = false, onGoDiscover, busy, adopting, onAdopt }) {
+function InstalledView({ t, lang, installed, inventory, target, onRemove, onDisable, onEnable, onEditGitHub, onAiMatchSource, onMatchAllSources, matchingSources = false, onGoDiscover, busy, adopting, onAdopt }) {
   const [filter, setFilter] = React.useState('all');
   const filtered = filter === 'all' ? installed : installed.filter((entry) => entry.kind === filter);
   const kindsPresent = KINDS.filter((kind) => kind !== 'world' || installed.some((entry) => entry.kind === 'world') || target.valid);
@@ -572,12 +572,13 @@ function InstalledView({ t, lang, installed, inventory, target, onRemove, onEdit
             const version = entry.versionNumber ?? entry.versionName;
             const source = entry.source === 'url' ? t('installed.sourceUrl') : entry.source === 'local' ? t('installed.sourceLocal') : entry.source === 'curseforge' ? t('installed.sourceCurseForge') : t('installed.sourceModrinth');
             return (
-              <article className={`pcl-installRow pcl-kind-${entry.kind} ${!entry.exists ? 'is-missing' : ''}`} key={entry.id} style={{ '--pcl-stagger': Math.min(index, 10) }}>
+              <article className={`pcl-installRow pcl-kind-${entry.kind} ${!entry.exists ? 'is-missing' : ''} ${entry.disabled ? 'is-disabled' : ''}`} key={entry.id} style={{ '--pcl-stagger': Math.min(index, 10) }}>
                 <span className="pcl-installGlyph"><KindIcon kind={entry.kind} size={20} /></span>
                 <div className="pcl-installMain">
                   <div className="pcl-installTitleLine">
                     <span className="pcl-installTitle">{entry.title}</span>
                     <Pill tone="neutral">{kindLabel(t, entry.kind)}</Pill>
+                    {entry.disabled ? <Pill tone="warn">{t('installed.disabled')}</Pill> : null}
                     {entry.externalSource?.type === 'github-release' ? (
                       <Pill tone="success">{fill(t('installed.githubBound'), { repo: `${entry.externalSource.owner}/${entry.externalSource.repo}` })}</Pill>
                     ) : null}
@@ -600,6 +601,16 @@ function InstalledView({ t, lang, installed, inventory, target, onRemove, onEdit
                   {entry.kind === 'mod' && entry.source === 'local' && onEditGitHub ? (
                     <button type="button" className="pcl-button pcl-button--outline pcl-button--sm" onClick={() => onEditGitHub(entry)} disabled={busy}>
                       <Icon name="sliders" size={14} />{entry.externalSource ? t('installed.githubEdit') : t('installed.githubSource')}
+                    </button>
+                  ) : null}
+                  {entry.kind === 'mod' && entry.exists && entry.disabled && onEnable ? (
+                    <button type="button" className="pcl-button pcl-button--outline pcl-button--sm" onClick={() => onEnable(entry)} disabled={busy}>
+                      <Icon name="check" size={14} />{t('installed.enable')}
+                    </button>
+                  ) : null}
+                  {entry.kind === 'mod' && entry.exists && !entry.disabled && onDisable ? (
+                    <button type="button" className="pcl-button pcl-button--outline pcl-button--sm" onClick={() => onDisable(entry)} disabled={busy}>
+                      <Icon name="shield" size={14} />{t('installed.disable')}
                     </button>
                   ) : null}
                   <button type="button" className="pcl-button pcl-button--dangerQuiet" onClick={() => onRemove(entry)} disabled={busy}>

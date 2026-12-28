@@ -37,6 +37,7 @@
 - **AI 是可选助手，不是默认决策者**：搜索翻译、整合包推荐、来源匹配等 AI 功能都有明确入口或回退；下载、替换与回滚仍由用户确认。
 - **中英双语界面与文档**：Web 界面、任务提示和介绍文档都提供中文与 English 版本。
 - **智能工坊**：按需本地检测硬件并给出性能调优方案，按主题创建或改造整合包，并扫描与生成实例汉化资源包、任务本地化与硬编码文本字典。
+- **模组可逆禁用与高质量汉化**：已安装模组可一键禁用（重命名为 `.jar.disabled`）或重新启用，与「移除到备份」并列；汉化支持按模组/IP 上下文识别原著与社区惯用译名，扫描低质量/OOC 译文并在生成时重译为高质量版本。
 
 ## 安装
 
@@ -81,7 +82,7 @@
 
 1. 在 DSH 左侧栏打开 **方块工坊**，点击 **配置实例** 连接 `.minecraft` 目录（可自动扫描、浏览选择或粘贴路径），选择目标版本与版本通道（`仅稳定版` / `优先测试版`）。
 2. 在 **发现资源** 搜索并打开项目详情，核对兼容版本与安装计划后确认安装。版本列表支持按版本号 / 游戏版本 / 加载器搜索、仅看适配、查看推荐与已安装标记；可适配其他已安装实例的整合包版本会带「可适配」标记。
-3. 在 **已安装** 查看全部纳管资源，点击 **识别已有资源** 纳管既有文件，或为本地模组配置 **GitHub 来源**。
+3. 在 **已安装** 查看全部纳管资源，点击 **识别已有资源** 纳管既有文件，或为本地模组配置 **GitHub 来源**；模组行提供 **禁用/启用** 与 **移除** 两个选项：禁用只重命名为 `.jar.disabled`（可逆），移除才会把文件移入备份目录。
 4. 在 **更新** 检查并批量应用更新；如更新后启动异常，可使用 **诊断最近崩溃** 定位线索或一键回退至更新前快照。
 5. 在 **下载管理** 查看任务实时进度、字节统计、次新版本回退提示与备份路径。
 
@@ -104,6 +105,7 @@
 | `check_updates` / `update` | 检查更新或批量应用更新（`all: true` 或指定 `entry_ids`） |
 | `restore_snapshot` | 回退到指定 `snapshot_id` 的更新前快照（回退前自动保存安全快照） |
 | `uninstall` | 移除已纳管资源并将原文件移入备份目录 |
+| `disable_mod` / `enable_mod` | 按 `entry_ids` 禁用或重新启用已纳管模组：重命名为 `.jar.disabled` 或恢复 `.jar`，不移动备份、可逆 |
 | `adopt_existing` | 按 SHA-1 与 JAR 元数据纳管实例内未跟踪的资源 |
 | `import_map` | 从 `url` 或 `local_path` 导入地图 ZIP 到 `saves/` |
 | `preview_github_binding` | 只读预览本地模组的 GitHub Releases 绑定候选与哈希状态 |
@@ -113,7 +115,7 @@
 | `preview_ai_repair` / `apply_ai_repair` | 让当前 DSH 模型读取真实日志与实例证据，生成并执行修复方案；执行前自动快照 |
 | `preview_smart_tuning` / `apply_smart_tuning` | 按性能档位预览或应用优化模组与配置；`detect_hardware: true` 时才在本地探测硬件 |
 | `preview_pack_builder` / `apply_pack_builder` | 按主题或文字需求预览，并创建独立整合包或改造当前实例 |
-| `estimate_localization_tokens` / `apply_localization_pack` | 估算汉化缺口与 Token，或生成中文资源包和任务本地化 |
+| `estimate_localization_tokens` / `apply_localization_pack` | 估算汉化缺口、低质量/OOC 译文与 Token，或生成中文资源包和任务本地化；可传 `quality_audit`（默认 true）与 `include_layer3` |
 | `search_addons` / `install_addons` | `search_addons(project_id, refresh?)` 读取或重新生成某模组的关联附属缓存；`install_addons` 按 `search_id` + 所选项目 ID 安装（自动解析前置、创建快照） |
 | `job` | 查询后台任务进度与结果 |
 
@@ -139,7 +141,14 @@
 
 ### 一键全量汉化
 
-扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用扩充到 160+ 条的内置术语库、跨模组去重和本地缓存减少重复翻译。可按模组勾选汉化范围，AI 批处理采用有界并发；确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS / Patchouli 引导书文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。AI 批次现在采用更小的安全批量、动态输出预算，并在截断（`max-tokens`）或漏译时自动拆小重试；若仍有缺口会明确报告“部分完成”和剩余数量，不再误报成功。重新扫描会读取已有资源包的语言文件与 `dsh-hardcoded-dictionary.json`，只统计真实缺口；增量生成会保留旧字典。Patchouli 引导书会生成相邻的 `zh_cn` 副本（不覆盖已有翻译）；整合包术语表持久保存在 `localize-glossary.json` 供后续增量运行零额外 Token 复用；模组 JAR 扫描结果按指纹缓存在进程内，未变更的 JAR 不会重复解压。
+扫描 `mods/` 中 JAR 的 `en_us.json` / `zh_cn.json` 差异并估算翻译 Token，利用内置 Minecraft 术语库、跨模组去重和本地缓存减少重复翻译。可按模组勾选汉化范围，AI 批处理采用有界并发；确认后生成独立中文资源包，也可处理 FTB Quests / KubeJS / Patchouli 引导书文本，并只读扫描 `.class` 中的硬编码英文导出字典；不会修改或重新打包任何模组 JAR。自动启用资源包和切换 `lang:zh_cn` 是可选步骤。AI 批次采用较小的安全批量、动态输出预算，并在截断（`max-tokens`）、漏译或占位符/换行/颜色代码校验失败时自动拆小重试；若仍有缺口会明确报告“部分完成”和剩余数量，不再误报成功。重新扫描会读取已有资源包的语言文件与 `dsh-hardcoded-dictionary.json`，只统计真实缺口；增量生成会保留旧字典。Patchouli 引导书会生成相邻的 `zh_cn` 副本（不覆盖已有翻译）；整合包术语表持久保存在 `localize-glossary.json` 供后续增量运行零额外 Token 复用；模组 JAR 扫描结果按指纹缓存在进程内，未变更的 JAR 不会重复解压。
+
+汉化质量（v2.3 增强）：
+
+- **模组/IP 上下文识别**：读取 JAR 元数据中的模组名称、简介与作者，判断所属游戏、模组与源作品/IP，并注入术语提炼、翻译与质检提示词；不同 IP 的同一英文词按语境采用各自的既定译名，禁止跨作品套用。
+- **惯用译名参考**：内置常见模组（Create、AE2、Mekanism、Thermal、Botania、暮色森林、农夫乐事、新生魔艺、匠魂等）与作品 IP（咒术回战、火影忍者、海贼王、龙珠、死神、Fate、东方 Project 等）的官方/社区通行译名参考，仅在实例上下文命中且词条出现时注入；AI 术语表继续覆盖表外内容。
+- **低质量/OOC 扫描与重译**：每次扫描以零 Token 启发式检查既有 `zh_cn` 与旧资源包译文（占位符/换行/颜色代码损坏、乱码、机翻重复、未翻译英文、TODO 占位等），在报告中给出 `qualityAudit.heuristicIssues` 与样例；应用时再由当前 DSH 模型对既有译文做 OOC/误译/术语不一致复审（每轮最多 180 条，结果缓存到 `localize-quality-review.json`），被标记的条目绕过旧翻译缓存重新生成高质量译文并覆盖旧资源包中的问题条目。可用 `qualityAudit` / `quality_audit` 关闭（默认开启）。
+- **Layer 3 硬编码扫描增强**：遍历全部 `.class` 并按 GUI/提示/按键/配置/实例内部类优先级排序（每 JAR 最多 120 个类、每模组最多 200 条），支持单单词按钮标签、行首格式占位符、带位置参数的占位符、多行提示语与更宽标点，同时过滤 Java 描述符、异常名、资源路径与日志标题；`dsh-hardcoded-dictionary.json` 字典保留增量合并，扫描结果给出已覆盖/未覆盖条数与样例。
 
 对应 Agent 工具动作：`audit_instance`、`preview_ai_repair` / `apply_ai_repair`、`preview_smart_tuning` / `apply_smart_tuning`、`preview_pack_builder` / `apply_pack_builder`、`estimate_localization_tokens` / `apply_localization_pack`。
 
@@ -180,7 +189,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React 前端源码（client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css 等）
   client.js                 esbuild 预构建前端产物
-  tests/                    Node 内置测试套件（当前 159 项全量通过）
+  tests/                    Node 内置测试套件（当前 165 项全量通过）
   docs/                     插件示意图与历史事故复盘（INCIDENT-1.3-UPDATE.md）
 ```
 
@@ -190,6 +199,7 @@ dsh-block-workshop/
 - 静态元数据预检无法预测未在 `mods.toml` / `fabric.mod.json` 中声明的纯运行时 Mixin 冲突；如遇此类崩溃，可直接使用 **诊断最近崩溃** 与 **更新前快照一键回退**。
 - 自动目录隔离采用目录启发式识别，若使用第三方启动器的特殊自定义运行目录，可在配置页手动指定隔离模式或目标目录。
 - 未提供 `ETag` / `Last-Modified` 的在线地图与本地地图无法自动检测更新。
+- `dsh-hardcoded-dictionary.json` 是只读导出的硬编码文本翻译字典，需配套运行时桥接或外部工具读取；插件不会修改或重打包模组 JAR，也不会自动向游戏注入类。
 
 ## 开发与测试
 
@@ -197,7 +207,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # 使用本机 esbuild 重新构建 client.js（可通过 ESBUILD_PATH 指定路径）
-npm test               # 运行全部 159 项单元测试与集成/安全回归测试
+npm test               # 运行全部 165 项单元测试与集成/安全回归测试
 node --check client.js # 校验前端构建产物语法
 ```
 

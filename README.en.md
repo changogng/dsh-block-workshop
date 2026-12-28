@@ -37,6 +37,7 @@ Block Workshop is independently developed. It is not affiliated with, sponsored 
 - **AI is an optional assistant, not the default decision maker**: AI features such as search translation, recommendation research and source matching have explicit entry points or fallbacks; downloads, replacements and rollbacks still require user confirmation.
 - **Bilingual interface and documentation**: the Web UI, job messages and this documentation are available in Chinese and English.
 - **Smart Studio**: opt-in local hardware detection for performance tuning, theme-based modpack creation or modification, and localization scanning that builds Chinese resource packs, quest localization and a hardcoded-text dictionary.
+- **Reversible mod disabling and higher-quality localization**: installed mods can be disabled by renaming them to `.jar.disabled` (or re-enabled later) alongside the existing remove-to-backup action; localization recognizes mod/IP context and canonical names, scans low-quality/OOC translations, and regenerates them with source-faithful wording.
 
 ## Installation
 
@@ -87,7 +88,7 @@ On the Updates page, **Diagnose Recent Crash** scans only `crash-reports/` and t
 
 1. Open **Block Workshop** from the DSH sidebar, click **Configure Instance**, and connect your `.minecraft` folder (scan, browse or paste a path). Select the target version and release channel (stable only, or prefer prereleases).
 2. Use **Discover** to search, open a project and confirm the install plan after reviewing the compatible version. The version list supports searching by version, game version or loader, a compatible-only filter, recommended and installed badges, and marks pack versions that can adapt to another installed instance.
-3. Use **Installed** to review tracked resources, adopt existing files, or configure a **GitHub Source** for a local mod.
+3. Use **Installed** to review tracked resources, adopt existing files, or configure a **GitHub Source** for a local mod. Mod rows offer two choices: **Disable/Enable** (rename to `.jar.disabled`, reversible, nothing deleted) and **Remove** (moves the file into backups).
 4. Use **Updates** to check and apply updates in a batch. If the game fails to start afterwards, use **Diagnose Recent Crash** for clues or roll back to a pre-update snapshot.
 5. Use **Downloads** to watch live progress, byte counts, fallback-version notes and backup paths.
 
@@ -110,6 +111,7 @@ Check Block Workshop status, set the game folder to D:\Games\.minecraft, choose 
 | `check_updates` / `update` | Check updates or apply them in a batch (`all: true` or `entry_ids`) |
 | `restore_snapshot` | Restore a previous snapshot by `snapshot_id`; a safety snapshot is saved first |
 | `uninstall` | Remove tracked resources and move their files to backups |
+| `disable_mod` / `enable_mod` | Disable or re-enable tracked mods by `entry_ids`: rename to `.jar.disabled` or restore `.jar` in place, reversible and without moving files to backups |
 | `adopt_existing` | Adopt untracked resources by SHA-1 and JAR metadata |
 | `import_map` | Import a world ZIP from `url` or `local_path` into `saves/` |
 | `preview_github_binding` | Preview GitHub Releases candidates and hash status without writing |
@@ -119,7 +121,7 @@ Check Block Workshop status, set the game folder to D:\Games\.minecraft, choose 
 | `preview_ai_repair` / `apply_ai_repair` | Let the configured DSH model read real logs and instance evidence, build a repair plan, and apply it with an automatic snapshot |
 | `preview_smart_tuning` / `apply_smart_tuning` | Preview or apply tuning mods and settings for a performance tier; hardware is probed locally only with `detect_hardware: true` |
 | `preview_pack_builder` / `apply_pack_builder` | Preview theme- or prompt-based plans, then create an isolated pack or modify the current instance |
-| `estimate_localization_tokens` / `apply_localization_pack` | Estimate localization gaps and token cost, or generate a Chinese resource pack and quest localization |
+| `estimate_localization_tokens` / `apply_localization_pack` | Estimate localization gaps, suspect low-quality/OOC translations and token cost, or generate a Chinese resource pack and quest localization; supports `quality_audit` (default true) and `include_layer3` |
 | `search_addons` / `install_addons` | `search_addons(project_id, refresh?)` reads or regenerates the cached related add-ons for a mod; `install_addons` installs selected project IDs from a `search_id` (dependencies and snapshot handled automatically) |
 | `job` | Read background job progress and results |
 
@@ -145,7 +147,14 @@ Uses themes such as building and shaders, Create technology, farming and cooking
 
 ### One-click localization
 
-Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using an expanded 160+ entry glossary, cross-mod deduplication and local cache to reduce repeated work. You can select the mods to localize; AI batches run with bounded concurrency. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS / Patchouli guide text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps. AI batches now use smaller safe chunks and a dynamic output budget; truncated (`max-tokens`) or missing replies are retried in progressively smaller batches. Any remaining gap is explicitly reported as **partial** with a remaining count instead of a false success. Rescans read the existing resource pack language files and `dsh-hardcoded-dictionary.json` and count only genuine gaps; incremental runs preserve the old dictionary. Patchouli books get adjacent `zh_cn` copies (existing translations are never overwritten); the modpack glossary is persisted in `localize-glossary.json` for zero-extra-token reuse on later incremental runs; JAR scan results are cached in process by fingerprint so unchanged JARs are not decompressed again.
+Scans `mods/` JARs for `en_us.json` / `zh_cn.json` gaps and estimates translation tokens, using a built-in Minecraft glossary, cross-mod deduplication and local cache to reduce repeated work. You can select the mods to localize; AI batches run with bounded concurrency. After confirmation it generates an independent Chinese resource pack, can localize FTB Quests / KubeJS / Patchouli guide text, and read-only scans `.class` files for hardcoded English to export a dictionary. It never modifies or repacks mod JARs. Auto-enabling the pack and switching `lang:zh_cn` are optional steps. AI batches use smaller safe chunks and a dynamic output budget; truncated (`max-tokens`) or missing replies, placeholder/newline/color-code validation failures are retried in progressively smaller batches. Any remaining gap is explicitly reported as **partial** with a remaining count instead of a false success. Rescans read the existing resource pack language files and `dsh-hardcoded-dictionary.json` and count only genuine gaps; incremental runs preserve the old dictionary. Patchouli books get adjacent `zh_cn` copies (existing translations are never overwritten); the modpack glossary is persisted in `localize-glossary.json` for zero-extra-token reuse on later incremental runs; JAR scan results are cached in process by fingerprint so unchanged JARs are not decompressed again.
+
+Localization quality (v2.3):
+
+- **Mod / IP context**: reads the mod name, description and authors from JAR metadata to identify the game, mod and source IP, then feeds that context into glossary extraction, translation and quality review; the same English word uses different canonical Chinese names depending on the work, with no cross-IP leakage.
+- **Canonical term references**: built-in references for popular mods (Create, AE2, Mekanism, Thermal, Botania, Twilight Forest, Farmer's Delight, Ars Nouveau, Tinkers' Construct and more) and source IPs (Jujutsu Kaisen, Naruto, One Piece, Dragon Ball, Bleach, Fate, Touhou Project and more) are injected only when the instance context matches and the term occurs; the AI glossary continues to cover everything else.
+- **Low-quality / OOC audit and regeneration**: every scan runs zero-token heuristics over existing `zh_cn` and old resource-pack translations (broken placeholders/newlines/color codes, garbled text, repetitive MT wording, untranslated residue, TODO placeholders) and reports `qualityAudit.heuristicIssues` with samples. Applying runs a model-based OOC / mistranslation / terminology-consistency review over existing translations (up to 180 entries per run, cached in `localize-quality-review.json`); flagged entries bypass stale translation memory, are regenerated with the high-quality prompt and replace the old problem entries in the pack. Disable with `qualityAudit` / `quality_audit` (default on).
+- **Enhanced Layer 3 hardcoded scan**: walks every `.class` file ordered by GUI/tooltip/keybind/config/inner-class priority (up to 120 classes per JAR, 200 phrases per mod), accepts single-word button labels, leading format placeholders, positional placeholders, multi-line tooltips and broader punctuation while filtering Java descriptors, exception names, resource paths and log headers; the `dsh-hardcoded-dictionary.json` dictionary is merged incrementally and the scan reports covered/uncovered counts and samples.
 
 Agent tool actions: `audit_instance`, `preview_ai_repair` / `apply_ai_repair`, `preview_smart_tuning` / `apply_smart_tuning`, `preview_pack_builder` / `apply_pack_builder`, and `estimate_localization_tokens` / `apply_localization_pack`.
 
@@ -163,6 +172,7 @@ Agent tool actions: `audit_instance`, `preview_ai_repair` / `apply_ai_repair`, `
 - Static metadata checks cannot predict runtime Mixin conflicts that are not declared in `mods.toml` or `fabric.mod.json`. Use **Diagnose Recent Crash** and **Pre-update snapshots** for those.
 - Automatic directory isolation uses directory heuristics. For unusual custom launcher run directories, select the isolation mode or target directory manually in the configuration page.
 - Online worlds without `ETag` / `Last-Modified`, and local worlds, cannot be checked for updates automatically.
+- `dsh-hardcoded-dictionary.json` is a read-only exported dictionary of hardcoded English strings; it requires a companion runtime bridge or external tool to consume it. The plugin never modifies or repacks mod JARs and never injects classes into the game on its own.
 
 ## Architecture
 
@@ -193,7 +203,7 @@ dsh-block-workshop/
     folder-picker.js / proxy.js / constants.js / errors.js
   src/                      React source (client.jsx / studio.jsx / panels.jsx / dialogs.jsx / i18n.js / client.css)
   client.js                 prebuilt client bundle
-  tests/                    built-in Node test suite (currently 159 passing tests)
+  tests/                    built-in Node test suite (currently 165 passing tests)
   docs/                     preview and historical incident notes
 ```
 
@@ -203,7 +213,7 @@ dsh-block-workshop/
 
 ```bash
 npm run build:client   # rebuild client.js with local esbuild (ESBUILD_PATH can override the binary)
-npm test               # run all 159 unit, integration and security regression tests
+npm test               # run all 165 unit, integration and security regression tests
 node --check client.js # check the built client syntax
 ```
 

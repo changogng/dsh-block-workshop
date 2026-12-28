@@ -220,6 +220,7 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
   const [locReport, setLocReport] = React.useState(null);
   const [locIncludeLayer2, setLocIncludeLayer2] = React.useState(true);
   const [locIncludeLayer3, setLocIncludeLayer3] = React.useState(false);
+  const [locQualityAudit, setLocQualityAudit] = React.useState(true);
   const [locUseAi, setLocUseAi] = React.useState(true);
   const [locAutoEnable, setLocAutoEnable] = React.useState(true);
   const [locSelectedMods, setLocSelectedMods] = React.useState(() => new Set());
@@ -438,6 +439,7 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
         body: {
           includeLayer2: locIncludeLayer2,
           includeLayer3: locIncludeLayer3,
+          qualityAudit: locQualityAudit,
         },
       });
       setLocReport(report);
@@ -460,6 +462,7 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
           useAi: locUseAi && aiAvailable,
           includeLayer2: locIncludeLayer2,
           includeLayer3: locIncludeLayer3,
+          qualityAudit: locQualityAudit,
           autoEnablePack: locAutoEnable,
           setLangZhCn: locAutoEnable,
           selectedMods: filterActive ? [...locSelectedMods] : undefined,
@@ -1395,6 +1398,10 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                 <span>{t('studio.loc.optLayer3')}</span>
               </label>
               <label className="pcl-studioCheck">
+                <input type="checkbox" checked={locQualityAudit} onChange={(e) => setLocQualityAudit(e.target.checked)} />
+                <span>{t('studio.loc.optQualityAudit')}</span>
+              </label>
+              <label className="pcl-studioCheck">
                 <input type="checkbox" checked={locUseAi && aiAvailable} disabled={!aiAvailable} onChange={(e) => setLocUseAi(e.target.checked)} />
                 <span>{t('studio.loc.optUseAi')}</span>
               </label>
@@ -1434,8 +1441,16 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                   <div className="pcl-locStat"><span>{t('studio.loc.statMods')}</span><strong>{locReport.scannedMods}</strong></div>
                   <div className="pcl-locStat"><span>{t('studio.loc.statNeedZh')}</span><strong>{locReport.modsWithMissing}</strong></div>
                   <div className="pcl-locStat"><span>{t('studio.loc.statMissingKeys')}</span><strong>{locReport.missingKeys.toLocaleString()}</strong></div>
+                  <div className="pcl-locStat"><span>{t('studio.loc.statQualityIssues')}</span><strong>{(locReport.qualityAudit?.heuristicIssues ?? 0).toLocaleString()}</strong></div>
                   <div className="pcl-locStat is-highlight"><span>{t('studio.loc.statTokens')}</span><strong>{(locUseAi && aiAvailable ? locReport.tokenEstimate.totalTokens : 0).toLocaleString()}</strong></div>
                 </div>
+
+                {(locReport.qualityAudit?.heuristicIssues ?? 0) > 0 ? (
+                  <div className="pcl-callout pcl-callout--warn">
+                    <Icon name="warning" size={16} />
+                    <span>{fill(t('studio.loc.qualityDetected'), { n: locReport.qualityAudit.heuristicIssues })}</span>
+                  </div>
+                ) : null}
 
                 <div className="pcl-studioActionRow">
                   <TokenBadge
@@ -1552,10 +1567,15 @@ export function StudioView({ t, lang, target, aiAvailable, busy, onStartJob, onT
                   <Pill tone={locReport?.layer3Detected?.hardcodedStrings > 0 ? 'warn' : 'neutral'}>
                     {locReport?.layer3Detected?.hardcodedStrings > 0
                       ? fill(t('studio.loc.hardcodedCount'), { n: locReport.layer3Detected.hardcodedStrings })
-                      : t('studio.badge.ready')}
+                      : locReport?.layer3Detected?.coveredHardcodedStrings > 0
+                        ? fill(t('studio.loc.hardcodedCovered'), { n: locReport.layer3Detected.coveredHardcodedStrings })
+                        : t('studio.badge.ready')}
                   </Pill>
                 </div>
                 <p>{t('studio.loc.layer3Desc')}</p>
+                {Array.isArray(locReport?.layer3Detected?.samples) && locReport.layer3Detected.samples.length > 0 ? (
+                  <p className="pcl-locLayerSamples">{fill(t('studio.loc.hardcodedSamples'), { samples: locReport.layer3Detected.samples.slice(0, 3).join(' / ') })}</p>
+                ) : null}
               </div>
             </div>
           </div>
