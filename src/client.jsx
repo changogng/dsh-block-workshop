@@ -300,7 +300,7 @@ function WorkshopApp({ t, lang }) {
       showToast('error', fill(tRef.current('job.failed'), { message: errorText(tRef.current, finished.error) }));
       return;
     }
-    if (['update', 'rollback', 'install', 'remove'].includes(finished.type)) {
+    if (['update', 'rollback', 'install', 'remove', 'disable', 'enable'].includes(finished.type)) {
       diagnosisEpochRef.current += 1;
       setCrashDiagnosis(null);
     }
@@ -330,6 +330,10 @@ function WorkshopApp({ t, lang }) {
       showToast('success', tRef.current('job.importDone'));
     } else if (finished.type === 'remove') {
       showToast('success', tRef.current('job.removeDone'));
+    } else if (finished.type === 'disable') {
+      showToast('success', tRef.current('job.disableDone'));
+    } else if (finished.type === 'enable') {
+      showToast('success', tRef.current('job.enableDone'));
     }
   }, [loadBootstrap, showToast]);
 
@@ -685,6 +689,7 @@ function WorkshopApp({ t, lang }) {
     try {
       let started;
       if (confirm.type === 'remove') started = await api('/uninstall', { method: 'POST', body: { entryIds: confirm.ids } });
+      else if (confirm.type === 'disable') started = await api('/disable', { method: 'POST', body: { entryIds: confirm.ids } });
       else if (confirm.type === 'rollback') started = await api('/snapshots/restore', { method: 'POST', body: { snapshotId: confirm.snapshotId } });
       else started = await api('/updates/apply', { method: 'POST', body: { entryIds: confirm.ids } });
       setConfirm(null);
@@ -787,6 +792,26 @@ function WorkshopApp({ t, lang }) {
       confirmLabel: tRef.current('installed.confirmRemove'),
       tone: 'danger',
     });
+  }
+
+  function requestDisable(entry) {
+    setConfirm({
+      type: 'disable',
+      ids: [entry.id],
+      title: tRef.current('installed.confirmDisableTitle'),
+      body: fill(tRef.current('installed.confirmDisableBody'), { title: entry.title }),
+      confirmLabel: tRef.current('installed.confirmDisable'),
+      tone: 'accent',
+    });
+  }
+
+  async function enableMod(entry) {
+    try {
+      const started = await api('/enable', { method: 'POST', body: { entryIds: [entry.id] } });
+      acceptJob(started);
+    } catch (error) {
+      showToast('error', fill(tRef.current('toast.actionError'), { message: errorText(tRef.current, error) }));
+    }
   }
 
   function requestRollback(snapshot) {
@@ -976,6 +1001,8 @@ function WorkshopApp({ t, lang }) {
             inventory={data.inventory}
             target={target}
             onRemove={requestRemove}
+            onDisable={requestDisable}
+            onEnable={(entry) => void enableMod(entry)}
             onEditGitHub={setGithubTarget}
             onAiMatchSource={(entry) => { setGithubAutoMatch(true); setGithubTarget(entry); }}
             onMatchAllSources={() => void matchAllSources()}
